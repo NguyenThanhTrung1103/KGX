@@ -84,3 +84,9 @@
 - Runs: (1) D1 create failed, nothing created; (2) created, fetch failed before measuring, deleted 200/200; (3) measured C-03 rows_written=2/admission; CPU telemetry missing.
 - **Incident (run 3):** automatic cleanup failed (expired OAuth token) and was falsely reported "absent". Detected by independent read, remediated manually 08:41:20Z (DELETE 200/200), strictly verified: 0 `kgx-spike-*` left, 5 Workers + 2 D1 pre-existing unchanged. Runner fixed (token refresh, fail-closed verifyAbsent, exit 4).
 - WP-00C draft: `reports/phase0-go-nogo-wp00c.md` — 1 PASS / 1 FAIL (C-03 projection) / 2 BLOCKED / 5 NOT_TESTED → recommendation NO-GO for closing DEL-00; awaiting Owner decision. WP-02C/WP-03 remain blocked.
+
+## Update 2026-11-20T16:06+07:00 — WP-00B CPU recovered read-only, cleanup hardened, C-03 analysis
+- CPU recovered via GraphQL (no new cloud run): HTTP guard p99 4.96ms (n=34), D1 upsert p99 2.92ms (n=40), Ed25519×10 p99 3.37ms (n=40); cold samples 2/10 → slices PARTIAL, C-01/C-06 stay NOT_TESTED.
+- Cleanup: `scripts/phase0-spike/cleanup.mjs` (CLEANUP_PASS / CLEANUP_FAILED / CLEANUP_UNVERIFIED) + 10 regression tests (expired token, 403/5xx, timeout, partial delete, stale listing, pre-existing change, name guard); fail-closed pre-flight.
+- C-03: `reports/c03-m2-vs-d06c-analysis.md` — D-06c insufficient at envelope; M2 fits public-read limits (10/60 s), not lead limits (10 min/day); applying M2 to content routes = TDD §E.11/§E.9 design change → Owner CR at WP-03 gate.
+- WP-00C draft v2: 1 PASS / 1 FAIL / 2 BLOCKED / 5 NOT_TESTED → DEL-00 NO-GO. WP-01 review packet: `docs/reviews/WP-01-independent-review-packet.md` (REVIEW_NOT_INDEPENDENT, BLOCKED until a non-Opus reviewer).

@@ -35,8 +35,28 @@
   },
   "criteria": {
     "C-01 (HTTP contract-guard path only)": {
-      "status": "NOT_TESTED",
-      "reason": "no cpuTime telemetry returned"
+      "status": "PARTIAL",
+      "reason": "warm p99 4960us <= 10000us (n=34); cold samples 2/10 required",
+      "quantiles": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 591,
+          "cpuTimeP50": 777,
+          "cpuTimeP75": 1461,
+          "cpuTimeP90": 2951,
+          "cpuTimeP99": 4960,
+          "cpuTimeP999": 4960,
+          "wallTimeP50": 1102,
+          "wallTimeP99": 5162
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 34
+        }
+      }
     },
     "C-01 (SSR / 20MB multipart / Cron T1-T4)": {
       "status": "NOT_TESTED",
@@ -55,12 +75,52 @@
       "reason": "2 rows/admission x 70000/day = 140000 (alert 35000, cap 50000)"
     },
     "C-03 (D1 batch CPU)": {
-      "status": "NOT_TESTED",
-      "reason": "no cpuTime telemetry returned"
+      "status": "PARTIAL",
+      "reason": "p99 2916us <= 10000us (n=40); wall p99 177946us; cold samples insufficient",
+      "quantiles": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 828,
+          "cpuTimeP50": 1035,
+          "cpuTimeP75": 1332,
+          "cpuTimeP90": 1608,
+          "cpuTimeP99": 2916,
+          "cpuTimeP999": 2916,
+          "wallTimeP50": 22157,
+          "wallTimeP99": 177946
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 40
+        }
+      }
     },
     "C-06 (Ed25519 x10 per request, HTTP context)": {
-      "status": "NOT_TESTED",
-      "reason": "no cpuTime telemetry returned"
+      "status": "PARTIAL",
+      "reason": "p99 3365us for 10 verifies (~0.34ms/verify, n=40); T2 Cron context not measured",
+      "quantiles": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 1235,
+          "cpuTimeP50": 1527,
+          "cpuTimeP75": 2014,
+          "cpuTimeP90": 2479,
+          "cpuTimeP99": 3365,
+          "cpuTimeP999": 3365,
+          "wallTimeP50": 1826,
+          "wallTimeP99": 6389
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 40
+        }
+      }
     },
     "C-06 (inside Cron T2 tick)": {
       "status": "NOT_TESTED",
@@ -121,5 +181,159 @@
       "run1": "D1 create failed (unsupported --json flag) -> nothing created",
       "run2": "kgx-spike-20261120082559 created; fetch failed before measurement; DELETE 200/200; confirmed absent by strict list at 08:41:20Z"
     }
+  },
+  "cpuRecoveredReadOnly": {
+    "retrievedAt": "2026-11-20T09:01:58Z",
+    "method": "GraphQL workersInvocationsAdaptive (read-only, fresh OAuth token). Deleted scripts are reported as scriptName \"__unknown__\"; phases separated by their non-overlapping datetime windows recorded in measurements.*.from/to. cpuTime in microseconds.",
+    "phases": {
+      "http_contract_guard": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 591,
+          "cpuTimeP50": 777,
+          "cpuTimeP75": 1461,
+          "cpuTimeP90": 2951,
+          "cpuTimeP99": 4960,
+          "cpuTimeP999": 4960,
+          "wallTimeP50": 1102,
+          "wallTimeP99": 5162
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 34
+        }
+      },
+      "d1_rate_limit": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 828,
+          "cpuTimeP50": 1035,
+          "cpuTimeP75": 1332,
+          "cpuTimeP90": 1608,
+          "cpuTimeP99": 2916,
+          "cpuTimeP999": 2916,
+          "wallTimeP50": 22157,
+          "wallTimeP99": 177946
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 40
+        }
+      },
+      "ed25519_verify_x10": {
+        "dimensions": {
+          "scriptName": "__unknown__",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP25": 1235,
+          "cpuTimeP50": 1527,
+          "cpuTimeP75": 2014,
+          "cpuTimeP90": 2479,
+          "cpuTimeP99": 3365,
+          "cpuTimeP999": 3365,
+          "wallTimeP50": 1826,
+          "wallTimeP99": 6389
+        },
+        "sum": {
+          "errors": 0,
+          "requests": 40
+        }
+      }
+    },
+    "perMinuteBothRuns": [
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:26:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 872,
+          "cpuTimeP99": 6823,
+          "cpuTimeP999": 6823
+        },
+        "sum": {
+          "requests": 41
+        }
+      },
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:27:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 735,
+          "cpuTimeP99": 1555,
+          "cpuTimeP999": 1555
+        },
+        "sum": {
+          "requests": 40
+        }
+      },
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:28:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 6439,
+          "cpuTimeP99": 6439,
+          "cpuTimeP999": 6439
+        },
+        "sum": {
+          "requests": 1
+        }
+      },
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:30:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 777,
+          "cpuTimeP99": 4960,
+          "cpuTimeP999": 4960
+        },
+        "sum": {
+          "requests": 34
+        }
+      },
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:31:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 1035,
+          "cpuTimeP99": 2916,
+          "cpuTimeP999": 2916
+        },
+        "sum": {
+          "requests": 40
+        }
+      },
+      {
+        "dimensions": {
+          "datetimeMinute": "2026-11-20T08:32:00Z",
+          "status": "success"
+        },
+        "quantiles": {
+          "cpuTimeP50": 1527,
+          "cpuTimeP99": 3365,
+          "cpuTimeP999": 3365
+        },
+        "sum": {
+          "requests": 40
+        }
+      }
+    ],
+    "coldStart": "Only 2 fresh deployments observed (run2 08:26Z p99/max 6823us; run3 first window max 4960us). Plan requires >=10 cold samples -> cold-start criterion NOT met.",
+    "confidence": "Sample counts match requests sent (34/40/40) -> no visible adaptive sampling; low volume, single colo, WP-01 skeleton only (no SSR/DB reads/auth)."
   }
 }
