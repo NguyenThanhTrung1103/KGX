@@ -2,7 +2,7 @@
 export type Principal =
   | { readonly kind: 'ANONYMOUS' }
   | { readonly kind: 'ACCESS_IDENTITY'; readonly subject: string }
-  | { readonly kind: 'HUMAN_ADMIN'; readonly adminId: string; readonly sessionId: string }
+  | { readonly kind: 'HUMAN_ADMIN'; readonly adminId: string; readonly sessionId: string; readonly subject?: string }
   | { readonly kind: 'SERVICE_TOKEN'; readonly serviceTokenId: string };
 
 export type PrincipalKind = Principal['kind'];
