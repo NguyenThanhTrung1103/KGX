@@ -9,6 +9,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { assertSpikeName, freePlanGate, evaluateCpu, evaluateC03, verifyAbsent } from './classify.mjs';
+import { cleanupSpike } from './cleanup.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const WRANGLER = path.join(process.env.APPDATA || '', 'npm/node_modules/wrangler/bin/wrangler.js');
@@ -83,8 +84,15 @@ async function main() {
   const created = { worker: false, d1: false };
   const receipt = { workPackage: 'WP-00B', label: 'REAL CLOUD RUNTIME — EPHEMERAL SPIKE', startedAt: new Date().toISOString(), freePlanEvidence: gate.reason, resourceName: name, measurements: {}, criteria: {}, cleanup: {} };
 
-  // Pre-flight: no leftover spike resources, existing resources recorded (never modified).
-  const before = { scripts: (await api(auth, `${A}/workers/scripts`)).data?.result?.map(s => s.id) ?? [], d1: (await api(auth, `${A}/d1/database?per_page=100`)).data?.result?.map(d => d.name) ?? [] };
+  // Pre-flight (fail-closed): lists must succeed, no leftover kgx-spike-* resources; existing resources recorded, never modified.
+  const lw = await api(auth, `${A}/workers/scripts`);
+  const ld = await api(auth, `${A}/d1/database?per_page=100`);
+  const pw = verifyAbsent(lw, name);
+  const pd = verifyAbsent(ld, name);
+  if (!pw.verified || !pd.verified) throw new Error('STOP_BEFORE_CREATE: pre-flight list failed (token/API)');
+  const leftovers = [...pw.names, ...pd.names].filter(n => n.startsWith('kgx-spike-'));
+  if (leftovers.length) throw new Error(`STOP_BEFORE_CREATE: leftover spike resources ${leftovers.join(',')}`);
+  const before = { scripts: pw.names, d1: pd.names };
   receipt.preExisting = { workers: before.scripts.length, d1: before.d1.length };
 
   try {
@@ -175,30 +183,18 @@ async function main() {
       'C-06 (inside Cron T2 tick)': { status: 'NOT_TESTED', reason: 'T2 handler lands in WP-08/WP-09' }
     };
   } finally {
-    // OAuth access tokens from `wrangler auth token` are short-lived; refresh before cleanup (root cause of run 3).
-    auth.token = JSON.parse(wrangler(['auth', 'token', '--json']).out).token;
-    if (created.worker) {
-      const r = await api(auth, `${A}/workers/scripts/${encodeURIComponent(assertSpikeName(name))}?force=true`, { method: 'DELETE' });
-      receipt.cleanup.worker = { status: r.status, ok: r.status === 200 };
-    }
-    if (created.d1 && receipt.dbId) {
-      const r = await api(auth, `${A}/d1/database/${receipt.dbId}`, { method: 'DELETE' });
-      receipt.cleanup.d1 = { status: r.status, ok: r.status === 200 };
-    }
-    await sleep(5000);
-    const vw = verifyAbsent(await api(auth, `${A}/workers/scripts`), name);
-    const vd = verifyAbsent(await api(auth, `${A}/d1/database?per_page=100`), name);
-    receipt.cleanup.absent = { worker: vw.absent, d1: vd.absent, verified: vw.verified && vd.verified };
-    receipt.cleanup.preExistingUnchanged = vw.verified && vd.verified
-      ? JSON.stringify([...before.scripts].sort()) === JSON.stringify(vw.names.filter(s => s !== name).sort()) && JSON.stringify([...before.d1].sort()) === JSON.stringify(vd.names.filter(d => d !== name).sort())
-      : null;
-    receipt.cleanup.safe = receipt.cleanup.absent.verified && vw.absent === true && vd.absent === true && receipt.cleanup.preExistingUnchanged === true;
+    // OAuth access tokens from `wrangler auth token` are short-lived (root cause of run 3) -> refresh inside cleanupSpike.
+    receipt.cleanup = await cleanupSpike({
+      api: (route, init) => api(auth, route, init),
+      refreshToken: async () => { auth.token = JSON.parse(wrangler(['auth', 'token', '--json']).out).token; },
+      accountPath: A, name, dbId: receipt.dbId, created, before
+    });
     receipt.finishedAt = new Date().toISOString();
     fs.rmSync(tmp, { recursive: true, force: true });
     fs.writeFileSync(path.join(ROOT, 'reports/phase0-spike-receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
-    console.log(JSON.stringify({ criteria: Object.fromEntries(Object.entries(receipt.criteria).map(([k, v]) => [k, v.status])), cleanup: receipt.cleanup }, null, 2));
-    if (!receipt.cleanup.safe) {
-      console.error('CLEANUP_NOT_VERIFIED: STOP and report to Owner');
+    console.log(JSON.stringify({ criteria: Object.fromEntries(Object.entries(receipt.criteria).map(([k, v]) => [k, v.status])), cleanup: receipt.cleanup.status }, null, 2));
+    if (receipt.cleanup.status !== 'CLEANUP_PASS') {
+      console.error(`${receipt.cleanup.status}: STOP and report to Owner`);
       process.exitCode = 4;
     }
   }
