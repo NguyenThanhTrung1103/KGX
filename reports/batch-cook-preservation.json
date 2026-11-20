@@ -1,0 +1,21 @@
+{
+  "baselineHead": "0248bf3",
+  "files": [
+    {
+      "path": "scripts/reports-consistency.test.mjs",
+      "sha256": "82115d230b2f90d296321508ff114cbb740fb7a9dbeff31e332f0df3a8f8ba55"
+    },
+    {
+      "path": "docs/plans/active/cr-01-r2-route-policy.json",
+      "sha256": "2d4a7f99f200f6485795ce53fd3c3fe286a9d1de0dd31081648a8c105b035840"
+    },
+    {
+      "path": "scripts/cr01-route-policy.test.mjs",
+      "sha256": "80513627758b9b49ae112e32b8c2a1427c72a410578cdf0917f39f2a56dfbd68"
+    },
+    {
+      "path": "reports/safe-cook-verify.log",
+      "sha256": "e7e377922c959e47a15360e00ae11dce9c0c10f2f9db31772509918f1fa11ec4"
+    }
+  ]
+}

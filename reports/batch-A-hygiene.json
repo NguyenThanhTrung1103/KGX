@@ -1,0 +1,12 @@
+{
+  "filesInspected": [
+    "reports/waf-readonly-receipt.json",
+    "reports/m2-spike-receipt.json",
+    "reports/m2-failure-investigation.md",
+    "reports/2026-11-20-safe-cook-verification.md"
+  ],
+  "secretPatterns": 3,
+  "findings": [],
+  "scope": "bounded pattern scan, not proof of absence of every secret/PII",
+  "preserved": 4
+}

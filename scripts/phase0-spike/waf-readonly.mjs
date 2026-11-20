@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { inventoryState } from './waf-inventory.mjs';
 const cli = path.join(process.env.APPDATA, 'npm/node_modules/wrangler/bin/wrangler.js');
 const receipt = { generatedAt: new Date().toISOString(), methods: ['GET'], mutations: 0, zones: [] };
 function local(args) {
@@ -30,7 +31,7 @@ try {
   }
   const domains = await get(`/accounts/${account}/workers/domains`);
   receipt.customDomains = { http: domains.http, codes: domains.codes, hostnames: domains.ok ? domains.result.map(d => d.hostname) : null };
-  receipt.state = receipt.zoneList.complete && receipt.zones.every(z => z.rateLimit.state === 'READABLE') ? 'READABLE' : 'BLOCKED_PARTIAL';
+  receipt.state = inventoryState(receipt);
 } catch {
   receipt.state = 'BLOCKED_AUTH_OR_NETWORK';
 }

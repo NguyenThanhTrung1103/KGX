@@ -1,0 +1,20 @@
+# Controlled batch Cook — 2026-11-20
+
+Owner-authorized sequence A→E; High-Risk boundary is security design; tooling fixes are local. Actual agent OpenAI Codex; exact provider model/version not exposed. Reviewer none; developer checks are not independent verification. No application WP acceptance is implied.
+
+| Batch | Done-means | Result |
+| --- | --- | --- |
+| A | Preserve initial dirty bytes, inspect bounded evidence for secrets/overclaims, repair proven tooling false-success, sync stale plan status | IMPLEMENTED/TESTED; 135/135, verify exit 0; release exit 1, 44 handlers |
+| B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | NEXT |
+| C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | PENDING |
+| D | Reproduce/fix only a proven WP-01 error-handling defect and regression-test contract behavior | PENDING investigation |
+| E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PENDING |
+
+## A — evidence hygiene
+
+- Intake HEAD `0248bf3`. Three work items plus one prior log are byte-pinned in `batch-cook-preservation.json`; none is staged or edited by this work.
+- Bounded secret scan: `batch-A-hygiene.json`, zero matched credential/private-key patterns in four WAF/M2 evidence files. This is not a universal PII/secret absence proof.
+- Reproduced existing inventory predicate: complete but empty zone list returned READABLE. RED assertion exit 1. New classifier requires target domain and readable attachment inventories; 3 regression tests GREEN. No cloud probe rerun needed.
+- The active plan header was stale (claimed no Cook before WP-00A). Synchronized execution status only; archived decisions and all normative requirements preserved.
+- Full verify: 135/135 exit 0; release exit 1 with 44 missing handlers. Includes preserved dirty regression drafts. Local logs `batch-A-verify.log`, `batch-A-release.log` are not committed evidence artifacts.
+- No model delegation: repository sequential routing and separate-turn independent review constraints take precedence over generic skill subagent defaults. No external installer or harness.db mutation.
