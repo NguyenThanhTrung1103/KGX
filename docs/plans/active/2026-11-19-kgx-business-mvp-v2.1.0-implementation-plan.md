@@ -4,12 +4,20 @@
 | :--- | :--- |
 | **Mã Plan** | `KGX-PLAN-v2.1.0-FINAL` |
 | **Ngày lập** | `2026-11-19` |
-| **Trạng thái Plan** | **`READY FOR OWNER REVIEW`** *(PLAN AUTHORING + DEEP REVIEW ONLY — CHƯA PHÉP `/cook`, CHƯA DEPLOY)* |
+| **Trạng thái Plan** | **`PRE-COOK GATE RECORDED — PAUSED ON QUOTA/ROUTING HOLD (1A)`** *(Ghi nhận quyết định Owner `2026-11-20`; TẠM DỪNG trước `WP-00A` & `WP-01` chờ phục hồi quota; CHƯA `/cook`, CHƯA DEPLOY)* |
 | **Baseline Chuẩn tắc** | `SDD v1.4` · `DDD v1.2` · `TDD v2.4` · `SCOPE_OF_WORK v1.0.4` · `DEFINITION_OF_DONE v1.0.4` · `DESIGN.md v3.0` · `AGENTS.md` |
 | **Contracts (`v2.1.0`)** | `openapi.json` (`39` ops, `51` schemas) · `schema.sqlite.sql` (`22` canonical tables) · `projects-import-v1.csv` (`v2`, `24` cột) |
-| **Quyết định khóa** | `OD-01=C` · `OD-02=B` · `OD-03=B` · `CR-BW-01..07` · `CR-RG-02/03` · `Path 1 CLI Ed25519` · `Path 2 = NOT APPROVED` |
-| **Open Gates** | `DEL-00` (`C-01..C-09`) · `DEL-03` (`M-next-readiness-001..003` `PROPOSED`) · `ISSUE-02/03 = OPEN` · `HIGH-3 = Application Gate` |
+| **Quyết định khóa** | `OD-01=C` · `OD-02=B` · `OD-03=B` · `CR-BW-01..07` · `CR-RG-02/03` · `Path 1 CLI Ed25519` · `Path 2 = NOT APPROVED` · `RT-01A (Conditional)` |
+| **Open Gates** | `QUOTA/ROUTING HOLD (1A)` · `DEL-00` (`WP-00A` first per `2A`) · `DEL-03` (`M-next-readiness-001..003` `PROPOSED` + `RT-01A` proof) · `ISSUE-02/03 = OPEN` · `HIGH-3 = Application Gate` |
 | **Release Verdict** | **`Production = NO-GO`** (`readinessProfile.productionEnabled === false`) |
+
+### Owner Decision Record — Pre-Cook Gate (`2026-11-20`)
+
+1. **Model & Quota (`1A` — `BLOCKED / PAUSED`):** Không dùng Gemini khi quota chỉ còn `1%` để triển khai `High-Risk`; tạm dừng mọi hoạt động coding và review yêu cầu `Claude Opus 5.5` hoặc reviewer độc lập (`Opus 5.5 = 0%`, reset `2026-11-25T07:15:20Z`; `Gemini = 1%`, reset `2026-11-25T00:00:05Z`). Khi quota phục hồi, tiếp tục đúng Model Routing `FINAL v1.1`; cấm tự đổi model, hạ chuẩn review, bỏ qua cổng Level-3, hoặc tự đánh dấu `PASS` cho `DEL-03` / `DOD-L5-01` khi chưa đủ bằng chứng và phê duyệt hợp lệ.
+2. **Thứ tự Thực thi (`2A` — `WP-00A` First):** Khi được phép tiếp tục, chạy **`WP-00A`** trước theo đúng thứ tự Plan (`Read-Only Cloudflare Capability Probe` xác minh `C-07`, `C-09` và bindings; `0` tạo tài nguyên Cloudflare, `0` bật dịch vụ trả phí, `0` đổi cấu hình Production). Chỉ sang `WP-01` sau khi `WP-00A` đạt acceptance criteria và đáp ứng đủ các cổng bắt buộc.
+3. **Git Baseline Có Điều Kiện (`APPROVED & EXECUTED`):** Đã kiểm tra sạch `0` `.git` cũ, `0` secrets/tokens/private keys/PII, loại trừ `.wrangler/`, `node_modules/`, `.env*`, `.dev.vars*`, `*.sqlite*`, `sandbox-lab/.tools/`, `kgx-go.exe*`, `scripts/bin/harness*`, và khởi tạo root commit sạch `74b382b` (`branch: main`, `core.autocrlf=false`, `775` files). Mọi WP tiếp theo bắt buộc có `git diff` và surgical rollback độc lập.
+4. **Phương án Lưu trữ `RT-01` (`RT-01A` Có Điều Kiện):** Chọn có điều kiện **`RT-01A`** (tái sử dụng bảng canonical `command_receipts`, phân tách `cli-plan`, `cli-plan-used`, `cli-nonce` theo `scope`, không sửa canonical schema hay tự tạo migration mới). Trước khi triển khai (`WP-02A/B` → `WP-08`), bắt buộc chứng minh đáp ứng trọn vẹn uniqueness, concurrency, replay protection, idempotency, transaction atomicity và retention; nếu không đạt contract/acceptance criteria, phải **STOP** báo Owner và đề xuất Change Request (**cấm** tự động chuyển sang `RT-01B`).
+5. **Execution Guardrails:** Tuân thủ tuyệt đối `AGENTS-v3.1-global.md`, Model Routing `FINAL v1.1`, và Plan này (`Correctness > Security > Contract Compliance > Independent Verification > Speed`); không dùng self-review thay independent review; khi quota phục hồi vẫn **không tự động vượt** các cổng yêu cầu Owner phê duyệt riêng.
 
 ---
 
