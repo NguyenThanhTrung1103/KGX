@@ -123,3 +123,10 @@
 - Work/changed files/tests/security/acceptance: WP-00 tooling: 9d50ce9, WAF false-readable fix plus 3 tests, preserved 4 intake files with SHA-256, bounded evidence scan 0 matches; plan execution status synchronized. verify exit 0, 135/135; release exit 1, 44 handlers; diff/normative PASS. No cloud rerun. Changed files listed in git show 9d50ce9.
 - Evidence/code commit: 9d50ce978c67bbba449436621eabdb95aff892c9; separate AI Memory commit follows (no self-hash loop).
 - DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
+
+## 2026-11-20T15:46:03.250Z ? Controlled batch B
+- Coding model: OpenAI Codex (exact provider identity unexposed); reviewer: none, INDEPENDENT REVIEW PENDING.
+- Owner: controlled local Batch A?E authorized; no normative/cloud/cost/gate promotion.
+- Work/changed files/tests/security/acceptance: WP-01/WP-02B preparation: original packets and addendum completed, 38 input files SHA-pinned in batch-B-review-inputs.json; DEL-03 old independent DONE overclaim corrected to provenance UNVERIFIED. agy models/help exit 0 expose no quota reader: actual quota UNVERIFIED, review execution BLOCKED/PENDING, no fallback. verify exit 0 135/135; release exit 1 44. Changed files in evidence commit; no normative edits.
+- Evidence/code commit: e7b695c1e67c4d5d01c26030742e3f57a1dfce56; separate AI Memory commit follows (no self-hash loop).
+- DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
