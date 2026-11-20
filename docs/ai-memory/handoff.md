@@ -96,3 +96,8 @@
 - 7 points: 1 PASS, 2 PASS+findings, 3 PARTIAL, 4 PASS (copy), 5 FAIL populated / PASS fresh, 6 PASS, 7 DONE. Findings: 0 CRITICAL, 2 HIGH (H-1 populated-DB trigger block; H-2 unapproved safe codes), 3 MEDIUM, 4 LOW.
 - RT-01A: CONDITIONAL PASS (C1 idempotent apply, C2 created_at=expiresAt semantics, C3 T3 purge, C4 confirmCode entropy); RT-01B not required.
 - Nothing promoted; WP-02B (Owner) and WP-02C remain gated. CR M2: `docs/plans/active/CR-2026-11-20-01-m2-public-read-rate-limit.md` (PROPOSED).
+
+## Update 2026-11-20T16:26+07:00 — WP-01 D-1/D-3/D-4, RT-01A' on D1 local, CR-2026-11-20-02
+- WP-01: D-1 release gate (`npm run check:release`, FAIL 44 until WP-10), D-2 kept 401 per §C.3, D-3 JSON cap 5 MiB streaming → 413, D-4 `npm run check:bundle` (58.8 KB gzip PASS). Still REVIEW_PENDING / not ACCEPTED.
+- D1 local (Miniflare 4.20260730.0) harness `scripts/wp02a/d1-local-remediation.test.mjs` 13/13: canonical+M-001..003, batch rollback, H-1 reproduced + fixed by PROPOSED `sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill.sql` (same batch as M-001), M-1 explicit allowlist (LIKE wrongly accepts 408/409/429), RT-01A' C1–C4 (created_at = real creation, TTL 15 min, T3 purge scoped to cli-*).
+- CR-2026-11-20-02 (H-1/H-2/M-1) PROPOSED. DEL-03 PENDING, DEL-00 NO-GO, Production NO-GO.
