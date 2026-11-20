@@ -1,0 +1,107 @@
+{
+  "cr": "CR-2026-11-20-01",
+  "label": "REAL CLOUD RUNTIME - M2 RATE LIMITING SPIKE",
+  "startedAt": "2026-11-20T14:20:41.774Z",
+  "freePlanEvidence": "Owner evidence: reports/evidence/2026-11-20-cloudflare-billing-workers-free.png",
+  "resourceName": "kgx-spike-20261120142039",
+  "limit": 5,
+  "preExisting": {
+    "workers": 5,
+    "d1": 2
+  },
+  "results": {
+    "period10": {
+      "first12": {
+        "n": 12,
+        "ok": 12,
+        "limited": 0,
+        "other": [],
+        "colos": [
+          "SIN"
+        ],
+        "spanMs": 1759
+      },
+      "after11s": {
+        "n": 2,
+        "ok": 2,
+        "limited": 0,
+        "other": [],
+        "colos": [
+          "SIN"
+        ],
+        "spanMs": 877
+      }
+    },
+    "period60": {
+      "first10": {
+        "n": 10,
+        "ok": 10,
+        "limited": 0,
+        "other": [],
+        "colos": [
+          "SIN"
+        ],
+        "spanMs": 3589
+      },
+      "after11sStillInWindow": {
+        "n": 2,
+        "ok": 2,
+        "limited": 0,
+        "other": [],
+        "colos": [
+          "SIN"
+        ],
+        "spanMs": 2554
+      }
+    },
+    "bindingFailure": {
+      "n": 3,
+      "ok": 0,
+      "limited": 0,
+      "other": [
+        503,
+        503,
+        503
+      ],
+      "colos": [
+        "SIN"
+      ],
+      "spanMs": 327
+    },
+    "noToken": {
+      "n": 1,
+      "ok": 0,
+      "limited": 0,
+      "other": [
+        403
+      ],
+      "colos": [],
+      "spanMs": 0
+    }
+  },
+  "readiness": {
+    "ready": true,
+    "attempts": 2
+  },
+  "cleanup": {
+    "status": "CLEANUP_PASS",
+    "deletes": {
+      "worker": {
+        "status": 200,
+        "ok": true
+      }
+    },
+    "verify": {
+      "worker": {
+        "verified": true,
+        "absent": true
+      },
+      "d1": {
+        "verified": true,
+        "absent": true
+      }
+    },
+    "preExistingUnchanged": true
+  },
+  "finishedAt": "2026-11-20T14:21:40.146Z"
+}

@@ -54,3 +54,17 @@ WP-03 unit/integration tests (binding stub + D1 lead buckets); WP-10 Staging 2A 
   3. Availability impact of R1 fail-closed — analysis only (binding outage ⇒ public pages 503); needs Owner acceptance after measurement.
 - Worst-case D1 writes: see table above (lead abuse 40.000/day > L3 alert 35.000, < cap 50.000) — residual risk.
 - Implementation target: WP-03 (blocked by DEL-00). TDD §E.9/§E.11 update will be proposed with the measurement evidence.
+
+## Evidence — real Cloudflare M2 spike (2026-11-20T14:20Z, `reports/m2-spike-receipt.json`)
+- Setup: 1 ephemeral Worker `kgx-spike-*` (no D1), Workers Free (Owner billing screenshot same day), bindings `RL10` (5 req/10 s) and `RL60` (5 req/60 s), single client, colo **SIN**. Cleanup: **CLEANUP_PASS** (strict list, pre-existing 5 Workers + 2 D1 unchanged).
+| Test | Expected | Observed | Verdict |
+| :--- | :--- | :--- | :--- |
+| 12 sequential req / same key within 1.8 s on RL10 | ~5 allowed, rest 429 | **12/12 allowed, 0 × 429** | **NOT ENFORCED** |
+| +2 req after 11 s (RL10) | allowed | 2/2 allowed | consistent with no enforcement |
+| 10 req within 3.6 s on RL60 | ~5 allowed | **10/10 allowed** | **NOT ENFORCED** |
+| +2 req after 11 s, same 60 s window | 429 | 2/2 allowed | **NOT ENFORCED** |
+| Binding error (`/broken`, our handler) | 503 fail-closed | 3/3 × 503 | PASS (handler only, simulated binding error) |
+| No token | 403 | 403 | PASS |
+| Cross-colo consistency | — | single colo only | NOT_TESTED |
+- **Interpretation:** within a fresh deployment and short bursts (≤ 24 requests over ~25 s), the binding allowed every request. Consistent with Cloudflare's documented "approximate, permissive, eventually consistent" counting and/or propagation delay of a new namespace, but the cause is **not proven**.
+- **Impact on CR-01:** the Owner condition "không làm suy yếu yêu cầu chống lạm dụng" is **not met by evidence**: M2 did not stop short bursts. **CR-01 = BLOCKED (evidence FAIL)**; no TDD change. Options for Owner: (a) approve one more spike with sustained traffic (e.g. 2–3 min, warm namespace) to measure steady-state enforcement; (b) keep D1-durable limits for R1 with D-06c and accept C-03 envelope constraint (≤ 25.000 req/day); (c) M1 WAF rule on the existing zone (C-05) as the edge layer.
