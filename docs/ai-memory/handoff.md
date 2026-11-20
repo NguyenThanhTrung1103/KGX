@@ -1,6 +1,6 @@
 ﻿# Session Handoff â€” KGX Architecture Studio (`docs/ai-memory/handoff.md`)
 
-**Last Updated:** 2026-11-20T19:42+07:00 · **Git HEAD (code):** `add2cad` on `main` (this handoff is committed right after) Â· **Working tree:** clean after the AI-memory commit
+**Last Updated:** 2026-11-20T19:46+07:00 · **Git HEAD (code):** `cbaa1c1` on `main` (this handoff is committed right after) Â· **Working tree:** clean after the AI-memory commit
 **Governance:** Global Constitution v3.1 + Model Routing FINAL v1.1 + `.specify/memory/constitution.md` + `AGENTS.md` + Plan `docs/plans/active/2026-11-19-kgx-business-mvp-v2.1.0-implementation-plan.md`
 **Read first in a new session:** Global Constitution, Model Routing, the Plan, `docs/ai-memory/Journal.md` (2026-11-20 entries), this file.
 
@@ -13,7 +13,7 @@
 | WP-01 | IMPLEMENTED (local), D-1/D-3 fixed, D-2 kept 401, D-4 tracked â€” **REVIEW_PENDING, NOT ACCEPTED** | `packages/`, `docs/reviews/WP-01-independent-review-packet.md` |
 | WP-02A | COMPLETED (READ-ONLY review) | `reports/wp-02a-del03-independent-review.md`, `scripts/wp02a/*` |
 | WP-02B | PENDING Owner approval of CR-2026-11-20-02 | â€” |
-| WP-02C | NOT STARTED (sandbox runner prepared, **not** WP-02C) | `scripts/migration-runner/` |
+| WP-02C | NOT STARTED officially — preparation done locally: sandbox runner + `packages/core-ts/src/adapters/d1/batch-runner.ts` (6/6 Miniflare) | `scripts/migration-runner/`, `packages/core-ts/test/d1-batch-runner.test.ts` |
 | WP-03 â€¦ WP-10 | NOT STARTED / BLOCKED | â€” |
 
 ## 2. Gates
@@ -43,10 +43,11 @@
 Promote migrations / write `docs/contracts/migrations/*` or `manifest.sha256`; edit TDD/SDD/DDD/SoW/DoD/OpenAPI/schema; start WP-02C/WP-03 officially; any Cloudflare resource or real D1 change; enable R2/Images/paid services; mark WP-01 ACCEPTED or any self-review as independent; Production changes.
 
 ## 8. Exact resume point
-1. `git status` (expect clean) and `npm run verify` (expect exit 0, 98 tests).
-2. Next valid local work: WP-02C *preparation* on Miniflare (D1 batch adapter + transaction_assertions + expectedRevision 409 in `packages/core-ts/src/adapters/d1/`, porting `scripts/migration-runner`), clearly labelled preparation, not WP-02C acceptance.
+1. `git status` (expect clean) and `npm run verify` (expect exit 0, 104 tests).
+2. Next valid local work: port `scripts/migration-runner` into `packages/core-ts/src/adapters/d1/migration-runner.ts` + atomic audit writer (DOD-L3-07) on Miniflare, labelled preparation (batch runner already done).
 3. Owner/reviewer inputs needed: independent review of M-001a and WP-01 (non-Opus); Owner sign-off DEL-03; approval to run a Workers Free M2 binding spike for CR-01.
 
 ## 9. Verification commands
 `npm run verify` Â· `npm run check:release` (expected FAIL until WP-10) Â· `npm run check:bundle` Â· `cd kgx-app && npm run verify` Â· `node scripts/phase0-spike/spike.mjs --dry-run` (no cloud).
+
 

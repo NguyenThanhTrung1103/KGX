@@ -65,3 +65,10 @@
 - **Commit:** `add2cad`.
 - **Tests:** `npm run verify` exit 0 — **98/98**, tsc 0 errors, AST PASS, `verify-normative-sources.mjs` PASS (622 citations, 15 immutable hashes). New consistency suite 4/4 (no LIKE left; TDD §M lists = M-001 list; §C.3 contains all H-2 codes; normative retry predicate executed verbatim rejects 408/409/429).
 - **Acceptance:** CR-02 **PARTIALLY APPROVED** (H-2, M-1 applied; H-1 promotion pending independent review of M-001a). CR-01 **CONDITIONAL** (Cloudflare binding evidence not run). DEL-03 **PENDING** (M-001a independent review + Owner sign-off). WP-02C not started officially.
+
+## 2026-11-20 (19:45+07:00) — WP-02C PREPARATION: D1 atomic batch runner (not WP-02C acceptance)
+- **Model:** coding = Claude Opus 5.5; review = self-review only (REVIEW_NOT_INDEPENDENT).
+- **Work:** `packages/core-ts/src/adapters/d1/batch-runner.ts` — `runAtomic()` builds one D1 batch: assertions as `INSERT INTO transaction_assertions ... CASE WHEN <predicate>` (CHECK ok=1 aborts the whole batch), statements, cleanup; maps a failed assertion to its safe code (e.g. `REVISION_CONFLICT` 409) by read-only diagnosis after rollback; genuine DB errors (FK etc.) are re-thrown, never disguised. `revisionMatches()` with a table allowlist (no dynamic identifiers). New `SqlDatabase`/`SqlStatement` port (structural D1 subset) in `ports/index.ts`.
+- **Tests:** `packages/core-ts/test/d1-batch-runner.test.ts` 6/6 on Miniflare D1: commit + no assertion residue; stale revision → 409, nothing written; two concurrent tabs → one wins, one 409; custom assertion code (`DUPLICATE_PROJECT_SLUG`); FK failure rolls back and stays a non-business error; allowlist rejects injected identifier. Full results in the commit entry below.
+- **Contract impact:** none (uses canonical `transaction_assertions`; no schema change). Gate status unchanged: WP-02C official start still requires DEL-03 + DEL-00.
+- **Commit:** `cbaa1c1`. `npm run verify` exit 0 � **104/104** tests, tsc 0 errors, AST PASS, verify-normative-sources PASS.
