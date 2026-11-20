@@ -2,6 +2,8 @@
 
 Status: **PENDING; no independent review executed this turn.** Execution agent: OpenAI Codex (GPT-6 family per session instructions; exact provider model/version not exposed). Reviewer: none. No self-review counted as independent.
 
+**Latest review pin:** `reports/batch-E-review-inputs.json`, source/evidence HEAD `afe3ea0`. Supersedes Batch B pin after WP-01 patches `61631f8` and `b718338`, plus E boundary tests. Full local verify 145/145 exit 0 (includes preserved intake drafts); release exit 1, 44 handlers. Readiness detail: [Batch E checklist](batch-E-integration-readiness.md). No independent acceptance or quota proof added.
+
 ## Availability evidence
 
 `agy models` on 2026-11-20 returned exit 0, listing Gemini 3.8 Flash, Gemini 4 variants, Claude Sonnet 5.5, Opus 5.5 and GPT-OSS 120B. This verifies model identifiers are listed, not quota, eligibility or a successful independent review. The earlier 21:24 quota snapshot is historical and was not refreshed by this command. Current quota is UNVERIFIED, not newly confirmed exhausted. No external reviewer CLI session, background agent, model switch or new login was started.

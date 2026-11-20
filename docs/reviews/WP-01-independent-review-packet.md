@@ -1,6 +1,6 @@
 # WP-01 Independent Review Packet
 
-Current review basis: [batch handoff and pinned files](2026-11-20-safe-cook-review-addendum.md), `reports/batch-B-review-inputs.json`. Original quota percentages below are historical, not a current eligibility result. Review all remediation through the pinned commit, not only `fc63f58`.
+Current review basis: [batch handoff and pinned files](2026-11-20-safe-cook-review-addendum.md), `reports/batch-E-review-inputs.json`. Original quota percentages below are historical, not a current eligibility result. Review all remediation through `afe3ea0`, especially `61631f8` resolver-error finalization and `b718338` unknown-property privacy, not only `fc63f58`.
 
 - Status: **ACCEPTANCE PENDING — REVIEW_NOT_INDEPENDENT** (author = Claude Opus 5.5; same model must not self-certify).
 - Routing (Model Routing FINAL v1.1 + Owner 2026-11-20): coding = Gemini 3.8 Flash, independent review = Claude Opus 5.5. Because Opus authored WP-01 (Owner override), an **independent reviewer must be a different model or a human**. Gemini 3.8 Flash quota 0% until 2026-11-25T00:00:05Z → review is **BLOCKED** until then (or a human reviewer is assigned).

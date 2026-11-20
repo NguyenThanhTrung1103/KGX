@@ -1,7 +1,7 @@
 # Session Handoff — KGX Architecture Studio (`docs/ai-memory/handoff.md`)
 
-**Last Updated:** 2026-11-20T15:54:24.204Z
-**Latest code/evidence commit:** b718338584b31e468d2f308c9948b97df99a46f5 (batch D). Latest production-source commit: b718338.
+**Last Updated:** 2026-11-20T15:58:52.852Z
+**Latest code/evidence commit:** afe3ea0ca99f4c0ee32254e7de2db809785f3106 (batch E). Latest production-source commit: b718338.
 **Repository HEAD:** the AI-memory commit that contains this file — check with `git log -1`. By design a commit cannot contain its own hash, so this file records the latest *code* commit only (no fix-up loops).
 **Working tree:** three pre-existing changes preserved, NOT committed by this session: `scripts/reports-consistency.test.mjs`, `docs/plans/active/cr-01-r2-route-policy.json`, `scripts/cr01-route-policy.test.mjs`. Local `reports/safe-cook-verify.log` is also untracked. Tests include these drafts; their PASS is not WAF or fail-open approval.
 **Governance:** Global Constitution v3.1 + Model Routing FINAL v1.1 + `.specify/memory/constitution.md` + `AGENTS.md` + Plan `docs/plans/active/2026-11-19-kgx-business-mvp-v2.1.0-implementation-plan.md`.
@@ -50,18 +50,18 @@ Latest Owner decision supersedes old M2 preference: M1 preferred design only, D1
 Promote migrations / write `docs/contracts/migrations/*` or a real manifest; edit normative docs beyond approved CR scope; start WP-02C/WP-03 officially; any Cloudflare resource or real D1 change; R2/Images/paid services; mark WP-01 ACCEPTED, DEL-03 PASS or any self-review as independent; Production changes.
 
 ## 8. Exact resume point
-1. Read `reports/2026-11-20-safe-cook-verification.md`, inspect preserved dirty files. Latest local verify exit 0, **132/132 tests**, including pre-existing regression drafts; release exit 1, 44 handlers. Do not commit those drafts without inspecting their ownership/design limitations.
-2. Obtain sanitized Dashboard WAF rule inventory per CR r2 (or Owner-installed least-privilege read credential); never ask for a token in chat. Existing OAuth cannot read WAF. No repeated identical 403 probes needed.
-3. Independently review WP-01 and M-001a on a distinct qualified reviewer turn using the addendum, actual diff and checksum. Record reviewer identity and current availability; no fabricated quota or automatic switch.
-4. Resolve CR r2 blockers (60/min, shared content/media threshold, domain/bypass, measured quota/failure behavior), then request approval of a concrete completed CR. No normative edit or rollout before approval.
-5. DEL-03 needs seven-point independent review plus Owner sign-off before any promotion. WP-02C/WP-03 remain blocked; no gate auto-unlock. DEL-00 and DOD-L5 remain open, Production NO-GO.
+1. Batches A?E complete within local authorization. See reports/batch-cook-progress.md and reports/batch-E-final-checks.json: full verify 145/145 exit 0, release exit 1 (44 handlers), bundle gzip 58,895 bytes PASS. Includes six tests from preserved intake drafts; not independent review.
+2. Read current review snapshot reports/batch-E-review-inputs.json (source/evidence afe3ea0), superseding Batch B; include resolver-error and validation-privacy patches. WP-01 remains IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED.
+3. Actual reviewer quota remains UNVERIFIED: installed CLI lists models only. Next required action is a qualified separate-turn model/human reviewer with identity/provenance and current availability evidence. DEL-03 requires seven-point review and Owner written sign-off; migration files remain PROPOSED.
+4. Obtain sanitized WAF Dashboard inventory: OAuth still lacks WAF read; do not repeat failed probes, expand permissions, request a token in chat or modify rules. CR-01 exactness/quota/shared-media-rule issues unresolved; no compliant 70k/day candidate demonstrated.
+5. No independent implementation slice remains in the bounded batch backlog. WP-02C/WP-03 and downstream functional integration remain gated by DEL-00/DEL-03. HIGH-3 and ISSUE-02/03 remain open; DOD-L5-01..04 unclosed; Production NO-GO.
 
 ## 9. Verification commands
 `npm run verify` · `npm run check:release` · `npm run check:bundle` · `cd kgx-app && npm run verify` · `node scripts/phase0-spike/spike.mjs --dry-run` (no cloud).
 
 ## Controlled batch continuation
-- Last completed batch: D. WP-01 D2 privacy: unknown JSON key echoed through fieldErrors.path, synthetic canary RED; now enclosing-object path, schema-derived required fields unchanged. 21 targeted PASS; full verify exit0 142/142, release exit1 44. Changed contract-guard.ts, original contract guard test, validation-privacy.test.ts, batch progress. D1 safe resolver error patch already committed. No normative edits; source changes REVIEW_PENDING not ACCEPTED.
-- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Batch E: local Hono-D1 boundary fixtures, real rollback/error integration tests, staging readiness matrix and final review pin.
+- Last completed batch: E. WP-01/local-integration prep: afe3ea0 adds three real Miniflare/Hono atomic rollback, assertion conflict and production-missing-handler regressions, plus 10-case blocked integration matrix and staging checklist; no business handler implemented. Full verify exit0 145/145 zero skipped; release exit1 44; bundle PASS raw568309/gzip58895. g8s forms PASS, font0, diff0, bounded secret patterns0, UTF8 PASS; four intake SHA hashes unchanged. Final review pin refreshed in batch-E-review-inputs.json, reviewers still PENDING. Changed files in afe3ea0 and final review/memory commit.
+- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Owner supplies sanitized Dashboard WAF rule inventory and a qualified separate-turn reviewer with actual identity/quota or human; review refreshed E snapshot. Then resolve CR constraints and DEL-03 independently; no cloud or normative action before approvals.
 - HEAD reference: AI Memory commit containing this file; obtain actual hash with git log -1.
 - Working tree: three intake changes and prior log preserved; generated batch logs remain local/untracked. Preservation hashes: reports/batch-cook-preservation.json. Never stage intake files.
 - Allowed: next independent local slice with clear contract, tests, evidence and memory. Forbidden: normative edits, cloud resource/config changes, costs, migration promotion, WP-02C/WP-03 unlock, self-signing independent review or release.
