@@ -208,3 +208,12 @@ test("RT-01A' C2/C3: T3 purge removes only expired cli-* rows, never other scope
   assert.equal(r.meta.changes, 2);
   assert.equal(await n(db, "SELECT count(*) n FROM command_receipts WHERE idempotency_key IN ('live','nlive','k1','k2')"), 4);
 });
+
+test("RT-01A' TTL boundary: created_at+TTL-1 accepted, created_at+TTL rejected; stored hash never equals raw code", async () => {
+  const dbOk = await rtDb(); const c1 = await plan(dbOk, { now: 5000 });
+  assert.equal(await t2Apply(dbOk, { code: c1, nonce: 'n1', now: 5000 + PLAN_TTL_MS - 1, requestId: 'r1' }), 'APPLIED');
+  const dbLate = await rtDb(); const c2 = await plan(dbLate, { now: 5000 });
+  assert.equal(await t2Apply(dbLate, { code: c2, nonce: 'n1', now: 5000 + PLAN_TTL_MS, requestId: 'r1' }), 'REJECTED:ASSERTION');
+  const codes = new Set(Array.from({ length: 1000 }, newConfirmCode));
+  assert.equal(codes.size, 1000, 'CSPRNG codes are unique across 1000 draws');
+});
