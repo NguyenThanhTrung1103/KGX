@@ -51,8 +51,14 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     c.set('requestId', ids.uuid());
     c.set('logger', logger);
     c.set('principal', ANONYMOUS);
-    c.set('principal', await resolver.resolve(c.req.raw));
-    await next();
+    try {
+      c.set('principal', await resolver.resolve(c.req.raw));
+      await next();
+    } catch (err) {
+      // Resolver failures occur before Hono's downstream error boundary. Finalize them
+      // here so they receive the same safe envelope, no-store header and access log.
+      c.res = errorResponse(c, err);
+    }
     c.header('Cache-Control', 'no-store');
     const status = c.res.status;
     const code = c.get('errorCode');
