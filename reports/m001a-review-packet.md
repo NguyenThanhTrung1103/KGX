@@ -1,5 +1,7 @@
 # M-001a Independent Review Packet (DEL-03 input)
 
+Current review basis: `docs/reviews/2026-11-20-safe-cook-review-addendum.md` and `reports/batch-B-review-inputs.json`. All seven TDD E.11 criteria must be evaluated, not only the three implementation questions below. No review signature or promotion is implied.
+
 - Status: **M-001a = PROPOSED · DEL-03 = PENDING · REVIEW_PENDING** (author: Claude Opus 5.5, 2026-11-20; an independent reviewer must be a different model or a human).
 - File: `sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill.sql`
 - SHA-256: `c9e8656612eba5d9338cda4aafa7528c0c73baac786159a8d42a8e7e368f77c2`

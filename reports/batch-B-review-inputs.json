@@ -1,0 +1,161 @@
+{
+  "generatedAt": "2026-11-20T15:44:14.949Z",
+  "head": "54544fe4e60b130a8ec8155375b4688c76c5ba3a",
+  "reviewer": null,
+  "independentReview": "PENDING",
+  "quota": "UNVERIFIED: supported CLI lists models only",
+  "files": [
+    {
+      "path": "docs/contracts/history/v1.0.0/README.md",
+      "sha256": "29dc173dc7d50f2a2934558a9339cdbb2232da9a4885ee80b0bc5e96d7ee827f"
+    },
+    {
+      "path": "docs/contracts/history/v1.0.0/openapi.json",
+      "sha256": "36ed45408228ef973fbabaf565602753a5037c570c9fd473e8a27bbf36b6cb82"
+    },
+    {
+      "path": "docs/contracts/history/v1.0.0/schema.sqlite.sql",
+      "sha256": "99cd9238dde3dfa852b8ad285a644b2324fa5d1cf7832112a2b5b3fe3c7ecc88"
+    },
+    {
+      "path": "docs/contracts/migrations/M-2.0.0-to-2.1.0-business-mvp.sql",
+      "sha256": "c1b3c524c331ca0f5dcaf47b20298a1439470d59bdbc20d020fe7ce2bc733459"
+    },
+    {
+      "path": "docs/contracts/openapi.json",
+      "sha256": "c4e6633de2110de9b751416e9ec6286c2e24b1886081905bdc22898e303e87a3"
+    },
+    {
+      "path": "docs/contracts/projects-import-v1.csv",
+      "sha256": "b75fb0760415e2da421497a08be51ccb29aae5981820fbf915b80cde5feee1cf"
+    },
+    {
+      "path": "docs/contracts/schema.sqlite.sql",
+      "sha256": "261e0ef0e67cdd017564acb5d34cd8a507c2541855e3134e1ce1b373d77da08f"
+    },
+    {
+      "path": "packages/core-ts/src/adapters/d1/audit-writer.ts",
+      "sha256": "b9d3f539f901e18914e896bc76bce048c8d7757a43b9db8c8780d230924a660d"
+    },
+    {
+      "path": "packages/core-ts/src/adapters/d1/batch-runner.ts",
+      "sha256": "319678bba08654ecd78b4c1c6ef62deff2650ef390beec9b3ee4ff64b344cf04"
+    },
+    {
+      "path": "packages/core-ts/src/adapters/d1/migration-runner.ts",
+      "sha256": "d2e2aef1b3f87de5b06cd1a7f8f8ab5e628f6f5399ad4ddd24f78b3001977372"
+    },
+    {
+      "path": "packages/core-ts/src/adapters/d1/sql-splitter.ts",
+      "sha256": "c8071a394bc843abb1b6012701b7d780a33ebc38791bceb62306bbc4cd0b831c"
+    },
+    {
+      "path": "packages/core-ts/src/application/logger.ts",
+      "sha256": "7402b4d87afa896c226cb9057c11e1cc9386add411d21c719fc5160a2020281b"
+    },
+    {
+      "path": "packages/core-ts/src/domain/errors.ts",
+      "sha256": "2f030558593d98e5c815532f68b368e231ad36c2ade6b3612284361cc92eb121"
+    },
+    {
+      "path": "packages/core-ts/src/domain/principal.ts",
+      "sha256": "747bb7c1cc79affd8e25a0b376385d89f1c4fe3a22e232797d383bdec4fca0b8"
+    },
+    {
+      "path": "packages/core-ts/src/index.ts",
+      "sha256": "74bd063923377ca04cd075e9655618d8206ecd2ab33489f78e5b34fb0ab86aae"
+    },
+    {
+      "path": "packages/core-ts/src/ports/index.ts",
+      "sha256": "22dc7d315e85a33235bf0c0e0202b4b4316d9e456cc0b7f65496f5289a27f2b7"
+    },
+    {
+      "path": "packages/core-ts/test/d1-audit-writer.test.ts",
+      "sha256": "9a50984d311ef395dbc28ebdb3cb563fe7342770502f09f376aec1da422b882a"
+    },
+    {
+      "path": "packages/core-ts/test/d1-batch-runner.test.ts",
+      "sha256": "0e29f347fa3e5c1c9a9bb9dd69a87196149577dde959186afe1d5d3ff5a38aa9"
+    },
+    {
+      "path": "packages/core-ts/test/d1-migration-runner.test.ts",
+      "sha256": "2f99c1dfe37e9903254d0599a9de4f2ce9a890dd0cd87d7ed0b9f2ca7eda387c"
+    },
+    {
+      "path": "packages/core-ts/test/db-error-handling.test.ts",
+      "sha256": "33ef55fa521c2cffe04c494c0aa9986ab8902b8d7c82ebb395e4b345e100b15b"
+    },
+    {
+      "path": "packages/core-ts/test/errors.test.ts",
+      "sha256": "70c90a58d7ebe3b97a163f43d46d5743a232e41e9da4b09700c6082cd812bf5f"
+    },
+    {
+      "path": "packages/core-ts/test/logger.test.ts",
+      "sha256": "590c4496fe2a7215970dfa772d667a8d902f7c33d8e7ca2b6e62b2bca8e95e38"
+    },
+    {
+      "path": "packages/web/src/app.ts",
+      "sha256": "6804b647d3cc32f16986947e70219976e3f892e5770e340ddd1329d0a7c9eac0"
+    },
+    {
+      "path": "packages/web/src/env.ts",
+      "sha256": "1b73dae3de0ab2d7f5e865cc3dca385dcbf363104fdbccb6ff4e560eaa5df313"
+    },
+    {
+      "path": "packages/web/src/generated/contract.ts",
+      "sha256": "7f84b1e5c715579ea81bd92dcb3814e4628530768652872ddd9ab065258e3e92"
+    },
+    {
+      "path": "packages/web/src/generated/validators-body.d.ts",
+      "sha256": "ffa6ffe7f2fe064670bac50f7380080339a1ea14ccaeee62516009c0a936701b"
+    },
+    {
+      "path": "packages/web/src/generated/validators-body.js",
+      "sha256": "ba69658e45ebe8dc52877366744b51f5cfddf0c55d5f467ad97fc6f735f7c0a3"
+    },
+    {
+      "path": "packages/web/src/generated/validators-params.d.ts",
+      "sha256": "0f255a437dc6a66a2acdd4291f64da1384ec2242d78c1b8cd2d39633ab685819"
+    },
+    {
+      "path": "packages/web/src/generated/validators-params.js",
+      "sha256": "2291269682c464d98c202d4e905c73f06f20d508778e15a4d9ee9f01789fcc76"
+    },
+    {
+      "path": "packages/web/src/middleware/contract-guard.ts",
+      "sha256": "1417ce5b9fdabb682d5393c24bb33fe1b7bc8ca98c107e08563129bb484d578f"
+    },
+    {
+      "path": "packages/web/src/worker.ts",
+      "sha256": "2cba86ac8d4a195023f56e0f49a98f7732d14552b234cbc9fdba6c20e3b86335"
+    },
+    {
+      "path": "packages/web/test/contract-guard.test.ts",
+      "sha256": "c1d0faf5d70bc998dc4223dba7ced8413c8858efa06eca7f78d16e09bbafb298"
+    },
+    {
+      "path": "packages/web/test/inventory.test.ts",
+      "sha256": "53619c4670c419b0fdba9df8b4233e0da862aab7abe92a1552ead66d18e64f4e"
+    },
+    {
+      "path": "packages/web/test/release-readiness.test.ts",
+      "sha256": "4f0e8588318142c9117bbade77be6f834c8d61551677efacbd495f49feaa55ea"
+    },
+    {
+      "path": "sandbox-lab/readiness/migrations/M-next-readiness-001.sql",
+      "sha256": "92869b7cc2ef2162b8b82236885d18e20330708ae58adf2472924554c0732eca"
+    },
+    {
+      "path": "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql",
+      "sha256": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58"
+    },
+    {
+      "path": "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql",
+      "sha256": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03"
+    },
+    {
+      "path": "sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill.sql",
+      "sha256": "c9e8656612eba5d9338cda4aafa7528c0c73baac786159a8d42a8e7e368f77c2"
+    }
+  ]
+}

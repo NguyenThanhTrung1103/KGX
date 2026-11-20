@@ -1,12 +1,14 @@
 # WP-01 Independent Review Packet
 
+Current review basis: [batch handoff and pinned files](2026-11-20-safe-cook-review-addendum.md), `reports/batch-B-review-inputs.json`. Original quota percentages below are historical, not a current eligibility result. Review all remediation through the pinned commit, not only `fc63f58`.
+
 - Status: **ACCEPTANCE PENDING — REVIEW_NOT_INDEPENDENT** (author = Claude Opus 5.5; same model must not self-certify).
 - Routing (Model Routing FINAL v1.1 + Owner 2026-11-20): coding = Gemini 3.8 Flash, independent review = Claude Opus 5.5. Because Opus authored WP-01 (Owner override), an **independent reviewer must be a different model or a human**. Gemini 3.8 Flash quota 0% until 2026-11-25T00:00:05Z → review is **BLOCKED** until then (or a human reviewer is assigned).
 - Scope: `git diff bd01c71..fc63f58` (WP-01 commit). Spike tooling (`scripts/phase0-spike/`) is out of scope.
 
 ## How to run (non-destructive)
 ```
-npm ci
+node --version             # use existing pinned dependencies; no install needed
 npm run generate:contract   # must produce no git diff
 npm run verify              # typecheck + NFR-08 AST gate + tests + normative verifier
 git diff --exit-code packages/web/src/generated

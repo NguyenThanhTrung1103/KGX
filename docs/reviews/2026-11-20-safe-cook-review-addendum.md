@@ -31,3 +31,21 @@ Release check is expected to fail while 44 route handlers are unimplemented. Do 
 ## Audit catalog checkpoint
 
 The pre-existing uncommitted `scripts/reports-consistency.test.mjs` catalog check ran successfully this session: 15 implementation codes match the review table; the two CONTRACT_DEFINED literals exist in TDD. Thirteen derived names remain implementation choices. This is mechanical consistency, not independent semantic sign-off. CLI key rotation/revocation audit writer remains an open WP-08 design item; DOD-L3-07 has component evidence only, HIGH-3 provenance gate remains open.
+
+## Batch B refresh and independent sign-off form
+
+Fresh `agy models` and `agy help models` both exit 0. Help exposes model listing only, no quota flag or supported quota command. No connected session tool exposes Antigravity provider quota. Therefore **actual quota UNVERIFIED / reviewer execution BLOCKED**, not quota-exhausted. Earlier reset dates cannot be used as fresh evidence. No credentials scraped, undocumented provider API called, account permission changed or external reviewer launched. The remaining action is a separate reviewer turn with actual provider/UI identity and quota evidence (or qualified human). A listed model is not verified available quota.
+
+Review input snapshot `reports/batch-B-review-inputs.json` pins the evidence commit and SHA-256 of tracked application sources/tests, contracts and proposed migrations. Any later source change requires a refreshed pin and review of its diff. Three intake drafts are deliberately excluded from this provenance snapshot, though local verify currently includes their tests.
+
+| DEL-03 point (TDD E.11) | Required source/evidence | Independent finding |
+| --- | --- | --- |
+| 1 canonical overlap/conflict | schema v2.1.0, canonical upgrade, all proposed SQL | PENDING |
+| 2 FK/CHECK/enums | job states/types, populated DB, foreign_key_check | PENDING |
+| 3 predicates/index write amplification | SQL indexes + rows_read/rows_written; real D1 not measured | PENDING |
+| 4 D1 batch compatibility and atomicity | same-unit M-001/M-001a, failure rollback; no FK disable | PENDING |
+| 5 fresh/populated/idempotence/rollback | local D1 tests and snapshot/restore rehearsal | PENDING |
+| 6 append-only ledger/no PII/P01–P12 | triggers, 1KiB cap, RT-01A conditional assumptions | PENDING |
+| 7 independent report then Owner approval | reviewer identity, reviewed SHA, command exits, signed result | PENDING |
+
+WP-01 reviewer must separately record IMPLEMENTED/TESTED/REVIEW_PENDING/ACCEPTED, preserve D-1 release failure, resolve or explicitly track D-2, and verify fail-closed principal handling and PII-safe logs. Reviewer findings must include relevant later error-handling patches, not certify a historical snapshot as current.

@@ -6,7 +6,7 @@
 ## 1. Acceptance criteria (Plan §WP-02A/02B, TDD §E.11 checklist)
 | # | Criterion | Status | Evidence |
 | :---: | :--- | :---: | :--- |
-| 1 | 7-point independent review of M-001..003 | DONE (provenance of authors unverified) | `reports/wp-02a-del03-independent-review.md` |
+| 1 | 7-point independent review of M-001..003 | REVIEW PERFORMED; independence UNVERIFIED (author provenance missing), not an independent PASS | `reports/wp-02a-del03-independent-review.md` |
 | 2 | HIGH findings resolved | H-1 fixed by M-001a (design approved); H-2 applied to TDD §C.3 | CR-2026-11-20-02 status section |
 | 3 | MEDIUM findings | M-1 applied (TDD §M); M-2 runner guarantees (order, checksum, atomic unit, single-runner) verified on D1 local; M-3 write amplification **NOT_TESTED on real D1** | `scripts/migration-runner/runner.test.mjs` (11/11) |
 | 4 | Fresh + populated DB, rollback/restore | PASS (D1 local / Miniflare only) | `scripts/wp02a/d1-local-remediation.test.mjs`, runner tests |
@@ -14,7 +14,7 @@
 | 6 | **Independent review of M-001a** | **MISSING** — authored by Claude Opus 5.5; needs non-Opus reviewer | — |
 | 7 | Owner written sign-off for promotion | **PENDING** | — |
 
-**DEL-03 = PENDING** (items 6 and 7 open; item 3/M-3 and all D1 runtime aspects unverified).
+**DEL-03 = PENDING** (item 1 independence provenance, items 6 and 7 open; item 3/M-3 and all D1 runtime aspects unverified). Current pin/checklist: `reports/batch-B-review-inputs.json`, `docs/reviews/2026-11-20-safe-cook-review-addendum.md`.
 
 ## 2. DRAFT promotion manifest (SHA-256, for review — not yet written to `docs/contracts/migrations/`)
 | Order | Unit | File | SHA-256 |

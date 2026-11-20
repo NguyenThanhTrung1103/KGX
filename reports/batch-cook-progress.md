@@ -5,7 +5,7 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 | Batch | Done-means | Result |
 | --- | --- | --- |
 | A | Preserve initial dirty bytes, inspect bounded evidence for secrets/overclaims, repair proven tooling false-success, sync stale plan status | IMPLEMENTED/TESTED; 135/135, verify exit 0; release exit 1, 44 handlers |
-| B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | NEXT |
+| B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | PREPARATION TESTED; 135/135, verify exit 0; independent review BLOCKED/PENDING |
 | C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | PENDING |
 | D | Reproduce/fix only a proven WP-01 error-handling defect and regression-test contract behavior | PENDING investigation |
 | E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PENDING |
@@ -18,3 +18,10 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 - The active plan header was stale (claimed no Cook before WP-00A). Synchronized execution status only; archived decisions and all normative requirements preserved.
 - Full verify: 135/135 exit 0; release exit 1 with 44 missing handlers. Includes preserved dirty regression drafts. Local logs `batch-A-verify.log`, `batch-A-release.log` are not committed evidence artifacts.
 - No model delegation: repository sequential routing and separate-turn independent review constraints take precedence over generic skill subagent defaults. No external installer or harness.db mutation.
+
+## B — review preparation and contracts
+
+- Both original packets point to current addendum and 38-file SHA-256 input snapshot. Seven DEL-03 criteria have explicit PENDING reviewer cells. No migration source changed/promoted.
+- Corrected overclaim in DEL-03 evidence pack: old review was performed, but independence provenance is UNVERIFIED; not DONE independent review.
+- Fresh `agy models` exit 0; `agy help models` exit 0, model-list interface only. No supported provider quota read mechanism exposed; actual quota UNVERIFIED. No credential scraping, undocumented API, external reviewer invocation or fabricated exhaustion. Independent review remains PENDING; separate qualified model/human turn required.
+- Full verify exit 0, 135/135; release exit 1, 44 handlers. Blockers: WP-01 review; migration author/reviewer provenance; M-001a independent seven-point review; real D1/index amplification evidence; RT-01A handler proof later; Owner written sign-off. No auto-acceptance.
