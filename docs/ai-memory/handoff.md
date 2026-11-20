@@ -90,3 +90,9 @@
 - Cleanup: `scripts/phase0-spike/cleanup.mjs` (CLEANUP_PASS / CLEANUP_FAILED / CLEANUP_UNVERIFIED) + 10 regression tests (expired token, 403/5xx, timeout, partial delete, stale listing, pre-existing change, name guard); fail-closed pre-flight.
 - C-03: `reports/c03-m2-vs-d06c-analysis.md` — D-06c insufficient at envelope; M2 fits public-read limits (10/60 s), not lead limits (10 min/day); applying M2 to content routes = TDD §E.11/§E.9 design change → Owner CR at WP-03 gate.
 - WP-00C draft v2: 1 PASS / 1 FAIL / 2 BLOCKED / 5 NOT_TESTED → DEL-00 NO-GO. WP-01 review packet: `docs/reviews/WP-01-independent-review-packet.md` (REVIEW_NOT_INDEPENDENT, BLOCKED until a non-Opus reviewer).
+
+## Update 2026-11-20T16:15+07:00 — WP-02A completed (READ-ONLY), CR-2026-11-20-01 drafted
+- WP-02A report: `reports/wp-02a-del03-independent-review.md`; harness `scripts/wp02a/migrations-rt01a.test.mjs` 12/12 (SQLite copy, not D1).
+- 7 points: 1 PASS, 2 PASS+findings, 3 PARTIAL, 4 PASS (copy), 5 FAIL populated / PASS fresh, 6 PASS, 7 DONE. Findings: 0 CRITICAL, 2 HIGH (H-1 populated-DB trigger block; H-2 unapproved safe codes), 3 MEDIUM, 4 LOW.
+- RT-01A: CONDITIONAL PASS (C1 idempotent apply, C2 created_at=expiresAt semantics, C3 T3 purge, C4 confirmCode entropy); RT-01B not required.
+- Nothing promoted; WP-02B (Owner) and WP-02C remain gated. CR M2: `docs/plans/active/CR-2026-11-20-01-m2-public-read-rate-limit.md` (PROPOSED).
