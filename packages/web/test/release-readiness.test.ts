@@ -14,6 +14,6 @@ test('D-1: unimplementedRoutes lists every contract op + SSR route without a rea
   assert.ok(!one.includes('POST /api/v1/public/leads'));
 });
 
-test('D-1: production composition still has 40 unimplemented routes after WP-03 auth handlers (release gate must stay closed)', () => {
-  assert.equal(unimplementedRoutes(productionDeps).length, 40);
+test('D-1: production composition still has 36 unimplemented routes after WP-03 auth + WP-04 public APIs (release gate must stay closed)', () => {
+  assert.equal(unimplementedRoutes(productionDeps).length, 36);
 });

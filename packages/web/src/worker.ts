@@ -5,6 +5,7 @@ import {
   createAuthService,
   createD1RateLimiter,
   createPrincipalResolver,
+  createPublicReadService,
   createSessionCsrfOriginGuard,
   type AuthConfig,
   type ServiceTokenCredential
@@ -12,6 +13,7 @@ import {
 import { createApp, type AppDeps, type OperationHandler } from './app.ts';
 import type { WorkerBindings } from './env.ts';
 import { createAuthHandlers } from './handlers/auth.ts';
+import { createPublicHandlers } from './handlers/public.ts';
 
 function parseServiceTokens(raw: string | undefined): ServiceTokenCredential[] {
   if (!raw) return [];
@@ -64,10 +66,29 @@ function runtimeAuthHandlers(): Record<string, OperationHandler> {
   };
 }
 
+function runtimePublicHandlers(): Record<string, OperationHandler> {
+  const wrap = (op: 'categories' | 'homepage' | 'listPublicProjects' | 'publicProject'): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.CURSOR_SECRET) {
+      throw new AppError('DEPENDENCY_TIMEOUT');
+    }
+    const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
+    return createPublicHandlers(service)[op]!(c, next);
+  };
+  return {
+    categories: wrap('categories'),
+    homepage: wrap('homepage'),
+    listPublicProjects: wrap('listPublicProjects'),
+    publicProject: wrap('publicProject')
+  };
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
-  handlers: runtimeAuthHandlers()
+  handlers: {
+    ...runtimeAuthHandlers(),
+    ...runtimePublicHandlers()
+  }
 };
 
 function createRuntimeApp(env: WorkerBindings | undefined) {

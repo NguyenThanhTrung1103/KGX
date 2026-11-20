@@ -25,6 +25,17 @@ export { createSessionCsrfOriginGuard } from './application/security-guard.ts';
 export type { SessionCsrfOriginGuardDeps } from './application/security-guard.ts';
 export { createD1RateLimiter } from './application/rate-limit.ts';
 export type { D1RateLimiterDeps } from './application/rate-limit.ts';
+export { createPublicReadService } from './application/public-read.ts';
+export type {
+  CategoryDto,
+  HomepageDto,
+  ProjectCardDto,
+  PublicMediaDto,
+  PublicMediaVariantDto,
+  PublicProjectDto,
+  PublicReadDeps,
+  PublicReadService
+} from './application/public-read.ts';
 export { createLogger } from './application/logger.ts';
 export type { LogEvent, Logger, Severity } from './application/logger.ts';
 export { createAccessJwksVerifier } from './application/access-jwks.ts';

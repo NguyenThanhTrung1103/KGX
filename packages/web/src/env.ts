@@ -8,6 +8,7 @@ export type WorkerBindings = {
   ACCESS_JWKS_URL?: string;
   TRUSTED_ORIGIN?: string;
   CSRF_SECRET?: string;
+  CURSOR_SECRET?: string;
   RATE_LIMIT_SECRET?: string;
   ADMIN_SUBJECT_ALLOWLIST?: string;
   SERVICE_TOKENS_JSON?: string;
