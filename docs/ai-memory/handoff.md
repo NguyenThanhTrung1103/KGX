@@ -1,6 +1,6 @@
 # Session Handoff — KGX Architecture Studio (`docs/ai-memory/handoff.md`)
 
-**Last Updated:** 2026-11-20T15:58:52.852Z
+**Last Updated:** 2026-11-20T16:07:10.186Z
 **Latest code/evidence commit:** afe3ea0ca99f4c0ee32254e7de2db809785f3106 (batch E). Latest production-source commit: b718338.
 **Repository HEAD:** the AI-memory commit that contains this file — check with `git log -1`. By design a commit cannot contain its own hash, so this file records the latest *code* commit only (no fix-up loops).
 **Working tree:** three pre-existing changes preserved, NOT committed by this session: `scripts/reports-consistency.test.mjs`, `docs/plans/active/cr-01-r2-route-policy.json`, `scripts/cr01-route-policy.test.mjs`. Local `reports/safe-cook-verify.log` is also untracked. Tests include these drafts; their PASS is not WAF or fail-open approval.
@@ -49,12 +49,13 @@ Latest Owner decision supersedes old M2 preference: M1 preferred design only, D1
 ## 7. NOT allowed without Owner approval
 Promote migrations / write `docs/contracts/migrations/*` or a real manifest; edit normative docs beyond approved CR scope; start WP-02C/WP-03 officially; any Cloudflare resource or real D1 change; R2/Images/paid services; mark WP-01 ACCEPTED, DEL-03 PASS or any self-review as independent; Production changes.
 
-## 8. Exact resume point
-1. Batches A?E complete within local authorization. See reports/batch-cook-progress.md and reports/batch-E-final-checks.json: full verify 145/145 exit 0, release exit 1 (44 handlers), bundle gzip 58,895 bytes PASS. Includes six tests from preserved intake drafts; not independent review.
-2. Read current review snapshot reports/batch-E-review-inputs.json (source/evidence afe3ea0), superseding Batch B; include resolver-error and validation-privacy patches. WP-01 remains IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED.
-3. Actual reviewer quota remains UNVERIFIED: installed CLI lists models only. Next required action is a qualified separate-turn model/human reviewer with identity/provenance and current availability evidence. DEL-03 requires seven-point review and Owner written sign-off; migration files remain PROPOSED.
-4. Obtain sanitized WAF Dashboard inventory: OAuth still lacks WAF read; do not repeat failed probes, expand permissions, request a token in chat or modify rules. CR-01 exactness/quota/shared-media-rule issues unresolved; no compliant 70k/day candidate demonstrated.
-5. No independent implementation slice remains in the bounded batch backlog. WP-02C/WP-03 and downstream functional integration remain gated by DEL-00/DEL-03. HIGH-3 and ISSUE-02/03 remain open; DOD-L5-01..04 unclosed; Production NO-GO.
+## 8. Exact resume point - critical path
+- Owner latest directive: prioritize functional implementation; stop peripheral batches. No functional handler currently READY. Latest application source b718338; evidence afe3ea0; intake HEAD69d8dff. Current documentation/memory HEAD is the commit containing this file, retrieve with git log -1.
+- READY: existing review packets only (batch-E-review-inputs.json,41 pinned files). BLOCKED: WP-02C pending DEL-00/DEL-03; WP-03 is first functional package, pending DEL-00 and persistence/review chain; WP-04..10 depend downstream. OWNER_APPROVAL_REQUIRED: completed CR decision, bounded live feasibility measurements, DEL-03 written sign-off after valid independent review. Do not treat one approval as closure of all gates.
+- Next Owner action1: READ-ONLY Dashboard inventory for khonggianxanh79.io.vn using CR-01 r2 exact checklist. Need WAF count/occupied slot/expression/threshold/period/action/duration/Skip, intended Worker/domain mapping, workers.dev/previews, DNS proxy/certificate/alternate hosts and existing-site impact. No token required, no Save/Deploy/toggle/config changes.
+- Next Owner action2: distinct eligible model reviewer with actual UI/provider identity/quota evidence, or qualified human, reviews WP-01 (including61631f8/b718338) and seven-point M-001a packet. Fresh model-list check succeeds but quota remains UNVERIFIED; independent review PENDING. Owner DEL-03 sign-off only after review findings resolved; no promotion now.
+- Next Owner action3: decide a bounded remaining WP-00 evidence scope (no M2 rerun by default) after inventory. Recommended direction preserves exact D1 content60/min+10/10s and lead3/10min+10/day beneath coarse M1. Measure content attempts A and all other writes W_other:4*A+W_other<=35000 warning,cap50000. No demonstrated 70k all-content solution; if required, separate architecture CR needed before execution. Also close representative CPU/RAM/traffic/T2/Resend/R2 proof; no free-service/cost assumption.
+- Fresh this turn: analysis4/4 PASS; normative PASS; release FAIL44; intake hashes unchanged. Previous full suite145/145, not rerun for docs-only update. Skills ak-fix plus scout/debug/sequential-thinking/project-management. Gates remain CR-01 BLOCKED,DEL-00 NO-GO,DEL-03 PENDING,M-001a PROPOSED,DOD-L5 open,Production NO-GO.
 
 ## 9. Verification commands
 `npm run verify` · `npm run check:release` · `npm run check:bundle` · `cd kgx-app && npm run verify` · `node scripts/phase0-spike/spike.mjs --dry-run` (no cloud).
