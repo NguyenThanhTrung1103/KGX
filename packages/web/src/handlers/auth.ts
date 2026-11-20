@@ -28,6 +28,7 @@ export function createAuthHandlers(auth: AuthService): Record<string, OperationH
 
       const { admin, setCookies } = await auth.login({
         subject,
+        ...(principal.kind === 'HUMAN_ADMIN' ? { previousSessionId: principal.sessionId } : {}),
         origin: c.req.header('Origin') ?? null,
         csrfHeader: c.req.header('X-CSRF-Token') ?? null,
         cookieHeader: c.req.header('Cookie') ?? null,

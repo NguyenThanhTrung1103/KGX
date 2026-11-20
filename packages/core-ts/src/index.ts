@@ -10,7 +10,21 @@ export { AppError, InfrastructureError, SAFE_ERROR_STATUS, toErrorBody } from '.
 export type { ErrorBody, FieldError, SafeErrorCode } from './domain/errors.ts';
 export { ANONYMOUS } from './domain/principal.ts';
 export type { Principal, PrincipalKind } from './domain/principal.ts';
-export type { Clock, IdGenerator, LogSink, PrincipalResolver, SqlDatabase, SqlStatement } from './ports/index.ts';
+export type {
+  Clock,
+  IdGenerator,
+  LogSink,
+  PrincipalResolver,
+  RateLimitDecision,
+  RateLimiter,
+  SqlDatabase,
+  SqlStatement,
+  WriteSecurityGuard
+} from './ports/index.ts';
+export { createSessionCsrfOriginGuard } from './application/security-guard.ts';
+export type { SessionCsrfOriginGuardDeps } from './application/security-guard.ts';
+export { createD1RateLimiter } from './application/rate-limit.ts';
+export type { D1RateLimiterDeps } from './application/rate-limit.ts';
 export { createLogger } from './application/logger.ts';
 export type { LogEvent, Logger, Severity } from './application/logger.ts';
 export { createAccessJwksVerifier } from './application/access-jwks.ts';

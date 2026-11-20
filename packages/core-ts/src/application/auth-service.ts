@@ -83,6 +83,7 @@ export interface AuthService {
   issuePreAuthCsrf(subject: string): Promise<CsrfResult>;
   login(params: {
     subject: string;
+    previousSessionId?: string;
     origin: string | null;
     csrfHeader: string | null;
     cookieHeader: string | null;
@@ -181,7 +182,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       return { csrfToken, setCookie };
     },
 
-    async login({ subject, origin, csrfHeader, cookieHeader, requestId }): Promise<LoginResult> {
+    async login({ subject, previousSessionId, origin, csrfHeader, cookieHeader, requestId }): Promise<LoginResult> {
       assertTrustedOrigin(origin, config.trustedOrigin);
 
       const cookies = parseCookies(cookieHeader);
@@ -209,25 +210,52 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       const csrfToken = await deriveSessionCsrf(config.csrfSecret, sessionId, tokenHash);
       const csrfHash = await sha256Hex(csrfToken);
 
-      const insertSession = db.prepare(
-        'INSERT INTO sessions(id, admin_id, token_hash, csrf_hash, idle_expires_at, absolute_expires_at, revoked_at, created_at) VALUES(?,?,?,?,?,?,NULL,?)'
-      ).bind(sessionId, admin.id, tokenHash, csrfHash, now + SESSION_IDLE_MS, now + SESSION_ABSOLUTE_MS, now);
+      const batch: SqlStatement[] = [];
+      if (previousSessionId) {
+        batch.push(
+          db.prepare('UPDATE sessions SET revoked_at = ? WHERE id = ? AND admin_id = ? AND revoked_at IS NULL')
+            .bind(now, previousSessionId, admin.id)
+        );
+        batch.push(
+          buildAuditInsert(
+            db,
+            {
+              adminId: admin.id,
+              action: 'ADMIN_SESSION_REVOKED',
+              targetType: 'admin_session',
+              targetId: previousSessionId,
+              requestId,
+              summary: { fields: ['session'], reason: 'SESSION_ROTATED' }
+            },
+            ids,
+            clock
+          )
+        );
+      }
 
-      const insertAudit = buildAuditInsert(
-        db,
-        {
-          adminId: admin.id,
-          action: 'ADMIN_LOGIN',
-          targetType: 'admin_session',
-          targetId: sessionId,
-          requestId,
-          summary: { fields: ['session'] }
-        },
-        ids,
-        clock
+      batch.push(
+        db.prepare(
+          'INSERT INTO sessions(id, admin_id, token_hash, csrf_hash, idle_expires_at, absolute_expires_at, revoked_at, created_at) VALUES(?,?,?,?,?,?,NULL,?)'
+        ).bind(sessionId, admin.id, tokenHash, csrfHash, now + SESSION_IDLE_MS, now + SESSION_ABSOLUTE_MS, now)
       );
 
-      await db.batch([insertSession, insertAudit]);
+      batch.push(
+        buildAuditInsert(
+          db,
+          {
+            adminId: admin.id,
+            action: 'ADMIN_LOGIN',
+            targetType: 'admin_session',
+            targetId: sessionId,
+            requestId,
+            summary: { fields: ['session'] }
+          },
+          ids,
+          clock
+        )
+      );
+
+      await db.batch(batch);
 
       const sidCookie = `${SESSION_COOKIE_NAME}=${rawSessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_ABSOLUTE_MS / 1000)}`;
       const clearPreAuth = `${PREAUTH_CSRF_COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=0`;

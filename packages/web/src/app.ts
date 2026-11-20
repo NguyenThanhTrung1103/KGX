@@ -2,7 +2,7 @@ import { Hono, type Context, type Handler } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import {
   AppError, ANONYMOUS, InfrastructureError, SAFE_ERROR_STATUS, createLogger, toErrorBody,
-  type Clock, type IdGenerator, type LogSink, type PrincipalResolver
+  type Clock, type IdGenerator, type LogSink, type PrincipalResolver, type RateLimiter, type WriteSecurityGuard
 } from '../../core-ts/src/index.ts';
 import { OPERATIONS } from './generated/contract.ts';
 import { contractGuard } from './middleware/contract-guard.ts';
@@ -17,8 +17,10 @@ export interface AppDeps {
   logSink: LogSink;
   clock?: Clock;
   ids?: IdGenerator;
-  // Fail-closed default: everyone is ANONYMOUS until the WP-03 Access/session resolver is wired.
+  // Fail-closed default: everyone is ANONYMOUS until runtime Access/session resolver is wired.
   principalResolver?: PrincipalResolver;
+  writeGuard?: WriteSecurityGuard;
+  rateLimiter?: RateLimiter;
   handlers?: Partial<Record<string, OperationHandler>>;
 }
 
@@ -52,10 +54,17 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     c.set('logger', logger);
     c.set('principal', ANONYMOUS);
     try {
+      if (deps.rateLimiter) {
+        const decision = await deps.rateLimiter.check(c.req.raw, new URL(c.req.url).pathname);
+        if (!decision.allowed) {
+          c.header('Retry-After', String(decision.retryAfterSec));
+          throw new AppError('RATE_LIMITED');
+        }
+      }
       c.set('principal', await resolver.resolve(c.req.raw));
       await next();
     } catch (err) {
-      // Resolver failures occur before Hono's downstream error boundary. Finalize them
+      // Resolver/rate-limit failures occur before Hono's downstream error boundary. Finalize them
       // here so they receive the same safe envelope, no-store header and access log.
       c.res = errorResponse(c, err);
     }
@@ -81,6 +90,15 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     const handler = deps.handlers?.[op.operationId] ?? notImplemented;
     app.on(op.method, op.honoPath, async (c, next) => {
       c.set('operation', op);
+      if (deps.writeGuard) {
+        await deps.writeGuard.verify({
+          operationId: op.operationId,
+          method: op.method,
+          principal: c.get('principal'),
+          origin: c.req.header('Origin') ?? null,
+          csrfHeader: c.req.header('X-CSRF-Token') ?? null
+        });
+      }
       await next();
     }, contractGuard(op), handler);
   }

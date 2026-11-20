@@ -5,9 +5,12 @@ export type WorkerBindings = {
   DB?: SqlDatabase;
   ACCESS_ISSUER?: string;
   ACCESS_AUDIENCE?: string;
+  ACCESS_JWKS_URL?: string;
   TRUSTED_ORIGIN?: string;
   CSRF_SECRET?: string;
+  RATE_LIMIT_SECRET?: string;
   ADMIN_SUBJECT_ALLOWLIST?: string;
+  SERVICE_TOKENS_JSON?: string;
 };
 
 export type AppEnv = {
