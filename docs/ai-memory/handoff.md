@@ -51,6 +51,12 @@
 - **`DEL-03` & Conditional `RT-01A` Proof (`PENDING`):** `M-next-readiness-001..003.sql` remain `PROPOSED`; `RT-01A` (`command_receipts` scopes) requires formal atomicity/uniqueness/concurrency/replay/retention verification + Opus 7-point review (`WP-02A`) + Owner sign-off (`WP-02B`).
 - **`ISSUE-02`, `ISSUE-03` (`OPEN`) & `HIGH-3` (`Application Gate`):** Unchanged; only closable per `KGX-PLAN-v2.1.0-FINAL` gates (`WP-07/09` -> `WP-10` Cloud Staging `2A`).
 
+## Update 2026-11-20T15:00+07:00 — Owner Final Decision (Option C + Review (b))
+- **WP-00A = COMPLETED** (commit `40fd064`): `C-09 PASS` (5/5 cron slots free), `C-07` usage `PASS` but plan tier unconfirmed (billing `403`, Owner Dashboard screenshot pending); R2 `BLOCKED (403/10042)`, Images `BLOCKED (403/10000)`. Evidence: `reports/phase0-capability-probe.json`.
+- **Approved:** WP-01 may start on LOCAL before WP-00C (order waiver only); WP-00B (Worker+D1 ephemeral, $0) after Hono skeleton, requires separate Owner approval to create resources; WP-00B+WP-00C must PASS before WP-02C/WP-03; coding = Gemini 3.8 Flash, independent review = Claude Opus 5.5; no self-review substitution.
+- **WP-01 = BLOCKED:** Gemini 3.8 Flash quota `0%` (reset `2026-11-25T00:00:05Z`); Claude Opus 5.5 `0%` (reset `2026-11-25T07:15:20Z`). Per Owner rule 7: no model substitution.
+- **Resume:** when Flash quota > 0, start `/ak:cook` WP-01 immediately (no re-ask), local TDD only.
+
 ## Exact next actions
 1. **Wait for Quota Recovery & Explicit Owner Resume:** Confirm `Gemini 3.8 Flash` (Worker) and `Claude Opus 5.5 (Thinking)` (Independent Reviewer/Verifier) quotas are restored (`>=` healthy allowance after `2026-11-25T07:15:20Z` or switched account).
 2. **Pre-Resume Check:** Run `git status`, `node scripts/verify-normative-sources.mjs`, `.\scripts\bin\harness.exe doctor`, and `g8s doctor` to verify `0` drift from the Git baseline.
