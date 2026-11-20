@@ -10,9 +10,9 @@ const read = p => fs.readFileSync(new URL(`../../${p}`, import.meta.url), 'utf8'
 const CANON = read('docs/contracts/schema.sqlite.sql');
 const F = {
   m1: { version: 'M-next-readiness-001', sql: read('sandbox-lab/readiness/migrations/M-next-readiness-001.sql') },
-  m1a: { version: 'M-next-readiness-001a-legacy-media-backfill', sql: read('sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill.sql') },
+  m1a: { version: 'M-next-readiness-001a-legacy-media-backfill', sql: read('sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill-r2.sql') },
   m2: { version: 'M-next-readiness-002-approved-profile', sql: read('sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql') },
-  m3: { version: 'M-next-readiness-003-full-readiness', sql: read('sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql') }
+  m3: { version: 'M-next-readiness-003-full-readiness', sql: read('sandbox-lab/readiness/migrations/proposed/M-next-readiness-003-full-readiness-r2.sql') }
 };
 const file = (f, sql = f.sql) => ({ version: f.version, sql, expectedSha256: sha256(f.sql) });
 const MANIFEST = () => [
@@ -123,12 +123,15 @@ test('snapshot/restore rehearsal: restore into a fresh DB reproduces the exact p
   await runMigrations(db, MANIFEST());
   const snap = await snapshot(db);
   await exec(db, "DELETE FROM project_media; DELETE FROM homepage_media_refs;"); // simulated incident
-  const fresh = await canonDb();
-  await runMigrations(fresh, MANIFEST());
-  await exec(fresh, 'DELETE FROM readiness_migrations; DELETE FROM readiness_migration_checksums;'); // restored from snapshot
+  // Restore into a fresh schema so the snapshot supplies the original immutable receipts.
+  const fresh = await newDb();
+  const schema = await db.prepare("SELECT tbl_name,sql FROM sqlite_master WHERE sql IS NOT NULL AND type IN ('table','index','trigger') ORDER BY rowid").all();
+  const userSchema = schema.results.filter(row => snap.tables.includes(row.tbl_name));
+  await fresh.batch(userSchema.map(row => fresh.prepare(row.sql)));
   await restore(fresh, snap);
   const restored = await snapshot(fresh);
   assert.equal(restored.digest, snap.digest);
+  assert.equal((await runMigrations(fresh, MANIFEST())).skipped.length, 3);
 });
 
 test('restore refuses a tampered snapshot', async () => {
