@@ -1,7 +1,7 @@
 # Session Handoff — KGX Architecture Studio (`docs/ai-memory/handoff.md`)
 
-**Last Updated:** 2026-11-20T15:46:03.250Z
-**Latest code/evidence commit:** e7b695c1e67c4d5d01c26030742e3f57a1dfce56 (batch B). Latest production-source commit: d652627.
+**Last Updated:** 2026-11-20T15:49:22.486Z
+**Latest code/evidence commit:** f5afb31ef7dfa84957ea1618123c28670f6dcb10 (batch C). Latest production-source commit: d652627.
 **Repository HEAD:** the AI-memory commit that contains this file — check with `git log -1`. By design a commit cannot contain its own hash, so this file records the latest *code* commit only (no fix-up loops).
 **Working tree:** three pre-existing changes preserved, NOT committed by this session: `scripts/reports-consistency.test.mjs`, `docs/plans/active/cr-01-r2-route-policy.json`, `scripts/cr01-route-policy.test.mjs`. Local `reports/safe-cook-verify.log` is also untracked. Tests include these drafts; their PASS is not WAF or fail-open approval.
 **Governance:** Global Constitution v3.1 + Model Routing FINAL v1.1 + `.specify/memory/constitution.md` + `AGENTS.md` + Plan `docs/plans/active/2026-11-19-kgx-business-mvp-v2.1.0-implementation-plan.md`.
@@ -60,8 +60,8 @@ Promote migrations / write `docs/contracts/migrations/*` or a real manifest; edi
 `npm run verify` · `npm run check:release` · `npm run check:bundle` · `cd kgx-app && npm run verify` · `node scripts/phase0-spike/spike.mjs --dry-run` (no cloud).
 
 ## Controlled batch continuation
-- Last completed batch: B. WP-01/WP-02B preparation: original packets and addendum completed, 38 input files SHA-pinned in batch-B-review-inputs.json; DEL-03 old independent DONE overclaim corrected to provenance UNVERIFIED. agy models/help exit 0 expose no quota reader: actual quota UNVERIFIED, review execution BLOCKED/PENDING, no fallback. verify exit 0 135/135; release exit 1 44. Changed files in evidence commit; no normative edits.
-- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Batch C: unchanged P12 counterexamples, local D1 costs and contract feasibility.
+- Last completed batch: C. WP-00/CR-01 analysis: four regressions and local feasibility report; insert2/update1/attempt-before-reject1 rows on local D1 only. 70k content attempts still exceed 50k write cap, no fully compliant solution demonstrated; retained exactness, no quota waiver or normative change. verify exit 0 139/139; release exit 1 44. Changed files: rate-limit-envelope.test.mjs, feasibility report, CR r2 pointer, progress report. Review pending.
+- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Batch D: regression-first repair of WP-01 resolver-error no-store/logging omission.
 - HEAD reference: AI Memory commit containing this file; obtain actual hash with git log -1.
 - Working tree: three intake changes and prior log preserved; generated batch logs remain local/untracked. Preservation hashes: reports/batch-cook-preservation.json. Never stage intake files.
 - Allowed: next independent local slice with clear contract, tests, evidence and memory. Forbidden: normative edits, cloud resource/config changes, costs, migration promotion, WP-02C/WP-03 unlock, self-signing independent review or release.

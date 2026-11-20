@@ -130,3 +130,10 @@
 - Work/changed files/tests/security/acceptance: WP-01/WP-02B preparation: original packets and addendum completed, 38 input files SHA-pinned in batch-B-review-inputs.json; DEL-03 old independent DONE overclaim corrected to provenance UNVERIFIED. agy models/help exit 0 expose no quota reader: actual quota UNVERIFIED, review execution BLOCKED/PENDING, no fallback. verify exit 0 135/135; release exit 1 44. Changed files in evidence commit; no normative edits.
 - Evidence/code commit: e7b695c1e67c4d5d01c26030742e3f57a1dfce56; separate AI Memory commit follows (no self-hash loop).
 - DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
+
+## 2026-11-20T15:49:22.486Z ? Controlled batch C
+- Coding model: OpenAI Codex (exact provider identity unexposed); reviewer: none, INDEPENDENT REVIEW PENDING.
+- Owner: controlled local Batch A?E authorized; no normative/cloud/cost/gate promotion.
+- Work/changed files/tests/security/acceptance: WP-00/CR-01 analysis: four regressions and local feasibility report; insert2/update1/attempt-before-reject1 rows on local D1 only. 70k content attempts still exceed 50k write cap, no fully compliant solution demonstrated; retained exactness, no quota waiver or normative change. verify exit 0 139/139; release exit 1 44. Changed files: rate-limit-envelope.test.mjs, feasibility report, CR r2 pointer, progress report. Review pending.
+- Evidence/code commit: f5afb31ef7dfa84957ea1618123c28670f6dcb10; separate AI Memory commit follows (no self-hash loop).
+- DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
