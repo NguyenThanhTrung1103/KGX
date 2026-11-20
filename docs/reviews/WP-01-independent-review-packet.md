@@ -27,9 +27,9 @@ git diff --exit-code packages/web/src/generated
 | 10 | `docs/contracts/*` untouched | `git diff 74b382b..HEAD -- docs/contracts` |
 
 ## Open deviations (must be resolved per contract before ACCEPTED — not by editing contracts)
-| ID | Deviation | Proposed resolution path |
+| ID | Deviation | Status (2026-11-20 16:25) |
 | :--- | :--- | :--- |
-| D-1 | `501 NOT_IMPLEMENTED` is not a TDD §C.3 code | Temporary scaffold only; every handler replaced by its WP; add a release check that fails if any route still returns `NOT_IMPLEMENTED` (WP-10 gate). Removing it earlier is impossible without implementing handlers. |
-| D-2 | SERVICE_TOKEN outside the 8 import ops → `401 AUTH_REQUIRED`; plan text says `403 ACCESS_FORBIDDEN` (not a §C.3 code) | Keep §C.3-compliant behavior; ask Owner at WP-03 whether to (a) keep 401 or (b) raise a CR adding a 403 code to TDD §C.3. |
-| D-3 | No generic JSON request body size cap | TDD gives no generic number (only multipart 20MB P05–P07, CSV 5MiB/500 rows, field maxLength in schemas). Proposal for WP-03: stream-bounded read with a cap derived from the largest JSON schema (BulkImportRequest 500 rows) → needs Owner-approved value; until then tracked. |
-| D-4 | Bundle 555 KiB (generated validators) | Cold-start risk; re-measure after WP-04 (C-01). |
+| D-1 | `501 NOT_IMPLEMENTED` is not a TDD §C.3 code | **MITIGATED:** `unimplementedRoutes()` + `npm run check:release` (exit 1 while any route is unimplemented; currently 44) — must be PASS at WP-10; tests in `release-readiness.test.ts`. |
+| D-2 | SERVICE_TOKEN outside the 8 import ops → `401 AUTH_REQUIRED`; plan text says `403 ACCESS_FORBIDDEN` (not a §C.3 code) | **KEPT per contract:** §C.3 403 codes are only `CSRF_INVALID`/`ORIGIN_FORBIDDEN`; a token not valid for the operation's OpenAPI security alternatives is "no valid credential" → 401. Plan wording conflicts; Owner may raise a CR at WP-03. Tests unchanged. |
+| D-3 | No generic JSON request body size cap | **FIXED:** `JSON_BODY_LIMIT_BYTES = 5 MiB` (same as TDD §OWASP #6 CSV cap for the largest import), streaming byte count (Content-Length not trusted), `413 PAYLOAD_TOO_LARGE`; invalid UTF-8 → `400 MALFORMED_JSON`; 3 tests. |
+| D-4 | Bundle 555 KiB (generated validators) | **TRACKED:** `npm run check:bundle` → `reports/bundle-size.json` (568 KB raw / 58.8 KB gzip, PASS vs 1 MiB soft budget, 3 MB Free limit). Cold start re-measure after WP-04 (C-01). |

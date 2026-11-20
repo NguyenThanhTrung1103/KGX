@@ -42,3 +42,4 @@ reports/.spike-tmp/
 
 # Owner evidence screenshots may contain PII (account email): keep local, commit only text records + SHA-256
 reports/evidence/*.png
+reports/.bundle-tmp/

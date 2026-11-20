@@ -26,6 +26,12 @@ const notImplemented: OperationHandler = () => {
   throw new AppError('NOT_IMPLEMENTED');
 };
 
+// D-1 release gate: every contract operation without a real handler, plus SSR routes (rendered from WP-04).
+export function unimplementedRoutes(deps: AppDeps): string[] {
+  const ops = OPERATIONS.filter(op => !deps.handlers?.[op.operationId]).map(op => `${op.method} ${op.honoPath}`);
+  return [...ops, ...SSR_ROUTES.map(r => `GET ${r}`)];
+}
+
 function errorResponse(c: Context<AppEnv>, err: unknown): Response {
   const body = toErrorBody(err, c.get('requestId'));
   c.set('errorCode', body.error.code);

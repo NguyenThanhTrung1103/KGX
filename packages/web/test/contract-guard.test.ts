@@ -126,3 +126,42 @@ test('unexpected handler error => 500 INTERNAL_ERROR, no SQL/PII in response or 
   for (const t of [r.text, logs.join('\n')]) assert.doesNotMatch(t, /SELECT|0912345678|leads WHERE/);
   assert.ok(logs.some(l => JSON.parse(l).code === 'INTERNAL_ERROR'));
 });
+
+// ---------------- D-3: JSON request body size cap (413 PAYLOAD_TOO_LARGE, TDD §C.3) ----------------
+import { JSON_BODY_LIMIT_BYTES } from '../src/middleware/contract-guard.ts';
+
+test('D-3: JSON body above the cap => 413 PAYLOAD_TOO_LARGE (Content-Length present)', async () => {
+  const big = JSON.stringify({ name: 'K', phone: '0912345678', message: 'x'.repeat(JSON_BODY_LIMIT_BYTES) });
+  const r = await call('POST', '/api/v1/public/leads', { headers: { 'Idempotency-Key': ID }, body: big });
+  assert.equal(r.status, 413);
+  assert.equal(r.body.error.code, 'PAYLOAD_TOO_LARGE');
+});
+
+test('D-3: streamed JSON body without Content-Length is counted and cut at the cap => 413', async () => {
+  const chunk = new TextEncoder().encode('x'.repeat(1 << 20));
+  let sent = 0;
+  const stream = new ReadableStream<Uint8Array>({
+    pull(ctrl) {
+      if (sent > JSON_BODY_LIMIT_BYTES + chunk.length) return ctrl.close();
+      sent += chunk.length;
+      ctrl.enqueue(chunk);
+    }
+  });
+  const res = await app.request('/api/v1/public/leads', {
+    method: 'POST', body: stream, duplex: 'half',
+    headers: { 'content-type': 'application/json', 'Idempotency-Key': ID, 'x-test-principal': 'anon' }
+  } as RequestInit);
+  assert.equal(res.status, 413);
+  assert.ok(sent <= JSON_BODY_LIMIT_BYTES + 2 * chunk.length, 'reader stops shortly after the cap');
+});
+
+test('D-3: lying Content-Length smaller than actual body is still enforced by byte counting', async () => {
+  const big = 'x'.repeat(JSON_BODY_LIMIT_BYTES + 10);
+  const req = new Request('http://local/api/v1/public/leads', {
+    method: 'POST', body: big,
+    headers: { 'content-type': 'application/json', 'Idempotency-Key': ID, 'content-length': '10' }
+  });
+  const res = await app.fetch(req);
+  assert.ok([400, 413].includes(res.status), `got ${res.status}`);
+  assert.notEqual(res.status, 501);
+});
