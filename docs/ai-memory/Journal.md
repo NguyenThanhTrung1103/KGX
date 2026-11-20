@@ -83,3 +83,14 @@
 - **Security findings:** batch runner previously re-threw raw D1 errors (hidden only by the HTTP layer) — now classified at the adapter. Audit append-only is enforced by code + static test (no UPDATE/DELETE of `audit_entries` in `packages/*/src`), not by a DB trigger (schema change not allowed); the T3 365-day retention purge will need an explicit allowlisted exception.
 - **Process finding:** a PowerShell `Add-Content` in the previous slice wrote one Journal line in Windows-1252; repaired to UTF-8 here. AI-memory writes now go through Node/UTF-8 only.
 - **Acceptance:** WP-02C preparation done locally; WP-02C official BLOCKED (DEL-03, DEL-00); DOD-L3-07 component-level only.
+
+## 2026-11-20 (21:24+07:00) — Audit catalog review, M-001a review packet, DB no-retry test, CR-01 M2 real spike
+- **Model:** coding/review = Claude Opus 5.5 (self-review; independent reviewers unavailable: Gemini 1%, others 0% until 2026-11-25).
+- **Owner decision (21:17):** review 15 audit codes; keep M-001a PROPOSED / DEL-03 PENDING / WP-02C BLOCKED; prepare M-001a packet; continue DB error checks; approve ONE small M2 spike on Workers Free (max 1 Worker, no D1, no production domain).
+- **Commits:** `5e67983` (audit catalog review + scenario report, M-001a review packet, no-retry test, M2 spike tooling), `d10c093` (M2 spike receipt + CR-01 evidence).
+- **Audit catalog:** `reports/audit-action-catalog-review.md` — 2 CONTRACT_DEFINED (LEAD_NOTIFICATION_SUPPRESSED, LEAD_DELETION_REQUESTED), 13 CONTRACT_DERIVED (event in DoD L3-07/TDD/SDD, name implementation-only), 0 IMPLEMENTATION_ONLY, 0 UNJUSTIFIED. No normative change. Scenario report: 13 scenarios (5 Critical, 6 High, 2 Medium).
+- **M-001a:** `reports/m001a-review-packet.md` (source, SHA-256 c9e86566…, diff ref 49b9d2f, local evidence, triggers, rollback, security, reviewer questions). Still PROPOSED; DEL-03 PENDING.
+- **DB errors:** regression test proves `runAtomic` performs exactly 1 batch call on DATABASE_BUSY (no automatic retry of non-idempotent writes).
+- **M2 spike (real Cloudflare, colo SIN):** dry-run validated bindings (RL10 5/10 s, RL60 5/60 s); real run: **12/12 and 10/10 requests allowed — limits NOT enforced on short bursts**; our fail-closed handler returned 503 on binding error (simulated); no-token 403; cross-colo NOT_TESTED; **CLEANUP_PASS** (strict list, pre-existing 5 Workers + 2 D1 unchanged). Receipt `reports/m2-spike-receipt.json` (no secrets).
+- **Tests:** `npm run verify` exit 0 — **123/123**, tsc 0, AST PASS, normative PASS; `check:release` 44 unimplemented.
+- **Acceptance:** CR-01 = **BLOCKED (evidence FAIL)** — M2 did not demonstrate anti-abuse on bursts; no TDD change. DEL-00 NO-GO, DEL-03 PENDING, Production NO-GO.
