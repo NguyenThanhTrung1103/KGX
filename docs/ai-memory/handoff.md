@@ -1,7 +1,7 @@
 # Session Handoff — KGX Architecture Studio (`docs/ai-memory/handoff.md`)
 
-**Last Updated:** 2026-11-20T15:52:17.778Z
-**Latest code/evidence commit:** 61631f832cf7ce58df2d40ca0b297cdf4e25a33c (batch D1). Latest production-source commit: 61631f8.
+**Last Updated:** 2026-11-20T15:54:24.204Z
+**Latest code/evidence commit:** b718338584b31e468d2f308c9948b97df99a46f5 (batch D). Latest production-source commit: b718338.
 **Repository HEAD:** the AI-memory commit that contains this file — check with `git log -1`. By design a commit cannot contain its own hash, so this file records the latest *code* commit only (no fix-up loops).
 **Working tree:** three pre-existing changes preserved, NOT committed by this session: `scripts/reports-consistency.test.mjs`, `docs/plans/active/cr-01-r2-route-policy.json`, `scripts/cr01-route-policy.test.mjs`. Local `reports/safe-cook-verify.log` is also untracked. Tests include these drafts; their PASS is not WAF or fail-open approval.
 **Governance:** Global Constitution v3.1 + Model Routing FINAL v1.1 + `.specify/memory/constitution.md` + `AGENTS.md` + Plan `docs/plans/active/2026-11-19-kgx-business-mvp-v2.1.0-implementation-plan.md`.
@@ -60,8 +60,8 @@ Promote migrations / write `docs/contracts/migrations/*` or a real manifest; edi
 `npm run verify` · `npm run check:release` · `npm run check:bundle` · `cd kgx-app && npm run verify` · `node scripts/phase0-spike/spike.mjs --dry-run` (no cloud).
 
 ## Controlled batch continuation
-- Last completed batch: D1. WP-01 error handling: reproduced resolver exception 500 without no-store/log; fixed middleware finalization without auth algorithm or handler changes. Two RED tests now GREEN, 20 contract/resolver targeted PASS; full verify exit 0 141/141, release exit 1 44. Changed app.ts and resolver-error.test.ts. Additional unknown-property echo reproduced for next D2 slice, uncommitted regression currently RED; source acceptance REVIEW_PENDING.
-- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Batch D2: remove user-controlled additional-property names from validation error paths, preserve safe enclosing-object pointer.
+- Last completed batch: D. WP-01 D2 privacy: unknown JSON key echoed through fieldErrors.path, synthetic canary RED; now enclosing-object path, schema-derived required fields unchanged. 21 targeted PASS; full verify exit0 142/142, release exit1 44. Changed contract-guard.ts, original contract guard test, validation-privacy.test.ts, batch progress. D1 safe resolver error patch already committed. No normative edits; source changes REVIEW_PENDING not ACCEPTED.
+- Current authoritative progress: reports/batch-cook-progress.md. Next exact task: Batch E: local Hono-D1 boundary fixtures, real rollback/error integration tests, staging readiness matrix and final review pin.
 - HEAD reference: AI Memory commit containing this file; obtain actual hash with git log -1.
 - Working tree: three intake changes and prior log preserved; generated batch logs remain local/untracked. Preservation hashes: reports/batch-cook-preservation.json. Never stage intake files.
 - Allowed: next independent local slice with clear contract, tests, evidence and memory. Forbidden: normative edits, cloud resource/config changes, costs, migration promotion, WP-02C/WP-03 unlock, self-signing independent review or release.
