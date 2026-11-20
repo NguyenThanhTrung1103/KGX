@@ -1,0 +1,125 @@
+{
+  "workPackage": "WP-00B",
+  "label": "REAL CLOUD RUNTIME - EPHEMERAL SPIKE",
+  "startedAt": "2026-11-20T08:29:54.576Z",
+  "freePlanEvidence": "Owner evidence: reports/evidence/2026-11-20-cloudflare-billing-workers-free.png",
+  "resourceName": "kgx-spike-20261120082954",
+  "measurements": {
+    "http_contract_guard": {
+      "from": "2026-11-20T08:30:04.977Z",
+      "to": "2026-11-20T08:30:10.427Z",
+      "statuses": {
+        "404": 7,
+        "422": 33
+      },
+      "cpu": null
+    },
+    "d1_rate_limit": {
+      "from": "2026-11-20T08:31:14.440Z",
+      "to": "2026-11-20T08:31:23.249Z",
+      "statuses": {
+        "200": 40
+      },
+      "rowsWrittenSamples": 40,
+      "rowsWrittenPerAdmission": 2,
+      "cpu": null
+    },
+    "ed25519_verify_x10": {
+      "from": "2026-11-20T08:32:27.255Z",
+      "to": "2026-11-20T08:32:34.065Z",
+      "statuses": {
+        "200": 40
+      },
+      "cpu": null
+    }
+  },
+  "criteria": {
+    "C-01 (HTTP contract-guard path only)": {
+      "status": "NOT_TESTED",
+      "reason": "no cpuTime telemetry returned"
+    },
+    "C-01 (SSR / 20MB multipart / Cron T1-T4)": {
+      "status": "NOT_TESTED",
+      "reason": "features land in WP-04/WP-05/WP-09; R2/Images BLOCKED"
+    },
+    "C-02": {
+      "status": "NOT_TESTED",
+      "reason": "no per-isolate memory telemetry; 20MB multipart not implemented yet"
+    },
+    "C-03": {
+      "status": "FAIL",
+      "alert": true,
+      "rowsWrittenPerAdmission": 2,
+      "admissionsPerDay": 70000,
+      "projectedRowsWrittenPerDay": 140000,
+      "reason": "2 rows/admission x 70000/day = 140000 (alert 35000, cap 50000)"
+    },
+    "C-03 (D1 batch CPU)": {
+      "status": "NOT_TESTED",
+      "reason": "no cpuTime telemetry returned"
+    },
+    "C-06 (Ed25519 x10 per request, HTTP context)": {
+      "status": "NOT_TESTED",
+      "reason": "no cpuTime telemetry returned"
+    },
+    "C-06 (inside Cron T2 tick)": {
+      "status": "NOT_TESTED",
+      "reason": "T2 handler lands in WP-08/WP-09"
+    }
+  },
+  "cleanup": {
+    "worker": false,
+    "d1": false,
+    "absent": {
+      "worker": true,
+      "d1": true
+    },
+    "preExistingUnchanged": false,
+    "safe": false,
+    "note": "automatic verification invalid (see cleanupCorrection); final state verified clean manually"
+  },
+  "preExisting": {
+    "workers": 5,
+    "d1": 2
+  },
+  "dbId": "7476585b-c12c-421f-bd7c-f4196cac61ae",
+  "readiness": {
+    "attempts": 1,
+    "ready": true,
+    "lastError": null
+  },
+  "finishedAt": "2026-11-20T08:40:10.490Z",
+  "cleanupCorrection": {
+    "finding": "Run-3 automatic cleanup FAILED: DELETE calls and post-cleanup list calls were made with an expired OAuth access token; list failure was misread as \"absent\" (false negative). Resources kgx-spike-20261120082954 (Worker + D1) were still present at 08:40:42Z.",
+    "rootCause": "wrangler auth token (OAuth) expired during the ~10 min run; runner reused it and treated failed list responses as empty lists. GraphQL cpuTime queries failed for the same reason (cpu = null).",
+    "manualRemediation": {
+      "at": "2026-11-20T08:41:20Z",
+      "deleteWorker": 200,
+      "deleteD1": 200,
+      "method": "REST DELETE with fresh token, name/id guarded (D1 id->name match verified before delete)"
+    },
+    "strictVerification": {
+      "listStatus": "200/200 success",
+      "workerAbsent": true,
+      "d1Absent": true,
+      "anyKgxSpikeLeft": [],
+      "workers": [
+        "kgx-architecture-studio",
+        "notebooklm-knowledge-mcp",
+        "oops-la-bookstore",
+        "trungnt1103-mcp-chatgpt",
+        "youtube-vi-transcript-nt1103"
+      ],
+      "d1": [
+        "kgx-atelier-db",
+        "oopsla-db"
+      ],
+      "preExistingModifiedOnUnchanged": true
+    },
+    "runnerFix": "token refresh before analytics + cleanup; fail-closed verifyAbsent(); exit 4 if cleanup not verified",
+    "earlierRuns": {
+      "run1": "D1 create failed (unsupported --json flag) -> nothing created",
+      "run2": "kgx-spike-20261120082559 created; fetch failed before measurement; DELETE 200/200; confirmed absent by strict list at 08:41:20Z"
+    }
+  }
+}

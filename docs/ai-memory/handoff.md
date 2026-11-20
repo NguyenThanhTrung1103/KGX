@@ -78,3 +78,9 @@
 - **Evidence:** `npm run verify` exit 0 (tsc 0 errors, AST PASS, 37/37 tests, verify-normative PASS); `kgx-app` verify 11/11 + 6/6; 0 forbidden fonts; `docs/contracts/*` unchanged.
 - **Known deviations / follow-ups:** `NOT_IMPLEMENTED` (501) is a WP-01 scaffold code outside TDD §C.3 for handlers landing in later WPs; SERVICE_TOKEN outside the 8 import ops returns `401 AUTH_REQUIRED` (plan text mentions `403 ACCESS_FORBIDDEN`, which is not a TDD §C.3 code) — confirm in WP-03; JSON request body size cap not yet enforced (WP-03/WP-06).
 - **Next gate:** WP-00B (ephemeral Worker+D1, Free $0, 100% cleanup) needs separate Owner approval before creating Cloudflare resources; WP-00B+WP-00C must PASS before WP-02C/WP-03.
+
+## Update 2026-11-20T15:45+07:00 — WP-00B executed (3 runs) + incident, WP-00C draft
+- Free-plan evidence: Owner screenshot (Workers Free active, no payment method); image kept local (contains email), SHA-256 recorded in `reports/evidence/2026-11-20-cloudflare-billing-workers-free.md`.
+- Runs: (1) D1 create failed, nothing created; (2) created, fetch failed before measuring, deleted 200/200; (3) measured C-03 rows_written=2/admission; CPU telemetry missing.
+- **Incident (run 3):** automatic cleanup failed (expired OAuth token) and was falsely reported "absent". Detected by independent read, remediated manually 08:41:20Z (DELETE 200/200), strictly verified: 0 `kgx-spike-*` left, 5 Workers + 2 D1 pre-existing unchanged. Runner fixed (token refresh, fail-closed verifyAbsent, exit 4).
+- WP-00C draft: `reports/phase0-go-nogo-wp00c.md` — 1 PASS / 1 FAIL (C-03 projection) / 2 BLOCKED / 5 NOT_TESTED → recommendation NO-GO for closing DEL-00; awaiting Owner decision. WP-02C/WP-03 remain blocked.

@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
-import { assertSpikeName, freePlanGate, evaluateCpu, evaluateC03 } from './classify.mjs';
+import { assertSpikeName, freePlanGate, evaluateCpu, evaluateC03, verifyAbsent } from './classify.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const WRANGLER = path.join(process.env.APPDATA || '', 'npm/node_modules/wrangler/bin/wrangler.js');
@@ -88,14 +88,15 @@ async function main() {
   receipt.preExisting = { workers: before.scripts.length, d1: before.d1.length };
 
   try {
-    const d1 = JSON.parse(wrangler(['d1', 'create', name, '--json'], { allowFail: false }).out.replace(/^[^{]*/, ''));
+    const d1 = await api(auth, `${A}/d1/database`, { method: 'POST', body: JSON.stringify({ name }) });
+    if (d1.status !== 200 || !d1.data?.success) throw new Error(`D1 create failed: HTTP ${d1.status} ${(d1.data?.errors || []).map(e => e.code).join(',')}`);
     created.d1 = true;
-    const dbId = d1.uuid ?? d1.database_id ?? d1.id;
+    const dbId = d1.data.result.uuid;
+    receipt.dbId = dbId;
     const ddl = fs.readFileSync(path.join(ROOT, 'docs/contracts/schema.sqlite.sql'), 'utf8').match(/CREATE TABLE rate_limit_windows \([\s\S]*?\);/)?.[0];
     if (!ddl) throw new Error('rate_limit_windows DDL not found in canonical schema');
-    const ddlFile = path.join(tmp, 'ddl.sql');
-    fs.writeFileSync(ddlFile, ddl + '\n');
-    wrangler(['d1', 'execute', name, '--remote', '--file', ddlFile, '--yes']);
+    const q = await api(auth, `${A}/d1/database/${dbId}/query`, { method: 'POST', body: JSON.stringify({ sql: ddl }) });
+    if (q.status !== 200 || !q.data?.success) throw new Error(`D1 DDL failed: HTTP ${q.status}`);
 
     const kp = crypto.generateKeyPairSync('ed25519');
     const msg = crypto.randomBytes(512);
@@ -110,7 +111,20 @@ async function main() {
 
     const sub = (await api(auth, `${A}/workers/subdomain`)).data?.result?.subdomain;
     const base = `https://${name}.${sub}.workers.dev`;
-    await sleep(8000);
+    // Readiness: new workers.dev hostnames need time for route/TLS propagation. Poll up to 120s.
+    receipt.readiness = { attempts: 0, ready: false, lastError: null };
+    for (let i = 0; i < 24 && !receipt.readiness.ready; i++) {
+      receipt.readiness.attempts++;
+      try {
+        const r = await fetch(`${base}/api/v1/public/categories`, { signal: AbortSignal.timeout(10000) });
+        await r.arrayBuffer();
+        if (r.status === 501) receipt.readiness.ready = true; else receipt.readiness.lastError = `HTTP ${r.status}`;
+      } catch (e) {
+        receipt.readiness.lastError = e.cause?.code || e.message;
+      }
+      if (!receipt.readiness.ready) await sleep(5000);
+    }
+    if (!receipt.readiness.ready) throw new Error(`spike worker not reachable: ${receipt.readiness.lastError}`);
 
     const phases = {
       http_contract_guard: () => fetch(`${base}/api/v1/public/leads`, { method: 'POST', headers: { 'content-type': 'application/json', 'Idempotency-Key': crypto.randomUUID() }, body: JSON.stringify({ name: 'Spike', phone: '0900000000', extra: 1 }) }),
@@ -123,7 +137,14 @@ async function main() {
       const statuses = {};
       const rows = [];
       for (let i = 0; i < 40; i++) {
-        const res = await fn();
+        let res;
+        try {
+          res = await fn();
+        } catch (e) {
+          const k = `ERR_${e.cause?.code || 'FETCH'}`;
+          statuses[k] = (statuses[k] ?? 0) + 1;
+          continue;
+        }
         statuses[res.status] = (statuses[res.status] ?? 0) + 1;
         if (phase === 'd1_rate_limit' && res.ok) rows.push((await res.json()).rowsWritten); else await res.arrayBuffer();
       }
@@ -132,7 +153,8 @@ async function main() {
       await sleep(65000); // separate phases into distinct analytics windows
     }
 
-    // Wait for analytics ingestion (up to ~6 minutes).
+    // Wait for analytics ingestion (up to ~6 minutes). Refresh the short-lived OAuth token first.
+    auth.token = JSON.parse(wrangler(['auth', 'token', '--json']).out).token;
     for (let attempt = 0; attempt < 12; attempt++) {
       let complete = true;
       for (const [phase, w] of Object.entries(windows)) {
@@ -153,16 +175,32 @@ async function main() {
       'C-06 (inside Cron T2 tick)': { status: 'NOT_TESTED', reason: 'T2 handler lands in WP-08/WP-09' }
     };
   } finally {
-    if (created.worker) receipt.cleanup.worker = wrangler(['delete', '--name', assertSpikeName(name), '--force'], { allowFail: true }).ok;
-    if (created.d1) receipt.cleanup.d1 = wrangler(['d1', 'delete', assertSpikeName(name), '--skip-confirmation'], { allowFail: true }).ok;
+    // OAuth access tokens from `wrangler auth token` are short-lived; refresh before cleanup (root cause of run 3).
+    auth.token = JSON.parse(wrangler(['auth', 'token', '--json']).out).token;
+    if (created.worker) {
+      const r = await api(auth, `${A}/workers/scripts/${encodeURIComponent(assertSpikeName(name))}?force=true`, { method: 'DELETE' });
+      receipt.cleanup.worker = { status: r.status, ok: r.status === 200 };
+    }
+    if (created.d1 && receipt.dbId) {
+      const r = await api(auth, `${A}/d1/database/${receipt.dbId}`, { method: 'DELETE' });
+      receipt.cleanup.d1 = { status: r.status, ok: r.status === 200 };
+    }
     await sleep(5000);
-    const after = { scripts: (await api(auth, `${A}/workers/scripts`)).data?.result?.map(s => s.id) ?? [], d1: (await api(auth, `${A}/d1/database?per_page=100`)).data?.result?.map(d => d.name) ?? [] };
-    receipt.cleanup.absent = { worker: !after.scripts.includes(name), d1: !after.d1.includes(name) };
-    receipt.cleanup.preExistingUnchanged = JSON.stringify(before.scripts.sort()) === JSON.stringify(after.scripts.filter(s => s !== name).sort()) && JSON.stringify(before.d1.sort()) === JSON.stringify(after.d1.filter(d => d !== name).sort());
+    const vw = verifyAbsent(await api(auth, `${A}/workers/scripts`), name);
+    const vd = verifyAbsent(await api(auth, `${A}/d1/database?per_page=100`), name);
+    receipt.cleanup.absent = { worker: vw.absent, d1: vd.absent, verified: vw.verified && vd.verified };
+    receipt.cleanup.preExistingUnchanged = vw.verified && vd.verified
+      ? JSON.stringify([...before.scripts].sort()) === JSON.stringify(vw.names.filter(s => s !== name).sort()) && JSON.stringify([...before.d1].sort()) === JSON.stringify(vd.names.filter(d => d !== name).sort())
+      : null;
+    receipt.cleanup.safe = receipt.cleanup.absent.verified && vw.absent === true && vd.absent === true && receipt.cleanup.preExistingUnchanged === true;
     receipt.finishedAt = new Date().toISOString();
     fs.rmSync(tmp, { recursive: true, force: true });
     fs.writeFileSync(path.join(ROOT, 'reports/phase0-spike-receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
     console.log(JSON.stringify({ criteria: Object.fromEntries(Object.entries(receipt.criteria).map(([k, v]) => [k, v.status])), cleanup: receipt.cleanup }, null, 2));
+    if (!receipt.cleanup.safe) {
+      console.error('CLEANUP_NOT_VERIFIED: STOP and report to Owner');
+      process.exitCode = 4;
+    }
   }
 }
 

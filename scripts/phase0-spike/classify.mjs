@@ -95,3 +95,12 @@ export function evaluateC03(rowsWrittenPerAdmission, admissionsPerDay) {
     reason: `${rowsWrittenPerAdmission} rows/admission x ${admissionsPerDay}/day = ${projected} (alert ${C03_ALERT}, cap ${C03_CAP})`
   };
 }
+
+// Cleanup verification must be fail-closed: a failed/unsuccessful list call is NOT proof of absence.
+export function verifyAbsent(listResponse, name) {
+  if (!listResponse || listResponse.status !== 200 || listResponse.data?.success !== true || !Array.isArray(listResponse.data.result)) {
+    return { verified: false, absent: null, reason: `list call failed (HTTP ${listResponse?.status ?? 'n/a'})` };
+  }
+  const names = listResponse.data.result.map(r => r.id ?? r.name);
+  return { verified: true, absent: !names.includes(name), names };
+}
