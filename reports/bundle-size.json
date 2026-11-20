@@ -1,7 +1,7 @@
 {
-  "measuredAt": "2026-11-20T09:20:15.202Z",
-  "rawBytes": 567907,
-  "gzipBytes": 58798,
+  "measuredAt": "2026-11-20T15:56:30.921Z",
+  "rawBytes": 568309,
+  "gzipBytes": 58895,
   "softBudgetGzip": 1048576,
   "hardLimitGzip": 3000000,
   "status": "PASS"

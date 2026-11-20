@@ -8,7 +8,7 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 | B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | PREPARATION TESTED; 135/135, verify exit 0; independent review BLOCKED/PENDING |
 | C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | ANALYSIS TESTED; 139/139, verify exit 0; C-03/CR-01 remain BLOCKED |
 | D | Reproduce/fix only proven WP-01 defects and regression-test contract behavior | IMPLEMENTED/TESTED, REVIEW_PENDING; D1 141/141, D2 142/142; release exit 1, 44 |
-| E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PENDING |
+| E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PREPARATION TESTED; 145/145, verify exit 0; staging/release BLOCKED |
 
 ## A — evidence hygiene
 
@@ -38,3 +38,23 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 - D1: resolver errors previously escaped middleware finalization (500/503 had no no-store header/access log). Two RED regressions reproduced it; middleware now finalizes with safe error envelope/header/log, and never invokes a handler after resolver failure. Twenty targeted tests PASS; full verify exit 0 141/141. Commit `61631f8`, memory `0b23dc0`.
 - D2: an arbitrary JSON property name was reflected into fieldErrors.path, allowing sensitive input in an error. RED regression confirms; unknown keys now point to the enclosing object. Required-property names remain schema-derived. Existing test updated to enforce omission of unknown input, not relaxed status/schema validation. Twenty-one targeted tests PASS; full verify exit 0 142/142, release exit 1 44. No normative contract or error codes changed.
 - Public signatures, principal resolver algorithm, CSRF rules and production handlers unchanged. Production behavior changed only for error finalization and privacy-preserving path normalization. Independent WP-01 review must include these patches; not ACCEPTED.
+
+## E — integration readiness and final checks
+
+- Added three local Hono/D1 boundary tests: actual atomic constraint failure rolls back the earlier write and maps safe diagnostic logging, failed in-batch assertion returns 409 and leaves data unchanged, production composition remains 44 missing handlers. Canonical schema copied only to disposable Miniflare instances; no live DB, remote resource or proposed migration promotion.
+- Prepared explicit ten-row integration fault/oracle/dependency matrix and staging prerequisite checklist in `docs/reviews/batch-E-integration-readiness.md`. Pending tests stay NOT_TESTED, not empty/skipped PASS placeholders. No full WP-09/workerd/cloud acceptance claimed.
+- Full verify exit 0 **145/145** (0 skipped/fail); tsc/AST/normative PASS. `npm run check:release` exit 1, **44 missing handlers**. These totals include the six tests from preserved intake drafts; they are not committed by this work.
+- Bundle dry-run exit 0: 568,309 raw bytes, 58,895 gzip, below 1MiB soft/3MB hard limits. No optimization needed by this evidence; cold-start CPU is still NOT_TESTED.
+- Harness doctor exit 0 (A); g8s doctor, anti-pattern catalog and trap check exit 0. Font scan zero matches; diff check exit 0; AI Memory UTF-8 validated. Four preserved intake hashes identical, including prior log.
+- Remaining work is gated: qualified independent review/Owner sign-off; WAF inventory/CR architecture resolution; real capability/runtime proof; official WP-02C/WP-03 and downstream implementation. No newly approved independent implementation slice remains in this bounded backlog. No resource, billing, staging or production operation executed.
+
+## Commit index (AI Memory updated after each slice)
+
+| Slice | Evidence/code | AI Memory |
+| --- | --- | --- |
+| A | `9d50ce9` | `54544fe` |
+| B | `e7b695c` | `0ff0632` |
+| C | `f5afb31` | `e218653` |
+| D1 | `61631f8` | `0b23dc0` |
+| D2 | `b718338` | `6c27840` |
+| E | Commit adding this final integration section (see git log) | Final AI Memory commit containing review pin; no self-hash update loop |

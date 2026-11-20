@@ -1,0 +1,48 @@
+{
+  "generatedAt": "2026-11-20T15:57:50.179Z",
+  "verify": {
+    "exit": 0,
+    "tests": 145,
+    "pass": 145,
+    "fail": 0,
+    "skipped": 0,
+    "includesIntakeDrafts": true
+  },
+  "release": {
+    "exit": 1,
+    "missingHandlers": 44
+  },
+  "bundle": {
+    "measuredAt": "2026-11-20T15:56:30.921Z",
+    "rawBytes": 568309,
+    "gzipBytes": 58895,
+    "softBudgetGzip": 1048576,
+    "hardLimitGzip": 3000000,
+    "status": "PASS"
+  },
+  "utf8Checked": 26,
+  "secretScan": {
+    "scope": "changed text files; three bounded patterns, not exhaustive PII proof",
+    "findings": []
+  },
+  "preservation": [
+    {
+      "path": "scripts/reports-consistency.test.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "docs/plans/active/cr-01-r2-route-policy.json",
+      "unchanged": true
+    },
+    {
+      "path": "scripts/cr01-route-policy.test.mjs",
+      "unchanged": true
+    },
+    {
+      "path": "reports/safe-cook-verify.log",
+      "unchanged": true
+    }
+  ],
+  "independentReview": "PENDING",
+  "production": "NO-GO"
+}
