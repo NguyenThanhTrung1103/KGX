@@ -56,3 +56,12 @@
 - **Verification (actual):** `npm run verify` exit 0 — tsc 0 errors, AST gate PASS, **94/94 tests**, `verify-normative-sources.mjs` PASS; `kgx-app` verify 11/11 + 6/6 (last run 15:08); `npm run check:release` exit 1 (44 unimplemented routes, expected); bundle 58.8 KB gzip.
 - **Bugs / security findings:** WP-00B cleanup false "absent" on expired OAuth token (incident, remediated, regression-tested); WP-02A H-1 populated-DB trigger block, H-2 unapproved safe codes; M-1 `LIKE` accepts ambiguous 408/409/429; C-03 baseline design exceeds D1 write cap.
 - **Acceptance:** WP-00A COMPLETED; WP-01 IMPLEMENTED, REVIEW_PENDING (not ACCEPTED); WP-00B PARTIAL; WP-00C NO-GO draft; WP-02A COMPLETED (read-only); RT-01A' CONDITIONAL; WP-02B/02C/03+ NOT STARTED (gated). No contract, TDD or existing migration file modified.
+
+## 2026-11-20 (19:41+07:00) — CR-2026-11-20-02 normative application (H-2, M-1), DEL-03 evidence pack
+- **Model:** coding = Claude Opus 5.5; review = self-review only (REVIEW_NOT_INDEPENDENT).
+- **Owner decision (16:36):** CR-02 conditionally approved (H-1 M-001a with M-001 in one atomic unit; H-2 codes into TDD §C.3 in principle; M-1 explicit 5-code list); CR-01 M2 direction approved with R1 fail-closed 503, lead fail-closed, admin/media unchanged; DEL-00 / Production NO-GO.
+- **Contract change (normative):** `docs/TDD.md` edited **in place** (5 lines changed, 0 lines added, so SoW/DoD citations `TDD.md@2.4:<line>` stay valid): line 256 §C.3 safe codes (EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW, PROVIDER_REJECTED_400/401/403/404/422, NOTIFICATION_NOT_STARTED, LEAD_DELETED_SUPPRESSED); lines 924/931/950 `LIKE 'PROVIDER_REJECTED_4%'` → explicit `IN (...)`; line 954 note. No other normative file references these codes (checked).
+- **Files:** `docs/TDD.md`, `scripts/wp02a/cr02-normative-consistency.test.mjs` (new), CR-01/CR-02 status sections, `reports/del03-evidence-pack.md` (new, draft manifest SHA-256).
+- **Commit:** `add2cad`.
+- **Tests:** `npm run verify` exit 0 — **98/98**, tsc 0 errors, AST PASS, `verify-normative-sources.mjs` PASS (622 citations, 15 immutable hashes). New consistency suite 4/4 (no LIKE left; TDD §M lists = M-001 list; §C.3 contains all H-2 codes; normative retry predicate executed verbatim rejects 408/409/429).
+- **Acceptance:** CR-02 **PARTIALLY APPROVED** (H-2, M-1 applied; H-1 promotion pending independent review of M-001a). CR-01 **CONDITIONAL** (Cloudflare binding evidence not run). DEL-03 **PENDING** (M-001a independent review + Owner sign-off). WP-02C not started officially.
