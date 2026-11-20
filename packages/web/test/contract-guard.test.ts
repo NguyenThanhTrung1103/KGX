@@ -39,7 +39,8 @@ test('submitLead: extra property => 422 VALIDATION_FAILED with JSON-pointer fiel
   const r = await call('POST', '/api/v1/public/leads', { headers: { 'Idempotency-Key': ID }, body: json({ ...lead, extra: 1 }) });
   assert.equal(r.status, 422);
   assert.equal(r.body.error.code, 'VALIDATION_FAILED');
-  assert.ok(r.body.error.fieldErrors.some((f: { path: string }) => f.path === '/extra'));
+  assert.ok(r.body.error.fieldErrors.some((f: { path: string }) => f.path === '/'));
+  assert.ok(!r.text.includes('extra'), 'unknown property names must not be echoed');
   assert.ok(!r.text.includes('0912345678'), 'validation error must not echo PII');
 });
 

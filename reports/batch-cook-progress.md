@@ -7,7 +7,7 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 | A | Preserve initial dirty bytes, inspect bounded evidence for secrets/overclaims, repair proven tooling false-success, sync stale plan status | IMPLEMENTED/TESTED; 135/135, verify exit 0; release exit 1, 44 handlers |
 | B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | PREPARATION TESTED; 135/135, verify exit 0; independent review BLOCKED/PENDING |
 | C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | ANALYSIS TESTED; 139/139, verify exit 0; C-03/CR-01 remain BLOCKED |
-| D | Reproduce/fix only a proven WP-01 error-handling defect and regression-test contract behavior | PENDING investigation |
+| D | Reproduce/fix only proven WP-01 defects and regression-test contract behavior | IMPLEMENTED/TESTED, REVIEW_PENDING; D1 141/141, D2 142/142; release exit 1, 44 |
 | E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PENDING |
 
 ## A — evidence hygiene
@@ -32,3 +32,9 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 - Local Miniflare canonical rate table: new insert 2 rows written; repeated update 1; attempt preceding rejection also 1. No live D1 measurement/authorization inferred.
 - Contract-preserving M1+D1 candidate retains both exact content windows and exact lead windows, but fails current 70k envelope (140k–280k counter writes before business work). No fully compliant solution demonstrated. Do not invent an accepted policy for implementation/tests; tests guard current requirements and reject unjustified equivalence.
 - Existing dirty draft policy untouched. No WAF config, normative source, D-06c schema or production limiter changed. Feasibility details: `batch-C-rate-limit-feasibility.md`.
+
+## D — foundation engineering
+
+- D1: resolver errors previously escaped middleware finalization (500/503 had no no-store header/access log). Two RED regressions reproduced it; middleware now finalizes with safe error envelope/header/log, and never invokes a handler after resolver failure. Twenty targeted tests PASS; full verify exit 0 141/141. Commit `61631f8`, memory `0b23dc0`.
+- D2: an arbitrary JSON property name was reflected into fieldErrors.path, allowing sensitive input in an error. RED regression confirms; unknown keys now point to the enclosing object. Required-property names remain schema-derived. Existing test updated to enforce omission of unknown input, not relaxed status/schema validation. Twenty-one targeted tests PASS; full verify exit 0 142/142, release exit 1 44. No normative contract or error codes changed.
+- Public signatures, principal resolver algorithm, CSRF rules and production handlers unchanged. Production behavior changed only for error finalization and privacy-preserving path normalization. Independent WP-01 review must include these patches; not ACCEPTED.

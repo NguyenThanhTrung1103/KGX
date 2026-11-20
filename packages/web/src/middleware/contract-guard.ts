@@ -66,8 +66,9 @@ export function csrfRequired(op: Operation, kind: PrincipalKind): boolean {
 
 function fieldErrors(v: Validate, prefix = ''): FieldError[] {
   return (v.errors ?? []).map(e => {
-    const extra = e.keyword === 'required' ? `/${String(e.params.missingProperty)}`
-      : e.keyword === 'additionalProperties' ? `/${String(e.params.additionalProperty)}` : '';
+    // Required names come from the schema. Unknown property names come from user input
+    // and may contain PII; point to their enclosing object instead of reflecting them.
+    const extra = e.keyword === 'required' ? `/${String(e.params.missingProperty)}` : '';
     return { path: `${prefix}${e.instancePath}${extra}` || '/', code: e.keyword, message: `Giá trị không hợp lệ (${e.keyword}).` };
   });
 }
