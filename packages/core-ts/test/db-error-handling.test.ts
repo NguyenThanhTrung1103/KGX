@@ -36,3 +36,15 @@ test('client envelope for an infrastructure error is generic INTERNAL_ERROR (no 
   assert.equal(body.error.code, 'INTERNAL_ERROR');
   assert.doesNotMatch(JSON.stringify(body), /INSERT|audit_entries|FOREIGN|0912345678|D1_ERROR/);
 });
+
+// ---------------- retry policy: no automatic retry of writes ----------------
+import { runAtomic } from '../src/adapters/d1/batch-runner.ts';
+import type { SqlDatabase, SqlStatement } from '../src/ports/index.ts';
+
+test('runAtomic never retries a write batch on DATABASE_BUSY (non-idempotent writes are not replayed)', async () => {
+  let batchCalls = 0;
+  const stmt = { bind() { return stmt; }, async first() { return null; }, async run() { return null; }, async all() { return { results: [] }; } } as unknown as SqlStatement;
+  const db: SqlDatabase = { prepare: () => stmt, batch: async () => { batchCalls++; throw new Error('D1_ERROR: database is locked'); } };
+  await assert.rejects(runAtomic(db, 'op', { assertions: [], statements: [stmt] }), (e: unknown) => e instanceof AppError && e.code === 'DATABASE_BUSY');
+  assert.equal(batchCalls, 1);
+});
