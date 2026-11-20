@@ -116,3 +116,10 @@
 - **Verification:** npm run verify exit 0: 132/132 PASS, tsc/AST/normative PASS (15 immutable, 231 links, 622 citations). Targeted pre-existing route/catalog regressions 9/9 PASS; forbidden-font scan 0 matches; git diff --check exit 0. Release checker exit 1, 44 unimplemented routes. harness doctor and all three g8s doctor forms exit 0. No cloud spike, workerd full security gate or independent verification executed. No runtime changes to require UI tests.
 - **Preservation:** three dirty files existed at intake: scripts/reports-consistency.test.mjs, docs/plans/active/cr-01-r2-route-policy.json, scripts/cr01-route-policy.test.mjs. Preserved and not committed; full 132-test result includes these drafts. Local verify log untracked. Draft JSON fail-open/prefix assumptions are not accepted policy. No secrets/PII persisted.
 - **Acceptance/security:** local evidence/design slice complete; C-03 not closed. WP-01 REVIEW_PENDING; official WP-02C/WP-03 BLOCKED; HIGH-3 open; DOD-L3-07 component-only, DOD-L5-01..04 not started. Next exact step: sanitized Dashboard WAF inventory and separate-turn qualified independent review using new addendum; no normative promotion/cloud action without gate approval.
+
+## 2026-11-20T15:43:26.165Z ? Controlled batch A
+- Coding model: OpenAI Codex (exact provider identity unexposed); reviewer: none, INDEPENDENT REVIEW PENDING.
+- Owner: controlled local Batch A?E authorized; no normative/cloud/cost/gate promotion.
+- Work/changed files/tests/security/acceptance: WP-00 tooling: 9d50ce9, WAF false-readable fix plus 3 tests, preserved 4 intake files with SHA-256, bounded evidence scan 0 matches; plan execution status synchronized. verify exit 0, 135/135; release exit 1, 44 handlers; diff/normative PASS. No cloud rerun. Changed files listed in git show 9d50ce9.
+- Evidence/code commit: 9d50ce978c67bbba449436621eabdb95aff892c9; separate AI Memory commit follows (no self-hash loop).
+- DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
