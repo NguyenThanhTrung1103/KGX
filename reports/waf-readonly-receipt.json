@@ -1,0 +1,56 @@
+{
+  "generatedAt": "2026-11-20T15:29:36.464Z",
+  "methods": [
+    "GET"
+  ],
+  "mutations": 0,
+  "zones": [
+    {
+      "domain": "khonggianxanh79.io.vn",
+      "status": "active",
+      "plan": "Free Website",
+      "rateLimit": {
+        "http": 403,
+        "codes": [
+          10000
+        ],
+        "count": null,
+        "state": "BLOCKED"
+      },
+      "workerRoutes": {
+        "http": 200,
+        "codes": [],
+        "patterns": []
+      }
+    },
+    {
+      "domain": "trungnt.me",
+      "status": "active",
+      "plan": "Free Website",
+      "rateLimit": {
+        "http": 403,
+        "codes": [
+          10000
+        ],
+        "count": null,
+        "state": "BLOCKED"
+      },
+      "workerRoutes": {
+        "http": 200,
+        "codes": [],
+        "patterns": []
+      }
+    }
+  ],
+  "zoneList": {
+    "http": 200,
+    "codes": [],
+    "complete": true
+  },
+  "customDomains": {
+    "http": 200,
+    "codes": [],
+    "hostnames": []
+  },
+  "state": "BLOCKED_PARTIAL"
+}

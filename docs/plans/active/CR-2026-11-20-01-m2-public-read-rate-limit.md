@@ -1,5 +1,7 @@
 # CR-2026-11-20-01 — Public-read rate limiting via Workers Rate Limiting binding (M2)
 
+> Historical revision 1. Current proposal: [revision 2 — M1 + D1](CR-2026-11-20-01-r2-m1-d1.md). Owner selected direction C for research only; CR-01 remains BLOCKED. Earlier M2 directions below are historical, not current authorization.
+
 - Status: **PROPOSED — NOT APPROVED** (no TDD/SDD/OpenAPI/schema change made). Decision point: WP-03 gate.
 - Owner direction (2026-11-20): prefer M2 for content read routes; keep durable limiting for lead and sensitive operations.
 - Evidence: `reports/c03-m2-vs-d06c-analysis.md`, `reports/phase0-spike-receipt.json` (rows_written = 2/upsert).
