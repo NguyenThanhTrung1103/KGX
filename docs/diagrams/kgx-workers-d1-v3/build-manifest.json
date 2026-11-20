@@ -1,0 +1,201 @@
+{
+  "generator": "ak-diagram 3.0 typed IR compiler",
+  "architecture": "docs/KGX-ARCHITECTURE.md",
+  "architectureSHA256": "58bb49dab46a480b7ad28f29f29d9f8a2d41999b235e95ea941e0eb47227e50f",
+  "p01p12Decision": "docs/decisions/2026-11-15-readiness-p01-p12-approved.md",
+  "p01p12DecisionSHA256": "37b567c7eda6af6124ad12f00a815ca3a537fbfc047d40d380ef81accf754e1c",
+  "tddDecision": "docs/decisions/2026-11-15-tdd-auth-providers-slo.md",
+  "tddDecisionSHA256": "e26797a066fa66d96ff9668d413d35d5c3e66202c191a44235292d5f188d6aad",
+  "validation": [
+    "AJV JSON Schema",
+    "IR semantics",
+    "source-grounded entities",
+    "node bounds/overlap",
+    "edge bounds/obstacles",
+    "deterministic HTML/SVG",
+    "no remote resource embeds"
+  ],
+  "artifacts": [
+    {
+      "name": "01-system-topology",
+      "irPath": "ir/01-system-topology.json",
+      "title": "01 · System Topology (v2.2 Post-Readiness)",
+      "subtitle": "Modular monolith pure Web-API da hoan thien local; R2/Images/Resend live van la cong W3/W4 (Production NO-GO)",
+      "kind": "architecture",
+      "nodes": 16,
+      "edges": 23,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2030.9428,
+        "h": 564.3333333333333
+      },
+      "irSHA256": "e0584be9c81ecd5c45728e6767cc576b30c6e505223b626d491d5a5c16b4bdc1",
+      "htmlSHA256": "875a834e336a5291a10a8774ab42b4a39fbb9b47b44cb51ca9b616d4a7bbe8e1",
+      "svgSHA256": "42241a3b41721369632fbaffe82f18b172187c07e0b4aeffe280cc4dcfb14d1b"
+    },
+    {
+      "name": "02-admin-auth-session-csrf",
+      "irPath": "ir/02-admin-auth-session-csrf.json",
+      "title": "02 · Admin Access JWT, Session & CSRF",
+      "subtitle": "INT-AU3 (KGX-AU01..05, EN01): Access RS256 + allowlist 403 + pre-CSRF + DB session rotation & logout",
+      "kind": "sequence",
+      "nodes": 6,
+      "edges": 16,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1672.742,
+        "h": 970
+      },
+      "irSHA256": "b815c90d4145427f89147ae34ceb5a7fef503067633d8af78e3d921f57b4523b",
+      "htmlSHA256": "277dac5b29cecf57a3df1ba29bd3d7cddee1d3f57a97a6a479698b20aab9bd35",
+      "svgSHA256": "c3858698f9a9f65623d63b39a39c4944dd021970ca54adde38e0a43c34d9c4b6"
+    },
+    {
+      "name": "03-public-edge-rate-limit-lead-admission",
+      "irPath": "ir/03-public-edge-rate-limit-lead-admission.json",
+      "title": "03 · Public Edge Rate Limit & Lead Admission",
+      "subtitle": "INT-UT3 (P12): Bo qua header gia mao, chuan hoa IPv6 /64, hash HMAC-SHA256 va admission control truoc khi luu lead",
+      "kind": "sequence",
+      "nodes": 6,
+      "edges": 12,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1545.7128,
+        "h": 786
+      },
+      "irSHA256": "9760e2a9318ad10ef9c4952d3f0cadd0cadd1979dad256bf2a5402347ae9f5b1",
+      "htmlSHA256": "62abef18d04577171fddb9427df10b417de4cd0d90206dced3a6a20555cc982c",
+      "svgSHA256": "7ff5e8832ab3318ad2be341f07d42348a4e92da8d9d33567f87072e581bb05b1"
+    },
+    {
+      "name": "04-streaming-media-r2-images-pipeline",
+      "irPath": "ir/04-streaming-media-r2-images-pipeline.json",
+      "title": "04 · Streaming Multipart, Image Guard & Media Pipeline",
+      "subtitle": "INT-IE3, INT-IE4, INT-SC2, INT-IN2: Streaming cancel, static image guard, 52MB admission va 4 WebP resume",
+      "kind": "workflow",
+      "nodes": 11,
+      "edges": 13,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 3351.5436,
+        "h": 654
+      },
+      "irSHA256": "c8a3b2e9b488a43351529ad2168566f9c0e815456a6cfd2c96a65349191891e2",
+      "htmlSHA256": "4f67823e2c4418f9b4b44cbe3826071bd305102efe834f8eb1750bf2882cde41",
+      "svgSHA256": "004711abc6d60adb8ec0a003986dddb14f3c4dd04d05824ede13d3cea8e91a25"
+    },
+    {
+      "name": "05-csv-v1-url-import-work-pins",
+      "irPath": "ir/05-csv-v1-url-import-work-pins.json",
+      "title": "05 · CSV v1 Import, Atomic Work Pins & SSRF Guard",
+      "subtitle": "INT-DI2 (KGX-DI01, KGX-IN03): Full 23-column CSV v1, chong GC xoa nham khi cho confirm va chong SSRF/DNS rebinding",
+      "kind": "workflow",
+      "nodes": 7,
+      "edges": 9,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2062,
+        "h": 534
+      },
+      "irSHA256": "926ac4c15b05666b1e4f4aef49fdcd9ff7a1dc8397c1066d718520968da2ef88",
+      "htmlSHA256": "1f55bf956e008c94e73e8743f5ff32fbe111b032027eb28f5c02e17390eceb09",
+      "svgSHA256": "c1b8cbf08280b5fd19df478e7baa037cb227501248ef027f196b850102ba71ef"
+    },
+    {
+      "name": "06-bounded-scheduler-orchestrator",
+      "irPath": "ir/06-bounded-scheduler-orchestrator.json",
+      "title": "06 · Bounded Orchestrator & sendBudgetPlan Closure",
+      "subtitle": "TRUST-BOUNDARY fix: Reclaim an toan khong cuop PENDING, uu tien SLA xoa va bat buoc requireAdmissionProof=true",
+      "kind": "workflow",
+      "nodes": 10,
+      "edges": 10,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2404,
+        "h": 606
+      },
+      "irSHA256": "4b83934a3693a772d152cbc895d0a7dae997ea5782cc2c755b4a8b9c8f793e6e",
+      "htmlSHA256": "83a6f6668901f25be30c3d25cbc36bc85625b5c5f3172ba1c7ed47fa277c5eb6",
+      "svgSHA256": "2f325d09af5c67bbcf1a5c76518033a110bf3b180ed8ff8cb5039e0fc6663039"
+    },
+    {
+      "name": "07-deletion-ledger-anchor-restore-barrier",
+      "irPath": "ir/07-deletion-ledger-anchor-restore-barrier.json",
+      "title": "07 · Deletion Ledger, Anti-Rollback Anchor & Restore Barrier",
+      "subtitle": "INT-ST4, INT-CO2, INT-CO3: Chuoi bam khong PII, Trust Anchor chong rollback va thu hoi session khi restore",
+      "kind": "dataflow",
+      "nodes": 9,
+      "edges": 9,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1388,
+        "h": 448
+      },
+      "irSHA256": "b1fa8f4f10e3cf0caf198eafae3368d949cfe9fc3573c27010b92f3bc422a3c6",
+      "htmlSHA256": "b580e2b315794321578483ad024f46d6d96520dce04f10047fa37af4aa48aa20",
+      "svgSHA256": "606c6ad590d008912229f7d09d3c4c633034157eaac756b3a86b508ebec25a64"
+    },
+    {
+      "name": "08-d1-sqlite-schema-migrations-m001-m003",
+      "irPath": "ir/08-d1-sqlite-schema-migrations-m001-m003.json",
+      "title": "08 · Schema & Additive Migrations (M-001..M-003)",
+      "subtitle": "M-001 va M-002 giu nguyen hash; M-003 bo sung 7 bang + append-only triggers kem kiem tra SHA-256",
+      "kind": "architecture",
+      "nodes": 8,
+      "edges": 8,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2034.786,
+        "h": 360
+      },
+      "irSHA256": "fa2a640fb3057d3e01cfc62d7add453d7ef3a517553ba2d34245bfe6464587f1",
+      "htmlSHA256": "b2944fed2719a0be4dbb0288a49e7ddcec843443b686a3fc6eb96acc087abfc3",
+      "svgSHA256": "565b85b8ea73747445e78cd242446de2007bc9731ca7a7b3436b0dc9ffaa401e"
+    },
+    {
+      "name": "09-populated-db-backfill-cutover-gate",
+      "irPath": "ir/09-populated-db-backfill-cutover-gate.json",
+      "title": "09 · Populated-DB Backfill & GC Cutover Lifecycle",
+      "subtitle": "INT-ST3 (KGX-DI04): Backfill xong toan bo media_assets roi moi quet import_rows (da va race theo UUID order) va khoa mixed-version",
+      "kind": "lifecycle",
+      "nodes": 5,
+      "edges": 7,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1698,
+        "h": 252
+      },
+      "irSHA256": "7c973f3e35cad8bde189943e4e6445552b3a7896aa6bbf965daf2b1fb014f428",
+      "htmlSHA256": "4b0f8ff82e887e9b318d8133d4880667f8cfc8045155182b9c5fee9faac6e999",
+      "svgSHA256": "66395ea500e99a7a0916cec0502c0ad59a05485728155b9e267225e5269e1f07"
+    },
+    {
+      "name": "10-release-waves-w1-w4-verification-gate",
+      "irPath": "ir/10-release-waves-w1-w4-verification-gate.json",
+      "title": "10 · Release Waves W1–W4 & Production NO-GO Boundary",
+      "subtitle": "W1 & W2 local 9/9 PASS; Free-tier Staging GATE-1..7 PASS (cleanup VERIFIED); giu Production NO-GO vi external bindings & KGX-EN02",
+      "kind": "workflow",
+      "nodes": 7,
+      "edges": 8,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2404,
+        "h": 534
+      },
+      "irSHA256": "556c3c07ecbc247dddaa9df03a93ae57c34283c4d9502ce3bb9f2580e6e796f1",
+      "htmlSHA256": "ad923d494fdd1f833ed4c38fca53446681bac3ea7203b88187f372bc9ead4264",
+      "svgSHA256": "f447834a48e559417cdedda91a3248408f9561d31ff989de26b2944ea6172f55"
+    }
+  ],
+  "atlasSHA256": "8a61a7e3d1e256b1e97b42a2dce82169a464bf607571997dda0e5cccc2b03947"
+}

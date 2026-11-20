@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Không Gian Xanh (KGX) — Kiến Trúc, Xây Dựng & Nội Thất</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Editorial & Technical Fonts: Cormorant Garamond + Be Vietnam Pro + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#F4F1EA',      /* Màu giấy mỹ thuật / vữa thô tự nhiên */
+                        limestone: '#EAE5DA',  /* Đá vôi nhạt phân tách mảng */
+                        ink: '#171715',        /* Đen mực in bản vẽ */
+                        muted: '#6B675E',      /* Xám đất trầm */
+                        line: '#D6D0C4',       /* Đường kẻ mảnh chuẩn bản vẽ kỹ thuật */
+                        kgx: {
+                            DEFAULT: '#236130', /* Xanh gốc từ Logo KGX */
+                            deep: '#15391D',    /* Xanh rừng già trầm mặc */
+                            grey: '#888B8D',    /* Xám kiến trúc từ Logo KGX */
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F4F1EA;
+            color: #171715;
+            overflow-x: hidden;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        /* Custom Minimal Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #EAE5DA;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #236130;
+        }
+
+        /* Editorial Image Hover - Slow, dignified scale */
+        .editorial-img-wrap {
+            overflow: hidden;
+            background-color: #E2DDD2;
+        }
+        .editorial-img-wrap img {
+            transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+        }
+        .editorial-card:hover .editorial-img-wrap img {
+            transform: scale(1.035);
+        }
+
+        /* Before/After Architectural Comparator */
+        .comparison-stage {
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+            touch-action: pan-y;
+        }
+        .comparison-clip {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 50%;
+            overflow: hidden;
+        }
+
+        /* Crisp Architectural Range Slider */
+        input[type="range"].arch-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 1px;
+            background: #171715;
+            outline: none;
+        }
+        input[type="range"].arch-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 24px;
+            background: #236130;
+            cursor: ew-resize;
+            border: none;
+            transition: background 0.2s ease;
+        }
+        input[type="range"].arch-slider::-webkit-slider-thumb:hover {
+            background: #171715;
+        }
+
+        /* Accordion smooth transition */
+        .service-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .service-row.active .service-content {
+            grid-template-rows: 1fr;
+        }
+        .service-inner {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="paper-grain antialiased selection:bg-kgx selection:text-white">
+
+    <!-- ================================================================= -->
+    <!-- ARCHITECTURAL HEADER: Hairline precision, zero SaaS clutter       -->
+    <!-- ================================================================= -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm border-b border-line">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10 h-20 sm:h-24 flex items-center justify-between">
+            
+            <!-- Left: Vectorized KGX Logo (Faithful to original uploaded image) -->
+            <a href="#" class="block w-44 sm:w-52 shrink-0 focus:outline-none" aria-label="Không Gian Xanh">
+                <svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                    <!-- Tower 1 (Far left) -->
+                    <polygon points="18,52 21,49.5 21,102 18,102" fill="#888B8D"/>
+                    <polygon points="23,48 26,45.5 26,102 23,102" fill="#888B8D"/>
+                    <polygon points="28,44 31,41.5 31,102 28,102" fill="#888B8D"/>
+                    <polygon points="33,40 44,48 44,102 33,102" fill="#236130"/>
+                    <!-- Tower 2 (Main tall tower) -->
+                    <polygon points="47,22 75,2 75,102 47,102" fill="#236130"/>
+                    <polygon points="78,5 83,10 83,102 78,102" fill="#888B8D"/>
+                    <polygon points="87,13 92,18 92,102 87,102" fill="#888B8D"/>
+                    <polygon points="96,21 100,25 100,102 96,102" fill="#888B8D"/>
+                    <!-- Tower 3 (Middle right tower) -->
+                    <polygon points="81,36 106,19 106,102 81,102" fill="#236130"/>
+                    <polygon points="109,22 114,27 114,102 109,102" fill="#888B8D"/>
+                    <polygon points="118,30 123,35 123,102 118,102" fill="#888B8D"/>
+                    <polygon points="127,38 131,42 131,102 127,102" fill="#888B8D"/>
+                    <!-- Tower 4 (Rightmost short tower) -->
+                    <polygon points="116,52 134,38 134,102 116,102" fill="#236130"/>
+                    <polygon points="137,41 140,44 140,102 137,102" fill="#888B8D"/>
+                    <polygon points="143,46 146,49 146,102 143,102" fill="#888B8D"/>
+                    <polygon points="149,51 152,54 152,102 149,102" fill="#888B8D"/>
+                    <!-- KGX Typography -->
+                    <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#236130"/>
+                    <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#236130"/>
+                    <polygon points="308,102 357,53 377,53 328,102" fill="#236130"/>
+                    <polygon points="310,53 330,53 342,65 332,75" fill="#236130"/>
+                    <polygon points="353,80 363,70 377,102 357,102" fill="#236130"/>
+                    <!-- Architectural Horizon Line -->
+                    <rect x="14" y="106" width="363" height="3" fill="#888B8D"/>
+                    <!-- Subtitles -->
+                    <text x="195" y="129" text-anchor="middle" fill="#236130" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+                    <text x="195" y="147" text-anchor="middle" fill="#236130" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+                </svg>
+            </a>
+
+            <!-- Center: Clean Numbered Studio Navigation -->
+            <nav class="hidden lg:flex items-center space-x-10 text-[13px] tracking-wide uppercase font-medium text-ink/80">
+                <a href="#cong-trinh" class="hover:text-kgx transition-colors"><span class="font-mono text-[11px] text-muted mr-1.5">01.</span>Công trình</a>
+                <a href="#nang-luc" class="hover:text-kgx transition-colors"><span class="font-mono text-[11px] text-muted mr-1.5">02.</span>Chuyên môn</a>
+                <a href="#xuong-moc" class="hover:text-kgx transition-colors"><span class="font-mono text-[11px] text-muted mr-1.5">03.</span>Xưởng & Thực tế</a>
+                <a href="#khai-toan" class="hover:text-kgx transition-colors"><span class="font-mono text-[11px] text-muted mr-1.5">04.</span>Khái toán</a>
+                <a href="#lien-he" class="hover:text-kgx transition-colors"><span class="font-mono text-[11px] text-muted mr-1.5">05.</span>Văn phòng</a>
+            </nav>
+
+            <!-- Right: Regional Indicator & Sharp Editorial Action -->
+            <div class="flex items-center space-x-6">
+                <span class="hidden xl:inline-block font-mono text-[11px] text-muted uppercase tracking-wider">
+                    SGN • VTG • DAD
+                </span>
+                <a href="#lien-he" class="hidden sm:inline-block bg-ink hover:bg-kgx text-paper text-xs uppercase tracking-[0.14em] font-medium px-6 py-3.5 transition-colors duration-300">
+                    Hẹn gặp Kiến trúc sư
+                </a>
+                <button onclick="toggleMobileNav()" class="lg:hidden text-xs font-mono uppercase tracking-widest border border-ink px-3.5 py-2">
+                    Menu
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Minimal Menu -->
+        <div id="mobileNav" class="hidden lg:hidden bg-paper border-t border-line px-5 py-8 space-y-5">
+            <a href="#cong-trinh" onclick="toggleMobileNav()" class="block text-lg font-serif italic border-b border-line pb-3">01. Tuyển tập Công trình</a>
+            <a href="#nang-luc" onclick="toggleMobileNav()" class="block text-lg font-serif italic border-b border-line pb-3">02. Lĩnh vực Chuyên môn</a>
+            <a href="#xuong-moc" onclick="toggleMobileNav()" class="block text-lg font-serif italic border-b border-line pb-3">03. Xưởng sản xuất & Thực tế</a>
+            <a href="#khai-toan" onclick="toggleMobileNav()" class="block text-lg font-serif italic border-b border-line pb-3">04. Bảng Khái toán Đầu tư</a>
+            <a href="#lien-he" onclick="toggleMobileNav()" class="block bg-kgx text-white text-center text-xs uppercase tracking-[0.15em] py-4 mt-4">Đặt lịch hẹn tư vấn</a>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- HERO SECTION: Architectural Monograph Layout (Asymmetric)         -->
+    <!-- ================================================================= -->
+    <section class="border-b border-line">
+        <div class="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+            
+            <!-- Left Editorial Manifesto Column -->
+            <div class="lg:col-span-5 px-5 sm:px-10 py-12 lg:py-20 lg:border-r border-line flex flex-col justify-between">
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-[0.2em] text-muted mb-8 flex items-center justify-between">
+                        <span>EST. 2011 — VIỆT NAM</span>
+                        <span>[ NỘI THẤT & KIẾN TRÚC ]</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl xl:text-[62px] font-normal leading-[1.06] tracking-[-0.01em] text-ink">
+                        Không gian có <em class="italic text-kgx">chiều sâu</em> bắt đầu từ ánh sáng tự nhiên & vật liệu thật.
+                    </h1>
+
+                    <p class="mt-8 text-sm sm:text-[15px] text-muted leading-[1.8] font-light">
+                        Không Gian Xanh (KGX) là văn phòng tư vấn thiết kế kiến trúc và nội thất hoạt động tại TP.HCM, Vũng Tàu và Đà Nẵng. Chúng tôi không chạy theo những trào lưu trang trí hào nhoáng ngắn hạn, mà tập trung giải quyết vi khí hậu, luồng di chuyển và chế tác nội thất may đo trực tiếp tại xưởng mộc 2.500m².
+                    </p>
+                </div>
+
+                <!-- Architectural Facts Table (No cheesy numbers with pluses) -->
+                <div class="mt-12 pt-8 border-t border-line">
+                    <div class="grid grid-cols-3 gap-4 font-mono text-xs">
+                        <div>
+                            <span class="block text-muted text-[10px] uppercase">Thực hành</span>
+                            <span class="text-base sm:text-lg text-ink font-medium mt-1 block">15 Năm</span>
+                        </div>
+                        <div class="border-l border-line pl-4">
+                            <span class="block text-muted text-[10px] uppercase">Xưởng chế tác</span>
+                            <span class="text-base sm:text-lg text-ink font-medium mt-1 block">2.500 m²</span>
+                        </div>
+                        <div class="border-l border-line pl-4">
+                            <span class="block text-muted text-[10px] uppercase">Bàn giao</span>
+                            <span class="text-base sm:text-lg text-ink font-medium mt-1 block">450+ Nhà</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-wrap items-center gap-6">
+                        <a href="#cong-trinh" class="inline-flex items-center gap-3 bg-kgx hover:bg-kgx-deep text-white text-xs uppercase tracking-[0.15em] px-7 py-4 transition-colors">
+                            <span>Xem hồ sơ công trình</span>
+                            <span>→</span>
+                        </a>
+                        <a href="#khai-toan" class="text-xs uppercase tracking-[0.14em] text-ink border-b border-ink pb-1 hover:text-kgx hover:border-kgx transition-colors">
+                            Ước tính ngân sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Large Architectural Plate + Caption Strip Below -->
+            <div class="lg:col-span-7 flex flex-col justify-between bg-limestone/40">
+                <div class="relative aspect-[4/3] sm:aspect-[16/11] lg:aspect-auto lg:flex-1 overflow-hidden bg-stone-300">
+                    <img id="heroMainImage" 
+                         src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1000&q=75" 
+                         decoding="async"
+                         onerror="this.src='https://placehold.co/1200x850/236130/F4F1EA?text=KGX+Architecture'"
+                         alt="Công trình tiêu biểu Không Gian Xanh" 
+                         class="w-full h-full object-cover transition-opacity duration-500">
+                </div>
+
+                <!-- Monograph Caption Bar Underneath Photo (Zero glassmorphism overlay) -->
+                <div class="border-t border-line bg-paper px-5 sm:px-8 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <div class="flex items-center gap-3 font-mono text-[11px] text-muted uppercase">
+                            <span id="heroCode" class="text-kgx font-medium">HỒ SƠ #KGX-25.04</span>
+                            <span>/</span>
+                            <span id="heroLoc">THẢO ĐIỀN, TP.HCM — 420 M²</span>
+                        </div>
+                        <h2 id="heroTitle" class="font-serif text-xl sm:text-2xl text-ink mt-0.5">
+                            L'Villa — Biệt thự nghỉ dưỡng nhiệt đới & Nội thất gỗ Óc Chó
+                        </h2>
+                    </div>
+
+                    <!-- Minimalist Plate Index Switcher: 01 / 02 / 03 -->
+                    <div class="flex items-center gap-2 font-mono text-xs shrink-0">
+                        <button onclick="setHeroSlide(0)" id="slideBtn0" class="hero-idx px-3 py-1.5 border border-ink bg-ink text-paper transition">01</button>
+                        <button onclick="setHeroSlide(1)" id="slideBtn1" class="hero-idx px-3 py-1.5 border border-line text-muted hover:border-ink hover:text-ink transition">02</button>
+                        <button onclick="setHeroSlide(2)" id="slideBtn2" class="hero-idx px-3 py-1.5 border border-line text-muted hover:border-ink hover:text-ink transition">03</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 01. SELECTED WORKS: Asymmetric Editorial Grid (Like ArchDaily)    -->
+    <!-- ================================================================= -->
+    <section id="cong-trinh" class="py-20 lg:py-28 border-b border-line">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            
+            <!-- Section Header + Minimal Underline Filter -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between pb-10 border-b border-line gap-6">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-kgx block mb-2">01 / Hồ sơ thực tế</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink">Công trình chọn lọc</h2>
+                </div>
+
+                <!-- Editorial Text Filters (No rounded pills) -->
+                <div class="flex flex-wrap items-center gap-6 sm:gap-8 text-xs uppercase tracking-[0.14em]">
+                    <button onclick="filterPortfolio('all')" data-cat="all" class="port-filter text-ink font-semibold border-b-2 border-kgx pb-1.5 transition">Tất cả <sup class="font-mono text-[10px] ml-0.5">06</sup></button>
+                    <button onclick="filterPortfolio('biet-thu')" data-cat="biet-thu" class="port-filter text-muted hover:text-ink pb-1.5 transition">Biệt thự <sup class="font-mono text-[10px] ml-0.5">02</sup></button>
+                    <button onclick="filterPortfolio('can-ho')" data-cat="can-ho" class="port-filter text-muted hover:text-ink pb-1.5 transition">Penthouse & Căn hộ <sup class="font-mono text-[10px] ml-0.5">02</sup></button>
+                    <button onclick="filterPortfolio('nha-pho')" data-cat="nha-pho" class="port-filter text-muted hover:text-ink pb-1.5 transition">Nhà phố xanh <sup class="font-mono text-[10px] ml-0.5">02</sup></button>
+                </div>
+            </div>
+
+            <!-- Asymmetric Editorial Works Container -->
+            <div id="worksGrid" class="mt-12 grid grid-cols-1 md:grid-cols-12 gap-y-16 md:gap-x-10">
+                <!-- Populated cleanly via JS with asymmetric column spans -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 02. ARCHITECTURAL DISCIPLINES: Interactive Hairline Index         -->
+    <!-- ================================================================= -->
+    <section id="nang-luc" class="py-20 lg:py-28 bg-limestone/50 border-b border-line">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                <!-- Left Sticky Intro -->
+                <div class="lg:col-span-4">
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-kgx block mb-2">02 / Hệ sinh thái khép kín</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink leading-[1.1]">
+                        Một đầu mối chịu trách nhiệm xuyên suốt.
+                    </h2>
+                    <p class="mt-6 text-sm text-muted leading-[1.8] font-light">
+                        Rủi ro lớn nhất khi làm nhà là bản vẽ kiến trúc một đằng, thi công nội thất một nẻo. Tại KGX, kiến trúc sư chủ trì phối hợp trực tiếp cùng kỹ sư hiện trường và quản đốc xưởng mộc từ ngày đầu tiên.
+                    </p>
+                    <div class="mt-10 hidden lg:block border border-line bg-paper p-5">
+                        <div class="aspect-[4/3] overflow-hidden bg-stone-200 mb-4">
+                            <img id="servicePreviewImg" 
+                                 src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" 
+                                 onerror="this.src='https://placehold.co/800x600/15391D/F4F1EA?text=KGX+Bespoke+Interior'"
+                                 alt="Minh họa dịch vụ KGX" 
+                                 class="w-full h-full object-cover transition-all duration-500">
+                        </div>
+                        <p id="servicePreviewCaption" class="font-mono text-[11px] text-muted uppercase tracking-wider">
+                            HÌNH 01 — XƯỞNG CHẾ TÁC ĐỒ RỜI & VẬT LIỆU TỰ NHIÊN
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Accordion List (Zero icon cards) -->
+                <div class="lg:col-span-8 border-t border-ink">
+                    
+                    <!-- Row 1 -->
+                    <div class="service-row active border-b border-line py-7 cursor-pointer" onclick="toggleService(0, 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', 'HÌNH 01 — TƯ VẤN VẬT LIỆU & THIẾT KẾ NỘI THẤT MAY ĐO')">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div class="flex items-baseline gap-5 sm:gap-8">
+                                <span class="font-mono text-xs text-kgx">I.</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-ink">Tư vấn & Thiết kế Nội thất May đo</h3>
+                            </div>
+                            <span class="service-sign font-mono text-lg text-ink">—</span>
+                        </div>
+                        <div class="service-content">
+                            <div class="service-inner pl-9 sm:pl-12 pt-5 pr-4">
+                                <p class="text-sm text-muted leading-[1.8] max-w-2xl">
+                                    Nghiên cứu sâu thói quen sinh hoạt của từng thành viên trong gia đình trước khi đặt nét vẽ. Tập trung vào tỷ lệ hình khối chuẩn mực, kịch bản chiếu sáng kiến trúc (CRI > 95) và bảng vật liệu an toàn sức khỏe.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] text-ink/80 uppercase">
+                                    <span>• Mặt bằng công năng 2D</span>
+                                    <span>• Phối cảnh 3D chi tiết</span>
+                                    <span>• Trình mẫu vật liệu thật (Material Board)</span>
+                                    <span>• Hồ sơ kỹ thuật thi công</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2 -->
+                    <div class="service-row border-b border-line py-7 cursor-pointer" onclick="toggleService(1, 'https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=900&q=80', 'HÌNH 02 — SẢN XUẤT ĐỒ GỖ NỘI THẤT TRỰC TIẾP TẠI XƯỞNG KGX')">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div class="flex items-baseline gap-5 sm:gap-8">
+                                <span class="font-mono text-xs text-kgx">II.</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-ink">Sản xuất & Thi công Nội thất Trọn gói</h3>
+                            </div>
+                            <span class="service-sign font-mono text-lg text-muted">+</span>
+                        </div>
+                        <div class="service-content">
+                            <div class="service-inner pl-9 sm:pl-12 pt-5 pr-4">
+                                <p class="text-sm text-muted leading-[1.8] max-w-2xl">
+                                    Sở hữu nhà xưởng trực tiếp rộng 2.500m² trang bị máy cắt dán cạnh tự động không đường line và phòng sơn tiêu chuẩn. Kiểm soát chặt chẽ nguồn gốc gỗ tự nhiên tẩm sấy, ván An Cường chuẩn E0 và phụ kiện Blum / Hafele chính hãng.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] text-ink/80 uppercase">
+                                    <span>• Giảm 15–20% chi phí trung gian</span>
+                                    <span>• Nghiệm thu mộc tại xưởng</span>
+                                    <span>• Hoàn 100% phí thiết kế khi thi công</span>
+                                    <span>• Bảo hành kỹ thuật 05 năm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 3 -->
+                    <div class="service-row border-b border-line py-7 cursor-pointer" onclick="toggleService(2, 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', 'HÌNH 03 — GIẢI PHÁP VI KHÍ HẬU & KIẾN TRÚC NHIỆT ĐỚI')">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div class="flex items-baseline gap-5 sm:gap-8">
+                                <span class="font-mono text-xs text-kgx">III.</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-ink">Thiết kế Kiến trúc Xanh & Biệt thự Nghỉ dưỡng</h3>
+                            </div>
+                            <span class="service-sign font-mono text-lg text-muted">+</span>
+                        </div>
+                        <div class="service-content">
+                            <div class="service-inner pl-9 sm:pl-12 pt-5 pr-4">
+                                <p class="text-sm text-muted leading-[1.8] max-w-2xl">
+                                    Khai thác tối đa nắng sớm, thông gió đối lưu tự nhiên qua khoảng thông tầng, giếng trời và hệ lam chắn nắng hướng Tây — phù hợp đặc thù khí hậu nắng ẩm miền Nam và miền Trung Việt Nam.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] text-ink/80 uppercase">
+                                    <span>• Phân tích hướng nắng & gió</span>
+                                    <span>• Hồ sơ xin phép xây dựng</span>
+                                    <span>• Thiết kế kết cấu & M&E đồng bộ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 4 -->
+                    <div class="service-row border-b border-ink py-7 cursor-pointer" onclick="toggleService(3, 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80', 'HÌNH 04 — QUẢN LÝ CHẤT LƯỢNG & THI CÔNG HOÀN THIỆN')">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <div class="flex items-baseline gap-5 sm:gap-8">
+                                <span class="font-mono text-xs text-kgx">IV.</span>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-ink">Xây dựng Trọn gói & Giám sát Chủ đầu tư</h3>
+                            </div>
+                            <span class="service-sign font-mono text-lg text-muted">+</span>
+                        </div>
+                        <div class="service-content">
+                            <div class="service-inner pl-9 sm:pl-12 pt-5 pr-4">
+                                <p class="text-sm text-muted leading-[1.8] max-w-2xl">
+                                    Bóc tách dự toán minh bạch từng chủng loại vật tư thô và hoàn thiện ngay từ đầu. Nhật ký công trường cập nhật hình ảnh thực tế mỗi ngày giúp gia chủ bận rộn vẫn kiểm soát tiến độ từ xa.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] text-ink/80 uppercase">
+                                    <span>• Cam kết không phát sinh</span>
+                                    <span>• Kỹ sư giám sát thường trực</span>
+                                    <span>• Bảo hành kết cấu 10 năm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 03. CRAFTSMANSHIP & REALITY CHECK: Dark Architectural Section     -->
+    <!-- ================================================================= -->
+    <section id="xuong-moc" class="py-20 lg:py-28 bg-[#161B17] text-[#EAE5DA]">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-14">
+                <div class="lg:col-span-7">
+                    <span class="font-mono text-xs uppercase tracking-[0.2em] text-[#84A98C] block mb-3">03 / Đối chiếu hiện trường</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-normal leading-[1.1] text-white">
+                        Bản vẽ chỉ có giá trị khi <em class="italic text-[#A3C4AA]">thi công chuẩn xác từng đường nét.</em>
+                    </h2>
+                </div>
+                <div class="lg:col-span-5">
+                    <p class="text-sm text-[#B5B0A4] leading-[1.8] font-light">
+                        Kéo thanh phân cách bên dưới để đối chiếu trực tiếp giữa hồ sơ diễn họa ánh sáng 3D và ảnh chụp thực tế sau khi bàn giao của đội ngũ Không Gian Xanh.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Sharp Architectural Before/After Stage -->
+            <div id="compareBox" class="comparison-stage aspect-[16/10] sm:aspect-[21/10] w-full bg-stone-900 border border-white/15 cursor-ew-resize">
+                <!-- Base Image: Completed Reality -->
+                <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75" 
+                     loading="lazy"
+                     decoding="async"
+                     onerror="this.src='https://placehold.co/1200x650/236130/FFFFFF?text=Anh+Chup+Ban+Giao+Thuc+Te'"
+                     alt="Ảnh chụp bàn giao thực tế" 
+                     class="w-full h-full object-cover pointer-events-none">
+                
+                <div class="absolute bottom-4 right-5 font-mono text-[11px] uppercase tracking-widest bg-black/75 text-white px-3 py-1.5 border border-white/20">
+                    Thực tế bàn giao — Lavida Villa
+                </div>
+
+                <!-- Clipped Left Image: Architectural Wireframe / Clay 3D Study -->
+                <div id="compareLeftClip" class="comparison-clip border-r border-white">
+                    <img id="compareLeftImg"
+                         src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=75" 
+                         loading="lazy"
+                         decoding="async"
+                         onerror="this.src='https://placehold.co/1200x650/333333/FFFFFF?text=Ho+So+Dien+Hoa+3D'"
+                         alt="Bản vẽ nghiên cứu ánh sáng 3D" 
+                         class="h-full max-w-none object-cover pointer-events-none filter grayscale contrast-125 brightness-90">
+                    <div class="absolute bottom-4 left-5 font-mono text-[11px] uppercase tracking-widest bg-paper text-ink px-3 py-1.5">
+                        Nghiên cứu hình khối & Ánh sáng 3D
+                    </div>
+                </div>
+
+                <!-- Minimalist Architectural Crosshair Handle -->
+                <div id="compareDividerHandle" class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 flex items-center justify-center pointer-events-none">
+                    <div class="w-9 h-14 bg-paper text-ink flex items-center justify-center font-mono text-xs tracking-tighter shadow-2xl border border-ink">
+                        ↔
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tactile Materiality Strip Underneath -->
+            <div class="mt-14 pt-12 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <span class="font-mono text-[11px] text-[#84A98C] block mb-2">VẬT LIỆU 01</span>
+                    <h4 class="font-serif text-xl text-white">Gỗ Óc Chó & Sồi Bắc Mỹ</h4>
+                    <p class="text-xs text-[#A5A196] mt-2 leading-relaxed font-light">Nhập khẩu nguyên kiện đã qua tẩm sấy tiêu chuẩn quốc tế, hạn chế tối đa cong vênh co ngót trong điều kiện khí hậu nhiệt đới.</p>
+                </div>
+                <div>
+                    <span class="font-mono text-[11px] text-[#84A98C] block mb-2">VẬT LIỆU 02</span>
+                    <h4 class="font-serif text-xl text-white">Cốt gỗ chuẩn sạch E0 / CARB-P2</h4>
+                    <p class="text-xs text-[#A5A196] mt-2 leading-relaxed font-light">Nồng độ phát thải Formaldehyde gần bằng 0, an toàn tuyệt đối cho phòng ngủ trẻ nhỏ và người lớn tuổi ngay khi mới dọn vào.</p>
+                </div>
+                <div>
+                    <span class="font-mono text-[11px] text-[#84A98C] block mb-2">VẬT LIỆU 03</span>
+                    <h4 class="font-serif text-xl text-white">Đá tự nhiên & Nung kết khổ lớn</h4>
+                    <p class="text-xs text-[#A5A196] mt-2 leading-relaxed font-light">Gia công cắt CNC tia nước đối vân (bookmatch) liền mạch cho bàn đảo bếp, vách tivi và khu vực phòng tắm master.</p>
+                </div>
+                <div>
+                    <span class="font-mono text-[11px] text-[#84A98C] block mb-2">VẬT LIỆU 04</span>
+                    <h4 class="font-serif text-xl text-white">Sơn Inchem 5 lớp & Thủ công mây</h4>
+                    <p class="text-xs text-[#A5A196] mt-2 leading-relaxed font-light">Bề mặt sơn mờ giữ nguyên chiều sâu thớ gỗ thật, kết hợp chi tiết mây đan, vải linen và đồng xước tạo xúc cảm mộc mạc.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 04. ARCHITECTURAL COST LEDGER (Clean, Tabular, Zero SaaS gimmicks)-->
+    <!-- ================================================================= -->
+    <section id="khai-toan" class="py-20 lg:py-28 border-b border-line bg-paper">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            
+            <div class="max-w-2xl mb-14">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-kgx block mb-2">04 / Bảng tính tham khảo</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink">Khái toán ngân sách đầu tư</h2>
+                <p class="mt-4 text-sm text-muted font-light leading-relaxed">
+                    Số liệu được tính toán dựa trên đơn giá thực tế tại xưởng Không Gian Xanh năm 2026 để gia chủ chủ động hoạch định tài chính trước buổi làm việc chuyên sâu.
+                </p>
+            </div>
+
+            <!-- Specification Sheet Grid -->
+            <div class="border border-ink grid grid-cols-1 lg:grid-cols-12 bg-paper">
+                
+                <!-- Left Parameters Sheet -->
+                <div class="lg:col-span-7 p-6 sm:p-10 lg:border-r border-ink space-y-10">
+                    
+                    <!-- Parameter A -->
+                    <div>
+                        <div class="flex justify-between font-mono text-xs uppercase text-muted mb-4">
+                            <span>A. Loại hình công trình</span>
+                            <span>[ CHỌN 01 ]</span>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-line">
+                            <button type="button" onclick="selectType(1.0, 'Căn hộ / Duplex', this)" class="ledger-type border-r border-b border-line py-4 px-3 text-left bg-ink text-paper transition">
+                                <span class="font-mono text-[10px] block opacity-70">01</span>
+                                <span class="text-xs font-medium mt-1 block">Căn hộ / Duplex</span>
+                            </button>
+                            <button type="button" onclick="selectType(1.08, 'Nhà phố', this)" class="ledger-type border-r border-b border-line py-4 px-3 text-left hover:bg-limestone/60 transition">
+                                <span class="font-mono text-[10px] block text-muted">02</span>
+                                <span class="text-xs font-medium mt-1 block">Nhà phố</span>
+                            </button>
+                            <button type="button" onclick="selectType(1.22, 'Biệt thự / Villa', this)" class="ledger-type border-r border-b border-line py-4 px-3 text-left hover:bg-limestone/60 transition">
+                                <span class="font-mono text-[10px] block text-muted">03</span>
+                                <span class="text-xs font-medium mt-1 block">Biệt thự / Villa</span>
+                            </button>
+                            <button type="button" onclick="selectType(1.32, 'Penthouse', this)" class="ledger-type border-r border-b border-line py-4 px-3 text-left hover:bg-limestone/60 transition">
+                                <span class="font-mono text-[10px] block text-muted">04</span>
+                                <span class="text-xs font-medium mt-1 block">Penthouse</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Parameter B -->
+                    <div>
+                        <div class="flex items-baseline justify-between mb-5">
+                            <span class="font-mono text-xs uppercase text-muted">B. Tổng diện tích sàn nội thất</span>
+                            <span class="font-mono text-xl sm:text-2xl font-medium text-ink"><span id="areaReadout">140</span> m²</span>
+                        </div>
+                        <input id="areaSlider" type="range" min="50" max="600" step="10" value="140" oninput="recalcLedger()" class="arch-slider">
+                        <div class="flex justify-between font-mono text-[10px] text-muted mt-3">
+                            <span>50 M²</span>
+                            <span>200 M²</span>
+                            <span>400 M²</span>
+                            <span>600 M²</span>
+                        </div>
+                    </div>
+
+                    <!-- Parameter C -->
+                    <div>
+                        <div class="flex justify-between font-mono text-xs uppercase text-muted mb-4">
+                            <span>C. Định hướng vật liệu & Thẩm mỹ</span>
+                            <span>[ TIÊU CHUẨN ]</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 border-t border-l border-line">
+                            <button type="button" onclick="selectGrade('Modern Tropical', 250000, 4200000, this)" class="ledger-grade border-r border-b border-line p-4 text-left bg-ink text-paper transition">
+                                <span class="text-xs font-semibold block">Modern Tropical</span>
+                                <span class="text-[11px] opacity-75 mt-1 block">Ván An Cường E0, Veneer Sồi, tinh gọn thoáng sáng</span>
+                            </button>
+                            <button type="button" onclick="selectGrade('Indochine / Wabi Sabi', 300000, 5300000, this)" class="ledger-grade border-r border-b border-line p-4 text-left hover:bg-limestone/60 transition">
+                                <span class="text-xs font-semibold block">Indochine / Wabi Sabi</span>
+                                <span class="text-[11px] text-muted mt-1 block">Gỗ Tần Bì / Gõ tự nhiên, mây đan, sơn hiệu ứng đất</span>
+                            </button>
+                            <button type="button" onclick="selectGrade('Bespoke Luxury', 360000, 6900000, this)" class="ledger-grade border-r border-b border-line p-4 text-left hover:bg-limestone/60 transition">
+                                <span class="text-xs font-semibold block">Bespoke Luxury</span>
+                                <span class="text-[11px] text-muted mt-1 block">Gỗ Óc Chó Bắc Mỹ, đá tự nhiên, da Ý & phụ kiện điện</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Parameter D -->
+                    <div>
+                        <div class="font-mono text-xs uppercase text-muted mb-4">D. Phạm vi hợp tác</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <button type="button" onclick="selectScope('turnkey', this)" class="ledger-scope border border-ink bg-limestone/70 p-4 text-left flex items-center justify-between transition">
+                                <div>
+                                    <span class="text-xs font-semibold text-ink block">Thiết kế & Thi công Trọn gói</span>
+                                    <span class="font-mono text-[11px] text-kgx mt-0.5 block">Khấu trừ 100% phí thiết kế vào hợp đồng</span>
+                                </div>
+                                <span class="font-mono text-xs">[×]</span>
+                            </button>
+                            <button type="button" onclick="selectScope('design-only', this)" class="ledger-scope border border-line p-4 text-left flex items-center justify-between hover:border-ink transition">
+                                <div>
+                                    <span class="text-xs font-semibold text-ink block">Riêng Hồ sơ Thiết kế 3D & Kỹ thuật</span>
+                                    <span class="font-mono text-[11px] text-muted mt-0.5 block">Bàn giao trọn bộ bản vẽ & bóc tách khối lượng</span>
+                                </div>
+                                <span class="font-mono text-xs text-muted">[ ]</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Ledger Output Column -->
+                <div class="lg:col-span-5 p-6 sm:p-10 bg-limestone/40 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-line pb-4 font-mono text-xs uppercase text-muted">
+                            <span>PHIẾU TẠM TÍNH SƠ BỘ</span>
+                            <span id="ledgerCode">KGX—EST/2026</span>
+                        </div>
+
+                        <div class="py-8 border-b border-line">
+                            <span class="font-mono text-[11px] uppercase text-muted block">Tổng mức đầu tư dự kiến</span>
+                            <div id="ledgerTotal" class="font-serif text-4xl sm:text-5xl text-ink mt-2">
+                                588.000.000 VNĐ
+                            </div>
+                            <p id="ledgerIncentive" class="font-mono text-[11px] text-kgx mt-3">
+                                → Đã miễn giảm 35.000.000 VNĐ chi phí thiết kế 3D.
+                            </p>
+                        </div>
+
+                        <!-- Tabular Breakdown -->
+                        <dl class="py-6 space-y-3.5 text-xs border-b border-line">
+                            <div class="flex justify-between">
+                                <dt class="text-muted">Cấu hình lựa chọn:</dt>
+                                <dd id="ledgerSummarySpec" class="font-mono text-ink text-right">Căn hộ • 140m² • Modern Tropical</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-muted">Thời gian thiết kế hồ sơ:</dt>
+                                <dd id="ledgerDesignDays" class="font-mono text-ink">15 — 20 ngày làm việc</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-muted">Thời gian sản xuất & lắp đặt:</dt>
+                                <dd id="ledgerBuildDays" class="font-mono text-ink">25 — 35 ngày làm việc</dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-muted">Bảo hành & Bảo trì định kỳ:</dt>
+                                <dd class="font-mono text-kgx">05 năm chính hãng</dd>
+                            </div>
+                        </dl>
+                    </div>
+
+                    <div class="pt-8">
+                        <button type="button" onclick="transferEstimateToForm()" class="w-full bg-kgx hover:bg-kgx-deep text-white text-xs uppercase tracking-[0.16em] py-4 px-6 transition-colors flex items-center justify-between">
+                            <span>Yêu cầu bảng bóc tách chi tiết (BOQ)</span>
+                            <span>→</span>
+                        </button>
+                        <p class="text-[11px] text-muted mt-3 leading-relaxed">
+                            *Bảng tính mang tính định hướng ngân sách. Kiến trúc sư KGX sẽ khảo sát đo đạc thực tế miễn phí để lập dự toán chính xác theo mặt bằng.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- 05. EDITORIAL CLIENT VOICE & DIRECT STUDIO APPOINTMENT            -->
+    <!-- ================================================================= -->
+    <section id="lien-he" class="py-20 lg:py-28 bg-paper">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            
+            <!-- Authentic Editorial Quote -->
+            <div class="max-w-4xl pb-20 mb-20 border-b border-line">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted block mb-6">Chia sẻ từ Gia chủ</span>
+                <blockquote class="font-serif text-2xl sm:text-4xl text-ink leading-[1.35] font-normal">
+                    “Điều khiến vợ chồng tôi trân trọng nhất ở Không Gian Xanh không phải là những lời hứa hẹn hoa mỹ lúc ký hợp đồng, mà là sự tỉ mỉ của anh em thợ mộc khi chỉnh từng khe cánh tủ gỗ óc chó và cách ánh nắng chiều đi xuyên qua khoảng thông tầng đúng hệt như những gì kiến trúc sư đã phác thảo.”
+                </blockquote>
+                <div class="mt-6 font-mono text-xs text-muted uppercase tracking-wider">
+                    — Anh Hoàng Nam & Chị Minh Phương / Chủ đầu tư Biệt thự Song lập Lavida Residences, Vũng Tàu
+                </div>
+            </div>
+
+            <!-- Direct Consultation Split Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                
+                <!-- Studio Offices Information -->
+                <div class="lg:col-span-5 space-y-10">
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-[0.2em] text-kgx block mb-2">05 / Liên hệ làm việc</span>
+                        <h2 class="font-serif text-4xl sm:text-5xl font-normal text-ink">Đặt lịch trò chuyện cùng Kiến trúc sư</h2>
+                        <p class="mt-4 text-sm text-muted font-light leading-[1.8]">
+                            Mời bạn ghé thăm văn phòng hoặc xưởng sản xuất của Không Gian Xanh để trực tiếp xem mẫu vật liệu, bản vẽ kỹ thuật và trao đổi về ngôi nhà tương lai.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6 border-t border-line pt-8 text-sm">
+                        <div>
+                            <span class="font-mono text-[11px] uppercase text-kgx block">Văn phòng TP. Hồ Chí Minh</span>
+                            <p class="text-ink mt-1">Quận Tân Bình & Khu đô thị Vạn Phúc, TP. Thủ Đức, TP.HCM</p>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[11px] uppercase text-kgx block">Văn phòng Bà Rịa — Vũng Tàu</span>
+                            <p class="text-ink mt-1">Đường Bế Văn Đàn, Phường Tam Thắng, TP. Vũng Tàu</p>
+                        </div>
+                        <div>
+                            <span class="font-mono text-[11px] uppercase text-kgx block">Văn phòng TP. Đà Nẵng</span>
+                            <p class="text-ink mt-1">Quận Hải Châu, TP. Đà Nẵng</p>
+                        </div>
+                        <div class="pt-4 border-t border-line font-mono text-xs space-y-1">
+                            <p>ĐIỆN THOẠI: <a href="tel:02835532468" class="text-ink underline">028 3553 2468</a> — HOTLINE: <a href="tel:0909123456" class="text-ink underline">0909 888 234</a></p>
+                            <p>EMAIL: <span class="text-ink">info@khonggianxanh.com</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Minimalist Underline Architectural Form -->
+                <div class="lg:col-span-7 bg-limestone/40 border border-line p-6 sm:p-12">
+                    <form id="studioForm" onsubmit="handleFormSubmit(event)" class="space-y-8">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Họ và tên Gia chủ *</label>
+                                <input type="text" required placeholder="Nguyễn Minh Quân" class="w-full bg-transparent border-b border-ink py-3 text-sm text-ink placeholder:text-muted/50 focus:outline-none focus:border-kgx">
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Số điện thoại / Zalo *</label>
+                                <input type="tel" required placeholder="0909 xxx xxx" class="w-full bg-transparent border-b border-ink py-3 text-sm text-ink placeholder:text-muted/50 focus:outline-none focus:border-kgx">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Khu vực công trình</label>
+                                <select class="w-full bg-transparent border-b border-ink py-3 text-sm text-ink focus:outline-none focus:border-kgx">
+                                    <option value="TP.HCM">TP. Hồ Chí Minh</option>
+                                    <option value="Vũng Tàu">Bà Rịa — Vũng Tàu</option>
+                                    <option value="Đà Nẵng">TP. Đà Nẵng</option>
+                                    <option value="Khác">Tỉnh / Thành phố khác</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Hạng mục quan tâm</label>
+                                <select class="w-full bg-transparent border-b border-ink py-3 text-sm text-ink focus:outline-none focus:border-kgx">
+                                    <option>Thiết kế & Thi công Nội thất trọn gói</option>
+                                    <option>Thiết kế Kiến trúc & Xây nhà trọn gói</option>
+                                    <option>Cải tạo Biệt thự / Penthouse</option>
+                                    <option>Đăng ký tham quan Xưởng sản xuất KGX</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block font-mono text-[11px] uppercase tracking-wider text-muted mb-2">Chia sẻ thêm về hiện trạng đất / căn hộ & mong muốn của bạn</label>
+                            <textarea id="formNoteField" rows="3" placeholder="Ví dụ: Biệt thự song lập 240m² bàn giao thô, gia đình 4 người, yêu thích không gian thoáng nhiều cây xanh và gỗ tự nhiên..." class="w-full bg-transparent border-b border-ink py-3 text-sm text-ink placeholder:text-muted/50 focus:outline-none focus:border-kgx"></textarea>
+                        </div>
+
+                        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <span class="font-mono text-[11px] text-muted">Bảo mật thông tin tuyệt đối • Phản hồi trong ngày</span>
+                            <button type="submit" class="bg-ink hover:bg-kgx text-paper text-xs uppercase tracking-[0.16em] px-9 py-4 transition-colors">
+                                Gửi yêu cầu tư vấn →
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Inline Confirmation Message (No popup/toast clutter) -->
+                    <div id="formSuccessBanner" class="hidden mt-6 p-5 border border-kgx bg-kgx/10 text-ink text-sm">
+                        <p class="font-medium text-kgx">Cảm ơn Anh/Chị. Hồ sơ yêu cầu tư vấn đã được chuyển đến bộ phận Kiến trúc sư chủ trì.</p>
+                        <p class="text-xs text-muted mt-1">Văn phòng Không Gian Xanh sẽ liên hệ xác nhận lịch hẹn phù hợp nhất trong giờ làm việc hôm nay.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- ARCHITECTURAL FOOTER: Inverted Monochrome Logo (No tacky white box)-->
+    <!-- ================================================================= -->
+    <footer class="bg-ink text-[#B5B0A4] py-16 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-10">
+            <div class="flex flex-col md:flex-row items-start md:items-end justify-between pb-12 border-b border-white/15 gap-8">
+                
+                <!-- Bespoke Dark-Mode Adapted KGX Vector Logo -->
+                <div class="w-48">
+                    <svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto">
+                        <polygon points="18,52 21,49.5 21,102 18,102" fill="#6E7275"/>
+                        <polygon points="23,48 26,45.5 26,102 23,102" fill="#6E7275"/>
+                        <polygon points="28,44 31,41.5 31,102 28,102" fill="#6E7275"/>
+                        <polygon points="33,40 44,48 44,102 33,102" fill="#F4F1EA"/>
+                        <polygon points="47,22 75,2 75,102 47,102" fill="#F4F1EA"/>
+                        <polygon points="78,5 83,10 83,102 78,102" fill="#6E7275"/>
+                        <polygon points="87,13 92,18 92,102 87,102" fill="#6E7275"/>
+                        <polygon points="96,21 100,25 100,102 96,102" fill="#6E7275"/>
+                        <polygon points="81,36 106,19 106,102 81,102" fill="#F4F1EA"/>
+                        <polygon points="109,22 114,27 114,102 109,102" fill="#6E7275"/>
+                        <polygon points="118,30 123,35 123,102 118,102" fill="#6E7275"/>
+                        <polygon points="127,38 131,42 131,102 127,102" fill="#6E7275"/>
+                        <polygon points="116,52 134,38 134,102 116,102" fill="#F4F1EA"/>
+                        <polygon points="137,41 140,44 140,102 137,102" fill="#6E7275"/>
+                        <polygon points="143,46 146,49 146,102 143,102" fill="#6E7275"/>
+                        <polygon points="149,51 152,54 152,102 149,102" fill="#6E7275"/>
+                        <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#F4F1EA"/>
+                        <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#F4F1EA"/>
+                        <polygon points="308,102 357,53 377,53 328,102" fill="#F4F1EA"/>
+                        <polygon points="310,53 330,53 342,65 332,75" fill="#F4F1EA"/>
+                        <polygon points="353,80 363,70 377,102 357,102" fill="#F4F1EA"/>
+                        <rect x="14" y="106" width="363" height="3" fill="#6E7275"/>
+                        <text x="195" y="129" text-anchor="middle" fill="#F4F1EA" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+                        <text x="195" y="147" text-anchor="middle" fill="#9CA09E" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+                    </svg>
+                </div>
+
+                <div class="flex flex-wrap gap-8 font-mono text-xs uppercase tracking-widest">
+                    <a href="#cong-trinh" class="hover:text-white transition">Công trình</a>
+                    <a href="#nang-luc" class="hover:text-white transition">Chuyên môn</a>
+                    <a href="#xuong-moc" class="hover:text-white transition">Xưởng mộc</a>
+                    <a href="#khai-toan" class="hover:text-white transition">Khái toán</a>
+                    <a href="https://khonggianxanh.com" target="_blank" rel="noopener" class="hover:text-white transition">Hồ sơ năng lực ↗</a>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row justify-between gap-4 font-mono text-[11px] text-[#7D7970]">
+                <p>© 2011–2026 CÔNG TY CỔ PHẦN KIẾN TRÚC KHÔNG GIAN XANH (KGX).</p>
+                <p>TP. HỒ CHÍ MINH • VŨNG TÀU • ĐÀ NẴNG</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================================================================= -->
+    <!-- ARCHITECTURAL DOSSIER MODAL (Clean Monograph Spec Sheet)          -->
+    <!-- ================================================================= -->
+    <div id="workModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/80 backdrop-blur-xs p-4 sm:p-8 overflow-y-auto">
+        <div class="bg-paper border border-ink max-w-5xl w-full overflow-hidden my-auto">
+            <!-- Top Modal Bar -->
+            <div class="flex items-center justify-between px-6 py-4 border-b border-line bg-limestone/50 font-mono text-xs uppercase">
+                <span id="modalCode" class="text-kgx">HỒ SƠ CÔNG TRÌNH</span>
+                <button onclick="closeWorkModal()" class="text-ink hover:text-kgx tracking-widest">[ ĐÓNG × ]</button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12">
+                <div class="lg:col-span-7 bg-stone-300 aspect-[4/3] lg:aspect-auto">
+                    <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <h3 id="modalTitle" class="font-serif text-3xl text-ink leading-snug"></h3>
+                        
+                        <dl class="mt-6 border-y border-line py-4 space-y-2.5 font-mono text-xs">
+                            <div class="flex justify-between">
+                                <dt class="text-muted">ĐỊA ĐIỂM:</dt>
+                                <dd id="modalLoc" class="text-ink"></dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-muted">QUY MÔ SÀN:</dt>
+                                <dd id="modalArea" class="text-ink"></dd>
+                            </div>
+                            <div class="flex justify-between">
+                                <dt class="text-muted">NĂM HOÀN THIỆN:</dt>
+                                <dd id="modalYear" class="text-ink"></dd>
+                            </div>
+                        </dl>
+
+                        <p id="modalDesc" class="mt-5 text-sm text-muted leading-[1.8] font-light"></p>
+                        
+                        <div class="mt-5 pt-4 border-t border-line">
+                            <span class="font-mono text-[10px] uppercase text-muted block mb-1">Bảng vật liệu sử dụng</span>
+                            <p id="modalMat" class="text-xs text-ink leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <button onclick="inquireCurrentProject()" class="w-full bg-ink hover:bg-kgx text-paper text-xs uppercase tracking-[0.15em] py-4 transition-colors">
+                        Tư vấn không gian tương tự →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- INTERACTION SCRIPTS                                               -->
+    <!-- ================================================================= -->
+    <script>
+        // 1. Hero Monograph Slides
+        const heroSlides = [
+            {
+                code: "HỒ SƠ #KGX-25.04",
+                loc: "THẢO ĐIỀN, TP.HCM — 420 M²",
+                title: "L'Villa — Biệt thự nghỉ dưỡng nhiệt đới & Nội thất gỗ Óc Chó",
+                img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85"
+            },
+            {
+                code: "HỒ SƠ #KGX-25.11",
+                loc: "ĐỒI NGỌC TƯỚC, VŨNG TÀU — 450 M²",
+                title: "Ngọc Tước Villa — Chiều sâu Đông Dương đương đại bên triền đồi",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85"
+            },
+            {
+                code: "HỒ SƠ #KGX-24.19",
+                loc: "THỦ THIÊM, TP.HCM — 185 M²",
+                title: "The River Sky Residence — Tĩnh lặng giữa tầng không với đá & gỗ mộc",
+                img: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1600&q=85"
+            }
+        ];
+
+        function setHeroSlide(idx) {
+            const s = heroSlides[idx];
+            const imgEl = document.getElementById('heroMainImage');
+            imgEl.style.opacity = '0.35';
+            setTimeout(() => {
+                imgEl.src = s.img;
+                document.getElementById('heroCode').textContent = s.code;
+                document.getElementById('heroLoc').textContent = s.loc;
+                document.getElementById('heroTitle').textContent = s.title;
+                imgEl.style.opacity = '1';
+            }, 180);
+
+            document.querySelectorAll('.hero-idx').forEach((btn, i) => {
+                btn.className = i === idx
+                    ? "hero-idx px-3 py-1.5 border border-ink bg-ink text-paper transition"
+                    : "hero-idx px-3 py-1.5 border border-line text-muted hover:border-ink hover:text-ink transition";
+            });
+        }
+
+        // 2. Asymmetric Editorial Portfolio Data
+        const works = [
+            {
+                id: 0,
+                code: "KGX—01 / BIỆT THỰ",
+                cat: "biet-thu",
+                span: "md:col-span-7",
+                aspect: "aspect-[16/11]",
+                title: "Lavida Residences — Biệt thự Song lập 3 thế hệ",
+                loc: "P. Rạch Dừa, Vũng Tàu",
+                area: "360 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=85",
+                desc: "Thiết kế mở rộng tối đa tầm nhìn ra khoảng sân vườn chạy dọc hông nhà. Nội thất kết hợp gỗ Óc Chó tự nhiên sắc trầm cùng đá Travertine lỗ mộc, giữ lại vẻ điềm tĩnh và sang trọng bền vững theo thời gian.",
+                mat: "Gỗ Óc Chó Bắc Mỹ, Đá Travertine tự nhiên, Vải bố Bỉ, Đèn âm trần chống chói."
+            },
+            {
+                id: 1,
+                code: "KGX—02 / CĂN HỘ",
+                cat: "can-ho",
+                span: "md:col-span-5 md:mt-14",
+                aspect: "aspect-[4/4.6]",
+                title: "The River Thủ Thiêm — Căn hộ Panorama ven sông",
+                loc: "Thủ Thiêm, TP.HCM",
+                area: "185 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1000&q=85",
+                desc: "Loại bỏ các vách ngăn phòng khách – bếp ăn để ánh sáng tự nhiên từ mặt sông Sài Gòn tràn sâu vào sảnh thang máy riêng. Hệ tủ âm tường phẳng phiu giấu toàn bộ thiết bị gia dụng.",
+                mat: "Veneer Sồi xông khói, Đá thạch anh Vicostone, Kính sọc trà, Phụ kiện Blum."
+            },
+            {
+                id: 2,
+                code: "KGX—03 / NHÀ PHỐ XANH",
+                cat: "nha-pho",
+                span: "md:col-span-5",
+                aspect: "aspect-[4/4.5]",
+                title: "H'House — Khoảng thở giếng trời giữa lòng phố thị",
+                loc: "Phú Nhuận, TP.HCM",
+                area: "260 m²",
+                year: "2024",
+                img: "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1000&q=85",
+                desc: "Bài toán nhà ống hẹp ngang được giải quyết bằng khoảng thông tầng lệch kết hợp cây xanh nội thất, giúp không khí tươi lưu thông liên tục mà không cần bật điều hòa cả ngày.",
+                mat: "Gỗ Tần Bì sáng, Gạch gốm thô, Đá mài Terrazzo, Bê tông trần mộc."
+            },
+            {
+                id: 3,
+                code: "KGX—04 / BIỆT THỰ",
+                cat: "biet-thu",
+                span: "md:col-span-7 md:mt-12",
+                aspect: "aspect-[16/10.5]",
+                title: "Ngọc Tước Heritage — Tinh thần Đông Dương đương đại",
+                loc: "Đồi Ngọc Tước, Vũng Tàu",
+                area: "450 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85",
+                desc: "Tiết chế các chi tiết hoa văn rườm rà thường thấy của phong cách Indochine cũ, thay bằng tỷ lệ mảng khối thanh thoát, nan gỗ Gõ Đỏ thẳng tắp và nền đá mát lạnh cho những ngày biển nắng.",
+                mat: "Gỗ Gõ Đỏ tự nhiên, Mây mắt cáo thủ công, Gạch bông men mờ, Đồng thau."
+            },
+            {
+                id: 4,
+                code: "KGX—05 / CĂN HỘ",
+                cat: "can-ho",
+                span: "md:col-span-6",
+                aspect: "aspect-[16/11]",
+                title: "QA'Home — Cải tạo không gian sống chậm Wabi Sabi",
+                loc: "Centre Point, Vũng Tàu",
+                area: "112 m²",
+                year: "2025",
+                img: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1000&q=85",
+                desc: "Tổ ấm nghỉ dưỡng cuối tuần được hoàn thiện bằng vữa trát hiệu ứng thủ công, những đường cong mềm mại ở trần và hệ nội thất gỗ thấp sàn mang lại cảm giác thư thái tuyệt đối.",
+                mat: "Vữa đất sét Nhật, Gỗ Sồi tự nhiên, Vải Linen thô, Ánh sáng 2700K."
+            },
+            {
+                id: 5,
+                code: "KGX—06 / NHÀ PHỐ XANH",
+                cat: "nha-pho",
+                span: "md:col-span-6",
+                aspect: "aspect-[16/11]",
+                title: "K'House — Nhà phố kết hợp Studio làm việc 5x24m",
+                loc: "Quận 7, TP.HCM",
+                area: "340 m²",
+                year: "2024",
+                img: "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1000&q=85",
+                desc: "Tách biệt khéo léo luồng giao thông của khu vực làm việc ở hai tầng dưới với không gian sinh hoạt gia đình riêng tư, tĩnh lặng trên các tầng cao.",
+                mat: "Gỗ công nghiệp An Cường E0, Thép sơn tĩnh điện mảnh, Lam chắn nắng gỗ nhựa."
+            }
+        ];
+
+        let activeModalProjectTitle = "";
+
+        function renderPortfolio(cat = 'all') {
+            const container = document.getElementById('worksGrid');
+            const list = cat === 'all' ? works : works.filter(w => w.cat === cat);
+
+            container.innerHTML = list.map((w, index) => {
+                const colClass = cat === 'all' ? w.span : 'md:col-span-6';
+                const aspectClass = cat === 'all' ? w.aspect : 'aspect-[16/11]';
+                return `
+                    <article onclick="openWorkModal(${w.id})" class="editorial-card cursor-pointer group ${colClass}">
+                        <div class="editorial-img-wrap ${aspectClass} w-full">
+                            <img src="${w.img}" 
+                                 loading="lazy"
+                                 decoding="async"
+                                 onerror="this.src='https://placehold.co/1000x750/236130/F4F1EA?text=KGX+Work'"
+                                 alt="${w.title}" 
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-line flex items-baseline justify-between gap-4">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-muted block">${w.code} — ${w.loc}</span>
+                                <h3 class="font-serif text-2xl text-ink group-hover:text-kgx transition-colors mt-1">${w.title}</h3>
+                            </div>
+                            <span class="font-mono text-xs text-muted shrink-0">${w.area}</span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function filterPortfolio(cat) {
+            document.querySelectorAll('.port-filter').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = "port-filter text-ink font-semibold border-b-2 border-kgx pb-1.5 transition";
+                } else {
+                    btn.className = "port-filter text-muted hover:text-ink pb-1.5 transition";
+                }
+            });
+            renderPortfolio(cat);
+        }
+
+        function openWorkModal(id) {
+            const w = works.find(item => item.id === id);
+            if (!w) return;
+            activeModalProjectTitle = w.title;
+            document.getElementById('modalCode').textContent = w.code;
+            document.getElementById('modalImage').src = w.img;
+            document.getElementById('modalTitle').textContent = w.title;
+            document.getElementById('modalLoc').textContent = w.loc;
+            document.getElementById('modalArea').textContent = w.area;
+            document.getElementById('modalYear').textContent = w.year;
+            document.getElementById('modalDesc').textContent = w.desc;
+            document.getElementById('modalMat').textContent = w.mat;
+
+            const modal = document.getElementById('workModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeWorkModal() {
+            const modal = document.getElementById('workModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function inquireCurrentProject() {
+            closeWorkModal();
+            const note = document.getElementById('formNoteField');
+            note.value = `Tôi ấn tượng với công trình "${activeModalProjectTitle}" và muốn tư vấn thiết kế thi công theo tinh thần tương tự.`;
+            document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 3. Editorial Accordion Services
+        function toggleService(index, imgUrl, caption) {
+            const rows = document.querySelectorAll('.service-row');
+            rows.forEach((row, i) => {
+                const sign = row.querySelector('.service-sign');
+                if (i === index) {
+                    row.classList.add('active');
+                    sign.textContent = '—';
+                    sign.classList.replace('text-muted', 'text-ink');
+                } else {
+                    row.classList.remove('active');
+                    sign.textContent = '+';
+                    sign.classList.replace('text-ink', 'text-muted');
+                }
+            });
+
+            const preview = document.getElementById('servicePreviewImg');
+            const cap = document.getElementById('servicePreviewCaption');
+            if (preview && cap) {
+                preview.src = imgUrl;
+                cap.textContent = caption;
+            }
+        }
+
+        // 4. Before / After Comparator Logic
+        function setupComparator() {
+            const stage = document.getElementById('compareBox');
+            const clip = document.getElementById('compareLeftClip');
+            const leftImg = document.getElementById('compareLeftImg');
+            const handle = document.getElementById('compareDividerHandle');
+            let dragging = false;
+
+            function syncWidth() {
+                if (stage && leftImg) {
+                    leftImg.style.width = stage.offsetWidth + 'px';
+                }
+            }
+
+            function updatePos(clientX) {
+                const rect = stage.getBoundingClientRect();
+                let pct = ((clientX - rect.left) / rect.width) * 100;
+                pct = Math.max(5, Math.min(95, pct));
+                clip.style.width = pct + '%';
+                handle.style.left = pct + '%';
+            }
+
+            stage.addEventListener('mousedown', (e) => { dragging = true; updatePos(e.clientX); });
+            window.addEventListener('mouseup', () => { dragging = false; });
+            window.addEventListener('mousemove', (e) => { if (dragging) updatePos(e.clientX); });
+
+            stage.addEventListener('touchstart', (e) => { dragging = true; updatePos(e.touches[0].clientX); }, { passive: true });
+            window.addEventListener('touchend', () => { dragging = false; });
+            window.addEventListener('touchmove', (e) => { if (dragging) updatePos(e.touches[0].clientX); }, { passive: true });
+
+            window.addEventListener('resize', syncWidth);
+            syncWidth();
+        }
+
+        // 5. Specification Cost Ledger Logic
+        let ledger = {
+            mult: 1.0,
+            typeName: 'Căn hộ / Duplex',
+            gradeName: 'Modern Tropical',
+            dRate: 250000,
+            bRate: 4200000,
+            scope: 'turnkey'
+        };
+
+        function selectType(mult, name, btn) {
+            ledger.mult = mult;
+            ledger.typeName = name;
+            document.querySelectorAll('.ledger-type').forEach(el => {
+                el.className = "ledger-type border-r border-b border-line py-4 px-3 text-left hover:bg-limestone/60 transition";
+            });
+            btn.className = "ledger-type border-r border-b border-line py-4 px-3 text-left bg-ink text-paper transition";
+            recalcLedger();
+        }
+
+        function selectGrade(name, dRate, bRate, btn) {
+            ledger.gradeName = name;
+            ledger.dRate = dRate;
+            ledger.bRate = bRate;
+            document.querySelectorAll('.ledger-grade').forEach(el => {
+                el.className = "ledger-grade border-r border-b border-line p-4 text-left hover:bg-limestone/60 transition";
+                const sub = el.querySelectorAll('span')[1];
+                if (sub) sub.className = "text-[11px] text-muted mt-1 block";
+            });
+            btn.className = "ledger-grade border-r border-b border-line p-4 text-left bg-ink text-paper transition";
+            const activeSub = btn.querySelectorAll('span')[1];
+            if (activeSub) activeSub.className = "text-[11px] opacity-75 mt-1 block";
+            recalcLedger();
+        }
+
+        function selectScope(scope, btn) {
+            ledger.scope = scope;
+            const buttons = document.querySelectorAll('.ledger-scope');
+            buttons.forEach(el => {
+                el.className = "ledger-scope border border-line p-4 text-left flex items-center justify-between hover:border-ink transition";
+                el.querySelector('span:last-child').textContent = '[ ]';
+            });
+            btn.className = "ledger-scope border border-ink bg-limestone/70 p-4 text-left flex items-center justify-between transition";
+            btn.querySelector('span:last-child').textContent = '[×]';
+            recalcLedger();
+        }
+
+        function recalcLedger() {
+            const area = parseInt(document.getElementById('areaSlider').value, 10);
+            document.getElementById('areaReadout').textContent = area;
+
+            const designFee = Math.round((area * ledger.dRate * ledger.mult) / 1000000) * 1000000;
+            const buildFee = Math.round((area * ledger.bRate * ledger.mult) / 1000000) * 1000000;
+
+            document.getElementById('ledgerSummarySpec').textContent = `${ledger.typeName} • ${area}m² • ${ledger.gradeName}`;
+            document.getElementById('ledgerDesignDays').textContent = area > 250 ? '20 — 28 ngày làm việc' : '15 — 20 ngày làm việc';
+
+            if (ledger.scope === 'turnkey') {
+                document.getElementById('ledgerTotal').textContent = buildFee.toLocaleString('vi-VN') + ' VNĐ';
+                document.getElementById('ledgerIncentive').textContent = `→ Đã miễn giảm ${designFee.toLocaleString('vi-VN')} VNĐ chi phí thiết kế 3D.`;
+                document.getElementById('ledgerBuildDays').textContent = area > 250 ? '35 — 50 ngày làm việc' : '25 — 35 ngày làm việc';
+            } else {
+                document.getElementById('ledgerTotal').textContent = designFee.toLocaleString('vi-VN') + ' VNĐ';
+                document.getElementById('ledgerIncentive').textContent = `→ Bao gồm phối cảnh 3D, bản vẽ kỹ thuật & dự toán BOQ.`;
+                document.getElementById('ledgerBuildDays').textContent = 'Chưa bao gồm thi công';
+            }
+        }
+
+        function transferEstimateToForm() {
+            const area = document.getElementById('areaSlider').value;
+            const total = document.getElementById('ledgerTotal').textContent;
+            document.getElementById('formNoteField').value = `Yêu cầu bảng BOQ chi tiết cho: ${ledger.typeName} diện tích ${area}m², định hướng vật liệu ${ledger.gradeName} (Mức dự kiến: ${total}).`;
+            document.getElementById('lien-he').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 6. Navigation & Form Submission
+        function toggleMobileNav() {
+            document.getElementById('mobileNav').classList.toggle('hidden');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            e.target.reset();
+            document.getElementById('formSuccessBanner').classList.remove('hidden');
+        }
+
+        window.addEventListener('click', (e) => {
+            const modal = document.getElementById('workModal');
+            if (e.target === modal) closeWorkModal();
+        });
+
+        function initStudioPage() {
+            renderPortfolio('all');
+            setupComparator();
+            recalcLedger();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initStudioPage);
+        } else {
+            initStudioPage();
+        }
+    </script>
+</body>
+</html>

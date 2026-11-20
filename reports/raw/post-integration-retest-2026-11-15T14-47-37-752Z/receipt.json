@@ -1,0 +1,5525 @@
+{
+  "runId": "2026-11-15T14-47-37-752Z",
+  "node": "v24.14.1",
+  "before": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/post-integration-checks.mjs": "df627f1ac868f6a9a8380473813cc0ba6209c3bbccec520fdc82993e8362090d",
+    "sandbox-lab/post-integration-retest.mjs": "0affec7f745c4c60cb4b2f2c92ef6349e2af56b693b1f6d29f662be97a89d1bb",
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d"
+  },
+  "after": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/post-integration-checks.mjs": "df627f1ac868f6a9a8380473813cc0ba6209c3bbccec520fdc82993e8362090d",
+    "sandbox-lab/post-integration-retest.mjs": "0affec7f745c4c60cb4b2f2c92ef6349e2af56b693b1f6d29f662be97a89d1bb",
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d"
+  },
+  "unchanged": true,
+  "summary": {
+    "PASS": 28,
+    "FAIL": 0,
+    "HARNESS_ERROR": 0
+  },
+  "results": [
+    {
+      "runtime": "Node-real-SQLite",
+      "checks": [
+        {
+          "id": "INT-TM3",
+          "name": "stale quota injected after precheck rolls back whole batch",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": []
+          },
+          "after": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "barrier": "after-precheck-before-D1-batch",
+              "fault": "quota observation becomes stale"
+            }
+          ]
+        },
+        {
+          "id": "INT-EN1",
+          "name": "same Worker module isolates DB key flag bindings across env objects",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-EC2",
+          "name": "scheduled export and ports-shaped runtime deny before claim",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-EC4",
+          "name": "app-generated404 413 422 500 503 have no-store safe envelopes",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "expected": 404,
+              "status": 404,
+              "code": "NOT_FOUND"
+            },
+            {
+              "expected": 422,
+              "status": 422,
+              "code": "VALIDATION_FAILED"
+            },
+            {
+              "expected": 413,
+              "status": 413,
+              "code": "PAYLOAD_TOO_LARGE"
+            },
+            {
+              "expected": 503,
+              "status": 503,
+              "code": "CAPACITY_EXHAUSTED"
+            }
+          ]
+        },
+        {
+          "id": "INT-CO4",
+          "name": "provider accepted before tombstone cannot be unsent but cannot resend",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "barrier": "external-invocation-before-tombstone",
+              "event": "accepted"
+            }
+          ]
+        },
+        {
+          "id": "INT-CO4",
+          "name": "suppression barrier before call prevents any external invocation",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO4",
+          "name": "stale owner policy branch cannot downgrade a confirmed result",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO2",
+          "name": "current matching ledger advances an existing pending projection",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO4",
+          "name": "lease expiring during budget reads cannot authorize dispatch",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-BL3",
+          "name": "UTC boundary crossed during preparation never uses prior-period plan",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-DI4",
+          "name": "23h cutoff crossed during preparation prevents external call",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-BL3",
+          "name": "UTC month rollover must not send against yesterday reservations",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "aab1aaca-7261-44f9-a6f8-d20eae1277be",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "fcca20d6-42f0-4b10-889b-5a04fdeffdc6",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "c6463898-abce-42a1-a57f-c0c5b85690a6",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              }
+            ]
+          },
+          "trace": [
+            {
+              "event": "send-attempt-after-UTC-rollover",
+              "calls": 0,
+              "result": {
+                "allowed": false,
+                "reason": "CAPACITY_EXHAUSTED",
+                "providerCalls": 0
+              },
+              "windows": [
+                {
+                  "scope": "EMAIL_DAY",
+                  "period_start": 1795132800000,
+                  "reserved": 0,
+                  "charged": 0
+                },
+                {
+                  "scope": "EMAIL_DAY",
+                  "period_start": 1795996800000,
+                  "reserved": 1,
+                  "charged": 0
+                },
+                {
+                  "scope": "EMAIL_MONTH",
+                  "period_start": 1793491200000,
+                  "reserved": 1,
+                  "charged": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "INT-BL3",
+          "name": "unknown retry needs conservative attempt reservation not one-slot reuse",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "aab1aaca-7261-44f9-a6f8-d20eae1277be",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "fcca20d6-42f0-4b10-889b-5a04fdeffdc6",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "c6463898-abce-42a1-a57f-c0c5b85690a6",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "aab1aaca-7261-44f9-a6f8-d20eae1277be",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              },
+              {
+                "id": "ef4c88fe-7139-4825-bdb0-a9d46ed652d3",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "1939bfa0-1c94-4481-8b18-388c68d8bdf5",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "fcca20d6-42f0-4b10-889b-5a04fdeffdc6",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "30fbb1bb-46f3-47e0-97af-736e33e8746b",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "c6463898-abce-42a1-a57f-c0c5b85690a6",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 1,
+                "charged": 2
+              }
+            ]
+          },
+          "trace": [
+            {
+              "event": "two-provider-attempts",
+              "calls": 2,
+              "reserved": 1,
+              "charged": 1
+            }
+          ]
+        },
+        {
+          "id": "INT-BL3",
+          "name": "retry quota exhaustion keeps UNKNOWN held and prevents external call",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "aab1aaca-7261-44f9-a6f8-d20eae1277be",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              },
+              {
+                "id": "ef4c88fe-7139-4825-bdb0-a9d46ed652d3",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "1939bfa0-1c94-4481-8b18-388c68d8bdf5",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "fcca20d6-42f0-4b10-889b-5a04fdeffdc6",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "30fbb1bb-46f3-47e0-97af-736e33e8746b",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "c6463898-abce-42a1-a57f-c0c5b85690a6",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 1,
+                "charged": 2
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0b7b5a3e-b543-4f71-8ca6-cd010d29d419",
+                "status": "NEW"
+              },
+              {
+                "id": "37480504-a542-4e0c-a475-d73a110dfb47",
+                "status": "NEW"
+              },
+              {
+                "id": "596822f9-c718-4606-b868-c8e9e24bc923",
+                "status": "NEW"
+              },
+              {
+                "id": "5a8cbf39-25e6-4e91-8dae-4d8f4c05404a",
+                "status": "NEW"
+              },
+              {
+                "id": "8f704742-f3f5-49aa-9aae-95ddfa2193cd",
+                "status": "NEW"
+              },
+              {
+                "id": "9e4e3bb4-df73-4da3-b2ad-9e8cc32fd7fc",
+                "status": "NEW"
+              },
+              {
+                "id": "aab1aaca-7261-44f9-a6f8-d20eae1277be",
+                "status": "NEW"
+              },
+              {
+                "id": "b41911c6-e4f9-48a5-a418-3d00b0e96f19",
+                "status": "NEW"
+              },
+              {
+                "id": "b5dab300-8c0b-4862-b1f9-5866ccdff9c8",
+                "status": "NEW"
+              },
+              {
+                "id": "ef4c88fe-7139-4825-bdb0-a9d46ed652d3",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "1939bfa0-1c94-4481-8b18-388c68d8bdf5",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "19e0449a-dbb0-4ed7-96a3-9f34333c9f49",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "31611f61-e57a-47f4-9041-31a956e141b9",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "69d15705-f799-46c1-b85b-e731b105cd3d",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "a8d8ecb6-2867-4439-b024-655d95b94b04"
+              },
+              {
+                "id": "6c39cf6b-69aa-4bbe-99ec-555fec2c4d28",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "2be7f46b-d479-4246-9371-931f1fc44a3a"
+              },
+              {
+                "id": "7fa1c53e-5a8a-4ee9-b525-a6837fead341",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "19a9ea9a-6ea8-4a0a-9ce8-a5d97704138b"
+              },
+              {
+                "id": "a0b1e546-9b85-4af3-a035-17deafa1dd74",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d7b87516-053a-4cdd-b04e-562f30c6fe12"
+              },
+              {
+                "id": "c2eeb98d-d1cd-4cce-87a8-2e41c5c9c17b",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "2311287e-1938-4db2-a07d-d567251cb839"
+              },
+              {
+                "id": "cd175f63-e605-441d-9d57-f478c6e849cf",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "e184b599-d4f4-4a2c-bbc0-2614d797d3d1",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "fcca20d6-42f0-4b10-889b-5a04fdeffdc6",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "30fbb1bb-46f3-47e0-97af-736e33e8746b",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "6d2dd8aa-84ca-4974-b021-fc598342d6ff",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "7ab424b1-a37a-49c4-a8c3-2dd6ce2f5ccc",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "858d5a1f-48ff-4793-b59f-6da26621d78b",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "a01c0ae7-040d-48b8-8498-282189ea9fe3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "a575129e-639e-495b-99aa-21414d6637f6",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "afa5e60c-3b05-4a78-b107-dd4b70758638",
+                "state": "UNKNOWN",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c6463898-abce-42a1-a57f-c0c5b85690a6",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c8ba98de-947a-4399-a10a-fae6a6e5e5f4",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "e1e2c24f-c43c-4b73-b2e3-fe2435b811fa",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "efa0223b-0980-4f06-8422-529d36b13923",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796256000000,
+                "reserved": 1,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 2,
+                "charged": 2
+              }
+            ]
+          },
+          "trace": []
+        }
+      ],
+      "trace": [
+        {
+          "barrier": "after-precheck-before-D1-batch",
+          "fault": "quota observation becomes stale"
+        },
+        {
+          "expected": 404,
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "expected": 422,
+          "status": 422,
+          "code": "VALIDATION_FAILED"
+        },
+        {
+          "expected": 413,
+          "status": 413,
+          "code": "PAYLOAD_TOO_LARGE"
+        },
+        {
+          "expected": 503,
+          "status": 503,
+          "code": "CAPACITY_EXHAUSTED"
+        },
+        {
+          "barrier": "external-invocation-before-tombstone",
+          "event": "accepted"
+        },
+        {
+          "event": "send-attempt-after-UTC-rollover",
+          "calls": 0,
+          "result": {
+            "allowed": false,
+            "reason": "CAPACITY_EXHAUSTED",
+            "providerCalls": 0
+          },
+          "windows": [
+            {
+              "scope": "EMAIL_DAY",
+              "period_start": 1795132800000,
+              "reserved": 0,
+              "charged": 0
+            },
+            {
+              "scope": "EMAIL_DAY",
+              "period_start": 1795996800000,
+              "reserved": 1,
+              "charged": 0
+            },
+            {
+              "scope": "EMAIL_MONTH",
+              "period_start": 1793491200000,
+              "reserved": 1,
+              "charged": 0
+            }
+          ]
+        },
+        {
+          "event": "two-provider-attempts",
+          "calls": 2,
+          "reserved": 1,
+          "charged": 1
+        }
+      ],
+      "scope": "Actual code/DB with deterministic clock and fault ports; no cloud-provider or edge-generated-error conformance",
+      "clockEnd": 1796299201000
+    },
+    {
+      "runtime": "Workers-real-local-D1",
+      "checks": [
+        {
+          "id": "INT-TM3",
+          "name": "stale quota injected after precheck rolls back whole batch",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": []
+          },
+          "after": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "barrier": "after-precheck-before-D1-batch",
+              "fault": "quota observation becomes stale"
+            }
+          ]
+        },
+        {
+          "id": "INT-EN1",
+          "name": "same Worker module isolates DB key flag bindings across env objects",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-EC2",
+          "name": "scheduled export and ports-shaped runtime deny before claim",
+          "status": "PASS",
+          "before": {
+            "leads": [],
+            "jobs": [],
+            "intents": [],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-EC4",
+          "name": "app-generated404 413 422 500 503 have no-store safe envelopes",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "expected": 404,
+              "status": 404,
+              "code": "NOT_FOUND"
+            },
+            {
+              "expected": 422,
+              "status": 422,
+              "code": "VALIDATION_FAILED"
+            },
+            {
+              "expected": 413,
+              "status": 413,
+              "code": "PAYLOAD_TOO_LARGE"
+            },
+            {
+              "expected": 503,
+              "status": 503,
+              "code": "CAPACITY_EXHAUSTED"
+            }
+          ]
+        },
+        {
+          "id": "INT-CO4",
+          "name": "provider accepted before tombstone cannot be unsent but cannot resend",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": [
+            {
+              "barrier": "external-invocation-before-tombstone",
+              "event": "accepted"
+            }
+          ]
+        },
+        {
+          "id": "INT-CO4",
+          "name": "suppression barrier before call prevents any external invocation",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO4",
+          "name": "stale owner policy branch cannot downgrade a confirmed result",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO2",
+          "name": "current matching ledger advances an existing pending projection",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-CO4",
+          "name": "lease expiring during budget reads cannot authorize dispatch",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-BL3",
+          "name": "UTC boundary crossed during preparation never uses prior-period plan",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-DI4",
+          "name": "23h cutoff crossed during preparation prevents external call",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "trace": []
+        },
+        {
+          "id": "INT-BL3",
+          "name": "UTC month rollover must not send against yesterday reservations",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "PREPARED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "1fa74f92-343c-489b-b16f-8833c09e0673",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "0d64dc92-f843-4ab1-8c5d-00d3dca54e45",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "14fdb0d1-1798-496d-bcf9-2bb80675cfca",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              }
+            ]
+          },
+          "trace": [
+            {
+              "event": "send-attempt-after-UTC-rollover",
+              "calls": 0,
+              "result": {
+                "allowed": false,
+                "reason": "CAPACITY_EXHAUSTED",
+                "providerCalls": 0
+              },
+              "windows": [
+                {
+                  "scope": "EMAIL_DAY",
+                  "period_start": 1795132800000,
+                  "reserved": 0,
+                  "charged": 0
+                },
+                {
+                  "scope": "EMAIL_DAY",
+                  "period_start": 1795996800000,
+                  "reserved": 1,
+                  "charged": 0
+                },
+                {
+                  "scope": "EMAIL_MONTH",
+                  "period_start": 1793491200000,
+                  "reserved": 1,
+                  "charged": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "INT-BL3",
+          "name": "unknown retry needs conservative attempt reservation not one-slot reuse",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "1fa74f92-343c-489b-b16f-8833c09e0673",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "0d64dc92-f843-4ab1-8c5d-00d3dca54e45",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "14fdb0d1-1798-496d-bcf9-2bb80675cfca",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "1fa74f92-343c-489b-b16f-8833c09e0673",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "b81a65bf-e352-4311-9d98-3fade3433a8a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "0d64dc92-f843-4ab1-8c5d-00d3dca54e45",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "49ad91ec-46d3-4ff4-a51a-320852a79639",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "14fdb0d1-1798-496d-bcf9-2bb80675cfca",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "96d6b599-0f0c-48a6-a908-5fb871051ea8",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 1,
+                "charged": 2
+              }
+            ]
+          },
+          "trace": [
+            {
+              "event": "two-provider-attempts",
+              "calls": 2,
+              "reserved": 1,
+              "charged": 1
+            }
+          ]
+        },
+        {
+          "id": "INT-BL3",
+          "name": "retry quota exhaustion keeps UNKNOWN held and prevents external call",
+          "status": "PASS",
+          "before": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "1fa74f92-343c-489b-b16f-8833c09e0673",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "b81a65bf-e352-4311-9d98-3fade3433a8a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "0d64dc92-f843-4ab1-8c5d-00d3dca54e45",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "49ad91ec-46d3-4ff4-a51a-320852a79639",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "14fdb0d1-1798-496d-bcf9-2bb80675cfca",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "96d6b599-0f0c-48a6-a908-5fb871051ea8",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 1,
+                "charged": 2
+              }
+            ]
+          },
+          "after": {
+            "leads": [
+              {
+                "id": "0ec46e2a-3699-4d0f-8167-135f0274724e",
+                "status": "NEW"
+              },
+              {
+                "id": "19373990-1144-455a-b437-571f98a4186b",
+                "status": "NEW"
+              },
+              {
+                "id": "1fa74f92-343c-489b-b16f-8833c09e0673",
+                "status": "NEW"
+              },
+              {
+                "id": "20e424b7-65e9-4f23-a87c-925366e91680",
+                "status": "NEW"
+              },
+              {
+                "id": "3b7f45ed-357e-4ee3-a491-309251eec841",
+                "status": "NEW"
+              },
+              {
+                "id": "4f26af10-126e-4608-914c-95b781993951",
+                "status": "NEW"
+              },
+              {
+                "id": "7b713b08-ace8-4dad-8c4e-93b3859c287c",
+                "status": "NEW"
+              },
+              {
+                "id": "a02546fb-e273-4999-baa3-c4f78700362a",
+                "status": "NEW"
+              },
+              {
+                "id": "b81a65bf-e352-4311-9d98-3fade3433a8a",
+                "status": "NEW"
+              },
+              {
+                "id": "ed225d3e-d4c6-4616-a969-3b4cfabdfa35",
+                "status": "NEW"
+              }
+            ],
+            "jobs": [
+              {
+                "id": "01418f9f-e897-488c-a2e6-40b383150072",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "2e6ac771-1d05-4ff6-b0c9-ac7c183b4240"
+              },
+              {
+                "id": "0d64dc92-f843-4ab1-8c5d-00d3dca54e45",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "216780e2-924b-41cc-9ac8-78c08577578d",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "2fbf214c-75d0-4ddf-be39-0cf778214bad",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "bf6ff8c7-9db5-427a-ab4d-be88a1db6bf8"
+              },
+              {
+                "id": "49ad91ec-46d3-4ff4-a51a-320852a79639",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "7cda677e-f115-42d6-a869-4c9faaf43db2",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "d04e0f3b-c48e-4d82-a183-48c613e91382"
+              },
+              {
+                "id": "b1746d99-f2d1-485a-9ee5-5c7ac3357365",
+                "state": "SUCCEEDED",
+                "attempts": 1,
+                "lease_token": null
+              },
+              {
+                "id": "dc010a18-ab24-4cae-9c26-8a8a106dd3ab",
+                "state": "PENDING",
+                "attempts": 0,
+                "lease_token": null
+              },
+              {
+                "id": "f5c894b2-d3e6-4c67-850c-288af8c5a983",
+                "state": "SUCCEEDED",
+                "attempts": 2,
+                "lease_token": null
+              },
+              {
+                "id": "f7876d12-807d-4fec-bc43-e33ad307e8ac",
+                "state": "RUNNING",
+                "attempts": 2,
+                "lease_token": "537f6a47-5ec2-4c82-8d0f-79a6e9dd7967"
+              },
+              {
+                "id": "fd879f0d-29ee-426e-a820-e7a06c89ff3f",
+                "state": "RUNNING",
+                "attempts": 1,
+                "lease_token": "8ddb7ec3-bd4c-4273-8471-775d2d4c778c"
+              }
+            ],
+            "intents": [
+              {
+                "intent_id": "14fdb0d1-1798-496d-bcf9-2bb80675cfca",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "1621707a-1e36-4560-adf5-a6a164ce02c3",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "1d3140cb-d7b4-45a3-bce8-d3c838104ab4",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "58b39309-b35e-41da-b9e9-d9413cd95937",
+                "state": "UNKNOWN",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "5b0c22c4-cc85-44fe-b77d-e37450e6b546",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "96d6b599-0f0c-48a6-a908-5fb871051ea8",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": null
+              },
+              {
+                "intent_id": "c60283d7-a4e8-42b9-b0af-f59321de0788",
+                "state": "CONFIRMED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "ca66e66f-e4a9-4b33-84bd-67f7b2250c64",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1796166001001
+              },
+              {
+                "intent_id": "cdb9247a-b4de-42fe-b8d9-3118296c0633",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176060000
+              },
+              {
+                "intent_id": "d48e7c15-baf0-4438-bbab-c7f20ee95356",
+                "state": "CANCELLED",
+                "dispatch_suppressed_at": 1795176000000
+              },
+              {
+                "intent_id": "dc7e891f-2deb-469a-aad9-c4098f8f2425",
+                "state": "MANUAL_REVIEW",
+                "dispatch_suppressed_at": null
+              }
+            ],
+            "quotas": [
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795132800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1795996800000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796083200000,
+                "reserved": 0,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796169600000,
+                "reserved": 1,
+                "charged": 1
+              },
+              {
+                "scope": "EMAIL_DAY",
+                "period_start": 1796256000000,
+                "reserved": 1,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1793491200000,
+                "reserved": 0,
+                "charged": 0
+              },
+              {
+                "scope": "EMAIL_MONTH",
+                "period_start": 1796083200000,
+                "reserved": 2,
+                "charged": 2
+              }
+            ]
+          },
+          "trace": []
+        }
+      ],
+      "trace": [
+        {
+          "barrier": "after-precheck-before-D1-batch",
+          "fault": "quota observation becomes stale"
+        },
+        {
+          "expected": 404,
+          "status": 404,
+          "code": "NOT_FOUND"
+        },
+        {
+          "expected": 422,
+          "status": 422,
+          "code": "VALIDATION_FAILED"
+        },
+        {
+          "expected": 413,
+          "status": 413,
+          "code": "PAYLOAD_TOO_LARGE"
+        },
+        {
+          "expected": 503,
+          "status": 503,
+          "code": "CAPACITY_EXHAUSTED"
+        },
+        {
+          "barrier": "external-invocation-before-tombstone",
+          "event": "accepted"
+        },
+        {
+          "event": "send-attempt-after-UTC-rollover",
+          "calls": 0,
+          "result": {
+            "allowed": false,
+            "reason": "CAPACITY_EXHAUSTED",
+            "providerCalls": 0
+          },
+          "windows": [
+            {
+              "scope": "EMAIL_DAY",
+              "period_start": 1795132800000,
+              "reserved": 0,
+              "charged": 0
+            },
+            {
+              "scope": "EMAIL_DAY",
+              "period_start": 1795996800000,
+              "reserved": 1,
+              "charged": 0
+            },
+            {
+              "scope": "EMAIL_MONTH",
+              "period_start": 1793491200000,
+              "reserved": 1,
+              "charged": 0
+            }
+          ]
+        },
+        {
+          "event": "two-provider-attempts",
+          "calls": 2,
+          "reserved": 1,
+          "charged": 1
+        }
+      ],
+      "scope": "Actual code/DB with deterministic clock and fault ports; no cloud-provider or edge-generated-error conformance",
+      "clockEnd": 1796299201000
+    }
+  ],
+  "production": "NO-GO"
+}

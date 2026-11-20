@@ -1,0 +1,100 @@
+{
+  "sourceReport": "docs/reports/261114-2337-cloudflare-stack-retest.md",
+  "sourceReportSHA256": "58255200c93c9eb40effae6b9302bf5b3fef788d4929fe30a950bb9303292cd4",
+  "generator": "ak-diagram 3.0 typed IR compiler",
+  "preset": "editorial",
+  "theme": "light",
+  "embedding": "official fragments + one reader runtime; keyboard scoped to visible panel",
+  "validation": [
+    "JSON Schema",
+    "IR semantics",
+    "grounded source files",
+    "node bounds/overlap",
+    "edge bounds/obstacles",
+    "deterministic SVG",
+    "no external resource embeds"
+  ],
+  "artifacts": [
+    {
+      "name": "01-tech-stack",
+      "title": "01 · Tech stack KGX",
+      "type": "architecture",
+      "nodes": 16,
+      "edges": 17,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2110.1396,
+        "h": 450
+      },
+      "irSHA256": "eab1ce4eff07ad2fcae7d7a4d6f190fad388a73e36ccac682f1eb315f879ffa4",
+      "svgSHA256": "cb63bf4b05903e108b4614458b2ad7bfcb2d1487cdc992a2281d200076b46635",
+      "htmlSHA256": "0845cb596a1fb3c0b4ea9f2a8d503c2fdf21ec91f81ef3763018a132d33553d1"
+    },
+    {
+      "name": "02-traffic-data-flow",
+      "title": "02 · Traffic & data flow",
+      "type": "dataflow",
+      "nodes": 15,
+      "edges": 14,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1513.4904000000001,
+        "h": 448
+      },
+      "irSHA256": "cf6ba1f870c41dbc3451344ac29173770fccb4ff9fe0effc47ef24add31b7a82",
+      "svgSHA256": "3c9f938f881a221d367241660e94d90aa03f7b04902b309a529b0af485fe0e48",
+      "htmlSHA256": "ba92baa106d4b8c88c65f0332d1fbbd3d98e42d7deee5249a1bee32c48036e93"
+    },
+    {
+      "name": "03-lead-sequence",
+      "title": "03 · Submit lead → email",
+      "type": "sequence",
+      "nodes": 6,
+      "edges": 15,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1417.0484000000001,
+        "h": 924
+      },
+      "irSHA256": "4315d73a86b376883d6fefe2925986da9e41d073518e76eb39f81a0fb81e3f9c",
+      "svgSHA256": "29272b18da6b90eb89268a0786b405ca8374df9358a64c7ff64251f91f074cd1",
+      "htmlSHA256": "f1b84589ea6aa0084a5c45625d4db23d510cf9e9e9345155fe40455fab054539"
+    },
+    {
+      "name": "04-function-map",
+      "title": "04 · Function & module map",
+      "type": "architecture",
+      "nodes": 19,
+      "edges": 22,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1487.278,
+        "h": 750
+      },
+      "irSHA256": "2e2cc7672aec3efb31c8e4835bacfc25a8055afa729c40cb4771179643de0f6b",
+      "svgSHA256": "dc36ed2b74e565dccd44e84326b238fa94c4f9b76aa663d64e36fcb6f3a53571",
+      "htmlSHA256": "32e15e3aaeba7159f02b021df80ad3d5109e47e50b90f04ed16ed8218145de5b"
+    },
+    {
+      "name": "05-media-workflow",
+      "title": "05 · Media ingestion & delivery",
+      "type": "workflow",
+      "nodes": 11,
+      "edges": 11,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2443.8459999999995,
+        "h": 726
+      },
+      "irSHA256": "365dd20fb03debfd72cafa664738d7a43af715c84319012ca951c24690a21a38",
+      "svgSHA256": "775ffa3b1efbef39432fca657e608c905f41027b56cf8fdf17bfe3aff91d17c3",
+      "htmlSHA256": "9a4ac97e1141c035aa0a246c1572c3273dcf2640042acf4f7f6ab6cf4a67371b"
+    }
+  ],
+  "atlasSHA256": "40a053deee7202e0c2ee1a9a586442f529700ec695fcae8749683b0e993f9f3f"
+}

@@ -1,0 +1,833 @@
+{
+  "timestamp": "2026-11-15T08:26:47.039Z",
+  "receipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json",
+  "baselineUnchanged": true,
+  "coverage": {
+    "coveredSlice": 10,
+    "releaseRequired": 46,
+    "outOfMvp": 4
+  },
+  "authObserved": {
+    "command": "npm run test:auth",
+    "corePass": 7,
+    "workersPass": 6,
+    "fail": 0,
+    "evidence": "Terminal output observed in this turn; no original stdout file capture; distinct from timestamped adversarial receipt"
+  },
+  "localProbeChecks": [
+    {
+      "runtime": "Node-inprocess-SQLite",
+      "summary": {
+        "PASS": 26,
+        "NOT_IMPLEMENTED": 15,
+        "NOT_TESTED": 6,
+        "ENVIRONMENT_BLOCKED": 1
+      },
+      "additional": [
+        {
+          "name": "retry budget exhausted reaches FAILED",
+          "status": "PASS"
+        },
+        {
+          "name": "correct token cannot complete expired lease",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-Miniflare-D1",
+      "summary": {
+        "PASS": 26,
+        "NOT_IMPLEMENTED": 15,
+        "NOT_TESTED": 6,
+        "ENVIRONMENT_BLOCKED": 1
+      },
+      "additional": [
+        {
+          "name": "retry budget exhausted reaches FAILED",
+          "status": "PASS"
+        },
+        {
+          "name": "correct token cannot complete expired lease",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "KGX-UT01",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "Auth",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "UT01"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "UT01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-UT02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Auth",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-UT03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Quota/Public abuse",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-UT04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Auth",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-UT05",
+      "classification": "OUT_OF_MVP",
+      "severity": "High",
+      "gate": "Scope",
+      "targetEndToEndStatus": "OUT_OF_SCOPE",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IE01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Media bounds",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IE02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Media bounds",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IE03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Stream bounds",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IE04",
+      "classification": "COVERED_SLICE",
+      "severity": "High",
+      "gate": "Input validation",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "IE01"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "IE01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IE05",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Media security",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-TM01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "GC race",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-TM02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "GC fencing",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-TM03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Publishing privacy",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-TM04",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "Lease fencing",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "TM04"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "TM04",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-TM05",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "Lead atomic/idempotency",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "TM01",
+        "TM02"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "TM01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "id": "TM02",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-SC01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "R2 capacity",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-SC02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "R2/backup quota",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-SC03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "D1/read capacity",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-SC04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Cron capacity",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-SC05",
+      "classification": "OUT_OF_MVP",
+      "severity": "High",
+      "gate": "Scope",
+      "targetEndToEndStatus": "OUT_OF_SCOPE",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-ST01",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "Lease reclaim",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "ST01"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "ST01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-ST02",
+      "classification": "COVERED_SLICE",
+      "severity": "High",
+      "gate": "Retry budget",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "ST02"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "ST02",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-ST03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Image recovery",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-ST04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Provider intent/recovery",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-ST05",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "GC crash recovery",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EN01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Auth local/staging",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EN02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "CPU telemetry",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EN03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Memory/stream",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EN04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Medium",
+      "gate": "Client preflight",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EN05",
+      "classification": "COVERED_SLICE",
+      "severity": "Medium",
+      "gate": "CSV slice",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "EN01"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "EN01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EC01",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "D1 atomicity",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "EC01"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "EC01",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EC02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Object/DB reconciliation",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EC03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "R2 delete unknown",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EC04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Retention reliability",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-EC05",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Quota exhaustion",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-AU01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Access/JWKS",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-AU02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Logout/recovery",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-AU03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Public/Admin guards",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-AU04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Unpublish/read privacy",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-AU05",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Media origin isolation",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-DI01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "GC references",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-DI02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Update atomicity",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-DI03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Deletion-ledger restore",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-DI04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Schema/persistence",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-DI05",
+      "classification": "COVERED_SLICE",
+      "severity": "Critical",
+      "gate": "Snapshot integrity",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "DI02"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "DI02",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IN01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Resend dedupe",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IN02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Provider outcome",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IN03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Import SSRF",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IN04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Images conformance",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-IN05",
+      "classification": "OUT_OF_MVP",
+      "severity": "Critical",
+      "gate": "Scope",
+      "targetEndToEndStatus": "OUT_OF_SCOPE",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-CO01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Ledger minimization",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-CO02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Ledger pseudonymization",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-CO03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Deletion deadlines",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-CO04",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "Critical",
+      "gate": "Backup retention",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-CO05",
+      "classification": "COVERED_SLICE",
+      "severity": "High",
+      "gate": "Safe error slice",
+      "targetEndToEndStatus": "SLICE_RETEST_PASS",
+      "existingProbes": [
+        "DP02"
+      ],
+      "freshProbeResults": [
+        {
+          "id": "DP02",
+          "outcomes": [
+            {
+              "runtime": "Node-inprocess-SQLite",
+              "status": "PASS"
+            },
+            {
+              "runtime": "Workers-Miniflare-D1",
+              "status": "PASS"
+            }
+          ]
+        }
+      ],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-BL01",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Estimator OFF",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-BL02",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Free capacity combined",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-BL03",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Email headroom",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-BL04",
+      "classification": "OUT_OF_MVP",
+      "severity": "High",
+      "gate": "Scope",
+      "targetEndToEndStatus": "OUT_OF_SCOPE",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    },
+    {
+      "id": "KGX-BL05",
+      "classification": "RELEASE_REQUIRED",
+      "severity": "High",
+      "gate": "Budget enforcement",
+      "targetEndToEndStatus": "NOT_EXECUTED_FULL_TARGET",
+      "existingProbes": [],
+      "freshProbeResults": [],
+      "note": "A slice PASS does not certify production Access/provider/GC/deletion-ledger conformance."
+    }
+  ]
+}

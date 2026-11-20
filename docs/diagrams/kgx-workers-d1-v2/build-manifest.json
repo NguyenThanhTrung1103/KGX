@@ -1,0 +1,189 @@
+{
+  "generator": "ak-diagram 3.0 typed IR compiler",
+  "decision": "docs/decisions/2026-11-15-tdd-auth-providers-slo.md",
+  "decisionSHA256": "e26797a066fa66d96ff9668d413d35d5c3e66202c191a44235292d5f188d6aad",
+  "architecture": "docs/KGX-ARCHITECTURE.md",
+  "architectureSHA256": "0281bf2c53e031785d1aecd042217fdde50233a93f2ee6af81e8dd7015ba424d",
+  "validation": [
+    "AJV JSON Schema",
+    "IR semantics",
+    "source-grounded entities",
+    "node bounds/overlap",
+    "edge bounds/obstacles",
+    "deterministic HTML/SVG",
+    "no remote resource embeds"
+  ],
+  "artifacts": [
+    {
+      "name": "01-source-slice",
+      "title": "01 · Source hiện có",
+      "subtitle": "Slice đã chạy ≠ kiến trúc production đã hoàn thiện",
+      "kind": "architecture",
+      "nodes": 10,
+      "edges": 9,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1652.3652,
+        "h": 414
+      },
+      "irSHA256": "6e8f6bcea400975af5f1c52fd039e0c04f37f18e40ac686a05a67337eee9dbca",
+      "htmlSHA256": "4fcf0a5e4aea9de877fd8d0493277b10055f02a6eac99da153e1764f56b3b16a",
+      "svgSHA256": "ee427ec75ba71ec119d7a9120e78d3aa5fb65589bdc28a478c487daa222eda79"
+    },
+    {
+      "name": "02-target-platform",
+      "title": "02 · Kiến trúc mục tiêu",
+      "subtitle": "Workers/Hono + D1 có điều kiện; toàn bộ topology này chưa phải production deployment",
+      "kind": "architecture",
+      "nodes": 20,
+      "edges": 21,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1867.3332,
+        "h": 696
+      },
+      "irSHA256": "cf59fbf849b4f9cba466584cbc46f5658993757b7ca870917132aee07bb227b6",
+      "htmlSHA256": "67a0c186e56f3c32cd353c47db52e8cf0103abeb80d8b548823287c8b5332e3a",
+      "svgSHA256": "a53aa42ae6312e4a34e7285898e3b1dba3518eb065634b0443fd4742845fab4d"
+    },
+    {
+      "name": "03-modules-ports",
+      "title": "03 · Module, port và adapter",
+      "subtitle": "Hướng phụ thuộc code đi vào core; adapter biết provider, domain không biết SDK",
+      "kind": "architecture",
+      "nodes": 21,
+      "edges": 25,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1641.5692,
+        "h": 696
+      },
+      "irSHA256": "0d0e2fdbe45e61b7e587ba5d66d73a53c690ebfd9be46ec7ae4997c66770b07c",
+      "htmlSHA256": "3c3ac6e20c8f2ef056135be13fde6080556f6931fc656d31c66d267ea8b214f1",
+      "svgSHA256": "74d998cff83e9b4a8252c4d08e2f1740ffeef48809bdfc040e418cc0d7393f36"
+    },
+    {
+      "name": "04-lead-sequence",
+      "title": "04 · Lead → commit → notification",
+      "subtitle": "Lead+job có slice; provider/scheduled flow là target. At-least-once, không hứa exactly-once",
+      "kind": "sequence",
+      "nodes": 6,
+      "edges": 18,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1398.8588,
+        "h": 1062
+      },
+      "irSHA256": "11b6833495756312f173f56e13e63ac8eb6aeb9036bca0f3f51471d8b654cbb0",
+      "htmlSHA256": "a11b69003368478d0c5776cbe33dee313859384f41461cc4984f8f3c440b86c9",
+      "svgSHA256": "ea29203a13580987036ed0c20b72724c2735f4b24fb386b2368c745268b2da28"
+    },
+    {
+      "name": "05-media-publishing",
+      "title": "05 · Media, import và publishing",
+      "subtitle": "Target workflow; không đánh đồng Sharp local PASS với Cloudflare image pipeline PASS",
+      "kind": "workflow",
+      "nodes": 18,
+      "edges": 20,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 5049.554399999999,
+        "h": 606
+      },
+      "irSHA256": "fc6a1c0d7f66603f9575715750e3daacd82dae81f109a4cf6402834729373147",
+      "htmlSHA256": "280492dce9a99a5b316b8f0bf6f24e621b83e38456ae394463c1c793161fe6a8",
+      "svgSHA256": "898f67851353edbe01d280e9e082665df349c13315d25091c00e40fb8624bb6b"
+    },
+    {
+      "name": "06-webhook-integration",
+      "title": "06 · Nhiều cổng webhook vào",
+      "subtitle": "FUTURE: chưa có inbox/schema/provider. Chữ ký và dedupe phải theo semantics từng cổng",
+      "kind": "sequence",
+      "nodes": 6,
+      "edges": 15,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1446.7928,
+        "h": 924
+      },
+      "irSHA256": "6a7c5f3eb816249b01439cba169e6df9e11a685489b82efa2d48b6c9094b214c",
+      "htmlSHA256": "4da2115e5364b90bf72b239767454f515a113dfffa565de774cbd14dfba8dc8e",
+      "svgSHA256": "23f4c97226fe2469e0aa3f5c0fcba921bf0c674f96602020d73e9b7db9eac50e"
+    },
+    {
+      "name": "07-provider-recovery",
+      "title": "07 · Provider lỗi, retry và đối soát",
+      "subtitle": "Target policy; không có exactly-once xuyên DB và provider HTTP",
+      "kind": "workflow",
+      "nodes": 12,
+      "edges": 15,
+      "viewBox": {
+        "x": -4,
+        "y": 0,
+        "w": 2887.1103999999996,
+        "h": 534
+      },
+      "irSHA256": "d5c3950bb28c701640821d7af413ffcb3f23f30cad3cea55ee8f352f83adc7b5",
+      "htmlSHA256": "6c6bc7d566349d260e59347a92811bf812adab1f68d51432983efe83b5355a5f",
+      "svgSHA256": "2a760bcc3185a691ed42477e401a479571d2d4440be06232b0395c0e9a19ca31"
+    },
+    {
+      "name": "08-extension-migration",
+      "title": "08 · Mở rộng và thay hạ tầng",
+      "subtitle": "Giữ phần ổn định, thay phần phụ thuộc. Multi-tenant/DB migration vẫn là thay đổi đáng kể",
+      "kind": "architecture",
+      "nodes": 16,
+      "edges": 18,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1676.25,
+        "h": 666
+      },
+      "irSHA256": "b5655eac4d327d761efdd2c2b6957b3c241dee8994a0a500feeea13c225becc5",
+      "htmlSHA256": "8d87c3a7a75232f881d3d3af246c5e43038648311e05b42c5fa174d591ef7445",
+      "svgSHA256": "33da5be77f6fbd5e07fe388d11aff2369875a14ead81f65917e3f2ca85e6de11"
+    },
+    {
+      "name": "09-public-read",
+      "title": "09 · Public read và cache policy",
+      "subtitle": "Giữ no-store đã chốt; không thêm KV hoặc cache nội dung để che latency D1",
+      "kind": "workflow",
+      "nodes": 11,
+      "edges": 10,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 2433.3284,
+        "h": 534
+      },
+      "irSHA256": "0d1ce3e37fe985fa58e17ed5dd655bbcfc2971988b7a1f1ba43195a3245517a0",
+      "htmlSHA256": "e14c9210680e77f9bda01ccb04c586110e246755d35f3d03a6705c5d6e7c0fd4",
+      "svgSHA256": "8f83bb895a472a08973e3c669fdb5d2613ad5e0b63502cf3c62e3fd95f445af9"
+    },
+    {
+      "name": "10-orphan-retention-gc",
+      "title": "10 · Orphan & retention GC",
+      "subtitle": "Target maintenance workflow; deletion fence và ledger chưa phải schema/code đã triển khai",
+      "kind": "workflow",
+      "nodes": 10,
+      "edges": 9,
+      "viewBox": {
+        "x": 0,
+        "y": 0,
+        "w": 1964.4823999999999,
+        "h": 618
+      },
+      "irSHA256": "877ee4b41a4f7cf651ebcc7814756db5356e3bcf352eadadb82fa438f25a445f",
+      "htmlSHA256": "88ff38d78f68a34963757d30d84ac22ac011d05e0de3677d0487dda57ddec98b",
+      "svgSHA256": "4fa41d6bbb1174ec70beb4ff0fe9a2008da5fe120c0215fe9f4ec7f28831ffab"
+    }
+  ],
+  "atlasSHA256": "fd9a3b140cee61edb1a313b662175524492a62b322acb11a9c393db5336c37e6"
+}

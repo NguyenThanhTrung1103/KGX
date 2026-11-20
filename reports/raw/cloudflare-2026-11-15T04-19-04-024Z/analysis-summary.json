@@ -1,0 +1,133 @@
+{
+  "at": "2026-11-15T05:07:44.406Z",
+  "measuredRequests": 6542,
+  "measuredErrors": 1,
+  "workloads": {
+    "health": {
+      "recorded": 12,
+      "completed": 12,
+      "p95RangeMs": [
+        386.5874999999942,
+        1301.0372999999963
+      ],
+      "vu20": {
+        "medianRPS": 9.859823190484828,
+        "medianP95Ms": 693.8692000000156
+      },
+      "telemetryMeanMedianMs": {
+        "cpu": 0.5123809523809524,
+        "wall": 0.8069503105590062
+      }
+    },
+    "indexed": {
+      "recorded": 12,
+      "completed": 12,
+      "p95RangeMs": [
+        462.9421000001021,
+        1367.9409999999916
+      ],
+      "vu20": {
+        "medianRPS": 9.826853497284205,
+        "medianP95Ms": 759.2275000000373
+      },
+      "telemetryMeanMedianMs": {
+        "cpu": 1.1369375,
+        "wall": 83.53513483146067
+      }
+    },
+    "list": {
+      "recorded": 12,
+      "completed": 12,
+      "p95RangeMs": [
+        467.5460000000894,
+        814.7086999998428
+      ],
+      "vu20": {
+        "medianRPS": 9.872344666700808,
+        "medianP95Ms": 783.7665999999736
+      },
+      "telemetryMeanMedianMs": {
+        "cpu": 1.037919540229885,
+        "wall": 82.55869300911853
+      }
+    },
+    "create": {
+      "recorded": 12,
+      "completed": 12,
+      "p95RangeMs": [
+        854.9435000000522,
+        1475.3555999998935
+      ],
+      "vu20": {
+        "medianRPS": 9.763641984947999,
+        "medianP95Ms": 875.7463000002317
+      },
+      "telemetryMeanMedianMs": {
+        "cpu": 2.082176291793313,
+        "wall": 175.68017283950618
+      }
+    },
+    "update": {
+      "recorded": 4,
+      "completed": 3,
+      "p95RangeMs": [
+        472.428399999626,
+        799.9292000001296
+      ],
+      "vu20": null,
+      "telemetryMeanMedianMs": {
+        "cpu": 0.8718888888888889,
+        "wall": 87.2075
+      }
+    },
+    "mixed": {
+      "recorded": 0,
+      "completed": 0,
+      "p95RangeMs": null,
+      "vu20": null,
+      "telemetryMeanMedianMs": null
+    }
+  },
+  "colos": {
+    "SIN": 6541
+  },
+  "wholeWorkflowD1": [
+    {
+      "databaseId": "b9385f61-cf10-472b-8801-092bbadba810",
+      "start": "2026-11-15T04:19:06.542Z",
+      "end": "2026-11-15T05:02:09.325Z",
+      "queriedAt": "2026-11-15T05:06:09.026Z",
+      "data": [
+        {
+          "avg": {
+            "sampleInterval": 1
+          },
+          "sum": {
+            "rowsRead": 55271,
+            "rowsWritten": 29090
+          }
+        }
+      ],
+      "scope": "All staging DB operations including setup/reset/benchmark; adaptive/lagged, not trial-specific"
+    },
+    {
+      "databaseId": "726d08f4-6484-4e67-b87c-8c16684a39a7",
+      "start": "2026-11-15T04:15:59.190Z",
+      "end": "2026-11-15T04:16:43.850Z",
+      "queriedAt": "2026-11-15T05:06:09.448Z",
+      "data": [
+        {
+          "avg": {
+            "sampleInterval": 1
+          },
+          "sum": {
+            "rowsRead": 270,
+            "rowsWritten": 1305
+          }
+        }
+      ],
+      "scope": "All staging DB operations including setup/reset/benchmark; adaptive/lagged, not trial-specific"
+    }
+  ],
+  "successPercent": 99.98471415469275
+}

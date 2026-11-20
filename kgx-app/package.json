@@ -1,0 +1,18 @@
+{
+  "name": "kgx-editorial-cms-platform",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Hệ thống Website Kiến trúc & Nội thất Không Gian Xanh (KGX) kèm Admin CMS/CRM độc lập",
+  "type": "module",
+  "scripts": {
+    "start": "node --no-warnings server/index.ts",
+    "dev": "node --no-warnings --watch server/index.ts",
+    "tokens:build": "node scripts/build-tokens.mjs",
+    "test:ds": "node --no-warnings --test tests/design-system/*.test.ts",
+    "test": "node --no-warnings tests/run-tests.ts && npm run test:ds",
+    "verify": "npm run tokens:build && npm test"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}

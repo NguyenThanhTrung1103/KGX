@@ -1,0 +1,245 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "07 · Provider lỗi, retry và đối soát",
+    "subtitle": "Target policy; không có exactly-once xuyên DB và provider HTTP",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "runner",
+      "label": "Job runner",
+      "role": "worker"
+    },
+    {
+      "id": "provider",
+      "label": "Provider adapter",
+      "role": "system"
+    },
+    {
+      "id": "ops",
+      "label": "Operator / reconciliation",
+      "role": "approver"
+    }
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "label": "[T] Claim due delivery",
+      "lane": "runner",
+      "kind": "start",
+      "description": "Job durable, một lease/token hợp lệ.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "select",
+      "label": "[T] Select allowlisted adapter",
+      "lane": "runner",
+      "kind": "action",
+      "description": "Theo connection/config; không arbitrary SDK hay URL.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "send",
+      "label": "[T] Bounded provider request",
+      "lane": "provider",
+      "kind": "subprocess",
+      "description": "Không nằm trong DB transaction; stable idempotency key nếu provider hỗ trợ.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "classify",
+      "label": "[T] Classify outcome",
+      "lane": "provider",
+      "kind": "decision",
+      "description": "Accepted khác delivered. Timeout có thể đã thực hiện.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "done",
+      "label": "[T] Persist + complete with token",
+      "lane": "runner",
+      "kind": "terminal-success",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "[T] Retryable + budget còn?",
+      "lane": "runner",
+      "kind": "decision",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "wait",
+      "label": "[T] Persist backoff / retry time",
+      "lane": "runner",
+      "kind": "wait",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "unknown",
+      "label": "[T] UNKNOWN → reconcile",
+      "lane": "ops",
+      "kind": "subprocess",
+      "description": "Resend same key+payload within provider window; stopauto at23h, manual beyond. No provider fallback; logical outcome maps to existing schema, not new enum claimed.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "manual",
+      "label": "[T] FAILED / manual review",
+      "lane": "ops",
+      "kind": "terminal-failure",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "resolve",
+      "label": "[T] Verified result",
+      "lane": "ops",
+      "kind": "decision",
+      "description": "Không có bằng chứng thì giữ trạng thái cần đối soát, không giả success.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "sweep",
+      "label": "[T] Reclaim expired lease",
+      "lane": "runner",
+      "kind": "action",
+      "description": "Select bounded expired RUNNING rows with lease_until<now, guarded update assigns new lease/token; stale owners cannot complete.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "possible",
+      "label": "[T] Provider call may have started?",
+      "lane": "runner",
+      "kind": "decision",
+      "description": "Crash may occur after send and before persist; absence of response is not proof unsent.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "select",
+      "to": "send",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "send",
+      "to": "classify",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "classify",
+      "to": "done",
+      "label": "accepted & recorded",
+      "kind": "branch-true"
+    },
+    {
+      "from": "classify",
+      "to": "retry",
+      "label": "retryable",
+      "kind": "branch-false"
+    },
+    {
+      "from": "classify",
+      "to": "unknown",
+      "label": "timeout / outcome unknown",
+      "kind": "exception"
+    },
+    {
+      "from": "retry",
+      "to": "wait",
+      "label": "còn budget",
+      "kind": "branch-true"
+    },
+    {
+      "from": "retry",
+      "to": "manual",
+      "label": "vĩnh viễn / hết budget",
+      "kind": "branch-false"
+    },
+    {
+      "from": "wait",
+      "to": "start",
+      "label": "đến hạn, claim lại",
+      "kind": "retry"
+    },
+    {
+      "from": "unknown",
+      "to": "resolve",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "resolve",
+      "to": "done",
+      "label": "confirmed accepted",
+      "kind": "branch-true"
+    },
+    {
+      "from": "resolve",
+      "to": "manual",
+      "label": "chưa biết / cần xử lý",
+      "kind": "branch-false"
+    },
+    {
+      "from": "start",
+      "to": "sweep",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "sweep",
+      "to": "possible",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "possible",
+      "to": "select",
+      "label": "provably unsent",
+      "kind": "branch-false"
+    },
+    {
+      "from": "possible",
+      "to": "unknown",
+      "label": "ambiguous",
+      "kind": "branch-true"
+    }
+  ]
+}

@@ -1,0 +1,480 @@
+{
+  "report": "docs/reports/261114-2337-cloudflare-stack-retest.md",
+  "baseline": "2026-11-14T16-37-08-342Z",
+  "legend": {
+    "L": "Đã kiểm chứng trong local slice; không đồng nghĩa production đã triển khai",
+    "P": "Đề xuất/thiết kế production, chưa được kiểm chứng đầy đủ",
+    "G": "Gate hoặc lựa chọn cần xác minh/phê duyệt"
+  },
+  "nodes": [
+    {
+      "diagram": "01-tech-stack",
+      "id": "visitor",
+      "status": "P",
+      "source": "docs/PRODUCT_BRIEF.md",
+      "note": "Public showcase: / và /du-an/:slug; UI mới chưa triển khai đầy đủ."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "admin",
+      "status": "P",
+      "source": "docs/SDD.md C.1",
+      "note": "CMS, homepage forms, CSV, Inbox và khái toán."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "tooling",
+      "status": "L",
+      "source": "sandbox-lab/cloudflare-fit.mjs",
+      "note": "Build/test local; không phải Node/Bun server trong Workers production."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "edge",
+      "status": "P",
+      "source": "docs/reports/261114-2337-cloudflare-stack-retest.md",
+      "note": "Đích triển khai Cloudflare; chưa đo endpoint production."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "hono",
+      "status": "L",
+      "source": "sandbox-lab/worker.mjs",
+      "note": "Entrypoint fetch; Hono app singleton trong isolate; bundle không có Sharp/native SQLite."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "ui",
+      "status": "P",
+      "source": "docs/reports/261114-2337-cloudflare-stack-retest.md",
+      "note": "Public SSR và Admin forms; nội dung theo mockup v3.0."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "input",
+      "status": "L",
+      "source": "sandbox-lab/transport.mjs",
+      "note": "Bounded bytes, strict UTF-8, valid UUID; không dùng raw body chưa kiểm tra."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "auth",
+      "status": "G",
+      "source": "docs/SDD.md B.4",
+      "note": "Session và CSRF production còn thiếu. Access/MFA chỉ là lớp ngoài được đề xuất; không tự thay auth flow."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "cron",
+      "status": "P",
+      "source": "docs/TDD.md B.6",
+      "note": "Điều phối job chunks bền vững; scheduler/email production chưa chạy."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "core",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Đã kiểm các phần query public, lead+job, import hẹp và lease; không phải toàn bộ45 APIs."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "lease",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Reclaim RUNNING hết hạn, token mới; hết5 attempts chuyển FAILED."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "media",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "Kiểm READY và tham chiếu public trước khi phục vụ ảnh; original luôn private."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "d1",
+      "status": "L",
+      "source": "sandbox-lab/worker.mjs",
+      "note": "Binding local + CHECK assertion rollback đã kiểm. Content/leads/jobs/metadata, không chứa binary ảnh."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "r2",
+      "status": "P",
+      "source": "docs/SDD.md B.6",
+      "note": "Original và variants immutable; nguồn riêng tư, backup riêng DB."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "images",
+      "status": "P",
+      "source": "docs/SDD.md B.6.3",
+      "note": "Adapter xử lý ảnh Worker chưa kiểm chứng với Images production; không đưa Sharp vào Worker."
+    },
+    {
+      "diagram": "01-tech-stack",
+      "id": "email",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Thông báo tối thiểu PII sau commit; provider timeout không làm mất lead."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "visit",
+      "status": "P",
+      "source": "docs/SDD.md B.2",
+      "note": "Browser gửi request công khai."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "form",
+      "status": "P",
+      "source": "docs/PRODUCT_BRIEF.md FR-08",
+      "note": "Tên + phone; tùy chọn email/khu vực/lời nhắn và estimate proof."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "cms",
+      "status": "P",
+      "source": "docs/SDD.md C.1",
+      "note": "Mutation phải có session/CSRF; import mới tạo DRAFT."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "query",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Dùng prepared bindings; draft detail trả404."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "validate",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Strict UTF-8/UUID và fingerprint; full form/proof còn thiếu."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "admin-guard",
+      "status": "G",
+      "source": "docs/SDD.md B.4",
+      "note": "Capability lab không phải auth production."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "content",
+      "status": "L",
+      "source": "docs/contracts/schema.sqlite.sql",
+      "note": "Public query local đã kiểm; CMS/full schema behaviors chưa hoàn thiện."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "lead",
+      "status": "L",
+      "source": "docs/contracts/schema.sqlite.sql",
+      "note": "Snapshot immutable; full proof chưa triển khai."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "jobs",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Cùng atomic batch với Lead; đây là bảng jobs, không phải Cloudflare Queues."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "html",
+      "status": "P",
+      "source": "docs/SDD.md B.2",
+      "note": "Nội dung no-store; fingerprinted assets có thể cache riêng."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "receipt",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Chỉ sau commit; receipt không public endpoint tra cứu lead."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "dispatcher",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Lease primitive local đã kiểm; scheduler và email thật chưa chạy."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "inbox",
+      "status": "P",
+      "source": "docs/PRODUCT_BRIEF.md FR-09",
+      "note": "Admin xem đầy đủ contact; NEW/PROCESSED."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "reader",
+      "status": "P",
+      "source": "docs/PRODUCT_BRIEF.md",
+      "note": "Chỉ nhận nội dung public và receipt, không đọc D1 trực tiếp."
+    },
+    {
+      "diagram": "02-traffic-data-flow",
+      "id": "notice",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Mã liên hệ + thời điểm + link Admin; không đưa full message/phone vào email."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "browser",
+      "status": "P",
+      "source": "docs/SDD.md E.2",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "hono",
+      "status": "L",
+      "source": "docs/SDD.md E.2",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "contact",
+      "status": "L",
+      "source": "docs/SDD.md E.2",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "d1",
+      "status": "L",
+      "source": "docs/SDD.md E.2",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "runner",
+      "status": "P",
+      "source": "docs/SDD.md E.2",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "03-lead-sequence",
+      "id": "provider",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Sequence hợp nhất target design; các message L/P phân biệt điều đã kiểm và đường tích hợp còn thiếu."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "public-routes",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "GET projects/detail và POST leads có subset local; không phải toàn bộ API public."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "admin-routes",
+      "status": "P",
+      "source": "docs/contracts/openapi.json",
+      "note": "Full session-protected CMS/Inbox/Media/Estimator chưa triển khai."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "job-entry",
+      "status": "P",
+      "source": "docs/TDD.md B.6",
+      "note": "Scheduled chunks thay vì giữ HTTP request khách."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "input",
+      "status": "L",
+      "source": "sandbox-lab/transport.mjs",
+      "note": "Byte cap, fatal UTF-8 và UUID structure."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "auth-fn",
+      "status": "G",
+      "source": "docs/SDD.md B.4",
+      "note": "Hashing deployment cần verify; lab capability không thay auth."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "query-fn",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "SELECT PUBLISHED, prepared filters, draft404; full pagination/schema vẫn thiếu."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "submit-fn",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Validate/idempotency; Lead+job atomic; receipt sau commit."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "lease-fn",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "note": "Expired reclaim, attempts budget, stale token fencing."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "cms-fn",
+      "status": "P",
+      "source": "docs/DDD.md E.1",
+      "note": "CreateDraft, UpdateProject, Publish/Unpublish, UpdateHomepageSection."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "import-fn",
+      "status": "P",
+      "source": "docs/DDD.md E.4",
+      "note": "Full23 cột, Batch/Row outcomes. Lab chỉ import fixture3 cột."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "estimate-fn",
+      "status": "P",
+      "source": "docs/DDD.md E.6",
+      "note": "SaveDraft, SaveApproveAndEnable atomic, Calculate; formula KGX chưa có."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "media-fn",
+      "status": "P",
+      "source": "docs/SDD.md B.6",
+      "note": "Kiểm file/SSRF, resize, READY, tham chiếu public."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "sql",
+      "status": "L",
+      "source": "sandbox-lab/worker.mjs",
+      "note": "Adapter prepared D1 binding/batch; CHECK rollback local."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "media-port",
+      "status": "P",
+      "source": "docs/TDD.md B.4",
+      "note": "R2 private + Images; không native Sharp trong Worker."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "proof-port",
+      "status": "P",
+      "source": "docs/TDD.md C.4",
+      "note": "HMAC proof/config fingerprint; không hạ security floor."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "mail-port",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Provider adapter sau commit; retry có quan sát."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "db",
+      "status": "L",
+      "source": "docs/contracts/schema.sqlite.sql",
+      "note": "Projects, refs, leads, estimates, jobs, sessions, imports; schema tồn tại không đồng nghĩa mọi module đã code."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "objects",
+      "status": "P",
+      "source": "docs/SDD.md B.6",
+      "note": "Original + WebP variants, immutable keys, backup manifest."
+    },
+    {
+      "diagram": "04-function-map",
+      "id": "provider",
+      "status": "P",
+      "source": "docs/TDD.md E.3",
+      "note": "Chưa chọn provider hoặc kiểm integration production."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "upload",
+      "status": "P",
+      "source": "docs/SDD.md B.6",
+      "note": "Upload có session/CSRF; remote URLs cần SSRF policy."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "validate-file",
+      "status": "P",
+      "source": "docs/SDD.md B.6.1",
+      "note": "Input20MiB/40MP static JPEG/PNG/WebP; image processing Worker chưa kiểm."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "invalid",
+      "status": "P",
+      "source": "docs/SDD.md E.3",
+      "note": "Không READY, không public original làm fallback."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "private-source",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "R2 private object, không URL origin public."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "resize",
+      "status": "P",
+      "source": "docs/SDD.md B.6.3",
+      "note": "Images binding; strip GPS, giữ alpha, no upscale."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "variants",
+      "status": "P",
+      "source": "docs/TDD.md B.7",
+      "note": "Profiles480/960/1600/2400; actual width không vượt nguồn."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "ready",
+      "status": "P",
+      "source": "docs/SDD.md E.3",
+      "note": "Commit metadata sau khi variants bắt buộc tồn tại; DB/storage không cùng transaction."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "request-img",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "Browser chỉ dùng media ID/profile, không object keys."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "check-public",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "Query D1 refs. Draft-only trả404; shared asset public nếu còn ref public."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "deny",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "Preview riêng bắt buộc Admin session; không chuyển public request sang preview."
+    },
+    {
+      "diagram": "05-media-workflow",
+      "id": "serve",
+      "status": "P",
+      "source": "docs/SDD.md B.6.2",
+      "note": "Kiểm quyền trước cache/object read. MVP response no-store; không bypass auth bằng CDN."
+    }
+  ]
+}

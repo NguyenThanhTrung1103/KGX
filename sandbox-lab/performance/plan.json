@@ -1,0 +1,71 @@
+{
+  "status": "AWAITING_RESOURCE_APPROVAL",
+  "worker": "kgx-perf-20261115-r0-worker",
+  "database": "kgx-perf-20261115-r0-db",
+  "architecture": "R0",
+  "vus": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "repeats": 3,
+  "durationSeconds": 30,
+  "rampSeconds": 5,
+  "warmupSecondsPerWorkload": 120,
+  "maxRequestsPerSecondPerVU": 0.5,
+  "requestTimeoutMs": 10000,
+  "budgets": {
+    "workerRequests": 14000,
+    "rowsRead": 500000,
+    "rowsWritten": 68000,
+    "storageBytes": 20000000,
+    "incrementalUSD": 0.1
+  },
+  "stop": {
+    "unexpected5xx": 1,
+    "quotaErrors": 1,
+    "unexpectedResponse": 1,
+    "unknownQuotaProjection": true
+  },
+  "dataset": {
+    "projects": 200,
+    "published": 180,
+    "draft": 20,
+    "categories": 5,
+    "jobPoolSize": 400
+  },
+  "workloads": [
+    "health",
+    "indexed",
+    "list",
+    "create",
+    "update",
+    "mixed"
+  ],
+  "routes": {
+    "health": "GET /health",
+    "indexed": "GET /api/v1/public/projects/project-{0..99}",
+    "list": "GET /api/v1/public/projects",
+    "create": "POST /api/v1/public/leads",
+    "update": "POST /lab/jobs/complete",
+    "mixed": "80% GET alternating indexed/list; 20% fresh lead POST in deterministic groups of five"
+  },
+  "cachePolicy": "Cache-Control: no-store; reject HIT/STALE/UPDATING; no application/CDN caching added",
+  "datasetReset": "Before every trial: remove synthetic lead/jobs; for update workload insert fixed 400-job pool once, then reset state/lease of the same pool between trials (do not delete/reinsert each time). Keep projects fixed. Exclude setup/reset/seed from latency; include all mutations in quota accounting.",
+  "authentication": "Same LAB_KEY in process memory for every request; public endpoints ignore it. Same Origin for writes.",
+  "location": "Existing Windows generator: observed egress country VN and Cloudflare colo SIN at2026-11-15T04:05Z; physical city NOT_AVAILABLE. Record cf-ray colo each response; same host throughout.",
+  "cold": "First request after deploy separately labelled; true isolate-cold NOT_AVAILABLE without 10 controlled cold deployments.",
+  "telemetry": "Try read-only GraphQL per time window. CPU/wall/D1 query time and rows NOT_AVAILABLE if denied/unreported. Never substitute client latency or estimates.",
+  "tddDeviation": "Bounded diagnostic: 30s measurements, one generator, 0.5 RPS/VU cap; not full 10-minute BM-01 or BM-06/media workload. Warmup remains 120s per workload. No generic project update/delete or real cursor pagination implemented.",
+  "mediumWorkload": "Provisional target: up to 20 concurrent paced users, at most 10 offered requests/s, 80/20 read/create. Daily business traffic unspecified; production quota headroom cannot be certified from a short test alone.",
+  "quotaEstimate": {
+    "workerRequestsIncludingRampWarmup": 11268,
+    "workerRequestReserve": 14000,
+    "rowsReadApproximateUpper": 150000,
+    "rowsReadReserve": 500000,
+    "rowsWrittenConservativeProjection": 64966,
+    "rowsWrittenReserve": 68000,
+    "note": "Write projection includes conservative index/delete/reset and fixture allowance, not actual Cloudflare consumption. Validate remote D1 meta before running; abort/defer if approved budget would be exceeded. No automatic retries beyond budget."
+  }
+}

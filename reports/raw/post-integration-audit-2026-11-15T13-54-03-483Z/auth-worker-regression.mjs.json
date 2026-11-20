@@ -1,0 +1,8 @@
+{
+  "script": "auth-worker-regression.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "PASS Workers missing config\nPASS Workers empty config\nPASS Workers whitespace config\nPASS Workers missing header\nPASS Workers wrong header\nPASS Workers correct header\n",
+  "stderr": "",
+  "durationMs": 9463
+}

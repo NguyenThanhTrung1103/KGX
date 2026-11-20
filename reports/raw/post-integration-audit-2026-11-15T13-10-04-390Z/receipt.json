@@ -1,0 +1,101 @@
+{
+  "runId": "2026-11-15T13-10-04-390Z",
+  "sourceBefore": {
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d",
+    "docs/KGX-ARCHITECTURE.md": "28eccea314475afd1add61e15700efb3681e49eef5ed0f3e67f16150d7ff2884",
+    "reports/KGX-POST-INTEGRATION-SCENARIOS.json": "4d325890d0bfacf299de62e7f88cb35c6a04e9b4e886c3738d5c0e8a29656707",
+    "sandbox-lab/core.mjs": "103e9370849576a7da6617e5e472017a7419b7e5623ea73f0b3d7c6961db6b85",
+    "sandbox-lab/worker.mjs": "72238236b3e6277e260162dcb1f837f65d631e5af7f59903969be29bd1d3a76a",
+    "sandbox-lab/server.mjs": "1ba9b0948dec56693550fc1d072325930986b47cc5c998c29545f696c06b3b4a",
+    "sandbox-lab/readiness/access-verifier.mjs": "84b8475ab8dae345e378cf63a969e2a565c266a80ba52d881f74ca84c6cc7506",
+    "sandbox-lab/readiness/guards.mjs": "810776e9db152099c4eaff3bb724bf82c785633015c630e8243317fa69f397f9",
+    "sandbox-lab/readiness/integration.mjs": "455fcca4ee4c3bd371513225e68f988f76dd4d2082be8abd7ad2b8958b2189cf",
+    "sandbox-lab/readiness/local-worker.mjs": "646f3cb9a754b02e2e2ca97b33f8bbaf85d59fb1d0575b9b985dea9e2bd96db1",
+    "sandbox-lab/readiness/policy-checks.mjs": "bf08c0e327bd6939412d31f930600105982f53d36318d6375b1a7b67c35bec43",
+    "sandbox-lab/readiness/post-integration-checks.mjs": "df627f1ac868f6a9a8380473813cc0ba6209c3bbccec520fdc82993e8362090d",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/service.mjs": "a1d6d5900ebffe4648feedd76a6c9d39618bc8c49ce85be3f22ec7966b4f23bc"
+  },
+  "sourceAfter": {
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d",
+    "docs/KGX-ARCHITECTURE.md": "28eccea314475afd1add61e15700efb3681e49eef5ed0f3e67f16150d7ff2884",
+    "reports/KGX-POST-INTEGRATION-SCENARIOS.json": "4d325890d0bfacf299de62e7f88cb35c6a04e9b4e886c3738d5c0e8a29656707",
+    "sandbox-lab/core.mjs": "103e9370849576a7da6617e5e472017a7419b7e5623ea73f0b3d7c6961db6b85",
+    "sandbox-lab/worker.mjs": "72238236b3e6277e260162dcb1f837f65d631e5af7f59903969be29bd1d3a76a",
+    "sandbox-lab/server.mjs": "1ba9b0948dec56693550fc1d072325930986b47cc5c998c29545f696c06b3b4a",
+    "sandbox-lab/readiness/access-verifier.mjs": "84b8475ab8dae345e378cf63a969e2a565c266a80ba52d881f74ca84c6cc7506",
+    "sandbox-lab/readiness/guards.mjs": "810776e9db152099c4eaff3bb724bf82c785633015c630e8243317fa69f397f9",
+    "sandbox-lab/readiness/integration.mjs": "455fcca4ee4c3bd371513225e68f988f76dd4d2082be8abd7ad2b8958b2189cf",
+    "sandbox-lab/readiness/local-worker.mjs": "646f3cb9a754b02e2e2ca97b33f8bbaf85d59fb1d0575b9b985dea9e2bd96db1",
+    "sandbox-lab/readiness/policy-checks.mjs": "bf08c0e327bd6939412d31f930600105982f53d36318d6375b1a7b67c35bec43",
+    "sandbox-lab/readiness/post-integration-checks.mjs": "df627f1ac868f6a9a8380473813cc0ba6209c3bbccec520fdc82993e8362090d",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/service.mjs": "a1d6d5900ebffe4648feedd76a6c9d39618bc8c49ce85be3f22ec7966b4f23bc"
+  },
+  "unchanged": true,
+  "commands": [
+    {
+      "script": "readiness-entrypoint-test.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "{\"runId\":\"2026-11-15T13-10-05-644Z\",\"summary\":{\"PASS\":82,\"FAIL\":0,\"HARNESS_ERROR\":0},\"failures\":[],\"harnessErrors\":[]}\n",
+      "stderr": "",
+      "durationMs": 26756
+    },
+    {
+      "script": "wave1-deterministic-test.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "{\"runId\":\"2026-11-15T13-10-05-404Z\",\"protectedChanged\":[],\"results\":[{\"runtime\":\"Node-inprocess-SQLite\",\"summary\":{\"PASS\":34,\"FAIL\":0,\"BLOCKED_PENDING_OWNER\":0},\"failures\":[]},{\"runtime\":\"Workers-Miniflare-D1\",\"summary\":{\"PASS\":34,\"FAIL\":0,\"BLOCKED_PENDING_OWNER\":0},\"failures\":[]}]}\n",
+      "stderr": "",
+      "durationMs": 26966
+    },
+    {
+      "script": "readiness-policy-test.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "{\"runId\":\"2026-11-15T13-10-32-808Z\",\"PASS\":30,\"FAIL\":0,\"failures\":[]}\n",
+      "stderr": "",
+      "durationMs": 10574
+    },
+    {
+      "script": "scenario-review-test.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "Node-inprocess-SQLite {\"PASS\":26,\"NOT_IMPLEMENTED\":15,\"NOT_TESTED\":6,\"ENVIRONMENT_BLOCKED\":1}\nWorkers-Miniflare-D1 {\"PASS\":26,\"NOT_IMPLEMENTED\":15,\"NOT_TESTED\":6,\"ENVIRONMENT_BLOCKED\":1}\nReceipt: reports\\raw\\scenario-review-2026-11-15T13-10-33-664Z\\receipt.json\n",
+      "stderr": "",
+      "durationMs": 15955
+    },
+    {
+      "script": "auth-regression.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "PASS missing config\nPASS empty config\nPASS invalid config\nPASS whitespace config\nPASS missing header\nPASS wrong header\nPASS correct header\n",
+      "stderr": "",
+      "durationMs": 535
+    },
+    {
+      "script": "post-integration-retest.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "{\"runId\":\"2026-11-15T13-10-43-216Z\",\"summary\":{\"PASS\":28,\"FAIL\":0,\"HARNESS_ERROR\":0},\"failures\":[],\"harness\":[]}\n",
+      "stderr": "",
+      "durationMs": 8917
+    },
+    {
+      "script": "auth-worker-regression.mjs",
+      "exitCode": 0,
+      "timedOut": false,
+      "stdout": "PASS Workers missing config\nPASS Workers empty config\nPASS Workers whitespace config\nPASS Workers missing header\nPASS Workers wrong header\nPASS Workers correct header\n",
+      "stderr": "",
+      "durationMs": 8537
+    }
+  ],
+  "production": "NO-GO",
+  "scope": "Local tests only; two concurrent suites, no cloud resources",
+  "summary": {
+    "suites": 7,
+    "PASS": 7,
+    "FAIL": 0
+  }
+}

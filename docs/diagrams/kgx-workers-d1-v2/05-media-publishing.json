@@ -1,0 +1,335 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "05 · Media, import và publishing",
+    "subtitle": "Target workflow; không đánh đồng Sharp local PASS với Cloudflare image pipeline PASS",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "admin",
+      "label": "Admin / import",
+      "role": "user"
+    },
+    {
+      "id": "app",
+      "label": "Application / D1 / storage",
+      "role": "orchestrator"
+    },
+    {
+      "id": "background",
+      "label": "Background adapter",
+      "role": "worker"
+    }
+  ],
+  "steps": [
+    {
+      "id": "source",
+      "label": "[T] Upload / CSV refs",
+      "lane": "admin",
+      "kind": "start",
+      "description": "CSV full contract và URL ingestion còn gate.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "guard",
+      "label": "[T] Server byte/type/pixel guard",
+      "lane": "app",
+      "kind": "decision",
+      "description": "<=20,000,000 actual filebytes;40MP; static JPEG/PNG/WebP; optional client validation not trusted.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "reject",
+      "label": "[T] Reject; không publish",
+      "lane": "app",
+      "kind": "terminal-failure",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "original",
+      "label": "[T] Lưu original private",
+      "lane": "app",
+      "kind": "action",
+      "description": "Object/DB không chung transaction; cần orphan reconciliation.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "job",
+      "label": "[T] D1 metadata + job atomic",
+      "lane": "app",
+      "kind": "action",
+      "description": "Job type PROCESS_IMAGE theo contract; runner production còn thiếu.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "claim",
+      "label": "[T] Claim lease",
+      "lane": "background",
+      "kind": "action",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "process",
+      "label": "[T] Images binding / fixed profiles",
+      "lane": "background",
+      "kind": "subprocess",
+      "description": "Four WebP widths480/960/1600/2400, quality80, no-upscale/EXIF/GPS/alpha conformance. Stream, no full-image buffer; measure WorkerCPU independently.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "variants",
+      "label": "[T] Persist đủ variants",
+      "lane": "background",
+      "kind": "decision",
+      "description": "Thất bại giữ non-READY, retry budget hoặc FAILED.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "failed",
+      "label": "[T] Retry / FAILED observable",
+      "lane": "background",
+      "kind": "terminal-failure",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "ready",
+      "label": "[T] Media READY",
+      "lane": "app",
+      "kind": "action",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "draft",
+      "label": "[T] Import / edit DRAFT",
+      "lane": "admin",
+      "kind": "action",
+      "description": "Import chỉ tạo draft mới; không overwrite.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "[T] Revision + refs → atomic publish",
+      "lane": "app",
+      "kind": "decision",
+      "description": "READY không tự có nghĩa public; cần publication command.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "public",
+      "label": "[T] Gateway kiểm quyền → serve",
+      "lane": "app",
+      "kind": "action",
+      "description": "Kiểm current published reference trước storage delivery; no-store.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "client-check",
+      "label": "[T] Client preflight (optional)",
+      "lane": "admin",
+      "kind": "action",
+      "description": "Validate dimensions/type before upload; optional compression explicit opt-in, no automatic source replacement.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "edit",
+      "label": "[T] Update / replace image",
+      "lane": "admin",
+      "kind": "action",
+      "description": "expectedRevision; new READY media before attach/publish; old refs detached atomically.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "unpublish",
+      "label": "[T] Unpublish → DRAFT",
+      "lane": "admin",
+      "kind": "action",
+      "description": "No hard-delete project in MVP. Current public query/ref checks deny old links on next request; no-store.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "detach",
+      "label": "[T] Recompute refs / mark candidates",
+      "lane": "app",
+      "kind": "action",
+      "description": "Draft/other project/import/job/backup pins retain objects; unpublish alone is not GC eligibility.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "gc",
+      "label": "[T] Orphan grace + fenced GC",
+      "lane": "background",
+      "kind": "terminal-success",
+      "description": "See10: grace7days, recheck refs, mark deleting before external R2 delete; bounded retry/reconcile.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "guard",
+      "to": "reject",
+      "label": "không hợp lệ",
+      "kind": "branch-false"
+    },
+    {
+      "from": "guard",
+      "to": "original",
+      "label": "hợp lệ",
+      "kind": "branch-true"
+    },
+    {
+      "from": "original",
+      "to": "job",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "job",
+      "to": "claim",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "claim",
+      "to": "process",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "process",
+      "to": "variants",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "variants",
+      "to": "failed",
+      "label": "chưa đủ / lỗi",
+      "kind": "branch-false"
+    },
+    {
+      "from": "variants",
+      "to": "ready",
+      "label": "đủ contract",
+      "kind": "branch-true"
+    },
+    {
+      "from": "ready",
+      "to": "draft",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "publish",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "publish",
+      "to": "reject",
+      "label": "conflict / invalid ref",
+      "kind": "branch-false"
+    },
+    {
+      "from": "publish",
+      "to": "public",
+      "label": "commit thành công",
+      "kind": "branch-true"
+    },
+    {
+      "from": "source",
+      "to": "client-check",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "client-check",
+      "to": "guard",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "draft",
+      "to": "edit",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "edit",
+      "to": "publish",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "edit",
+      "to": "detach",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "public",
+      "to": "unpublish",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "unpublish",
+      "to": "detach",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "detach",
+      "to": "gc",
+      "label": "",
+      "kind": "normal"
+    }
+  ]
+}

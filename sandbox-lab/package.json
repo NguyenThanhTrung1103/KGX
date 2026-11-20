@@ -1,0 +1,29 @@
+{
+  "name": "kgx-isolated-sandbox-lab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node run.mjs",
+    "report": "node run.mjs",
+    "test:adversarial": "node --no-warnings run.mjs --adversarial --seconds=3",
+    "report:adversarial": "node adversarial-report.mjs",
+    "test:auth": "node auth-regression.mjs && node --no-warnings auth-worker-regression.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "2.1.8",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "esbuild": "0.28.2",
+    "hono": "4.13.18",
+    "miniflare": "4.20260730.0",
+    "sharp": "0.35.5"
+  },
+  "optionalDependencies": {
+    "@oven/bun-windows-x64": "1.4.4"
+  },
+  "overrides": {
+    "sharp": "$sharp",
+    "undici": "7.30.1"
+  }
+}

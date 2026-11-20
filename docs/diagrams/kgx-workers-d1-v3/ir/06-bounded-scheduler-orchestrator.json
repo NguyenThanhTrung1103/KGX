@@ -1,0 +1,195 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "06 · Bounded Orchestrator & sendBudgetPlan Closure",
+    "subtitle": "TRUST-BOUNDARY fix: Reclaim an toan khong cuop PENDING, uu tien SLA xoa va bat buoc requireAdmissionProof=true",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "gate",
+      "label": "Pre-Tick Guards & Reclaim",
+      "role": "orchestrator"
+    },
+    {
+      "id": "prio",
+      "label": "Strict Priority Queue (extUnits<=1)",
+      "role": "worker"
+    },
+    {
+      "id": "proof",
+      "label": "Trust Boundary & GC Cutover",
+      "role": "approver"
+    }
+  ],
+  "steps": [
+    {
+      "id": "tick",
+      "label": "[L] runTick({pageSize<=10, externalUnits<=1})",
+      "lane": "gate",
+      "kind": "start",
+      "description": "Validation bounds (422 neu pageSize>10 hoac externalUnits>1 theo P08), khoi chay cron bounded.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "barriers",
+      "label": "[L] assertRestoreClear + Handler Version",
+      "lane": "gate",
+      "kind": "decision",
+      "description": "Fail closed (503/409) neu restore_barriers dang ACTIVE/FAILED hoac handlerVersion cu.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "reclaim",
+      "label": "[L] Reclaim ONLY Expired RUNNING Leases",
+      "lane": "gate",
+      "kind": "action",
+      "description": "Chi quet RUNNING lease_until<=now -> RETRY_WAIT/FAILED; tuyet doi khong cuop job PENDING.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "p1-del",
+      "label": "[L] Priority 1: <=7d Deletion SLA & Hard Delete",
+      "lane": "prio",
+      "kind": "action",
+      "description": "Xuat pending ledger_exports va hardDelete lead LEDGERED; cap nhat maintenance_checkpoints.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "p2-mail",
+      "label": "[L] Priority 2: Claim Due CONTACT_EMAIL",
+      "lane": "prio",
+      "kind": "action",
+      "description": "Lay toi da 1 intent PREPARED/UNKNOWN khi remainingExternal > 0.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "adm-check",
+      "label": "[L] dispatchEmail(..., {requireAdmissionProof: true})",
+      "lane": "proof",
+      "kind": "decision",
+      "description": "sendBudgetPlan kiem quota_reservations; intent fixture khong co proof bi tu choi ngay!",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "deny-bare",
+      "label": "[L] 503 MISSING_ADMISSION_RESERVATION",
+      "lane": "proof",
+      "kind": "terminal-failure",
+      "description": "Dong rui ro sendBudgetPlan legacy fallback; 0 cuoc goi provider ngoai.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "send-ok",
+      "label": "[L] External Email Port -> CONFIRMED / UNKNOWN",
+      "lane": "prio",
+      "kind": "terminal-success",
+      "description": "Fenced finishSend voi lease_token & quyet toan quota_windows.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "p3-img",
+      "label": "[L] Priority 3: PROCESS_IMAGE Resumable Job",
+      "lane": "prio",
+      "kind": "action",
+      "description": "Chay processMediaGenerationJob khi con externalUnits.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "p4-gc",
+      "label": "[L] Priority 4: GC Mark/Sweep (Cutover Gated)",
+      "lane": "proof",
+      "kind": "decision",
+      "description": "Chi chay khi cutover_gates(GC_CUTOVER).state == READY; bo qua pin/backup.",
+      "tags": [
+        "L"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "tick",
+      "to": "barriers",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "barriers",
+      "to": "deny-bare",
+      "label": "barrier active / mixed ver",
+      "kind": "branch-false"
+    },
+    {
+      "from": "barriers",
+      "to": "reclaim",
+      "label": "clear & compatible",
+      "kind": "branch-true"
+    },
+    {
+      "from": "reclaim",
+      "to": "p1-del",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "p1-del",
+      "to": "p2-mail",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "p2-mail",
+      "to": "adm-check",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "adm-check",
+      "to": "deny-bare",
+      "label": "no quota_reservations (trust fix)",
+      "kind": "branch-false"
+    },
+    {
+      "from": "adm-check",
+      "to": "send-ok",
+      "label": "admitted reservation verified",
+      "kind": "branch-true"
+    },
+    {
+      "from": "p2-mail",
+      "to": "p3-img",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "p3-img",
+      "to": "p4-gc",
+      "label": "",
+      "kind": "normal"
+    }
+  ]
+}

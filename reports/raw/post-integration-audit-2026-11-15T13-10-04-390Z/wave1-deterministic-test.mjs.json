@@ -1,0 +1,8 @@
+{
+  "script": "wave1-deterministic-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"runId\":\"2026-11-15T13-10-05-404Z\",\"protectedChanged\":[],\"results\":[{\"runtime\":\"Node-inprocess-SQLite\",\"summary\":{\"PASS\":34,\"FAIL\":0,\"BLOCKED_PENDING_OWNER\":0},\"failures\":[]},{\"runtime\":\"Workers-Miniflare-D1\",\"summary\":{\"PASS\":34,\"FAIL\":0,\"BLOCKED_PENDING_OWNER\":0},\"failures\":[]}]}\n",
+  "stderr": "",
+  "durationMs": 26966
+}

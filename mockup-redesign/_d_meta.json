@@ -1,0 +1,19 @@
+{
+  "type": "design",
+  "designSystems": [],
+  "primaryDesignSystem": null,
+  "assets": {
+    "KGX Editorial Redesign Mockup v2": {
+      "versions": [
+        {
+          "path": "kgx_redesign_mockup.html",
+          "createdAt": "2026-11-14T11:48:58.572Z",
+          "status": "approved",
+          "subtitle": "Public Website + Interactive Admin CMS Prototype"
+        }
+      ]
+    }
+  },
+  "createdAt": "2026-11-14T11:48:58.579Z",
+  "updatedAt": "2026-11-14T11:48:58.579Z"
+}

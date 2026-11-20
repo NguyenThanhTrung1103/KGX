@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "03 · Public Edge Rate Limit & Lead Admission",
+    "subtitle": "INT-UT3 (P12): Bo qua header gia mao, chuan hoa IPv6 /64, hash HMAC-SHA256 va admission control truoc khi luu lead",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "participants": [
+    {
+      "id": "visitor",
+      "label": "[L] Public Client",
+      "role": "client"
+    },
+    {
+      "id": "ipguard",
+      "label": "[L] Trusted IP Extractor",
+      "role": "gateway"
+    },
+    {
+      "id": "limiter",
+      "label": "[L] HMAC Rate Limiter",
+      "role": "service"
+    },
+    {
+      "id": "runtime",
+      "label": "[L] Readiness Runtime",
+      "role": "service"
+    },
+    {
+      "id": "svc",
+      "label": "[L] ReadinessService",
+      "role": "service"
+    },
+    {
+      "id": "db",
+      "label": "[L] D1 / SQLite Tables",
+      "role": "database"
+    }
+  ],
+  "messages": [
+    {
+      "from": "visitor",
+      "to": "ipguard",
+      "label": "Request with X-Forwarded-For (spoofed) / CF-Connecting-IP",
+      "kind": "sync-call"
+    },
+    {
+      "from": "ipguard",
+      "to": "ipguard",
+      "label": "Ignore XFF/X-Real-IP; canonicalize IPv6 /64",
+      "kind": "self-call"
+    },
+    {
+      "from": "ipguard",
+      "to": "visitor",
+      "label": "Missing CF-Connecting-IP (fallback=false) -> 503 CLIENT_IP_UNAVAILABLE",
+      "kind": "error"
+    },
+    {
+      "from": "ipguard",
+      "to": "limiter",
+      "label": "HMAC-SHA256(key, scope + canonical_ip)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "limiter",
+      "to": "db",
+      "label": "Atomic batch: assert counter < limit & increment rate_limit_windows",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "visitor",
+      "label": "Burst 10/10s, 60/1m read or 3/10m, 10/day lead exceeded -> 429 Retry-After",
+      "kind": "error"
+    },
+    {
+      "from": "visitor",
+      "to": "limiter",
+      "label": "POST /api/v1/public/leads with existing Idempotency-Key",
+      "kind": "sync-call"
+    },
+    {
+      "from": "limiter",
+      "to": "db",
+      "label": "Existing leads row exempts 3/10m & 10/day quota caps (burst 10/10s still holds)",
+      "kind": "return"
+    },
+    {
+      "from": "limiter",
+      "to": "runtime",
+      "label": "Origin check -> runtime.submit(input)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "runtime",
+      "to": "svc",
+      "label": "Attach EMAIL_DAY/EMAIL_MONTH (fresh <=60s) & maxPending=70 / 15m oldestAllowed",
+      "kind": "sync-call"
+    },
+    {
+      "from": "svc",
+      "to": "db",
+      "label": "Atomic plan: assertions + reserve quota + INSERT lead/job/intent/receipt",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "visitor",
+      "label": "201 receiptCode (0 raw IPs ever stored in DB)",
+      "kind": "return"
+    }
+  ]
+}

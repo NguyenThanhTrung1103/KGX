@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "browser": "msedge.exe",
+  "previewCount": 11,
+  "checks": [
+    "Ten atlas v3 tabs present",
+    "Tab 1 (01-system-topology) visible with 16 nodes",
+    "Tab 2 (02-admin-auth-session-csrf) visible with 6 nodes",
+    "Tab 3 (03-public-edge-rate-limit-lead-admission) visible with 6 nodes",
+    "Tab 4 (04-streaming-media-r2-images-pipeline) visible with 11 nodes",
+    "Tab 5 (05-csv-v1-url-import-work-pins) visible with 7 nodes",
+    "Tab 6 (06-bounded-scheduler-orchestrator) visible with 10 nodes",
+    "Tab 7 (07-deletion-ledger-anchor-restore-barrier) visible with 9 nodes",
+    "Tab 8 (08-d1-sqlite-schema-migrations-m001-m003) visible with 8 nodes",
+    "Tab 9 (09-populated-db-backfill-cutover-gate) visible with 5 nodes",
+    "Tab 10 (10-release-waves-w1-w4-verification-gate) visible with 7 nodes",
+    "Deep hash link #10 activates panel-9",
+    "No undefined labels rendered",
+    "Topology view starts un-dimmed",
+    "Search highlights 2 matching nodes",
+    "Clicking node focuses domain-svc",
+    "Keyboard ArrowRight advances tab",
+    "Zero JS errors and zero remote HTTP requests"
+  ],
+  "errors": [],
+  "remoteRequests": [],
+  "note": "Ephemeral headless profile; cleaned up automatically after verification"
+}

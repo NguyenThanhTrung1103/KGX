@@ -1,0 +1,138 @@
+<svg class="ak-diagram-svg" viewBox="0 0 2062 534" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="05 · CSV v1 Import, Atomic Work Pins &amp; SSRF Guard" data-diagram-type="workflow" data-preset="classic" data-theme="light" data-animation="none" data-motion="play"><title>05 · CSV v1 Import, Atomic Work Pins &amp; SSRF Guard</title><desc>KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external &amp; EN02 gate (Production NO-GO).</desc><defs><style>svg{--ak-bg:#ffffff;--ak-surface:#f8fafc;--ak-surface-border:#e2e8f0;--ak-text-primary:#0f172a;--ak-text-secondary:#475569;--ak-text-muted:#94a3b8;--ak-accent:#2563eb;--ak-accent-light:#dbeafe;--ak-node-bg:#ffffff;--ak-node-border:#cbd5e1;--ak-edge-stroke:#64748b;--ak-edge-active:#2563eb;--ak-badge-bg:#f1f5f9;--ak-font-sans:system-ui, -apple-system, sans-serif;--ak-font-mono:ui-monospace, monospace;font-family:var(--ak-font-sans);}
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak-diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style><marker id="ak-arrowhead-cf488702" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-cf488702" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-cf488702" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="2062" height="534"/><rect class="ak-canvas-grid" x="0" y="0" width="2062" height="534" fill="url(#ak-grid-cf488702)"/><g class="ak-header"><text class="ak-title" x="40" y="34">05 · CSV v1 Import, Atomic Work Pins &amp; SSRF Guard</text><text class="ak-subtitle" x="40" y="52">INT-DI2 (KGX-DI01, KGX-IN03): Full 23-column CSV v1, chong GC xoa nham khi cho confirm va chong SSRF/DNS rebinding</text></g><g class="ak-lane" data-lane-id="csv" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="92" width="2004" height="110" rx="12"/><text class="ak-frame-label" x="32" y="113">CSV v1 Validator &amp; Batch</text><text class="ak-frame-role" x="220" y="113">orchestrator</text></g><g class="ak-lane" data-lane-id="ssrf" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="212" width="2004" height="110" rx="12"/><text class="ak-frame-label" x="32" y="233">Controlled Remote Fetcher</text><text class="ak-frame-role" x="244.9" y="233">system</text></g><g class="ak-lane" data-lane-id="gc" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="332" width="2004" height="110" rx="12"/><text class="ak-frame-label" x="32" y="353">Work Pins &amp; GC Protection</text><text class="ak-frame-role" x="227.5" y="353">worker</text></g><g class="ak-edge" data-from="upload-csv" data-to="validated" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="290,160 1002,160 1002,386 1066,386" style="--step:1"><path class="ak-edge-path" d="M290 160 L992 160 Q1002 160 1002 170 L1002 376 Q1002 386 1012 386 L1066 386" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="578" y="139" width="136" height="18" rx="9"/><text x="646" y="151.5" text-anchor="middle">schema &amp; &lt;=500 rows OK</text></g></g><g class="ak-edge" data-from="upload-csv" data-to="ssrf-url" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="290,146 336,146 336,273 382,273" style="--step:1"><path class="ak-edge-path" d="M290 146 L326 146 Q336 146 336 156 L336 263 Q336 273 346 273 L382 273" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="241.6" y="125" width="142.7" height="18" rx="9"/><text x="313" y="137.5" text-anchor="middle">remote cover/gallery URLs</text></g></g><g class="ak-edge" data-from="ssrf-url" data-to="reject-ssrf" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="632,266 672,266 672,220 1014,220 1014,266 1066,266" style="--step:2"><path class="ak-edge-path" d="M632 266 L662 266 Q672 266 672 256 L672 230 Q672 220 682 220 L1004 220 Q1014 220 1014 230 L1014 256 Q1014 266 1024 266 L1066 266" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="783.7" y="199" width="118.6" height="18" rx="9"/><text x="843" y="211.5" text-anchor="middle">credentials / bad host</text></g></g><g class="ak-edge" data-from="ssrf-url" data-to="dns-hop" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="632,280 684,280 684,273 724,273" style="--step:2"><path class="ak-edge-path" d="M632 280 L680.5 280 Q684 280 684 276.5 L684 276.5 Q684 273 687.5 273 L724 273" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="611.2" y="259" width="93.6" height="18" rx="9"/><text x="658" y="271.5" text-anchor="middle">https allowlisted</text></g></g><g class="ak-edge" data-from="dns-hop" data-to="reject-ssrf" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="974,266 1026,266 1026,280 1066,280" style="--step:3"><path class="ak-edge-path" d="M974 266 L1019 266 Q1026 266 1026 273 L1026 273 Q1026 280 1033 280 L1066 280" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="945.6" y="245" width="108.7" height="18" rx="9"/><text x="1000" y="257.5" text-anchor="middle">private IP / &gt;3 hops</text></g></g><g class="ak-edge" data-from="dns-hop" data-to="validated" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="974,280 1038,280 1038,400 1066,400" style="--step:3"><path class="ak-edge-path" d="M974 280 L1028 280 Q1038 280 1038 290 L1038 390 Q1038 400 1048 400 L1066 400" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="941.9" y="281" width="128.2" height="18" rx="9"/><text x="1006" y="293.5" text-anchor="middle">valid static image bytes</text></g></g><g class="ak-edge" data-from="validated" data-to="gc-blocked" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="1316,400 1750,400" style="--step:4"><path class="ak-edge-path" d="M1316 400 L1750 400" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/></g><g class="ak-edge" data-from="validated" data-to="confirm" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="1316,386 1362,386 1362,153 1408,153" style="--step:4"><path class="ak-edge-path" d="M1316 386 L1352 386 Q1362 386 1362 376 L1362 163 Q1362 153 1372 153 L1408 153" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/></g><g class="ak-edge" data-from="confirm" data-to="gc-blocked" data-edge-id="e8" data-kind="forward" data-animate="edge" data-route="1658,153 1704,153 1704,386 1750,386" style="--step:5"><path class="ak-edge-path" d="M1658 153 L1694 153 Q1704 153 1704 163 L1704 376 Q1704 386 1714 386 L1750 386" pathLength="100" marker-end="url(#ak-arrowhead-cf488702)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1626.3" y="132" width="109.3" height="18" rx="9"/><text x="1681" y="144.5" text-anchor="middle">IMPORT pin deleted</text></g></g><g class="ak-node" data-node-id="upload-csv" data-label="[L] uploadAndValidateCsvImport" data-role="start" data-desc="Parse du 23 cot chuan projects-import-v1.csv, &lt;=5MiB, &lt;=500 dong (&gt;500 -&gt; 413 CSV_ROW_LIMIT)." data-family="start" data-shape="pill" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="132" width="250" height="42" rx="21"/><rect class="ak-node-card" x="40" y="132" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(54 145)"><path d="M5 3l8 5-8 5z"/></g><text class="ak-node-label" x="80" y="157.5">[L] uploadAndValidateCsvImp…</text></g><g class="ak-node" data-node-id="ssrf-url" data-label="[L] fetchControlledRemoteImage" data-role="decision" data-desc="Chi cho phep https:, host trong allowedHosts, redact user:pass trong loi/log." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="382" y="246" width="250" height="54" rx="4"/><rect class="ak-node-card" x="382" y="246" width="250" height="54" rx="4"/><g class="ak-sigil" transform="translate(396 265)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="422" y="271">[L] fetchControlledRemoteIma…</text><text class="ak-node-sub" x="422" y="286">Decision</text></g><g class="ak-node" data-node-id="dns-hop" data-label="[L] Hop Redirects &lt;=3 &amp; DNS Rebind Guard" data-role="decision" data-desc="20s deadline; resolveHostIps chan 127.0.0.1, 10.x, 169.254.169.254, ::1 o moi hop." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="724" y="246" width="250" height="54" rx="4"/><rect class="ak-node-card" x="724" y="246" width="250" height="54" rx="4"/><g class="ak-sigil" transform="translate(738 265)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="764" y="271">[L] Hop Redirects &lt;=3 &amp; DNS…</text><text class="ak-node-sub" x="764" y="286">Decision</text></g><g class="ak-node" data-node-id="reject-ssrf" data-label="[L] 422 REMOTE_SOURCE_FORBIDDEN / REDIRECT_LIMIT" data-role="terminal-failure" data-desc="Fail closed khong ro ri credential khi host/IP/redirect khong hop le." data-family="failure" data-shape="pill" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="1066" y="252" width="250" height="42" rx="21"/><rect class="ak-node-card" x="1066" y="252" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(1080 265)"><path d="M4 4l8 8M12 4l-8 8"/></g><text class="ak-node-label" x="1106" y="277.5">[L] 422 REMOTE_SOURCE_F…</text></g><g class="ak-node" data-node-id="validated" data-label="[L] Commit VALIDATED + Atomic IMPORT Pins" data-role="action" data-desc="Tao asset_work_pins(owner_type=IMPORT) ngay trong batch VALIDATED cho moi media:&lt;uuid&gt;." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="1066" y="366" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1066" y="366" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1067" y="376" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1080 385)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="1106" y="391">[L] Commit VALIDATED + Ato…</text><text class="ak-node-sub" x="1106" y="406">Process</text></g><g class="ak-node" data-node-id="gc-blocked" data-label="[L] GC Mark Blocked (422 MEDIA_REFERENCE_INVALID)" data-role="action" data-desc="Khong cho phep GC xoa asset dang nam trong batch import cho confirm." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1750" y="366" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1750" y="366" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1751" y="376" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1764 385)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="1790" y="391">[L] GC Mark Blocked (422 ME…</text><text class="ak-node-sub" x="1790" y="406">Process</text></g><g class="ak-node" data-node-id="confirm" data-label="[L] confirmCsvImportBatch -&gt; DRAFT + Release Pins" data-role="terminal-success" data-desc="Tao projects status=DRAFT (khong ghi de project cu) va giai phong pin theo tung dong." data-family="success" data-shape="pill" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1408" y="132" width="250" height="42" rx="21"/><rect class="ak-node-card" x="1408" y="132" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(1422 145)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="1448" y="157.5">[L] confirmCsvImportBatch -&gt;…</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="start"><rect class="ak-legend-swatch" x="40" y="488" width="12" height="12" rx="3"/><text x="58" y="498">Start</text></g><g class="ak-legend-item" data-family="success"><rect class="ak-legend-swatch" x="102.1" y="488" width="12" height="12" rx="3"/><text x="120.1" y="498">Success</text></g><g class="ak-legend-item" data-family="failure"><rect class="ak-legend-swatch" x="183" y="488" width="12" height="12" rx="3"/><text x="201" y="498">Failure</text></g><g class="ak-legend-item" data-family="decision"><rect class="ak-legend-swatch" x="256.4" y="488" width="12" height="12" rx="3"/><text x="274.4" y="498">Decision</text></g><g class="ak-legend-item" data-family="process"><rect class="ak-legend-swatch" x="338" y="488" width="12" height="12" rx="3"/><text x="356" y="498">Process</text></g></g></svg>

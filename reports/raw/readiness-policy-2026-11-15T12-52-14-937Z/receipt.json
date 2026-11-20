@@ -1,0 +1,138 @@
+{
+  "runId": "2026-11-15T12-52-14-937Z",
+  "before": {
+    "sandbox-lab/readiness/guards.mjs": "4dfbdf9c3175b99547d5701af385ef4b5e28a11aeab07a121483d8fce3d0eb64",
+    "sandbox-lab/readiness/access-verifier.mjs": "d40d6d06edebcf49f05e3eb6eef3c173b3748f8978f928d83acaaf74e93d20bc",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/policy-checks.mjs": "df82ce9bdc8a89a055d0720197e76444fc260131a09df6dcbb3bf236cc6e93f8"
+  },
+  "after": {
+    "sandbox-lab/readiness/guards.mjs": "4dfbdf9c3175b99547d5701af385ef4b5e28a11aeab07a121483d8fce3d0eb64",
+    "sandbox-lab/readiness/access-verifier.mjs": "d40d6d06edebcf49f05e3eb6eef3c173b3748f8978f928d83acaaf74e93d20bc",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/policy-checks.mjs": "df82ce9bdc8a89a055d0720197e76444fc260131a09df6dcbb3bf236cc6e93f8"
+  },
+  "sourceUnchanged": true,
+  "scope": "Local real verifier with synthetic signed tokens and fault loaders; not Access/IdP/network conformance",
+  "production": "NO-GO",
+  "results": [
+    {
+      "runtime": "Node-WebCrypto",
+      "checks": [
+        {
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS warm valid key does not refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "new kid refresh uses rotated key and fixed endpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown kid storm cannot exceed two refreshes per minute",
+          "status": "PASS"
+        },
+        {
+          "name": "new minute allows bounded refresh but unknown key still denied",
+          "status": "PASS"
+        },
+        {
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicate key IDs rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        },
+        {
+          "name": "header/load stall bounded by2s deadline",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-WebCrypto-Miniflare",
+      "checks": [
+        {
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS warm valid key does not refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "new kid refresh uses rotated key and fixed endpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown kid storm cannot exceed two refreshes per minute",
+          "status": "PASS"
+        },
+        {
+          "name": "new minute allows bounded refresh but unknown key still denied",
+          "status": "PASS"
+        },
+        {
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicate key IDs rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        },
+        {
+          "name": "header/load stall bounded by2s deadline",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 26,
+    "FAIL": 0
+  }
+}

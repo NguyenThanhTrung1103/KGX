@@ -1,0 +1,202 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 · Source hiện có",
+    "subtitle": "Slice đã chạy ≠ kiến trúc production đã hoàn thiện",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toàn cảnh",
+        "narrative": "Hiện toàn bộ topology. Chọn chapter khác để tập trung vào từng luồng.",
+        "focus_nodes": []
+      },
+      {
+        "id": "present",
+        "title": "Đã có",
+        "narrative": "Đọc đường request và seam DB hiện thực.",
+        "focus_nodes": [
+          "client",
+          "fetch",
+          "routes",
+          "db",
+          "d1"
+        ]
+      },
+      {
+        "id": "missing",
+        "title": "Còn thiếu",
+        "narrative": "Chưa có provider runner hoặc plugin platform production.",
+        "focus_nodes": [
+          "image",
+          "missing",
+          "jobs",
+          "gates"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "client",
+      "label": "[S] HTTP test client",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Client benchmark/smoke; không phải public/Admin UI production đã hoàn thiện.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "fetch",
+      "label": "[S] Worker fetch",
+      "role": "worker",
+      "layer": 1,
+      "description": "worker.mjs nhận request/env, dựng adapter DB và tái dùng Hono app trong isolate.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "lab",
+      "label": "[S] Lab key + Origin",
+      "role": "auth",
+      "layer": 2,
+      "description": "Middleware lab fail closed; không thay production session, CSRF và permissions.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "routes",
+      "label": "[S] Hono / core.mjs",
+      "role": "backend",
+      "layer": 2,
+      "description": "Route, validation, use case và SQL vẫn ở chung file; health/public read/lead/job/import subset.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "db",
+      "label": "[S] all / get / atomic",
+      "role": "backend",
+      "layer": 3,
+      "description": "Seam IO hiện có; không phải toàn bộ repository/use-case ports đã tách.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "[S] Image processor hook",
+      "role": "backend",
+      "layer": 3,
+      "description": "createApp nhận imageProcessor; Worker hiện không truyền adapter image.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "d1",
+      "label": "[S] D1 binding DB",
+      "role": "database",
+      "layer": 4,
+      "description": "D1 all/first/batch; lead và CONTACT_EMAIL job commit cùng batch. Staging đã cleanup.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "jobs",
+      "label": "[S] Job rows + lease",
+      "role": "queue",
+      "layer": 4,
+      "description": "Durable job contract; lab claim/complete có test. Chưa có scheduled provider runner production.",
+      "tags": [
+        "S"
+      ]
+    },
+    {
+      "id": "missing",
+      "label": "[G] Image unavailable",
+      "role": "external",
+      "layer": 4,
+      "description": "Worker không có imageProcessor nên endpoint image trả 501; Sharp chỉ test ở Node/Bun local.",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "gates",
+      "label": "[G] Production NO-GO",
+      "role": "auth",
+      "layer": 5,
+      "description": "Latency vượt SLO, update timeout, mixed chưa chạy; full auth/Media/provider/restore còn thiếu.",
+      "tags": [
+        "G"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "client",
+      "to": "fetch",
+      "label": "request",
+      "kind": "sync"
+    },
+    {
+      "from": "fetch",
+      "to": "routes",
+      "label": "app.fetch",
+      "kind": "sync"
+    },
+    {
+      "from": "routes",
+      "to": "lab",
+      "label": "chỉ /lab/*",
+      "kind": "sync"
+    },
+    {
+      "from": "routes",
+      "to": "db",
+      "label": "SQL vẫn trong core",
+      "kind": "sync"
+    },
+    {
+      "from": "routes",
+      "to": "image",
+      "label": "optional hook",
+      "kind": "sync"
+    },
+    {
+      "from": "db",
+      "to": "d1",
+      "label": "D1 API",
+      "kind": "sync"
+    },
+    {
+      "from": "d1",
+      "to": "jobs",
+      "label": "durable rows",
+      "kind": "sync"
+    },
+    {
+      "from": "image",
+      "to": "missing",
+      "label": "không có Worker adapter",
+      "kind": "sync"
+    },
+    {
+      "from": "jobs",
+      "to": "gates",
+      "label": "runner/provider còn gate",
+      "kind": "fallback"
+    }
+  ]
+}

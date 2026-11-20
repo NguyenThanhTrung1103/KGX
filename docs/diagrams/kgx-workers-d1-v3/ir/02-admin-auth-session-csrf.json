@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "02 · Admin Access JWT, Session & CSRF",
+    "subtitle": "INT-AU3 (KGX-AU01..05, EN01): Access RS256 + allowlist 403 + pre-CSRF + DB session rotation & logout",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toan canh",
+        "narrative": "Hien toan bo thanh phan va luong da noi trong he thong.",
+        "focus_nodes": []
+      },
+      {
+        "id": "login",
+        "title": "Bootstrap & Login",
+        "narrative": "Host allowlist, JWKS subject allowlist 403 va CSRF pre-cookie.",
+        "focus_nodes": [
+          "browser",
+          "hostguard",
+          "access",
+          "guards",
+          "session",
+          "db"
+        ]
+      },
+      {
+        "id": "logout",
+        "title": "Session & Logout",
+        "narrative": "Kiem tra DB session + CSRF cho moi mutation va logout xoa session + Access URL.",
+        "focus_nodes": [
+          "browser",
+          "session",
+          "db"
+        ]
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "label": "[L] Admin Browser",
+      "role": "client"
+    },
+    {
+      "id": "hostguard",
+      "label": "[L] Host / Origin & Config",
+      "role": "gateway"
+    },
+    {
+      "id": "access",
+      "label": "[L] Access Verifier (JWKS)",
+      "role": "service"
+    },
+    {
+      "id": "guards",
+      "label": "[L] Subject Allowlist",
+      "role": "service"
+    },
+    {
+      "id": "session",
+      "label": "[L] Session & CSRF Routes",
+      "role": "service"
+    },
+    {
+      "id": "db",
+      "label": "[L] D1 / SQLite (admin/sessions)",
+      "role": "database"
+    }
+  ],
+  "messages": [
+    {
+      "from": "hostguard",
+      "to": "hostguard",
+      "label": "assertSafeProductionAuthConfig: deny allowTestBypass/http issuer",
+      "kind": "self-call"
+    },
+    {
+      "from": "browser",
+      "to": "hostguard",
+      "label": "GET /api/v1/auth/csrf (wrong host workers.dev -> 403 ORIGIN_FORBIDDEN)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "hostguard",
+      "to": "access",
+      "label": "verifyDetailed(cf-access-jwt-assertion RS256)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "access",
+      "to": "guards",
+      "label": "Check allowedSubjects via verifyIdentityClaims",
+      "kind": "sync-call"
+    },
+    {
+      "from": "guards",
+      "to": "browser",
+      "label": "Non-allowlisted sub -> 403 ACCESS_FORBIDDEN (no auto-signup)",
+      "kind": "error"
+    },
+    {
+      "from": "guards",
+      "to": "session",
+      "label": "Verified sub + pre-provisioned admin_users active=1",
+      "kind": "sync-call"
+    },
+    {
+      "from": "session",
+      "to": "browser",
+      "label": "200 csrfToken + Set-Cookie kgx_pre_csrf (HttpOnly, Lax, Secure)",
+      "kind": "return"
+    },
+    {
+      "from": "browser",
+      "to": "hostguard",
+      "label": "POST /api/v1/auth/login (Origin + kgx_pre_csrf + X-CSRF-Token)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "session",
+      "to": "db",
+      "label": "INSERT sessions(SHA-256 token_hash, csrf_hash, idle/abs expiry)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "browser",
+      "label": "200 Set-Cookie kgx_session + rotated csrfToken",
+      "kind": "return"
+    },
+    {
+      "from": "browser",
+      "to": "session",
+      "label": "PUT/POST /api/v1/admin/* (Access JWT + kgx_session + X-CSRF-Token + Origin)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "session",
+      "to": "db",
+      "label": "Verify session not revoked + update idle_expires_at (+30m)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "browser",
+      "label": "200 / 202 mutation committed or 403/401/409/422",
+      "kind": "return"
+    },
+    {
+      "from": "browser",
+      "to": "session",
+      "label": "POST /api/v1/auth/logout (CSRF protected)",
+      "kind": "sync-call"
+    },
+    {
+      "from": "session",
+      "to": "db",
+      "label": "UPDATE sessions SET revoked_at=now",
+      "kind": "sync-call"
+    },
+    {
+      "from": "session",
+      "to": "browser",
+      "label": "200 X-Access-Logout-Url: /cdn-cgi/access/logout",
+      "kind": "return"
+    }
+  ]
+}

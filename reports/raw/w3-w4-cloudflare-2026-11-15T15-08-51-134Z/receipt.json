@@ -1,0 +1,110 @@
+{
+  "runId": "2026-11-15T15-08-51-134Z",
+  "stamp": "20261115-150851",
+  "status": "FAILED",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-150851-worker",
+    "dbName": "kgx-w3w4-20261115-150851-db",
+    "kvTitle": "kgx-w3w4-20261115-150851-anchor-kv"
+  },
+  "preflight": {
+    "existingWorkerCount": 5,
+    "existingDbCount": 2,
+    "existingKvCount": 0,
+    "protectedVerified": true
+  },
+  "externalGates": {
+    "workers": {
+      "status": "SUPPORTED",
+      "liveWorkerCount": 5
+    },
+    "d1": {
+      "status": "SUPPORTED",
+      "liveDbCount": 2
+    },
+    "kv": {
+      "status": "SUPPORTED",
+      "liveKvCount": 0
+    },
+    "graphqlAnalytics": {
+      "status": "SUPPORTED",
+      "baselineUsage": {
+        "requests": 7697,
+        "errors": 0,
+        "cpuTimeUs": 9325365,
+        "rowsRead": 55617,
+        "rowsWritten": 30505
+      }
+    },
+    "r2": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10042,
+          "message": "Please enable R2 through the Cloudflare Dashboard."
+        }
+      ]
+    },
+    "images": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/images/subresources/v1/subresources/stats/methods/get"
+        }
+      ]
+    },
+    "cloudflareAccessLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "appsHttpStatus": 200,
+      "appsCount": 0,
+      "orgHttpStatus": 403,
+      "orgErrors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/list"
+        }
+      ]
+    },
+    "billingProfile": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/billing/subresources/profiles/methods/get"
+        }
+      ]
+    },
+    "resendLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "reason": "MISSING_ENV_SECRET: RESEND_API_KEY not configured"
+    }
+  },
+  "provisioning": {
+    "dbCreated": true,
+    "kvCreated": true
+  },
+  "gates": [],
+  "telemetry": null,
+  "headroom": null,
+  "cleanup": {
+    "status": "VERIFIED",
+    "at": "2026-11-15T15:09:10.568Z",
+    "workerAbsent": true,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T15-08-51-134Z",
+  "error": "Error: Cloudflare API /accounts/[REDACTED_ACCOUNT_ID]/d1/database/1ff104fb-4b62-4d1a-aaaa-396725502ec0/query -> HTTP 400: [{\"code\":7500,\"message\":\"table readiness_migration_checksums has no column named verified_at: SQLITE_ERROR\"}]\n    at cfMust (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:145:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async d1Query (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:171:13)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:584:33"
+}

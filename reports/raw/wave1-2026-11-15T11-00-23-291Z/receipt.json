@@ -1,0 +1,2253 @@
+{
+  "runId": "2026-11-15T11-00-23-291Z",
+  "timestamp": "2026-11-15T11:00:32.281Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "profile": {
+    "status": "PROPOSED_PROFILE",
+    "productionEnabled": false,
+    "proposals": {
+      "P01": "PROPOSED_PROFILE",
+      "P02": "PROPOSED_PROFILE",
+      "P03": "PROPOSED_PROFILE",
+      "P04": "PROPOSED_PROFILE",
+      "P05": "PROPOSED_PROFILE",
+      "P06": "PROPOSED_PROFILE",
+      "P07": "PROPOSED_PROFILE",
+      "P08": "PROPOSED_PROFILE",
+      "P09": "PROPOSED_PROFILE",
+      "P10": "PROPOSED_PROFILE",
+      "P11": "PROPOSED_PROFILE",
+      "P12": "PROPOSED_PROFILE"
+    }
+  },
+  "sourceBefore": {
+    "sandbox-lab/readiness/service.mjs": "728673bf594dcf9df21977d37b4a3b65a5e8664f6cf4aa847f228ac2f4b2f027",
+    "sandbox-lab/readiness/local-worker.mjs": "654febab814b8d0e2e4b5bc08651617f8fcb41f3cef500819c7261a70f09e5ac",
+    "sandbox-lab/readiness/profile.mjs": "cfe0e8ebd88cb5e5a100bc508f15acdfc1f741e8a6d1917e962f3d954c5cc521",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "b644aba84f9d033efdc9c9586aca0adc66acb5a177ac32a1eac1565d3258b5a6",
+    "sandbox-lab/wave1-deterministic-test.mjs": "14d9299f3c83a62d72623b46ec798aa847d30a3f255d4136e5058e6e23479f2f"
+  },
+  "sourceAfter": {
+    "sandbox-lab/readiness/service.mjs": "728673bf594dcf9df21977d37b4a3b65a5e8664f6cf4aa847f228ac2f4b2f027",
+    "sandbox-lab/readiness/local-worker.mjs": "654febab814b8d0e2e4b5bc08651617f8fcb41f3cef500819c7261a70f09e5ac",
+    "sandbox-lab/readiness/profile.mjs": "cfe0e8ebd88cb5e5a100bc508f15acdfc1f741e8a6d1917e962f3d954c5cc521",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "b644aba84f9d033efdc9c9586aca0adc66acb5a177ac32a1eac1565d3258b5a6",
+    "sandbox-lab/wave1-deterministic-test.mjs": "14d9299f3c83a62d72623b46ec798aa847d30a3f255d4136e5058e6e23479f2f"
+  },
+  "sourceUnchangedDuringExecution": true,
+  "protectedChanged": [],
+  "results": [
+    {
+      "runtime": "Node-inprocess-SQLite",
+      "tests": [
+        {
+          "name": "migration constraints and no reverse asset lifecycle",
+          "cases": [
+            "KGX-DI04",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "attach wins mark race; mark cancelled and grace reset",
+          "cases": [
+            "KGX-TM01",
+            "KGX-DI01"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": [
+            {
+              "at": "before-attach",
+              "event": "paused"
+            },
+            {
+              "at": "before-attach",
+              "event": "released"
+            }
+          ]
+        },
+        {
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "cases": [
+            "KGX-TM01",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "stale revision rolls back replacement refs",
+          "cases": [
+            "KGX-DI02",
+            "KGX-TM03"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "draft, homepage, work and backup pins protect assets",
+          "cases": [
+            "KGX-DI01",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "U5 requires all four profiles plus verified source",
+          "cases": [
+            "KGX-ST03"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "GC crashes after fence, each object delete and before finalize",
+          "cases": [
+            "KGX-ST05",
+            "KGX-EC03",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": [
+            {
+              "event": "PUT",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/source"
+            },
+            {
+              "event": "PUT",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w1600.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w2400.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w480.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w960.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETING"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/source"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "SOURCE"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w1600.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w1600"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w2400.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w2400"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w480.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w480"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w960.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w960"
+            },
+            {
+              "event": "CRASH_BEFORE_FINALIZE"
+            }
+          ]
+        },
+        {
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "cases": [
+            "KGX-EC03",
+            "KGX-ST05"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "cases": [
+            "KGX-IN01",
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "crash intent before external call reclaims but is not presumed unsent",
+          "cases": [
+            "KGX-ST04",
+            "KGX-IN01"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": [
+            {
+              "event": "CRASH_AFTER_INTENT"
+            }
+          ]
+        },
+        {
+          "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+          "cases": [
+            "KGX-CO03",
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "cases": [
+            "KGX-CO03",
+            "KGX-EC04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+          "cases": [
+            "KGX-CO01",
+            "KGX-CO02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "replay current ledger into old lead state is idempotent",
+          "cases": [
+            "KGX-DI03",
+            "KGX-CO04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "lease expiry and attempts5 terminal invariants",
+          "cases": [
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        }
+      ],
+      "blocked": [
+        {
+          "scenarioId": "KGX-UT02",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT03",
+          "proposal": "P12",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT04",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IE03",
+          "proposal": "P05",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IE03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-TM03",
+          "proposal": "P10",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC04",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC04",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-ST03",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-ST04",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EN01",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC02",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC05",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-AU01",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-AU03",
+          "proposal": "P12",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN02",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN02",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN03",
+          "proposal": "P05",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN03",
+          "proposal": "P06",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO01",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO01",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO04",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO04",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P10",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL05",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL05",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        }
+      ],
+      "scenarioCoverage": [
+        {
+          "id": "KGX-UT02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-UT03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P12"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-UT04",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-IE03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P05",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-TM01",
+          "assertions": [
+            {
+              "name": "attach wins mark race; mark cancelled and grace reset",
+              "status": "PASS"
+            },
+            {
+              "name": "delete fence wins race; attach denied422; no resurrection",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-TM02",
+          "assertions": [
+            {
+              "name": "migration constraints and no reverse asset lifecycle",
+              "status": "PASS"
+            },
+            {
+              "name": "delete fence wins race; attach denied422; no resurrection",
+              "status": "PASS"
+            },
+            {
+              "name": "draft, homepage, work and backup pins protect assets",
+              "status": "PASS"
+            },
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-TM03",
+          "assertions": [
+            {
+              "name": "stale revision rolls back replacement refs",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P10"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-SC02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P02",
+            "P03",
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-SC04",
+          "assertions": [],
+          "approvalDependencies": [
+            "P08",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST03",
+          "assertions": [
+            {
+              "name": "U5 requires all four profiles plus verified source",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST04",
+          "assertions": [
+            {
+              "name": "outbox is atomic; stable Resend key; immutable23h clock",
+              "status": "PASS"
+            },
+            {
+              "name": "crash intent before external call reclaims but is not presumed unsent",
+              "status": "PASS"
+            },
+            {
+              "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+              "status": "PASS"
+            },
+            {
+              "name": "lease expiry and attempts5 terminal invariants",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST05",
+          "assertions": [
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            },
+            {
+              "name": "HEAD timeout cannot mark absent or finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-EN01",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P07",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC03",
+          "assertions": [
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            },
+            {
+              "name": "HEAD timeout cannot mark absent or finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC04",
+          "assertions": [
+            {
+              "name": "hard-delete requires ledgered phase; dependent PII removed",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P02",
+            "P03",
+            "P08"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC05",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU01",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU02",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-AU03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P12"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU04",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-DI01",
+          "assertions": [
+            {
+              "name": "attach wins mark race; mark cancelled and grace reset",
+              "status": "PASS"
+            },
+            {
+              "name": "draft, homepage, work and backup pins protect assets",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-DI02",
+          "assertions": [
+            {
+              "name": "stale revision rolls back replacement refs",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-DI03",
+          "assertions": [
+            {
+              "name": "replay current ledger into old lead state is idempotent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-DI04",
+          "assertions": [
+            {
+              "name": "migration constraints and no reverse asset lifecycle",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-IN01",
+          "assertions": [
+            {
+              "name": "outbox is atomic; stable Resend key; immutable23h clock",
+              "status": "PASS"
+            },
+            {
+              "name": "crash intent before external call reclaims but is not presumed unsent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-IN02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-IN03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P05",
+            "P06"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO01",
+          "assertions": [
+            {
+              "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO02",
+          "assertions": [
+            {
+              "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO03",
+          "assertions": [
+            {
+              "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+              "status": "PASS"
+            },
+            {
+              "name": "hard-delete requires ledgered phase; dependent PII removed",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03",
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO04",
+          "assertions": [
+            {
+              "name": "replay current ledger into old lead state is idempotent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL01",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-BL02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P09",
+            "P10"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL05",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P08"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        }
+      ],
+      "trace": [
+        {
+          "at": "before-attach",
+          "event": "paused"
+        },
+        {
+          "at": "before-attach",
+          "event": "released"
+        },
+        {
+          "event": "PUT",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/source"
+        },
+        {
+          "event": "PUT",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w1600.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w2400.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w480.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w960.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETING"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/source"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "SOURCE"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w1600.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w1600"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w2400.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w2400"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w480.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w480"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/1afd22c0-5d66-4079-9cb3-a7cd6a7bcd68/1b9094f3-3cc2-40f4-a760-514f8c577934/w960.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w960"
+        },
+        {
+          "event": "CRASH_BEFORE_FINALIZE"
+        },
+        {
+          "event": "CRASH_AFTER_INTENT"
+        }
+      ],
+      "dbCountsBefore": {
+        "leads": 0,
+        "lead_estimates": 0,
+        "background_jobs": 0,
+        "asset_generations": 0,
+        "project_media": 0,
+        "provider_intents": 0,
+        "lead_suppressions": 0,
+        "command_receipts": 0
+      },
+      "dbCountsAfter": {
+        "leads": 4,
+        "lead_estimates": 0,
+        "background_jobs": 6,
+        "asset_generations": 11,
+        "project_media": 3,
+        "provider_intents": 6,
+        "lead_suppressions": 3,
+        "command_receipts": 4
+      },
+      "foreignKeys": [],
+      "summary": {
+        "PASS": 15,
+        "FAIL": 0,
+        "BLOCKED_PENDING_OWNER": 48
+      }
+    },
+    {
+      "runtime": "Workers-Miniflare-D1",
+      "tests": [
+        {
+          "name": "migration constraints and no reverse asset lifecycle",
+          "cases": [
+            "KGX-DI04",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "attach wins mark race; mark cancelled and grace reset",
+          "cases": [
+            "KGX-TM01",
+            "KGX-DI01"
+          ],
+          "authority": "B/D",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ null\n- undefined\n\n    at file:///D:/VibeCode/KGX/sandbox-lab/wave1-deterministic-test.mjs:58:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async test (file:///D:/VibeCode/KGX/sandbox-lab/wave1-deterministic-test.mjs:42:66)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/wave1-deterministic-test.mjs:54:3",
+          "trace": [
+            {
+              "at": "before-attach",
+              "event": "paused"
+            },
+            {
+              "at": "before-attach",
+              "event": "released"
+            }
+          ]
+        },
+        {
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "cases": [
+            "KGX-TM01",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "stale revision rolls back replacement refs",
+          "cases": [
+            "KGX-DI02",
+            "KGX-TM03"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "draft, homepage, work and backup pins protect assets",
+          "cases": [
+            "KGX-DI01",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "U5 requires all four profiles plus verified source",
+          "cases": [
+            "KGX-ST03"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "GC crashes after fence, each object delete and before finalize",
+          "cases": [
+            "KGX-ST05",
+            "KGX-EC03",
+            "KGX-TM02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": [
+            {
+              "event": "PUT",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/source"
+            },
+            {
+              "event": "PUT",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w1600.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w2400.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w480.webp"
+            },
+            {
+              "event": "PUT",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w960.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETING"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/source"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "SOURCE"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w1600.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w1600"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w2400.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w2400"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w480.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w480"
+            },
+            {
+              "event": "DELETE",
+              "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w960.webp"
+            },
+            {
+              "event": "CRASH_AFTER_DELETE",
+              "profile": "w960"
+            },
+            {
+              "event": "CRASH_BEFORE_FINALIZE"
+            }
+          ]
+        },
+        {
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "cases": [
+            "KGX-EC03",
+            "KGX-ST05"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "cases": [
+            "KGX-IN01",
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "crash intent before external call reclaims but is not presumed unsent",
+          "cases": [
+            "KGX-ST04",
+            "KGX-IN01"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": [
+            {
+              "event": "CRASH_AFTER_INTENT"
+            }
+          ]
+        },
+        {
+          "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+          "cases": [
+            "KGX-CO03",
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "cases": [
+            "KGX-CO03",
+            "KGX-EC04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+          "cases": [
+            "KGX-CO01",
+            "KGX-CO02"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "replay current ledger into old lead state is idempotent",
+          "cases": [
+            "KGX-DI03",
+            "KGX-CO04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        },
+        {
+          "name": "lease expiry and attempts5 terminal invariants",
+          "cases": [
+            "KGX-ST04"
+          ],
+          "authority": "B/D",
+          "status": "PASS",
+          "trace": []
+        }
+      ],
+      "blocked": [
+        {
+          "scenarioId": "KGX-UT02",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT03",
+          "proposal": "P12",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-UT04",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IE03",
+          "proposal": "P05",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IE03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-TM03",
+          "proposal": "P10",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC04",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-SC04",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-ST03",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-ST04",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EN01",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC02",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC04",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-EC05",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-AU01",
+          "proposal": "P11",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-AU03",
+          "proposal": "P12",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-DI03",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN02",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN02",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN03",
+          "proposal": "P05",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-IN03",
+          "proposal": "P06",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO01",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO01",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO02",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P01",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO04",
+          "proposal": "P02",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-CO04",
+          "proposal": "P03",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL02",
+          "proposal": "P07",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P09",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL03",
+          "proposal": "P10",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL05",
+          "proposal": "P04",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        },
+        {
+          "scenarioId": "KGX-BL05",
+          "proposal": "P08",
+          "status": "BLOCKED_PENDING_OWNER_APPROVAL",
+          "profileStatus": "PROPOSED_PROFILE",
+          "scope": "Pxx dependent assertions only; not a baseline PASS"
+        }
+      ],
+      "scenarioCoverage": [
+        {
+          "id": "KGX-UT02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-UT03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P12"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-UT04",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-IE03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P05",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-TM01",
+          "assertions": [
+            {
+              "name": "attach wins mark race; mark cancelled and grace reset",
+              "status": "FAIL"
+            },
+            {
+              "name": "delete fence wins race; attach denied422; no resurrection",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "FAIL"
+        },
+        {
+          "id": "KGX-TM02",
+          "assertions": [
+            {
+              "name": "migration constraints and no reverse asset lifecycle",
+              "status": "PASS"
+            },
+            {
+              "name": "delete fence wins race; attach denied422; no resurrection",
+              "status": "PASS"
+            },
+            {
+              "name": "draft, homepage, work and backup pins protect assets",
+              "status": "PASS"
+            },
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-TM03",
+          "assertions": [
+            {
+              "name": "stale revision rolls back replacement refs",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P10"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-SC02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P02",
+            "P03",
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-SC04",
+          "assertions": [],
+          "approvalDependencies": [
+            "P08",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST03",
+          "assertions": [
+            {
+              "name": "U5 requires all four profiles plus verified source",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST04",
+          "assertions": [
+            {
+              "name": "outbox is atomic; stable Resend key; immutable23h clock",
+              "status": "PASS"
+            },
+            {
+              "name": "crash intent before external call reclaims but is not presumed unsent",
+              "status": "PASS"
+            },
+            {
+              "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+              "status": "PASS"
+            },
+            {
+              "name": "lease expiry and attempts5 terminal invariants",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-ST05",
+          "assertions": [
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            },
+            {
+              "name": "HEAD timeout cannot mark absent or finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-EN01",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P07",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC03",
+          "assertions": [
+            {
+              "name": "GC crashes after fence, each object delete and before finalize",
+              "status": "PASS"
+            },
+            {
+              "name": "HEAD timeout cannot mark absent or finalize",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC04",
+          "assertions": [
+            {
+              "name": "hard-delete requires ledgered phase; dependent PII removed",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P02",
+            "P03",
+            "P08"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-EC05",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU01",
+          "assertions": [],
+          "approvalDependencies": [
+            "P11"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU02",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-AU03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P12"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-AU04",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-DI01",
+          "assertions": [
+            {
+              "name": "attach wins mark race; mark cancelled and grace reset",
+              "status": "FAIL"
+            },
+            {
+              "name": "draft, homepage, work and backup pins protect assets",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "FAIL"
+        },
+        {
+          "id": "KGX-DI02",
+          "assertions": [
+            {
+              "name": "stale revision rolls back replacement refs",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-DI03",
+          "assertions": [
+            {
+              "name": "replay current ledger into old lead state is idempotent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-DI04",
+          "assertions": [
+            {
+              "name": "migration constraints and no reverse asset lifecycle",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-IN01",
+          "assertions": [
+            {
+              "name": "outbox is atomic; stable Resend key; immutable23h clock",
+              "status": "PASS"
+            },
+            {
+              "name": "crash intent before external call reclaims but is not presumed unsent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [],
+          "status": "LOCAL_INVARIANTS_ONLY"
+        },
+        {
+          "id": "KGX-IN02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P09"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-IN03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P05",
+            "P06"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO01",
+          "assertions": [
+            {
+              "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO02",
+          "assertions": [
+            {
+              "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO03",
+          "assertions": [
+            {
+              "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+              "status": "PASS"
+            },
+            {
+              "name": "hard-delete requires ledgered phase; dependent PII removed",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P01",
+            "P02",
+            "P03",
+            "P04"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-CO04",
+          "assertions": [
+            {
+              "name": "replay current ledger into old lead state is idempotent",
+              "status": "PASS"
+            }
+          ],
+          "approvalDependencies": [
+            "P02",
+            "P03"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL01",
+          "assertions": [],
+          "approvalDependencies": [],
+          "status": "NOT_IMPLEMENTED"
+        },
+        {
+          "id": "KGX-BL02",
+          "assertions": [],
+          "approvalDependencies": [
+            "P07"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL03",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P09",
+            "P10"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        },
+        {
+          "id": "KGX-BL05",
+          "assertions": [],
+          "approvalDependencies": [
+            "P04",
+            "P08"
+          ],
+          "status": "PARTIAL_BLOCKED_PENDING_OWNER_APPROVAL"
+        }
+      ],
+      "trace": [
+        {
+          "at": "before-attach",
+          "event": "paused"
+        },
+        {
+          "at": "before-attach",
+          "event": "released"
+        },
+        {
+          "event": "PUT",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/source"
+        },
+        {
+          "event": "PUT",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w1600.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w2400.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w480.webp"
+        },
+        {
+          "event": "PUT",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w960.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETING"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/source"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "SOURCE"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w1600.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w1600"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w2400.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w2400"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w480.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w480"
+        },
+        {
+          "event": "DELETE",
+          "key": "media/e03b8ff9-c9c0-42c8-b25d-3d006731284d/82d2952a-feb9-4fda-bfc0-5992f91bf758/w960.webp"
+        },
+        {
+          "event": "CRASH_AFTER_DELETE",
+          "profile": "w960"
+        },
+        {
+          "event": "CRASH_BEFORE_FINALIZE"
+        },
+        {
+          "event": "CRASH_AFTER_INTENT"
+        }
+      ],
+      "dbCountsBefore": {
+        "leads": 0,
+        "lead_estimates": 0,
+        "background_jobs": 0,
+        "asset_generations": 0,
+        "project_media": 0,
+        "provider_intents": 0,
+        "lead_suppressions": 0,
+        "command_receipts": 0
+      },
+      "dbCountsAfter": {
+        "leads": 4,
+        "lead_estimates": 0,
+        "background_jobs": 6,
+        "asset_generations": 11,
+        "project_media": 3,
+        "provider_intents": 6,
+        "lead_suppressions": 3,
+        "command_receipts": 4
+      },
+      "foreignKeys": [],
+      "summary": {
+        "PASS": 14,
+        "FAIL": 1,
+        "BLOCKED_PENDING_OWNER": 48
+      }
+    }
+  ],
+  "limitations": [
+    "Local fault adapters prove caller logic, not cloud/provider conformance",
+    "Not all requiredWaves fulfilled; P01-P12 not approved",
+    "New service not wired into existing lab/production entrypoint",
+    "Trusted ledger verification/independent anti-rollback anchor remains integration gate"
+  ]
+}

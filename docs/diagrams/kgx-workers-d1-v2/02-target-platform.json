@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "02 · Kiến trúc mục tiêu",
+    "subtitle": "Workers/Hono + D1 có điều kiện; toàn bộ topology này chưa phải production deployment",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toàn cảnh",
+        "narrative": "Hiện toàn bộ topology. Chọn chapter khác để tập trung vào từng luồng.",
+        "focus_nodes": []
+      },
+      {
+        "id": "public",
+        "title": "Public",
+        "narrative": "Browser không truy cập D1/R2 trực tiếp.",
+        "focus_nodes": [
+          "visitor",
+          "edge",
+          "hono",
+          "app",
+          "db-adapter",
+          "d1",
+          "media",
+          "r2"
+        ]
+      },
+      {
+        "id": "background",
+        "title": "Xử lý nền",
+        "narrative": "Commit durable job trước; provider IO ngoài DB transaction.",
+        "focus_nodes": [
+          "cron",
+          "runner",
+          "db-adapter",
+          "d1",
+          "email",
+          "provider",
+          "resize",
+          "images"
+        ]
+      },
+      {
+        "id": "trust",
+        "title": "Quyền và gate",
+        "narrative": "Auth/Media privacy/ops là gate riêng.",
+        "focus_nodes": [
+          "auth",
+          "media",
+          "ops",
+          "future"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "label": "[T] Khách / public UI",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Đọc công trình đã publish, dùng khái toán khi bật, gửi lead.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "[T] Solo Admin",
+      "role": "frontend",
+      "layer": 0,
+      "description": "CMS, Media, import, Inbox; một Admin trong MVP.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "[T] HTTPS / edge policy",
+      "role": "gateway",
+      "layer": 1,
+      "description": "Traffic vào Worker; edge policy không thay application authorization.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "hono",
+      "label": "[T] Hono HTTP adapters",
+      "role": "gateway",
+      "layer": 2,
+      "description": "Route mỏng, bounded body/schema; public/Admin/media tách quyền.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "auth",
+      "label": "[T] JWT + session + CSRF",
+      "role": "auth",
+      "layer": 2,
+      "description": "Verify JWT issuer/aud/expiry/subject, app session and Origin/CSRF. Logout revokes app session and ends Access flow; no automatic rebootstrap.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "app",
+      "label": "[T] Application + Domain",
+      "role": "backend",
+      "layer": 3,
+      "description": "Publishing, Inquiry, Media, Import, Estimation, Identity, Notification trong một modular monolith.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "db-adapter",
+      "label": "[T] D1 command / query",
+      "role": "backend",
+      "layer": 4,
+      "description": "Prepared query và fixed atomic operation plans theo port, không generic SQL từ client.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "d1",
+      "label": "[T] D1 primary + jobs",
+      "role": "database",
+      "layer": 5,
+      "description": "DB ban đầu; transaction assertions, receipts, audit, jobs. Read replication chưa tự bật.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "media",
+      "label": "[T] Media gateway / store",
+      "role": "backend",
+      "layer": 4,
+      "description": "Kiểm current public ref hoặc Admin permission trước khi phân phối ảnh.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "r2",
+      "label": "[T] R2 private",
+      "role": "storage",
+      "layer": 5,
+      "description": "Original/variants private; không công khai origin để bypass quyền.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "resize",
+      "label": "[T] Image adapter",
+      "role": "backend",
+      "layer": 4,
+      "description": "Chuyển ảnh theo profile/metadata contract; provider chưa chốt bằng deployed test.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "images",
+      "label": "[T] Images binding service",
+      "role": "external",
+      "layer": 5,
+      "description": "Managed transform compute separate from Worker CPU. Four WebP profiles, stream source; input<=20,000,000bytes and40MP. Capability gate remains.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "cron",
+      "label": "[T] Scheduled entrypoint",
+      "role": "worker",
+      "layer": 2,
+      "description": "Inbound scheduled handler; gọi runner bounded, không chứa domain logic.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "runner",
+      "label": "[T] Lease reclaim + GC runner",
+      "role": "worker",
+      "layer": 3,
+      "description": "Bounded scheduled reclaim expired leases; ambiguous provider outcome reconcile, not blind resend. Orphan/retention GC see10.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "email",
+      "label": "[T] EmailSender adapter",
+      "role": "backend",
+      "layer": 4,
+      "description": "Normalized email request/result, timeout, idempotency và lỗi phân loại.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "provider",
+      "label": "[T] Resend",
+      "role": "external",
+      "layer": 5,
+      "description": "Stable key/payload;24h provider dedupe, stop automatic retry at23h; accepted not delivered.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "ops",
+      "label": "[G] Logs / restore / gates",
+      "role": "auth",
+      "layer": 5,
+      "description": "Request/job IDs redact PII, backup DB+Media, rollback drill; NO-GO chưa giải quyết.",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "future",
+      "label": "[F] CRM / payment (tương lai)",
+      "role": "external",
+      "layer": 5,
+      "description": "Không có trong MVP; chỉ thêm sau khi duyệt domain/contracts/integration riêng.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "access",
+      "label": "[T] Access + IdP MFA",
+      "role": "auth",
+      "layer": 1,
+      "description": "Admin hostname only; allowlist subject, no public signup. Alternate origins cannot bypass verified JWT.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "public-guard",
+      "label": "[T] Public abuse guard",
+      "role": "auth",
+      "layer": 2,
+      "description": "Lead: Origin/schema/rate limit/idempotency; Turnstile optional server-verified defense, not Admin identity.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "monolith",
+      "label": "Một ứng dụng Worker: nhiều module, không phải nhiều microservices",
+      "role": "cluster",
+      "components": [
+        "hono",
+        "auth",
+        "app",
+        "db-adapter",
+        "media",
+        "resize",
+        "cron",
+        "runner",
+        "email"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "visitor",
+      "to": "edge",
+      "label": "HTTPS",
+      "kind": "sync"
+    },
+    {
+      "from": "edge",
+      "to": "hono",
+      "label": "ingress",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "auth",
+      "label": "Admin / cookie write guard",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "app",
+      "label": "public READ only; no-store",
+      "kind": "sync"
+    },
+    {
+      "from": "auth",
+      "to": "app",
+      "label": "Admin command + verified actor",
+      "kind": "sync"
+    },
+    {
+      "from": "app",
+      "to": "db-adapter",
+      "label": "commands + durable jobs",
+      "kind": "sync"
+    },
+    {
+      "from": "db-adapter",
+      "to": "d1",
+      "label": "binding DB",
+      "kind": "sync"
+    },
+    {
+      "from": "app",
+      "to": "media",
+      "label": "MediaStore",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "r2",
+      "label": "authorized IO",
+      "kind": "sync"
+    },
+    {
+      "from": "resize",
+      "to": "images",
+      "label": "processor API",
+      "kind": "sync"
+    },
+    {
+      "from": "cron",
+      "to": "runner",
+      "label": "scheduled use case",
+      "kind": "sync"
+    },
+    {
+      "from": "runner",
+      "to": "db-adapter",
+      "label": "claim / complete",
+      "kind": "sync"
+    },
+    {
+      "from": "runner",
+      "to": "email",
+      "label": "CONTACT_EMAIL",
+      "kind": "sync"
+    },
+    {
+      "from": "email",
+      "to": "provider",
+      "label": "provider request",
+      "kind": "sync"
+    },
+    {
+      "from": "runner",
+      "to": "resize",
+      "label": "PROCESS_IMAGE",
+      "kind": "sync"
+    },
+    {
+      "from": "app",
+      "to": "ops",
+      "label": "observability",
+      "kind": "sync"
+    },
+    {
+      "from": "runner",
+      "to": "future",
+      "label": "future adapters, chưa bật",
+      "kind": "fallback"
+    },
+    {
+      "from": "admin",
+      "to": "access",
+      "label": "Admin HTTPS",
+      "kind": "sync"
+    },
+    {
+      "from": "access",
+      "to": "hono",
+      "label": "verified Access ingress",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "public-guard",
+      "label": "public lead write",
+      "kind": "sync"
+    },
+    {
+      "from": "public-guard",
+      "to": "app",
+      "label": "bounded Inquiry input",
+      "kind": "sync"
+    }
+  ]
+}

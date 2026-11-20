@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "03 · Submit lead → email",
+    "subtitle": "Thứ tự commit, receipt và notification; không gửi email trong transaction",
+    "description": "Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.",
+    "locale": "vi",
+    "visual_preset": "editorial",
+    "theme": "light",
+    "animation": "trace",
+    "views": []
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "label": "Browser · P",
+      "role": "client"
+    },
+    {
+      "id": "hono",
+      "label": "Hono / guards · L",
+      "role": "gateway"
+    },
+    {
+      "id": "contact",
+      "label": "Contact use case · L",
+      "role": "service"
+    },
+    {
+      "id": "d1",
+      "label": "D1 / batch · L",
+      "role": "database"
+    },
+    {
+      "id": "runner",
+      "label": "Scheduled runner · P",
+      "role": "service"
+    },
+    {
+      "id": "provider",
+      "label": "Email provider · P",
+      "role": "external"
+    }
+  ],
+  "messages": [
+    {
+      "from": "browser",
+      "to": "hono",
+      "label": "POST /api/v1/public/leads + UUID key",
+      "kind": "sync-call",
+      "note": "Full form/proof/session production chưa hoàn thiện; lab chỉ subset."
+    },
+    {
+      "from": "hono",
+      "to": "hono",
+      "label": "L · bytes / UTF-8 / schema / UUID",
+      "kind": "self-call"
+    },
+    {
+      "from": "hono",
+      "to": "contact",
+      "label": "Normalized contact + optional proof",
+      "kind": "sync-call",
+      "note": "Proof verification P; không tin client amount."
+    },
+    {
+      "from": "contact",
+      "to": "d1",
+      "label": "Lookup key + request fingerprint",
+      "kind": "sync-call"
+    },
+    {
+      "from": "d1",
+      "to": "contact",
+      "label": "Same payload → receipt cũ; khác →409",
+      "kind": "return"
+    },
+    {
+      "from": "contact",
+      "to": "d1",
+      "label": "Nếu request mới: ATOMIC Lead + snapshot? + job",
+      "kind": "sync-call",
+      "note": "D1 prepared batch với guards/constraints. Snapshot injection full proof chưa có."
+    },
+    {
+      "from": "d1",
+      "to": "contact",
+      "label": "Commit hoặc rollback toàn bộ",
+      "kind": "return"
+    },
+    {
+      "from": "contact",
+      "to": "hono",
+      "label": "Committed receipt / safe error",
+      "kind": "return"
+    },
+    {
+      "from": "hono",
+      "to": "browser",
+      "label": "201 chỉ sau commit; DB lỗi không success",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "d1",
+      "label": "P · scheduled trigger; claim lease/token",
+      "kind": "sync-call",
+      "note": "Primitive claim đã kiểm local; scheduled dispatcher chưa có."
+    },
+    {
+      "from": "d1",
+      "to": "runner",
+      "label": "L · một owner; token mới; attempts<5",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "provider",
+      "label": "P · send receipt/time/Inbox link",
+      "kind": "sync-call"
+    },
+    {
+      "from": "provider",
+      "to": "runner",
+      "label": "P · accepted / timeout / permanent failure",
+      "kind": "return",
+      "note": "Accepted không đồng nghĩa email đã vào inbox; có thể duplicate sau timeout."
+    },
+    {
+      "from": "runner",
+      "to": "d1",
+      "label": "P · complete/retry với fencing token",
+      "kind": "sync-call"
+    },
+    {
+      "from": "d1",
+      "to": "runner",
+      "label": "L primitive · stale token không ghi đè",
+      "kind": "return"
+    }
+  ]
+}

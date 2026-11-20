@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>01 · Tech stack KGX</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      background: #f1f5f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body>
+  <div class="ak-diagram-root" data-instance-id="80ba38d7" data-preset="editorial" data-theme="light" data-animation="trace">
+    <style>/* AgentKit Diagram Reader Styles & Presets (Archify-informed) */
+
+.ak-diagram-root {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-text-muted: #94a3b8;
+  --ak-accent: #2563eb;
+  --ak-accent-light: #dbeafe;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+  --ak-badge-bg: #f1f5f9;
+  --ak-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --ak-font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ak-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  
+  font-family: var(--ak-font-sans);
+  background-color: var(--ak-bg);
+  color: var(--ak-text-primary);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+}
+
+/* Preset: Classic (Light / Dark) */
+.ak-diagram-root[data-preset="classic"][data-theme="light"],
+.ak-diagram-root[data-preset="classic"]:not([data-theme="dark"]) {
+  --ak-bg: #ffffff;
+  --ak-surface: #f8fafc;
+  --ak-surface-border: #e2e8f0;
+  --ak-text-primary: #0f172a;
+  --ak-text-secondary: #475569;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #cbd5e1;
+  --ak-edge-stroke: #64748b;
+  --ak-edge-active: #2563eb;
+}
+.ak-diagram-root[data-preset="classic"][data-theme="dark"] {
+  --ak-bg: #090d16;
+  --ak-surface: #0f172a;
+  --ak-surface-border: #1e293b;
+  --ak-text-primary: #f8fafc;
+  --ak-text-secondary: #94a3b8;
+  --ak-node-bg: #0f172a;
+  --ak-node-border: #334155;
+  --ak-edge-stroke: #475569;
+  --ak-edge-active: #38bdf8;
+}
+
+/* Preset: Signal Flow (Light / Dark) */
+.ak-diagram-root[data-preset="signal-flow"][data-theme="light"],
+.ak-diagram-root[data-preset="signal-flow"]:not([data-theme="dark"]) {
+  --ak-bg: #f0fdf4;
+  --ak-surface: #dcfce7;
+  --ak-surface-border: #86efac;
+  --ak-text-primary: #14532d;
+  --ak-text-secondary: #166534;
+  --ak-accent: #059669;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #059669;
+  --ak-edge-active: #047857;
+}
+.ak-diagram-root[data-preset="signal-flow"][data-theme="dark"] {
+  --ak-bg: #031c18;
+  --ak-surface: #064e3b;
+  --ak-surface-border: #047857;
+  --ak-text-primary: #ecfdf5;
+  --ak-text-secondary: #a7f3d0;
+  --ak-accent: #34d399;
+  --ak-node-bg: #064e3b;
+  --ak-node-border: #10b981;
+  --ak-edge-stroke: #34d399;
+  --ak-edge-active: #6ee7b7;
+}
+
+/* Preset: Blueprint (Light / Dark) */
+.ak-diagram-root[data-preset="blueprint"][data-theme="light"],
+.ak-diagram-root[data-preset="blueprint"]:not([data-theme="dark"]) {
+  --ak-bg: #f0f9ff;
+  --ak-surface: #e0f2fe;
+  --ak-surface-border: #7dd3fc;
+  --ak-text-primary: #0369a1;
+  --ak-text-secondary: #0284c7;
+  --ak-accent: #0284c7;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #0ea5e9;
+  --ak-edge-stroke: #0284c7;
+  --ak-edge-active: #0369a1;
+  --ak-font-sans: var(--ak-font-mono);
+}
+.ak-diagram-root[data-preset="blueprint"][data-theme="dark"] {
+  --ak-bg: #081d33;
+  --ak-surface: #0c2a4a;
+  --ak-surface-border: #1e4976;
+  --ak-text-primary: #e0f2fe;
+  --ak-text-secondary: #bae6fd;
+  --ak-accent: #38bdf8;
+  --ak-node-bg: #0c213a;
+  --ak-node-border: #38bdf8;
+  --ak-edge-stroke: #7dd3fc;
+  --ak-edge-active: #38bdf8;
+  --ak-font-sans: var(--ak-font-mono);
+}
+
+/* Preset: Editorial (Light / Dark) */
+.ak-diagram-root[data-preset="editorial"][data-theme="light"],
+.ak-diagram-root[data-preset="editorial"]:not([data-theme="dark"]) {
+  --ak-bg: #faf8f5;
+  --ak-surface: #f3efe6;
+  --ak-surface-border: #e2dacb;
+  --ak-text-primary: #1c1917;
+  --ak-text-secondary: #57534e;
+  --ak-accent: #991b1b;
+  --ak-node-bg: #ffffff;
+  --ak-node-border: #d6cfc4;
+  --ak-edge-stroke: #78716c;
+  --ak-edge-active: #991b1b;
+}
+.ak-diagram-root[data-preset="editorial"][data-theme="dark"] {
+  --ak-bg: #1c1917;
+  --ak-surface: #292524;
+  --ak-surface-border: #44403c;
+  --ak-text-primary: #fafaf9;
+  --ak-text-secondary: #d6d3d1;
+  --ak-accent: #ef4444;
+  --ak-node-bg: #292524;
+  --ak-node-border: #78716c;
+  --ak-edge-stroke: #a8a29e;
+  --ak-edge-active: #f87171;
+}
+
+/* Toolbar & Reader Controls */
+.ak-diagram-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background-color: var(--ak-surface);
+  border-bottom: 1px solid var(--ak-surface-border);
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ak-diagram-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ak-text-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ak-diagram-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ak-chapter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  border-radius: 4px;
+  padding: 2px 6px;
+}
+.ak-chapter-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ak-text-secondary);
+}
+
+.ak-diagram-btn {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+}
+.ak-diagram-btn:hover {
+  background-color: var(--ak-surface);
+  border-color: var(--ak-accent);
+}
+.ak-diagram-btn:focus-visible {
+  outline: 2px solid var(--ak-accent);
+  outline-offset: 1px;
+}
+
+.ak-diagram-search-input {
+  background: var(--ak-bg);
+  border: 1px solid var(--ak-surface-border);
+  color: var(--ak-text-primary);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 12px;
+  width: 140px;
+}
+.ak-diagram-search-input:focus {
+  outline: 2px solid var(--ak-accent);
+  border-color: transparent;
+}
+
+/* Main Viewport */
+.ak-diagram-viewport {
+  position: relative;
+  overflow: auto;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: var(--ak-bg);
+}
+
+.ak-diagram-svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Node, Boundary & Edge Styling */
+.ak-node {
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+.ak-node:hover {
+  transform: translateY(-2px);
+}
+.ak-node.is-dimmed {
+  opacity: 0.25;
+}
+.ak-node.is-focused rect,
+.ak-node.is-focused circle {
+  stroke: var(--ak-accent) !important;
+  stroke-width: 3px !important;
+}
+
+.ak-edge path,
+.ak-edge line,
+.ak-edge polyline {
+  transition: stroke 0.2s ease, opacity 0.2s ease;
+}
+.ak-edge.is-dimmed {
+  opacity: 0.15;
+}
+.ak-edge.is-highlighted path,
+.ak-edge.is-highlighted line,
+.ak-edge.is-highlighted polyline {
+  stroke: var(--ak-edge-active) !important;
+  stroke-width: 2.5px !important;
+}
+.ak-edge text {
+  stroke: none !important;
+  stroke-width: 0 !important;
+  stroke-dasharray: none !important;
+  animation: none !important;
+  fill: var(--ak-text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Trace Motion Animation (Finite, <= 8s) */
+@keyframes ak-trace-stroke {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace path,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace line,
+.ak-diagram-root[data-animation="trace"] .ak-edge.is-active-trace polyline {
+  stroke-dasharray: 6 4;
+  animation: ak-trace-stroke 2.5s ease-in-out forwards;
+}
+
+/* Presentation Stage (F) */
+.ak-diagram-root.is-presentation {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  border-radius: 0;
+  border: none;
+  height: 100vh;
+  width: 100vw;
+}
+.ak-diagram-root.is-presentation .ak-diagram-viewport {
+  height: calc(100vh - 48px);
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .ak-node, .ak-edge, .ak-diagram-btn {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak-diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style>
+    <div class="ak-diagram-toolbar">
+      <h4 class="ak-diagram-title"><span>&#128202;</span> 01 · Tech stack KGX<span class="ak-diagram-subtitle"> - Worker modular monolith — kiến trúc được đề xuất</span></h4>
+      <div class="ak-diagram-controls">
+        <input type="text" class="ak-diagram-search-input" placeholder="Search (/) ..." aria-label="Search diagram nodes and descriptions" />
+        <button type="button" class="ak-diagram-btn ak-btn-reach-down" title="Downstream Reach">&#8595; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-reach-up" title="Upstream Reach">&#8593; Reach</button>
+        <button type="button" class="ak-diagram-btn ak-btn-route" title="Route Inspection (R)">&#128205; Route</button>
+        <button type="button" class="ak-diagram-btn ak-btn-lens" title="Role Lens (L)">&#128269; Lens</button>
+        <div class="ak-chapter-controls">
+    <button type="button" class="ak-diagram-btn ak-btn-prev-chapter" title="Previous Chapter ([)">&#8249;</button>
+    <span class="ak-chapter-label">1/4</span>
+    <button type="button" class="ak-diagram-btn ak-btn-next-chapter" title="Next Chapter (])">&#8250;</button>
+  </div>
+        <button type="button" class="ak-diagram-btn ak-btn-motion" title="Replay motion (M)">&#9654; Replay</button>
+        <button type="button" class="ak-diagram-btn ak-btn-theme" title="Toggle Light/Dark">&#127769;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-present" title="Presentation Stage (F)">&#9974;</button>
+        <button type="button" class="ak-diagram-btn ak-btn-share" title="Export 1200x630 Share Card">&#128228; Card</button>
+      </div>
+    </div>
+    <div class="ak-diagram-viewport">
+      <svg class="ak-diagram-svg" viewBox="0 0 2110.1 450" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="01 · Tech stack KGX" data-diagram-type="architecture" data-preset="editorial" data-theme="light" data-animation="trace" data-motion="play"><title>01 · Tech stack KGX</title><desc>Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.</desc><defs><marker id="ak-arrowhead-80ba38d7" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-80ba38d7" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-80ba38d7" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="2110.1" height="450"/><rect class="ak-canvas-grid" x="0" y="0" width="2110.1" height="450" fill="url(#ak-grid-80ba38d7)"/><g class="ak-header"><text class="ak-title" x="40" y="34">01 · Tech stack KGX</text><text class="ak-subtitle" x="40" y="52">Worker modular monolith — kiến trúc được đề xuất</text></g><g class="ak-boundary" data-boundary-id="worker-boundary" data-animate="frame"><rect class="ak-frame ak-frame-boundary" x="622.6" y="92" width="883.1" height="266" rx="12"/><text class="ak-frame-label" x="636.6" y="113">Một Worker · TypeScript + Hono</text><text class="ak-frame-role" x="872.6" y="113">cluster</text></g><g class="ak-edge" data-from="visitor" data-to="edge" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="234.9,233 274.9,233 274.9,226 326.9,226" style="--step:1"><path class="ak-edge-path" d="M234.9 233 L271.4 233 Q274.9 233 274.9 229.5 L274.9 229.5 Q274.9 226 278.4 226 L326.9 226" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M234.9 233 L271.4 233 Q274.9 233 274.9 229.5 L274.9 229.5 Q274.9 226 278.4 226 L326.9 226" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="260.5" y="205" width="80.8" height="18" rx="9"/><text x="300.9" y="217.5" text-anchor="middle">HTTPS public</text></g></g><g class="ak-edge" data-from="admin" data-to="edge" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="234.9,317 286.9,317 286.9,240 326.9,240" style="--step:1"><path class="ak-edge-path" d="M234.9 317 L276.9 317 Q286.9 317 286.9 307 L286.9 250 Q286.9 240 296.9 240 L326.9 240" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M234.9 317 L276.9 317 Q286.9 317 286.9 307 L286.9 250 Q286.9 240 296.9 240 L326.9 240" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="219.8" y="296" width="82.3" height="18" rx="9"/><text x="260.9" y="308.5" text-anchor="middle">HTTPS Admin</text></g></g><g class="ak-edge" data-from="tooling" data-to="hono" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="234.9,149 586.6,149 586.6,184 638.6,184" style="--step:1"><path class="ak-edge-path" d="M234.9 149 L576.6 149 Q586.6 149 586.6 159 L586.6 174 Q586.6 184 596.6 184 L638.6 184" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M234.9 149 L576.6 149 Q586.6 149 586.6 159 L586.6 174 Q586.6 184 596.6 184 L638.6 184" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="336.9" y="128" width="147.8" height="18" rx="9"/><text x="410.8" y="140.5" text-anchor="middle">Build artifact; không runtime</text></g></g><g class="ak-edge" data-from="edge" data-to="hono" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="546.6,233 598.6,233 598.6,198 638.6,198" style="--step:2"><path class="ak-edge-path" d="M546.6 233 L588.6 233 Q598.6 233 598.6 223 L598.6 208 Q598.6 198 608.6 198 L638.6 198" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M546.6 233 L588.6 233 Q598.6 233 598.6 223 L598.6 208 Q598.6 198 608.6 198 L638.6 198" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="521.8" y="212" width="101.6" height="18" rx="9"/><text x="572.6" y="224.5" text-anchor="middle">fetch(request, env)</text></g></g><g class="ak-edge" data-from="hono" data-to="ui" data-edge-id="e4" data-kind="same" data-animate="edge" data-route="756.9,218 756.9,248" style="--step:3"><path class="ak-edge-path" d="M756.9 218 L756.9 248" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M756.9 218 L756.9 248" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="764.9" y="224" width="65.7" height="18" rx="9"/><text x="797.7" y="236.5" text-anchor="middle">Render · P</text></g></g><g class="ak-edge" data-from="hono" data-to="input" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="875.1,184 915.1,184 915.1,149 967.1,149" style="--step:3"><path class="ak-edge-path" d="M875.1 184 L905.1 184 Q915.1 184 915.1 174 L915.1 159 Q915.1 149 925.1 149 L967.1 149" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M875.1 184 L905.1 184 Q915.1 184 915.1 174 L915.1 159 Q915.1 149 925.1 149 L967.1 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="914.3" y="128" width="53.7" height="18" rx="9"/><text x="941.1" y="140.5" text-anchor="middle">All input</text></g></g><g class="ak-edge" data-from="hono" data-to="auth" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="875.1,198 927.1,198 927.1,233 967.1,233" style="--step:3"><path class="ak-edge-path" d="M875.1 198 L917.1 198 Q927.1 198 927.1 208 L927.1 223 Q927.1 233 937.1 233 L967.1 233" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M875.1 198 L917.1 198 Q927.1 198 927.1 208 L927.1 223 Q927.1 233 937.1 233 L967.1 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="853" y="177" width="96.3" height="18" rx="9"/><text x="901.1" y="189.5" text-anchor="middle">Admin writes · G</text></g></g><g class="ak-edge" data-from="input" data-to="core" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="1192.9,149 1226.9,149 1226.9,142 1284.9,142" style="--step:4"><path class="ak-edge-path" d="M1192.9 149 L1223.4 149 Q1226.9 149 1226.9 145.5 L1226.9 145.5 Q1226.9 142 1230.4 142 L1284.9 142" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1192.9 149 L1223.4 149 Q1226.9 149 1226.9 145.5 L1226.9 145.5 Q1226.9 142 1230.4 142 L1284.9 142" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1186" y="121" width="139.8" height="18" rx="9"/><text x="1255.9" y="133.5" text-anchor="middle">Validated command/query</text></g></g><g class="ak-edge" data-from="auth" data-to="core" data-edge-id="e8" data-kind="forward" data-animate="edge" data-route="1192.9,233 1238.9,233 1238.9,156 1284.9,156" style="--step:4"><path class="ak-edge-path" d="M1192.9 233 L1228.9 233 Q1238.9 233 1238.9 223 L1238.9 166 Q1238.9 156 1248.9 156 L1284.9 156" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1192.9 233 L1228.9 233 Q1238.9 233 1238.9 223 L1238.9 166 Q1238.9 156 1248.9 156 L1284.9 156" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1223.1" y="157" width="77.6" height="18" rx="9"/><text x="1261.9" y="169.5" text-anchor="middle">Authorize · G</text></g></g><g class="ak-edge" data-from="core" data-to="d1" data-edge-id="e9" data-kind="forward" data-animate="edge" data-route="1489.7,142 1499.7,142 1499.7,135 1581.7,135" style="--step:5"><path class="ak-edge-path" d="M1489.7 142 L1496.2 142 Q1499.7 142 1499.7 138.5 L1499.7 138.5 Q1499.7 135 1503.2 135 L1581.7 135" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 142 L1496.2 142 Q1499.7 142 1499.7 138.5 L1499.7 138.5 Q1499.7 135 1503.2 135 L1581.7 135" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1464.3" y="114" width="152.8" height="18" rx="9"/><text x="1540.7" y="126.5" text-anchor="middle">Prepared SQL / atomic batch</text></g></g><g class="ak-edge" data-from="cron" data-to="lease" data-edge-id="e10" data-kind="forward" data-animate="edge" data-route="1192.9,317 1250.9,317 1250.9,233 1284.9,233" style="--step:4"><path class="ak-edge-path" d="M1192.9 317 L1240.9 317 Q1250.9 317 1250.9 307 L1250.9 243 Q1250.9 233 1260.9 233 L1284.9 233" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1192.9 317 L1240.9 317 Q1250.9 317 1250.9 307 L1250.9 243 Q1250.9 233 1260.9 233 L1284.9 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1169.7" y="296" width="104.3" height="18" rx="9"/><text x="1221.9" y="308.5" text-anchor="middle">Claim due jobs · P</text></g></g><g class="ak-edge" data-from="lease" data-to="d1" data-edge-id="e11" data-kind="forward" data-animate="edge" data-route="1489.7,226 1523.7,226 1523.7,149 1581.7,149" style="--step:5"><path class="ak-edge-path" d="M1489.7 226 L1513.7 226 Q1523.7 226 1523.7 216 L1523.7 159 Q1523.7 149 1533.7 149 L1581.7 149" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 226 L1513.7 226 Q1523.7 226 1523.7 216 L1523.7 159 Q1523.7 149 1533.7 149 L1581.7 149" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1497.6" y="150" width="110.2" height="18" rx="9"/><text x="1552.7" y="162.5" text-anchor="middle">Claim/complete · L</text></g></g><g class="ak-edge" data-from="lease" data-to="email" data-edge-id="e12" data-kind="forward" data-animate="edge" data-route="1489.7,240 1535.7,240 1535.7,370 1856.2,370 1856.2,233 1902.2,233" style="--step:5"><path class="ak-edge-path" d="M1489.7 240 L1525.7 240 Q1535.7 240 1535.7 250 L1535.7 360 Q1535.7 370 1545.7 370 L1846.2 370 Q1856.2 370 1856.2 360 L1856.2 243 Q1856.2 233 1866.2 233 L1902.2 233" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 240 L1525.7 240 Q1535.7 240 1535.7 250 L1535.7 360 Q1535.7 370 1545.7 370 L1846.2 370 Q1856.2 370 1856.2 360 L1856.2 243 Q1856.2 233 1866.2 233 L1902.2 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1629.2" y="349" width="133.5" height="18" rx="9"/><text x="1696" y="361.5" text-anchor="middle">Dispatch sau commit · P</text></g></g><g class="ak-edge" data-from="core" data-to="media" data-edge-id="e13" data-kind="same" data-animate="edge" data-route="1489.7,156 1511.7,156 1511.7,298 1489.7,298" style="--step:5"><path class="ak-edge-path" d="M1489.7 156 L1501.7 156 Q1511.7 156 1511.7 166 L1511.7 288 Q1511.7 298 1501.7 298 L1489.7 298" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 156 L1501.7 156 Q1511.7 156 1511.7 166 L1511.7 288 Q1511.7 298 1501.7 298 L1489.7 298" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1446.7" y="179" width="108.1" height="18" rx="9"/><text x="1500.7" y="191.5" text-anchor="middle">Media use case · P</text></g></g><g class="ak-edge" data-from="media" data-to="d1" data-edge-id="e14" data-kind="forward" data-animate="edge" data-route="1489.7,310.7 1547.7,310.7 1547.7,163 1581.7,163" style="--step:5"><path class="ak-edge-path" d="M1489.7 310.7 L1537.7 310.7 Q1547.7 310.7 1547.7 300.7 L1547.7 173 Q1547.7 163 1557.7 163 L1581.7 163" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 310.7 L1537.7 310.7 Q1547.7 310.7 1547.7 300.7 L1547.7 173 Q1547.7 163 1557.7 163 L1581.7 163" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1461.3" y="289.7" width="114.8" height="18" rx="9"/><text x="1518.7" y="302.2" text-anchor="middle">Check references · P</text></g></g><g class="ak-edge" data-from="media" data-to="r2" data-edge-id="e15" data-kind="forward" data-animate="edge" data-route="1489.7,323.3 1559.7,323.3 1559.7,233 1581.7,233" style="--step:5"><path class="ak-edge-path" d="M1489.7 323.3 L1549.7 323.3 Q1559.7 323.3 1559.7 313.3 L1559.7 243 Q1559.7 233 1569.7 233 L1581.7 233" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 323.3 L1549.7 323.3 Q1559.7 323.3 1559.7 313.3 L1559.7 243 Q1559.7 233 1569.7 233 L1581.7 233" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1465" y="324.3" width="119.4" height="18" rx="9"/><text x="1524.7" y="336.8" text-anchor="middle">Private read/write · P</text></g></g><g class="ak-edge" data-from="media" data-to="images" data-edge-id="e16" data-kind="forward" data-animate="edge" data-route="1489.7,336 1571.7,336 1571.7,317 1581.7,317" style="--step:5"><path class="ak-edge-path" d="M1489.7 336 L1562.2 336 Q1571.7 336 1571.7 326.5 L1571.7 322 Q1571.7 317 1576.7 317 L1581.7 317" pathLength="100" marker-end="url(#ak-arrowhead-80ba38d7)"/><path class="ak-edge-flow" d="M1489.7 336 L1562.2 336 Q1571.7 336 1571.7 326.5 L1571.7 322 Q1571.7 317 1576.7 317 L1581.7 317" pathLength="100"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1490.2" y="359" width="81" height="18" rx="9"/><text x="1530.7" y="371.5" text-anchor="middle">Transform · P</text></g></g><g class="ak-node" data-node-id="visitor" data-label="[P] Khách truy cập" data-role="frontend" data-desc="Public showcase: / và /du-an/:slug; UI mới chưa triển khai đầy đủ. | Nguồn: docs/PRODUCT_BRIEF.md" data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="206" width="194.9" height="54" rx="10"/><rect class="ak-node-card" x="40" y="206" width="194.9" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 225)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="80" y="231">[P] Khách truy cập</text><text class="ak-node-sub" x="80" y="246">Client</text></g><g class="ak-node" data-node-id="admin" data-label="[P] Solo Admin" data-role="frontend" data-desc="CMS, homepage forms, CSV, Inbox và khái toán. | Nguồn: docs/SDD.md C.1" data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="290" width="194.9" height="54" rx="10"/><rect class="ak-node-card" x="40" y="290" width="194.9" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 309)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="80" y="315">[P] Solo Admin</text><text class="ak-node-sub" x="80" y="330">Client</text></g><g class="ak-node" data-node-id="tooling" data-label="[L] Node / Bun tooling" data-role="external" data-desc="Build/test local; không phải Node/Bun server trong Workers production. | Nguồn: sandbox-lab/cloudflare-fit.mjs" data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="122" width="194.9" height="54" rx="10"/><rect class="ak-node-card" x="40" y="122" width="194.9" height="54" rx="10"/><rect class="ak-node-accent" x="41" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(54 141)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="80" y="147">[L] Node / Bun tooling</text><text class="ak-node-sub" x="80" y="162">External</text></g><g class="ak-node" data-node-id="edge" data-label="[P] HTTPS / Edge ingress" data-role="gateway" data-desc="Đích triển khai Cloudflare; chưa đo endpoint production. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md" data-family="gateway" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="326.9" y="206" width="219.7" height="54" rx="10"/><rect class="ak-node-card" x="326.9" y="206" width="219.7" height="54" rx="10"/><rect class="ak-node-accent" x="327.9" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(340.9 225)"><path d="M8 2v12M3 6l5-4 5 4M3 10l5 4 5-4"/></g><text class="ak-node-label" x="366.9" y="231">[P] HTTPS / Edge ingress</text><text class="ak-node-sub" x="366.9" y="246">Gateway</text></g><g class="ak-node" data-node-id="hono" data-label="[L] Hono · Workers" data-role="worker" data-desc="Entrypoint fetch; Hono app singleton trong isolate; bundle không có Sharp/native SQLite. | Nguồn: sandbox-lab/worker.mjs" data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="638.6" y="164" width="236.5" height="54" rx="10"/><rect class="ak-node-card" x="638.6" y="164" width="236.5" height="54" rx="10"/><rect class="ak-node-accent" x="639.6" y="174" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(652.6 183)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="678.6" y="189">[L] Hono · Workers</text><text class="ak-node-sub" x="678.6" y="204">Worker</text></g><g class="ak-node" data-node-id="ui" data-label="[P] SSR / HTML + CSS + JS" data-role="frontend" data-desc="Public SSR và Admin forms; nội dung theo mockup v3.0. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md" data-family="client" data-shape="card" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="638.6" y="248" width="236.5" height="54" rx="10"/><rect class="ak-node-card" x="638.6" y="248" width="236.5" height="54" rx="10"/><rect class="ak-node-accent" x="639.6" y="258" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(652.6 267)"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></g><text class="ak-node-label" x="678.6" y="273">[P] SSR / HTML + CSS + JS</text><text class="ak-node-sub" x="678.6" y="288">Client</text></g><g class="ak-node" data-node-id="input" data-label="[L] Input / UUID / UTF-8" data-role="auth" data-desc="Bounded bytes, strict UTF-8, valid UUID; không dùng raw body chưa kiểm tra. | Nguồn: sandbox-lab/transport.mjs" data-family="security" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="967.1" y="122" width="225.8" height="54" rx="10"/><rect class="ak-node-card" x="967.1" y="122" width="225.8" height="54" rx="10"/><rect class="ak-node-accent" x="968.1" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(981.1 141)"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM5.5 8l2 2 3-3"/></g><text class="ak-node-label" x="1007.1" y="147">[L] Input / UUID / UTF-8</text><text class="ak-node-sub" x="1007.1" y="162">Auth / security</text></g><g class="ak-node" data-node-id="auth" data-label="[G] Session / CSRF / MFA" data-role="auth" data-desc="Session và CSRF production còn thiếu. Access/MFA chỉ là lớp ngoài được đề xuất; không tự thay auth flow. | Nguồn: docs/SDD.md B.4" data-family="security" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="967.1" y="206" width="225.8" height="54" rx="10"/><rect class="ak-node-card" x="967.1" y="206" width="225.8" height="54" rx="10"/><rect class="ak-node-accent" x="968.1" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(981.1 225)"><path d="M8 2l5 2v4c0 3-2 5-5 6-3-1-5-3-5-6V4zM5.5 8l2 2 3-3"/></g><text class="ak-node-label" x="1007.1" y="231">[G] Session / CSRF / MFA</text><text class="ak-node-sub" x="1007.1" y="246">Auth / security</text></g><g class="ak-node" data-node-id="cron" data-label="[P] Scheduled handler" data-role="worker" data-desc="Điều phối job chunks bền vững; scheduler/email production chưa chạy. | Nguồn: docs/TDD.md B.6" data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="967.1" y="290" width="225.8" height="54" rx="10"/><rect class="ak-node-card" x="967.1" y="290" width="225.8" height="54" rx="10"/><rect class="ak-node-accent" x="968.1" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(981.1 309)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="1007.1" y="315">[P] Scheduled handler</text><text class="ak-node-sub" x="1007.1" y="330">Worker</text></g><g class="ak-node" data-node-id="core" data-label="[L] Core nghiệp vụ slice" data-role="backend" data-desc="Đã kiểm các phần query public, lead+job, import hẹp và lease; không phải toàn bộ45 APIs. | Nguồn: sandbox-lab/core.mjs" data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1284.9" y="122" width="204.8" height="54" rx="10"/><rect class="ak-node-card" x="1284.9" y="122" width="204.8" height="54" rx="10"/><rect class="ak-node-accent" x="1285.9" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1298.9 141)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1324.9" y="147">[L] Core nghiệp vụ slice</text><text class="ak-node-sub" x="1324.9" y="162">Service</text></g><g class="ak-node" data-node-id="lease" data-label="[L] Lease + fencing" data-role="worker" data-desc="Reclaim RUNNING hết hạn, token mới; hết5 attempts chuyển FAILED. | Nguồn: sandbox-lab/core.mjs" data-family="worker" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1284.9" y="206" width="204.8" height="54" rx="10"/><rect class="ak-node-card" x="1284.9" y="206" width="204.8" height="54" rx="10"/><rect class="ak-node-accent" x="1285.9" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1298.9 225)"><path d="M3 13l4-4M6 3l7 7-2 2-7-7zM10 4l2 2"/></g><text class="ak-node-label" x="1324.9" y="231">[L] Lease + fencing</text><text class="ak-node-sub" x="1324.9" y="246">Worker</text></g><g class="ak-node" data-node-id="media" data-label="[P] Media gateway" data-role="backend" data-desc="Kiểm READY và tham chiếu public trước khi phục vụ ảnh; original luôn private. | Nguồn: docs/SDD.md B.6.2" data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1284.9" y="290" width="204.8" height="54" rx="10"/><rect class="ak-node-card" x="1284.9" y="290" width="204.8" height="54" rx="10"/><rect class="ak-node-accent" x="1285.9" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1298.9 309)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1324.9" y="315">[P] Media gateway</text><text class="ak-node-sub" x="1324.9" y="330">Service</text></g><g class="ak-node" data-node-id="d1" data-label="[L] D1 · prepared / batch" data-role="database" data-desc="Binding local + CHECK assertion rollback đã kiểm. Content/leads/jobs/metadata, không chứa binary ảnh. | Nguồn: sandbox-lab/worker.mjs" data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1581.7" y="122" width="228.5" height="54" rx="10"/><rect class="ak-node-card" x="1581.7" y="122" width="228.5" height="54" rx="10"/><rect class="ak-node-accent" x="1582.7" y="132" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1595.7 141)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="1621.7" y="147">[L] D1 · prepared / batch</text><text class="ak-node-sub" x="1621.7" y="162">Data store</text></g><g class="ak-node" data-node-id="r2" data-label="[P] R2 · private objects" data-role="storage" data-desc="Original và variants immutable; nguồn riêng tư, backup riêng DB. | Nguồn: docs/SDD.md B.6" data-family="data" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1581.7" y="206" width="228.5" height="54" rx="10"/><rect class="ak-node-card" x="1581.7" y="206" width="228.5" height="54" rx="10"/><rect class="ak-node-accent" x="1582.7" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1595.7 225)"><path d="M3 4c0-1.5 10-1.5 10 0v8c0 1.5-10 1.5-10 0zM3 4c0 1.5 10 1.5 10 0M3 8c0 1.5 10 1.5 10 0"/></g><text class="ak-node-label" x="1621.7" y="231">[P] R2 · private objects</text><text class="ak-node-sub" x="1621.7" y="246">Data store</text></g><g class="ak-node" data-node-id="images" data-label="[P] Images · WebP / resize" data-role="external" data-desc="Adapter xử lý ảnh Worker chưa kiểm chứng với Images production; không đưa Sharp vào Worker. | Nguồn: docs/SDD.md B.6.3" data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1581.7" y="290" width="228.5" height="54" rx="10"/><rect class="ak-node-card" x="1581.7" y="290" width="228.5" height="54" rx="10"/><rect class="ak-node-accent" x="1582.7" y="300" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1595.7 309)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="1621.7" y="315">[P] Images · WebP / resize</text><text class="ak-node-sub" x="1621.7" y="330">External</text></g><g class="ak-node" data-node-id="email" data-label="[P] Email provider" data-role="external" data-desc="Thông báo tối thiểu PII sau commit; provider timeout không làm mất lead. | Nguồn: docs/TDD.md E.3" data-family="external" data-shape="card" tabindex="0" data-animate="node" style="--step:6"><rect class="ak-node-mask" x="1902.2" y="206" width="167.9" height="54" rx="10"/><rect class="ak-node-card" x="1902.2" y="206" width="167.9" height="54" rx="10"/><rect class="ak-node-accent" x="1903.2" y="216" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1916.2 225)"><path d="M3 8a5 5 0 0 1 10 0 5 5 0 0 1-10 0zM3 8h10M8 3c-2 2-2 8 0 10M8 3c2 2 2 8 0 10"/></g><text class="ak-node-label" x="1942.2" y="231">[P] Email provider</text><text class="ak-node-sub" x="1942.2" y="246">External</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="client"><rect class="ak-legend-swatch" x="40" y="404" width="12" height="12" rx="3"/><text x="58" y="414">Client</text></g><g class="ak-legend-item" data-family="service"><rect class="ak-legend-swatch" x="107.7" y="404" width="12" height="12" rx="3"/><text x="125.7" y="414">Service</text></g><g class="ak-legend-item" data-family="data"><rect class="ak-legend-swatch" x="183.6" y="404" width="12" height="12" rx="3"/><text x="201.6" y="414">Data store</text></g><g class="ak-legend-item" data-family="gateway"><rect class="ak-legend-swatch" x="271.5" y="404" width="12" height="12" rx="3"/><text x="289.5" y="414">Gateway</text></g><g class="ak-legend-item" data-family="security"><rect class="ak-legend-swatch" x="353.3" y="404" width="12" height="12" rx="3"/><text x="371.3" y="414">Auth / security</text></g><g class="ak-legend-item" data-family="external"><rect class="ak-legend-swatch" x="464.5" y="404" width="12" height="12" rx="3"/><text x="482.5" y="414">External</text></g><g class="ak-legend-item" data-family="worker"><rect class="ak-legend-swatch" x="543.6" y="404" width="12" height="12" rx="3"/><text x="561.6" y="414">Worker</text></g></g></svg>
+    </div>
+    <script type="application/json" class="ak-diagram-data">{"schema_version":1,"diagram_type":"architecture","meta":{"title":"01 · Tech stack KGX","subtitle":"Worker modular monolith — kiến trúc được đề xuất","description":"Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.","locale":"vi","visual_preset":"editorial","theme":"light","animation":"trace","views":[{"id":"overview","title":"Tổng quan","narrative":"Hiện toàn bộ topology; nhãn L/P/G phân biệt local evidence và target design.","focus_nodes":[]},{"id":"request","title":"Request","narrative":"Khách/Admin tới Worker; D1/R2 không cho browser truy cập trực tiếp.","focus_nodes":["visitor","admin","edge","hono","input","auth"]},{"id":"runtime","title":"Runtime","narrative":"Core và D1 binding đã thử local. Node/Bun chỉ làm tooling; bundle slice26987bytes.","focus_nodes":["tooling","hono","input","core","d1","lease"]},{"id":"gates","title":"Readiness gates","narrative":"R2, Images, email, session production và Access/MFA chưa được chứng nhận.","focus_nodes":["auth","media","r2","images","email","cron"]}]},"components":[{"id":"visitor","label":"[P] Khách truy cập","role":"frontend","layer":0,"description":"Public showcase: / và /du-an/:slug; UI mới chưa triển khai đầy đủ. | Nguồn: docs/PRODUCT_BRIEF.md"},{"id":"admin","label":"[P] Solo Admin","role":"frontend","layer":0,"description":"CMS, homepage forms, CSV, Inbox và khái toán. | Nguồn: docs/SDD.md C.1"},{"id":"tooling","label":"[L] Node / Bun tooling","role":"external","layer":0,"description":"Build/test local; không phải Node/Bun server trong Workers production. | Nguồn: sandbox-lab/cloudflare-fit.mjs"},{"id":"edge","label":"[P] HTTPS / Edge ingress","role":"gateway","layer":1,"description":"Đích triển khai Cloudflare; chưa đo endpoint production. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md"},{"id":"hono","label":"[L] Hono · Workers","role":"worker","layer":2,"description":"Entrypoint fetch; Hono app singleton trong isolate; bundle không có Sharp/native SQLite. | Nguồn: sandbox-lab/worker.mjs"},{"id":"ui","label":"[P] SSR / HTML + CSS + JS","role":"frontend","layer":2,"description":"Public SSR và Admin forms; nội dung theo mockup v3.0. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md"},{"id":"input","label":"[L] Input / UUID / UTF-8","role":"auth","layer":3,"description":"Bounded bytes, strict UTF-8, valid UUID; không dùng raw body chưa kiểm tra. | Nguồn: sandbox-lab/transport.mjs"},{"id":"auth","label":"[G] Session / CSRF / MFA","role":"auth","layer":3,"description":"Session và CSRF production còn thiếu. Access/MFA chỉ là lớp ngoài được đề xuất; không tự thay auth flow. | Nguồn: docs/SDD.md B.4"},{"id":"cron","label":"[P] Scheduled handler","role":"worker","layer":3,"description":"Điều phối job chunks bền vững; scheduler/email production chưa chạy. | Nguồn: docs/TDD.md B.6"},{"id":"core","label":"[L] Core nghiệp vụ slice","role":"backend","layer":4,"description":"Đã kiểm các phần query public, lead+job, import hẹp và lease; không phải toàn bộ45 APIs. | Nguồn: sandbox-lab/core.mjs"},{"id":"lease","label":"[L] Lease + fencing","role":"worker","layer":4,"description":"Reclaim RUNNING hết hạn, token mới; hết5 attempts chuyển FAILED. | Nguồn: sandbox-lab/core.mjs"},{"id":"media","label":"[P] Media gateway","role":"backend","layer":4,"description":"Kiểm READY và tham chiếu public trước khi phục vụ ảnh; original luôn private. | Nguồn: docs/SDD.md B.6.2"},{"id":"d1","label":"[L] D1 · prepared / batch","role":"database","layer":5,"description":"Binding local + CHECK assertion rollback đã kiểm. Content/leads/jobs/metadata, không chứa binary ảnh. | Nguồn: sandbox-lab/worker.mjs"},{"id":"r2","label":"[P] R2 · private objects","role":"storage","layer":5,"description":"Original và variants immutable; nguồn riêng tư, backup riêng DB. | Nguồn: docs/SDD.md B.6"},{"id":"images","label":"[P] Images · WebP / resize","role":"external","layer":5,"description":"Adapter xử lý ảnh Worker chưa kiểm chứng với Images production; không đưa Sharp vào Worker. | Nguồn: docs/SDD.md B.6.3"},{"id":"email","label":"[P] Email provider","role":"external","layer":6,"description":"Thông báo tối thiểu PII sau commit; provider timeout không làm mất lead. | Nguồn: docs/TDD.md E.3"}],"boundaries":[{"id":"worker-boundary","label":"Một Worker · TypeScript + Hono","role":"cluster","components":["hono","input","auth","core","lease","media","cron"]}],"connections":[{"from":"visitor","to":"edge","label":"HTTPS public","kind":"sync"},{"from":"admin","to":"edge","label":"HTTPS Admin","kind":"sync"},{"from":"tooling","to":"hono","label":"Build artifact; không runtime","kind":"async"},{"from":"edge","to":"hono","label":"fetch(request, env)","kind":"sync"},{"from":"hono","to":"ui","label":"Render · P","kind":"sync"},{"from":"hono","to":"input","label":"All input","kind":"sync"},{"from":"hono","to":"auth","label":"Admin writes · G","kind":"sync"},{"from":"input","to":"core","label":"Validated command/query","kind":"sync"},{"from":"auth","to":"core","label":"Authorize · G","kind":"sync"},{"from":"core","to":"d1","label":"Prepared SQL / atomic batch","kind":"sync"},{"from":"cron","to":"lease","label":"Claim due jobs · P","kind":"sync"},{"from":"lease","to":"d1","label":"Claim/complete · L","kind":"sync"},{"from":"lease","to":"email","label":"Dispatch sau commit · P","kind":"async"},{"from":"core","to":"media","label":"Media use case · P","kind":"sync"},{"from":"media","to":"d1","label":"Check references · P","kind":"sync"},{"from":"media","to":"r2","label":"Private read/write · P","kind":"sync"},{"from":"media","to":"images","label":"Transform · P","kind":"sync"}]}</script>
+    <script>/**
+ * AgentKit Diagram Reader Runtime (Archify-informed)
+ * Pure vanilla JavaScript, zero runtime dependencies.
+ */
+(function() {
+  function escapeXml(unsafe) {
+    if (typeof unsafe !== 'string') return '';
+    return unsafe
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+  }
+
+  function initDiagram(container) {
+    if (!container || container.__ak_initialized) return;
+    container.__ak_initialized = true;
+
+    const dataEl = container.querySelector('script[type="application/json"].ak-diagram-data');
+    if (!dataEl) return;
+
+    let irData;
+    try {
+      irData = JSON.parse(dataEl.textContent);
+    } catch (e) {
+      console.error('Failed to parse diagram data:', e);
+      return;
+    }
+
+    const state = {
+      focusedNodeId: null,
+      activeReach: null, // 'upstream' | 'downstream'
+      activeRoute: null,
+      activeLensIndex: -1,
+      currentChapterIndex: 0,
+      isPresentation: false
+    };
+
+    // DOM Elements
+    const root = container;
+    const searchInput = container.querySelector('.ak-diagram-search-input');
+    const nodes = Array.from(container.querySelectorAll('.ak-node'));
+    const edges = Array.from(container.querySelectorAll('.ak-edge'));
+    const themeBtn = container.querySelector('.ak-btn-theme');
+    const presentBtn = container.querySelector('.ak-btn-present');
+    const shareBtn = container.querySelector('.ak-btn-share');
+    const reachDownBtn = container.querySelector('.ak-btn-reach-down');
+    const reachUpBtn = container.querySelector('.ak-btn-reach-up');
+    const routeBtn = container.querySelector('.ak-btn-route');
+    const lensBtn = container.querySelector('.ak-btn-lens');
+    const chapterPrevBtn = container.querySelector('.ak-btn-prev-chapter');
+    const chapterNextBtn = container.querySelector('.ak-btn-next-chapter');
+    const chapterLabel = container.querySelector('.ak-chapter-label');
+    const motionBtn = container.querySelector('.ak-btn-motion');
+    const svgEl = container.querySelector('.ak-diagram-svg');
+
+    // Replay the finite entrance/trace motion by re-arming data-motion on the svg.
+    function replayMotion() {
+      if (!svgEl) return;
+      svgEl.removeAttribute('data-motion');
+      void svgEl.getBoundingClientRect();
+      svgEl.setAttribute('data-motion', 'play');
+    }
+    if (motionBtn) motionBtn.addEventListener('click', replayMotion);
+
+    // Build Graph Adjacency & Distinct Roles
+    const outgoing = new Map();
+    const incoming = new Map();
+    const allRoles = new Set();
+
+    nodes.forEach(n => {
+      const role = n.getAttribute('data-role');
+      if (role) allRoles.add(role);
+    });
+    const rolesList = Array.from(allRoles).sort();
+
+    edges.forEach(edgeEl => {
+      const from = edgeEl.getAttribute('data-from');
+      const to = edgeEl.getAttribute('data-to');
+      const edgeId = edgeEl.getAttribute('data-edge-id') || `${from}->${to}`;
+      if (from && to) {
+        if (!outgoing.has(from)) outgoing.set(from, []);
+        outgoing.get(from).push({ to, edgeEl, edgeId });
+
+        if (!incoming.has(to)) incoming.set(to, []);
+        incoming.get(to).push({ from, edgeEl, edgeId });
+      }
+    });
+
+    function clearHighlights() {
+      nodes.forEach(n => {
+        n.classList.remove('is-focused', 'is-dimmed');
+      });
+      edges.forEach(e => {
+        e.classList.remove('is-highlighted', 'is-dimmed', 'is-active-trace');
+      });
+      state.focusedNodeId = null;
+      state.activeReach = null;
+      state.activeRoute = null;
+    }
+
+    function focusNodes(nodeIds) {
+      const ids = (nodeIds || []).filter(Boolean);
+      clearHighlights();
+      if (ids.length === 0) {
+        state.focusedNodeId = null;
+        return;
+      }
+      state.focusedNodeId = ids[0];
+
+      const focusSet = new Set(ids);
+      const connectedNodeIds = new Set(ids);
+      ids.forEach(id => {
+        (outgoing.get(id) || []).forEach(e => connectedNodeIds.add(e.to));
+        (incoming.get(id) || []).forEach(e => connectedNodeIds.add(e.from));
+      });
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (focusSet.has(id)) {
+          n.classList.add('is-focused');
+        } else if (!connectedNodeIds.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        const from = e.getAttribute('data-from');
+        const to = e.getAttribute('data-to');
+        if (focusSet.has(from) || focusSet.has(to)) {
+          e.classList.add('is-highlighted');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function focusNode(nodeId) {
+      focusNodes(nodeId ? [nodeId] : []);
+    }
+
+    function traceReach(nodeId, direction) {
+      const targetId = nodeId || state.focusedNodeId || (nodes[0] ? nodes[0].getAttribute('data-node-id') : null);
+      if (!targetId) return;
+      clearHighlights();
+      state.focusedNodeId = targetId;
+      state.activeReach = direction;
+
+      const reachedNodes = new Set([targetId]);
+      const reachedEdges = new Set();
+      const queue = [targetId];
+
+      while (queue.length > 0) {
+        const current = queue.shift();
+        const neighbors = (direction === 'downstream') ? (outgoing.get(current) || []) : (incoming.get(current) || []);
+        neighbors.forEach(item => {
+          const nextNode = (direction === 'downstream') ? item.to : item.from;
+          reachedEdges.add(item.edgeEl);
+          if (!reachedNodes.has(nextNode)) {
+            reachedNodes.add(nextNode);
+            queue.push(nextNode);
+          }
+        });
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (id === targetId) {
+          n.classList.add('is-focused');
+        } else if (!reachedNodes.has(id)) {
+          n.classList.add('is-dimmed');
+        }
+      });
+
+      edges.forEach(e => {
+        if (reachedEdges.has(e)) {
+          e.classList.add('is-highlighted', 'is-active-trace');
+        } else {
+          e.classList.add('is-dimmed');
+        }
+      });
+    }
+
+    function traceShortestRoute(sourceId, targetId) {
+      if (!sourceId || !targetId || sourceId === targetId) return;
+      clearHighlights();
+
+      const queue = [[sourceId]];
+      const visited = new Set([sourceId]);
+      let shortestPath = null;
+
+      while (queue.length > 0) {
+        const path = queue.shift();
+        const current = path[path.length - 1];
+        if (current === targetId) {
+          shortestPath = path;
+          break;
+        }
+        const neighbors = outgoing.get(current) || [];
+        const sorted = [...neighbors].sort((a, b) => a.to.localeCompare(b.to));
+        for (const item of sorted) {
+          if (!visited.has(item.to)) {
+            visited.add(item.to);
+            queue.push([...path, item.to]);
+          }
+        }
+      }
+
+      if (!shortestPath) return;
+
+      const pathNodes = new Set(shortestPath);
+      const pathEdges = new Set();
+
+      for (let i = 0; i < shortestPath.length - 1; i++) {
+        const u = shortestPath[i];
+        const v = shortestPath[i + 1];
+        const edgeObj = (outgoing.get(u) || []).find(e => e.to === v);
+        if (edgeObj) pathEdges.add(edgeObj.edgeEl);
+      }
+
+      nodes.forEach(n => {
+        const id = n.getAttribute('data-node-id');
+        if (!pathNodes.has(id)) n.classList.add('is-dimmed');
+        else if (id === sourceId || id === targetId) n.classList.add('is-focused');
+      });
+
+      edges.forEach(e => {
+        if (pathEdges.has(e)) e.classList.add('is-highlighted', 'is-active-trace');
+        else e.classList.add('is-dimmed');
+      });
+    }
+
+    function cycleRoleLens() {
+      if (rolesList.length === 0) return;
+      state.activeLensIndex = (state.activeLensIndex + 1) % (rolesList.length + 1);
+
+      if (state.activeLensIndex === rolesList.length) {
+        clearHighlights();
+        state.activeLens = null;
+        return;
+      }
+
+      const roleName = rolesList[state.activeLensIndex];
+      clearHighlights();
+      state.activeLens = roleName;
+
+      nodes.forEach(n => {
+        const role = n.getAttribute('data-role');
+        if (role !== roleName) {
+          n.classList.add('is-dimmed');
+        } else {
+          n.classList.add('is-focused');
+        }
+      });
+    }
+
+    function cycleRoute() {
+      if (nodes.length < 2) return;
+      const src = nodes[0].getAttribute('data-node-id');
+      const dst = nodes[nodes.length - 1].getAttribute('data-node-id');
+      traceShortestRoute(src, dst);
+    }
+
+    function togglePresentation() {
+      state.isPresentation = !state.isPresentation;
+      root.classList.toggle('is-presentation', state.isPresentation);
+    }
+
+    function setChapter(index) {
+      const views = (irData.meta && irData.meta.views) || [];
+      if (views.length === 0) return;
+      if (index < 0) index = 0;
+      if (index >= views.length) index = views.length - 1;
+      state.currentChapterIndex = index;
+      const chapter = views[index];
+
+      if (chapterLabel) {
+        chapterLabel.textContent = `${index + 1}/${views.length}: ${chapter.title || chapter.id}`;
+      }
+
+      clearHighlights();
+      if (chapter.focus_nodes && chapter.focus_nodes.length > 0) {
+        focusNodes(chapter.focus_nodes);
+      } else if (chapter.highlight_route && chapter.highlight_route.length >= 2) {
+        traceShortestRoute(chapter.highlight_route[0], chapter.highlight_route[chapter.highlight_route.length - 1]);
+      }
+    }
+    const PRESET_THEME_PALETTES = {
+      'classic:light': {
+        '--ak-bg': '#ffffff', '--ak-surface': '#f8fafc', '--ak-surface-border': '#e2e8f0',
+        '--ak-text-primary': '#0f172a', '--ak-text-secondary': '#475569', '--ak-text-muted': '#94a3b8',
+        '--ak-accent': '#2563eb', '--ak-accent-light': '#dbeafe',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#cbd5e1',
+        '--ak-edge-stroke': '#64748b', '--ak-edge-active': '#2563eb',
+        '--ak-badge-bg': '#f1f5f9', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'classic:dark': {
+        '--ak-bg': '#090d16', '--ak-surface': '#0f172a', '--ak-surface-border': '#1e293b',
+        '--ak-text-primary': '#f8fafc', '--ak-text-secondary': '#94a3b8', '--ak-text-muted': '#64748b',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0f172a', '--ak-node-border': '#334155',
+        '--ak-edge-stroke': '#475569', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#1e293b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:light': {
+        '--ak-bg': '#f0fdf4', '--ak-surface': '#dcfce7', '--ak-surface-border': '#86efac',
+        '--ak-text-primary': '#14532d', '--ak-text-secondary': '#166534', '--ak-text-muted': '#4ade80',
+        '--ak-accent': '#059669', '--ak-accent-light': '#d1fae5',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#059669', '--ak-edge-active': '#047857',
+        '--ak-badge-bg': '#dcfce7', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'signal-flow:dark': {
+        '--ak-bg': '#031c18', '--ak-surface': '#064e3b', '--ak-surface-border': '#047857',
+        '--ak-text-primary': '#ecfdf5', '--ak-text-secondary': '#a7f3d0', '--ak-text-muted': '#34d399',
+        '--ak-accent': '#34d399', '--ak-accent-light': '#065f46',
+        '--ak-node-bg': '#064e3b', '--ak-node-border': '#10b981',
+        '--ak-edge-stroke': '#34d399', '--ak-edge-active': '#6ee7b7',
+        '--ak-badge-bg': '#064e3b', '--ak-font-sans': 'system-ui, -apple-system, sans-serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:light': {
+        '--ak-bg': '#f0f9ff', '--ak-surface': '#e0f2fe', '--ak-surface-border': '#7dd3fc',
+        '--ak-text-primary': '#0369a1', '--ak-text-secondary': '#0284c7', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#0284c7', '--ak-accent-light': '#bae6fd',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#0ea5e9',
+        '--ak-edge-stroke': '#0284c7', '--ak-edge-active': '#0369a1',
+        '--ak-badge-bg': '#e0f2fe', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'blueprint:dark': {
+        '--ak-bg': '#081d33', '--ak-surface': '#0c2a4a', '--ak-surface-border': '#1e4976',
+        '--ak-text-primary': '#e0f2fe', '--ak-text-secondary': '#bae6fd', '--ak-text-muted': '#38bdf8',
+        '--ak-accent': '#38bdf8', '--ak-accent-light': '#0369a1',
+        '--ak-node-bg': '#0c213a', '--ak-node-border': '#38bdf8',
+        '--ak-edge-stroke': '#7dd3fc', '--ak-edge-active': '#38bdf8',
+        '--ak-badge-bg': '#0c213a', '--ak-font-sans': 'ui-monospace, monospace',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:light': {
+        '--ak-bg': '#faf8f5', '--ak-surface': '#f3efe6', '--ak-surface-border': '#e2dacb',
+        '--ak-text-primary': '#1c1917', '--ak-text-secondary': '#57534e', '--ak-text-muted': '#a8a29e',
+        '--ak-accent': '#991b1b', '--ak-accent-light': '#fecaca',
+        '--ak-node-bg': '#ffffff', '--ak-node-border': '#d6cfc4',
+        '--ak-edge-stroke': '#78716c', '--ak-edge-active': '#991b1b',
+        '--ak-badge-bg': '#f3efe6', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      },
+      'editorial:dark': {
+        '--ak-bg': '#1c1917', '--ak-surface': '#292524', '--ak-surface-border': '#44403c',
+        '--ak-text-primary': '#fafaf9', '--ak-text-secondary': '#d6d3d1', '--ak-text-muted': '#78716c',
+        '--ak-accent': '#ef4444', '--ak-accent-light': '#7f1d1d',
+        '--ak-node-bg': '#292524', '--ak-node-border': '#78716c',
+        '--ak-edge-stroke': '#a8a29e', '--ak-edge-active': '#f87171',
+        '--ak-badge-bg': '#292524', '--ak-font-sans': 'system-ui, serif',
+        '--ak-font-mono': 'ui-monospace, monospace'
+      }
+    };
+
+    function exportShareCard() {
+      const svg = root.querySelector('.ak-diagram-svg');
+      if (!svg) return;
+
+      const title = (irData.meta && irData.meta.title) || 'AgentKit System Map';
+      const preset = root.getAttribute('data-preset') || 'classic';
+      const theme = root.getAttribute('data-theme') || 'light';
+
+      const VAR_WHITELIST = [
+        '--ak-bg', '--ak-surface', '--ak-surface-border',
+        '--ak-text-primary', '--ak-text-secondary', '--ak-text-muted',
+        '--ak-accent', '--ak-accent-light',
+        '--ak-node-bg', '--ak-node-border',
+        '--ak-edge-stroke', '--ak-edge-active',
+        '--ak-badge-bg', '--ak-font-sans', '--ak-font-mono'
+      ];
+
+      const paletteKey = `${preset}:${theme}`;
+      const fallbackPalette = PRESET_THEME_PALETTES[paletteKey] || PRESET_THEME_PALETTES['classic:light'];
+
+      let computed = null;
+      if (typeof window !== 'undefined' && typeof window.getComputedStyle === 'function') {
+        try { computed = window.getComputedStyle(root); } catch (e) { computed = null; }
+      }
+
+      const resolvedVars = {};
+      VAR_WHITELIST.forEach(varName => {
+        let val = '';
+        if (computed && typeof computed.getPropertyValue === 'function') {
+          val = computed.getPropertyValue(varName);
+        }
+        resolvedVars[varName] = (val && val.trim()) ? val.trim() : (fallbackPalette[varName] || '#000000');
+      });
+
+      const cardBg = resolvedVars['--ak-bg'];
+      const cardSurface = resolvedVars['--ak-surface'];
+      const cardBorder = resolvedVars['--ak-surface-border'];
+      const textPrimary = resolvedVars['--ak-text-primary'];
+      const textMuted = resolvedVars['--ak-text-muted'];
+      const accent = resolvedVars['--ak-accent'];
+
+      const cssDeclarations = Object.entries(resolvedVars)
+        .map(([k, v]) => `${k}: ${v};`)
+        .join(' ');
+
+      const styleBlock = `<style>
+        svg {
+          ${cssDeclarations}
+          font-family: var(--ak-font-sans);
+        }
+      </style>`;
+
+      // Construct canonical 1200x630 Share Card SVG with self-contained resolved variables
+      const shareCardSvg = `<svg viewBox="0 0 1200 630" width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          ${styleBlock}
+        </defs>
+        <rect width="1200" height="630" fill="${cardBg}" rx="12" stroke="${cardBorder}" stroke-width="2"/>
+        <g transform="translate(48, 56)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="${textPrimary}">${escapeXml(title)}</text>
+          <text x="0" y="28" font-family="system-ui, sans-serif" font-size="14" fill="${textMuted}">AgentKit System Map • Preset: ${escapeXml(preset)} • Theme: ${escapeXml(theme)}</text>
+        </g>
+        <g transform="translate(48, 120)">
+          <rect width="1104" height="450" fill="${cardSurface}" rx="8" stroke="${cardBorder}" stroke-width="1.5"/>
+          <svg x="20" y="20" width="1064" height="410" viewBox="${svg.getAttribute('viewBox') || '0 0 1000 600'}">
+            ${svg.innerHTML}
+          </svg>
+        </g>
+        <g transform="translate(1050, 595)">
+          <text x="0" y="0" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="${accent}">AgentKit • Archify v2.16</text>
+        </g>
+      </svg>`;
+
+      const blob = new Blob([shareCardSvg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-share-card-1200x630.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Attach Node Click Handlers
+    nodes.forEach(nodeEl => {
+      nodeEl.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = nodeEl.getAttribute('data-node-id');
+        if (state.focusedNodeId === id) {
+          clearHighlights();
+        } else {
+          focusNode(id);
+        }
+      });
+    });
+
+    const viewport = container.querySelector('.ak-diagram-viewport');
+    if (viewport) {
+      viewport.addEventListener('click', () => {
+        clearHighlights();
+      });
+    }
+
+    // Search Input (Searches Label, ID, Description, Role)
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        const q = e.target.value.trim().toLowerCase();
+        if (!q) {
+          clearHighlights();
+          return;
+        }
+        clearHighlights();
+        nodes.forEach(n => {
+          const label = (n.getAttribute('data-label') || '').toLowerCase();
+          const id = (n.getAttribute('data-node-id') || '').toLowerCase();
+          const desc = (n.getAttribute('data-desc') || '').toLowerCase();
+          const role = (n.getAttribute('data-role') || '').toLowerCase();
+          if (label.includes(q) || id.includes(q) || desc.includes(q) || role.includes(q)) {
+            n.classList.remove('is-dimmed');
+            n.classList.add('is-focused');
+          } else {
+            n.classList.add('is-dimmed');
+          }
+        });
+      });
+    }
+
+    // Control Buttons
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const currentTheme = root.getAttribute('data-theme') || 'light';
+        const nextTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', nextTheme);
+        themeBtn.textContent = nextTheme === 'dark' ? '☀️' : '🌙';
+      });
+    }
+
+    if (presentBtn) presentBtn.addEventListener('click', togglePresentation);
+    if (shareBtn) shareBtn.addEventListener('click', exportShareCard);
+    if (reachDownBtn) reachDownBtn.addEventListener('click', () => traceReach(null, 'downstream'));
+    if (reachUpBtn) reachUpBtn.addEventListener('click', () => traceReach(null, 'upstream'));
+    if (routeBtn) routeBtn.addEventListener('click', cycleRoute);
+    if (lensBtn) lensBtn.addEventListener('click', cycleRoleLens);
+
+    if (chapterPrevBtn) {
+      chapterPrevBtn.addEventListener('click', () => setChapter(state.currentChapterIndex - 1));
+    }
+    if (chapterNextBtn) {
+      chapterNextBtn.addEventListener('click', () => setChapter(state.currentChapterIndex + 1));
+    }
+
+    // Global Scoped Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      const activeEl = document.activeElement;
+      if (activeEl && (activeEl.tagName === 'INPUT' || activeEl.tagName === 'TEXTAREA')) {
+        if (e.key === 'Escape') activeEl.blur();
+        return;
+      }
+
+      if (e.key === '/') {
+        if (searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+        }
+      } else if (e.key === 'f' || e.key === 'F') {
+        e.preventDefault();
+        togglePresentation();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        cycleRoute();
+      } else if (e.key === 'l' || e.key === 'L') {
+        e.preventDefault();
+        cycleRoleLens();
+      } else if (e.key === 'm' || e.key === 'M') {
+        e.preventDefault();
+        replayMotion();
+      } else if (e.key === '[') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex - 1);
+      } else if (e.key === ']') {
+        e.preventDefault();
+        setChapter(state.currentChapterIndex + 1);
+      } else if (e.key === 'Escape') {
+        if (state.isPresentation) {
+          togglePresentation();
+        } else {
+          clearHighlights();
+        }
+      }
+    });
+
+    if (irData.meta && irData.meta.views && irData.meta.views.length > 0) {
+      setChapter(0);
+    }
+  }
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => {
+        document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+      });
+    } else {
+      document.querySelectorAll('.ak-diagram-root').forEach(initDiagram);
+    }
+  }
+
+  if (typeof window !== 'undefined') {
+    window.AgentKitDiagram = { init: initDiagram };
+  }
+})();
+</script>
+  </div>
+</body>
+</html>

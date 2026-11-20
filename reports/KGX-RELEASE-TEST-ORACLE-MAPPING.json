@@ -1,0 +1,2535 @@
+{
+  "version": "1.1",
+  "timestamp": "2026-11-15T16:19:46.270Z",
+  "authority": "Local W1/W2 multi-runtime readiness executed and reconciled; cloud W3/W4 gates remain open; approved design baseline unchanged",
+  "production": "NO-GO",
+  "trustBoundaryClosed": true,
+  "spec": "reports/KGX-RELEASE-TEST-READINESS-SPEC.md",
+  "aggregateReceipt": "reports/raw/post-integration-audit-2026-11-15T16-17-37-917Z/receipt.json",
+  "completeReceipt": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+  "summary": {
+    "releaseScenarios": 46,
+    "executions": 45,
+    "blockedCloud": 1,
+    "byStatus": {
+      "PASS_LOCAL_PENDING_W3": 32,
+      "PASS_LOCAL_PENDING_W3_W4": 13,
+      "BLOCKED_W3_W4_CLOUD_RUNTIME": 1
+    },
+    "primaryWave": {
+      "W1": 20,
+      "W2": 8,
+      "W3": 9,
+      "W4": 9
+    }
+  },
+  "pinnedInputs": [
+    {
+      "path": "docs/TDD.md",
+      "sha256": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d"
+    },
+    {
+      "path": "docs/KGX-ARCHITECTURE.md",
+      "sha256": "dfb1ecead6e998afeb36cc60db137834c817d843bc6545c02bcc77aa22bbe0e8"
+    },
+    {
+      "path": "docs/history/KGX-ARCHITECTURE-v2.1.md",
+      "sha256": "0281bf2c53e031785d1aecd042217fdde50233a93f2ee6af81e8dd7015ba424d"
+    },
+    {
+      "path": "docs/contracts/schema.sqlite.sql",
+      "sha256": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130"
+    },
+    {
+      "path": "docs/contracts/openapi.json",
+      "sha256": "3051a11917fa4436264b39fb11e1f34ea5cfa004faac929d2073c6df6943a061"
+    },
+    {
+      "path": "docs/diagrams/kgx-workers-d1-v2/build-manifest.json",
+      "sha256": "10d7583f839eb3515ab3e87de5485a3468714ed6f4064031ebc85250611ac753"
+    },
+    {
+      "path": "docs/diagrams/kgx-workers-d1-v3/build-manifest.json",
+      "sha256": "846ab64de725afbd7e438890bf851f9fc8e81d2325487d4cc97076d83a67d635"
+    },
+    {
+      "path": "reports/KGX-TDD-SCENARIO-COVERAGE.md",
+      "sha256": "b10eba5e48e1bd43d0a319548ab30906e86c8c85f094a27e5f4d0e0a0122162a"
+    },
+    {
+      "path": "reports/KGX-TDD-SCENARIO-CASES.json",
+      "sha256": "8937b20efe5ff55b5aeb9fe40d9906b4eb4921b31af4a736db3f7284f521016c"
+    },
+    {
+      "path": "reports/KGX-TDD-SCENARIO-QA-MATRIX.json",
+      "sha256": "7ef73f6cd3715825033259931d4cb3bee822b8c5eae67dd863a58da2a57db48c"
+    },
+    {
+      "path": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json",
+      "sha256": "41a7fb2532f0f6ca9d665d799a9a5b693190ac5df671721aef587a3dc76ba87f"
+    }
+  ],
+  "cases": [
+    {
+      "scenarioId": "KGX-UT02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Auth",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-UT02",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P11"
+      ],
+      "given": "Access staging; IdP test có MFA và allowlist một subject",
+      "when": "Đúng Admin / cùng domain nhưng subject khác / Admin bị disable",
+      "then": "Allowed MFA subject + active app session succeeds; wrong subject/domain/disabled account denied, no auto provisioning.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-UT03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Quota/Public abuse",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-UT03",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.2",
+        "4"
+      ],
+      "approvalDependencies": [
+        "P04",
+        "P12"
+      ],
+      "given": "Public lead/read; nhiều IP hợp lệ và bot mô phỏng",
+      "when": "Bot đổi IP, forged forwarding headers, replay receipt và polling liên tục",
+      "then": "Atomic IP/account buckets at limit-1/limit/+1, spoofed proxy headers ignored, bounded counts and rows under bot load.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-UT04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Auth",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-UT04",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P11"
+      ],
+      "given": "Admin hostname đã bảo vệ Access",
+      "when": "Gọi cùng Admin route qua workers.dev, preview, origin phụ, public alias",
+      "then": "Every alternate origin denies missing/forged Access assertion; valid public route is not an Admin alias.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IE01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Media bounds",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IE01",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "2.1",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P05"
+      ],
+      "given": "Ảnh tĩnh hợp lệ có actual file bytes đã đo",
+      "when": "19.999.999 /20.000.000 /20.000.001 bytes; multipart overhead riêng",
+      "then": "File byte guard allows 19,999,999/20,000,000, denies20,000,001 with413; actual pipeline validity is separate.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IE02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Media bounds",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IE02",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P06"
+      ],
+      "given": "JPEG/PNG/WebP thực, không chỉ header khai báo",
+      "when": "Pixel product 39.999.999 /40.000.000 /40.000.001; source rất dài/hẹp; EXIF orientation",
+      "then": "Pixel product<=40,000,000 and each axis<=16,384; overflow/nonpositive invalid; cap+1 returns413IMAGE_PIXEL_LIMIT.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IE03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Stream bounds",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IE03",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "2.1",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P05",
+        "P09"
+      ],
+      "given": "Stream chunked không Content-Length hoặc khai nhỏ giả",
+      "when": "Chunk cuối vượt20M; slow stream; client abort giữa PUT; body chứa nhiều file",
+      "then": "Actual streamed bytes/envelope capped despite Content-Length; final-chunk overflow aborts, neverREADY, private partial journal survives.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE4",
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE4",
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IE05",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Media security",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IE05",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "2.1",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P05",
+        "P06",
+        "P07"
+      ],
+      "given": "Corpus synthetic hợp lệ và malformed",
+      "when": "Fake MIME, truncated image, animated WebP/GIF disguise, decompression-heavy input",
+      "then": "Malformed/animated/decompression-heavy corpus rejected415 or defined guard error beforeREADY; subsequent requests survive; CPU/memory measured separately.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-TM01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "GC race",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-TM01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "2.1",
+        "2.4"
+      ],
+      "approvalDependencies": [],
+      "given": "Asset hết grace, không ref; GC và Admin attach đồng bộ barrier",
+      "when": "Attach commit trước mark; mark trước attach; attach sau DELETING",
+      "then": "Attach before deletion fence cancelsMARKED; fence before attach rejects422; no live ref points to deleted object across every barrier order.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "attach wins mark race; mark cancelled and grace reset",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "attach wins mark race; mark cancelled and grace reset",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-TM02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "GC fencing",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-TM02",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "2.4"
+      ],
+      "approvalDependencies": [],
+      "given": "Hai GC runner cùng candidate/generation",
+      "when": "Runner A hết lease, B claim; A delete/finalize muộn; attach/backup pin cùng lúc",
+      "then": "Two GC owners cannot finalize with stale token; immutable DELETING generation cannot be resurrected by attach or backup pin.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "delete fence wins race; attach denied422; no resurrection",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "stale revision rolls back replacement refs",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "stale revision rolls back replacement refs",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-TM03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Publishing privacy",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-TM03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "2.1",
+        "2.3"
+      ],
+      "approvalDependencies": [
+        "P10"
+      ],
+      "given": "Hai tab Admin, shared media, public reader đang chạy",
+      "when": "Update image/unpublish race với publish và stale revision",
+      "then": "Revision conflict409 rolls back all project/homepage refs; fresh read after unpublish denies private media unless another valid public reference exists.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-SC01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "R2 capacity",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-SC01",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P07"
+      ],
+      "given": "Dataset ảnh được cấp phép; phân bố bytes/pixel low/median/high; 200 placements hiện hành",
+      "when": "Tăng unique images/project, shared refs, số project và source gần20M; tạo đủ4 profiles",
+      "then": "Enumerate1/20/50/100/200 placements,201 rejection; count unique source+four outputs separately from shared placements; propose lower cap only with measurements/approval.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-SC02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "R2/backup quota",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-SC02",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W1",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "1.1",
+        "3.1",
+        "3.2"
+      ],
+      "approvalDependencies": [
+        "P02",
+        "P03",
+        "P07"
+      ],
+      "given": "Live originals+variants, orphan grace7d, backup14d, shared-account usage",
+      "when": "Mô phỏng/đo storage tăng theo nhiều tháng, pin backup và GC backlog",
+      "then": "Account total includes multi-month originals/variants/orphans/pinned backups and operations; actual >=30% headroom or capacity gate fails.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-SC03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "D1/read capacity",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-SC03",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.1",
+        "3.2",
+        "4"
+      ],
+      "approvalDependencies": [
+        "P04",
+        "P12"
+      ],
+      "given": "Canonical published dataset, signed cursors; no-store",
+      "when": "50k–70k requests/day envelope, peak<300/min; bots và pagination max100",
+      "then": "No-store indexed reads and all jobs/session/ref/GC rows included; stay inside3Mread/50kwrite planning budgets and targetSLO.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-SC04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Cron capacity",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-SC04",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "2.4",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P08",
+        "P09"
+      ],
+      "given": "Backlog jobs/GC/leads deletion tăng, checkpoint đã persist",
+      "when": "Giới hạn chunk rồi kill/restart; vừa reclaim vừa retention deadline",
+      "then": "Page10+keyset restart does not skip due work; priority deletion deadline preserved; HTTP/Cron CPU10ms and backlog measured, never unbounded scan.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-ST03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Image recovery",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-ST03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "1.3",
+        "2.1"
+      ],
+      "approvalDependencies": [
+        "P07"
+      ],
+      "given": "Original private;4 output keys có version/checksum",
+      "when": "Kill sau variant1/2/3, sau variant4 trước READY; retry source nhỏ tạo bytes giống nhau",
+      "then": "Crash after each output and beforeREADY resumes same keys/checksums; exactlyfourverified profiles beforeREADY; no second-generation retry orphan explosion.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IN2",
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IN2",
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-ST04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Provider intent/recovery",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-ST04",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.3",
+        "2.2"
+      ],
+      "approvalDependencies": [
+        "P04"
+      ],
+      "given": "Persist send intent+firstAttemptAt+key+payload hash",
+      "when": "Kill trước send, sau accepted, sau result trước complete; job lease expires",
+      "then": "Persist intent beforecall; every crash ambiguous until proof; immutable firstAttempt+23h, stable payload/key; suppression forbids resend even within window.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-CO4",
+          "name": "suppression barrier before call prevents any external invocation",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Workers-real-local-D1",
+          "checkId": "INT-CO4",
+          "name": "suppression barrier before call prevents any external invocation",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-ST05",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "GC crash recovery",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-ST05",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "2.4"
+      ],
+      "approvalDependencies": [],
+      "given": "Durable candidate đã mark/quarantine",
+      "when": "Kill trước/sau DELETE, trước finalize, mất checkpoint",
+      "then": "Crash before/afterR2DELETE/checkpoint/finalize retains fence; repeated DELETE/absence proofs safe, metadata finalize only after all objects absent.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "GC crashes after fence, each object delete and before finalize",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "GC crashes after fence, each object delete and before finalize",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EN01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Auth local/staging",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EN01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P11"
+      ],
+      "given": "Unit harness có fake verifier; production build và config riêng",
+      "when": "Đưa fake header/test key/env flag vào deployed build; local tests PASS nhưng Access staging fail",
+      "then": "Test issuer/key/verifier injection never in production composition; fake header/env cannot bypass; localPASS not claimed AccessPASS.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EN02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "BLOCKED_W3_W4_CLOUD_RUNTIME",
+      "severity": "High",
+      "gate": "CPU telemetry",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EN02",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.1",
+        "4"
+      ],
+      "approvalDependencies": [
+        "P08",
+        "P11"
+      ],
+      "given": "Actual Free runtime, cached và uncached JWKS, Images managed service",
+      "when": "JWT verify + body validation + image orchestration trong HTTP và Cron",
+      "then": "Measure JWT cold/warm and image orchestration CPU separately from service/wall; reject10ms-limit errors; missing telemetry cannot prove gate.",
+      "blockerReason": "Free-tier staging (2026-11-15T16-10-58-152Z) warm burst đạt p50=0.663ms/p99=0.756ms (n=2), nhưng fullSessionCpuTimeMs p95=30.057ms/p99=48.132ms (>10ms Free limit) và đợt burst hỗn hợp trước đạt p99=23.492ms; cần Paid Workers / full-cloud load test.",
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EN03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Memory/stream",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EN03",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "2.1",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P05",
+        "P06",
+        "P07",
+        "P08"
+      ],
+      "given": "Bounded concurrency; source20M/40MP và4 variants",
+      "when": "Upload/transform đồng thời với read/JWT; slow output R2",
+      "then": "Bounded concurrency/backpressure, no simultaneous source+four-output buffers;128MB memory gate, observed max or explicit unavailable evidence.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE4",
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE4",
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EN04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Medium",
+      "gate": "Client preflight",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EN04",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P05",
+        "P06"
+      ],
+      "given": "Admin browser yếu/no preflight; opt-in compression",
+      "when": "Client khai sai dimensions hoặc sửa original trước upload",
+      "then": "Browser preflight can be absent/forged; server revalidates; optional compression never silently replaces original and is not security proof.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IE3",
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EC02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Object/DB reconciliation",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EC02",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "2.1"
+      ],
+      "approvalDependencies": [
+        "P07",
+        "P09"
+      ],
+      "given": "R2 PUT đã commit, D1 timeout có thể đã commit",
+      "when": "Mất response rồi retry upload/metadata commit",
+      "then": "Unknown R2PUT/D1commit reconciles exact operation/key/hash; no duplicate reservation/generation and no deletion of committed ownership.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "unknown upload checkpoint preserves key generation and work pin",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "unknown upload checkpoint preserves key generation and work pin",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EC03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "R2 delete unknown",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EC03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.2",
+        "2.4"
+      ],
+      "approvalDependencies": [
+        "P09"
+      ],
+      "given": "GC owns exact immutable keys và current fence",
+      "when": "DELETE timeout/5xx; HEAD cũng tạm fail",
+      "then": "DELETEtimeout orHEADerror never means absent; maintainDELETE_UNKNOWN; exact-key retry and confirmed absence before fenced finalize.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "HEAD timeout cannot mark absent or finalize",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EC04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "Critical",
+      "gate": "Retention reliability",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EC04",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "1.1",
+        "2.3",
+        "2.4"
+      ],
+      "approvalDependencies": [
+        "P02",
+        "P03",
+        "P08"
+      ],
+      "given": "D1 read/write quota bị chặn, deletion deadline gần hết",
+      "when": "GC/delete job không persist được trong một hay nhiều tick",
+      "then": "D1/ledger outage never reports deletion complete; live suppression holds, independent alert before7d risk; no receipt lost through restore.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-EC05",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Quota exhaustion",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-EC05",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "1.3",
+        "3.2"
+      ],
+      "approvalDependencies": [
+        "P04"
+      ],
+      "given": "Images/R2/Resend allowance gần ngưỡng; lead đã commit",
+      "when": "Provider429/quota failure, retries gây cascade",
+      "then": "429/5xx/quotafailure count all attempts, boundedbackoff; unknown reservations retained; no public original fallback, noPaid/autofailover.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "fault provider runs actual caller; suppression prevents a second call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "fault provider runs actual caller; suppression prevents a second call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "quota unknown cannot refund and overflow rolls back counters",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "quota unknown cannot refund and overflow rolls back counters",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-BL3",
+          "name": "unknown retry needs conservative attempt reservation not one-slot reuse",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Workers-real-local-D1",
+          "checkId": "INT-BL3",
+          "name": "unknown retry needs conservative attempt reservation not one-slot reuse",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-BL3",
+          "name": "retry quota exhaustion keeps UNKNOWN held and prevents external call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Workers-real-local-D1",
+          "checkId": "INT-BL3",
+          "name": "retry quota exhaustion keeps UNKNOWN held and prevents external call",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-AU01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Access/JWKS",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-AU01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P11"
+      ],
+      "given": "Access staging và allowed local Admin active",
+      "when": "JWT giả, wrong issuer/aud/subject, expired, unknown kid; refresh storm",
+      "then": "JWT alg/signature/issuer/aud/exp/nbf/subject allowlist verified; unknownkid refresh bounded; no jku/x5u following; no rawtoken log.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-AU02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Logout/recovery",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-AU02",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [],
+      "given": "Access JWT và session app còn sống",
+      "when": "POST logout, back/refresh/open tab cũ, revisit logged-out page, disable Admin",
+      "then": "Logout revokes app session then top-level Access logout; refresh/back cannot autoPOST login; IdP global session clearly separate.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-AU03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Public/Admin guards",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-AU03",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P12"
+      ],
+      "given": "Authenticated Admin và anonymous lead visitor",
+      "when": "Mutation thiếu/sai CSRF/Origin; public lead mang fake Access header; optional Turnstile invalid",
+      "then": "Admin requiresJWT+session+CSRF/Origin; publicwrite noAdminJWT but bounded validation/atomicrate; optional Turnstile never substitutes serververify.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-UT3",
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-AU04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Unpublish/read privacy",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-AU04",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "2.3",
+        "4"
+      ],
+      "approvalDependencies": [],
+      "given": "Một published project dùng variant, no other public refs",
+      "when": "Cache priming rồi unpublish, reuse old media URL; errors404/401/403",
+      "then": "No-store on app2xx/4xx/5xx; mediaoldURL denied on fresh read after unpublish absent other public refs; prior downloaded bytes cannot be recalled.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-AU05",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Media origin isolation",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-AU05",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [],
+      "given": "R2 private source/variant và fingerprint assets",
+      "when": "Truy cập trực tiếp R2/original, preview token hết hạn; static asset path thử traversal",
+      "then": "R2original/directprivate paths denied; variants only via currentrefguard; static immutable never provides media/content bypass.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-DI01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "GC references",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-DI01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1",
+        "1.2",
+        "2.4"
+      ],
+      "approvalDependencies": [],
+      "given": "Asset dùng bởi draft, homepage, import active, job hoặc backup pin",
+      "when": "Unpublish bài A/thay ảnh ở A, bài B còn dùng; chạy GC sau7d",
+      "then": "Every draft/project/homepage/import/work/backup reference counted; activepin wins or attach fails afterDELETING; no publicstatus-only orphan test.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-DI2",
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-DI2",
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-DI02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Update atomicity",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-DI02",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "2.1",
+        "2.3"
+      ],
+      "approvalDependencies": [],
+      "given": "READY ảnh mới/old refs, expectedRevision; homepage placements",
+      "when": "D1 assertion fail ở giữa replace/publish/unpublish plan",
+      "then": "Inject false assertions at eachmutation; revision/placements/homepage/receipt/reservation rollback together; noR2delete inside transaction.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "stale revision rolls back replacement refs",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "stale revision rolls back replacement refs",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "mid-batch reference insert fault rolls back detach and revision",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "mid-batch reference insert fault rolls back detach and revision",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "L1 injected outbox fault rolls back lead job and receipt",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "L1 injected outbox fault rolls back lead job and receipt",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-DI03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Deletion-ledger restore",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-DI03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1",
+        "2.3"
+      ],
+      "approvalDependencies": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "given": "Backup chứa lead đã yêu cầu xóa sau snapshot; ledger mới hơn snapshot, độc lập/được bảo vệ",
+      "when": "Restore DB+media rồi replay ledger2lần; crash giữa replay; runner định gửi email cũ",
+      "then": "Restore oldDB with currentindependentledger, replay twice+crash; no traffic or dispatcher before completeness verified; missing/stale anchor blocksrestore.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-DI04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Schema/persistence",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-DI04",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.4"
+      ],
+      "approvalDependencies": [],
+      "given": "Schema v2 chưa có đủ GC/ledger/typed intent/checkpoint",
+      "when": "Review/migrate rollout giữa app version cũ/mới, pending jobs/candidates",
+      "then": "Migration/backfill/checksum/index compatibility; oldattachhandler cannot run concurrently with enabledGC; no downmigration resurrects deletedPII or immutablegeneration.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-ST3",
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-ST3",
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IN01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Resend dedupe",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IN01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.3",
+        "2.2",
+        "3.1"
+      ],
+      "approvalDependencies": [],
+      "given": "Stable key/payload/template, firstAttemptAt cố định",
+      "when": "Retry ở22h59/23h/24h+, đổi recipient/template cùng key",
+      "then": "At23h auto-call forbidden; firstattempt immutable acrossreclaim/manualretry; samekeypayload conflict stops; no providerwindowextension.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-DI4",
+          "name": "23h cutoff crossed during preparation prevents external call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Workers-real-local-D1",
+          "checkId": "INT-DI4",
+          "name": "23h cutoff crossed during preparation prevents external call",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IN02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Provider outcome",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IN02",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W1",
+        "W3"
+      ],
+      "specSections": [
+        "1.3",
+        "3.3"
+      ],
+      "approvalDependencies": [
+        "P04",
+        "P09"
+      ],
+      "given": "Resend stub fault schedule và real-provider controlled smoke được duyệt sau",
+      "when": "202/accepted, bounce, 429 Retry-After,401/403/422,5xx,timeout",
+      "then": "Provideraccepted notdelivered; permanenterror no blindretry; unknown no newkey; attempts and quota include SDK retries; noPIIrawbody.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "fault provider runs actual caller; suppression prevents a second call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "fault provider runs actual caller; suppression prevents a second call",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-CO4",
+          "name": "provider accepted before tombstone cannot be unsent but cannot resend",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/post-integration-retest-2026-11-15T16-18-34-058Z/receipt.json",
+          "runtime": "Workers-real-local-D1",
+          "checkId": "INT-CO4",
+          "name": "provider accepted before tombstone cannot be unsent but cannot resend",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IN03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Import SSRF",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IN03",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [
+        "P05",
+        "P06"
+      ],
+      "given": "URL ingest corpus DNS/redirect test controlled",
+      "when": "HTTPS redirect tới private IP, rebinding, credentials query, stream quá lớn",
+      "then": "URLimport20s/max3redirects; every hop allowlist/IP policy, actualbytes/pixels bound; disallowed credentials/private targets rejected percontract, no sourceURLcredentiallogs.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-DI2",
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-DI2",
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-IN04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Images conformance",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-IN04",
+      "primaryWave": "W3",
+      "requiredWaves": [
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "1.3",
+        "2.1",
+        "3.1"
+      ],
+      "approvalDependencies": [
+        "P07"
+      ],
+      "given": "Real binding staging+synthetic/representative images approved",
+      "when": "Source EXIF/GPS/alpha/orientation/smallimage;4 fixed profiles",
+      "then": "RealImages outputs allfourWebP sizesq80/no-upscale/alpha/orientation/noGPS; immutablekeys/checksum verified; no fictitious Resend-style Images idempotencyheader.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-IN2",
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-IN2",
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-CO01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Ledger minimization",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-CO01",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1",
+        "1.4"
+      ],
+      "approvalDependencies": [
+        "P01",
+        "P03"
+      ],
+      "given": "Proposed deletion_ledger schema/serialization/logging và synthetic canaryPII",
+      "when": "Ghi deletion request, dump table+backups+logs+error/event payload",
+      "then": "Exact ledgerallowlist+1KiB, rejectextraPIIfields, no names/email/phone/message/rawrequest in record/journal/error/export/backups of ledger.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-ST4-CO2",
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-CO02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Ledger pseudonymization",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-CO02",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1"
+      ],
+      "approvalDependencies": [
+        "P01",
+        "P02",
+        "P03"
+      ],
+      "given": "Nếu dùng hash làm key; original DB snapshot chứa IDs",
+      "when": "Thử dictionary/linkage, keyrotation, đối chiếu restore và tenant/domain namespace",
+      "then": "OpaqueUUID default; ifhashalternativeapproved, versionedstablemapping/retiredkeys acrossrestore; no claimhashanonymous; IDretention/accessbounded.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-CO3",
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-CO3",
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-CO03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Deletion deadlines",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-CO03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1",
+        "1.3",
+        "2.3"
+      ],
+      "approvalDependencies": [
+        "P01",
+        "P02",
+        "P03",
+        "P04"
+      ],
+      "given": "Frozenclock; lead12mo, requestt0; queued/UNKNOWN notifications và snapshots",
+      "when": "Hide t0, tick ngày6/7/8, worker giữ payload cũ trong memory",
+      "then": "Tombstone immediately hides/suppresses newdispatch; harddeletePII<=7d with dependentpayloads; provideralreadyaccepted cannot be unsent; no fresh send during replayafterdeletion.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "tombstone hides lead; UNKNOWN survives suppression; no external send",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "checkId": "WAVE1",
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T16-17-40-806Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "WAVE1",
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-CO04",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "Critical",
+      "gate": "Backup retention",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-CO04",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "1.1",
+        "2.3"
+      ],
+      "approvalDependencies": [
+        "P02",
+        "P03"
+      ],
+      "given": "Daily backups14d, harddelete vào ngày7, ledger giữ xuyên cửa sổ restore",
+      "when": "Restore snapshot sát expiry; expiry pin; ledger expiry hoặc bị mất",
+      "then": "Backup14dexpiry requiresconfirmeddelete beforepinrelease; ledger retainedthroughallrelatedrestore-sets, replaycurrentepoch; disclose up-to~21dfromrequest ifliveharddeleteonday7.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-CO3",
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-CO3",
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-BL01",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3",
+      "severity": "High",
+      "gate": "Estimator OFF",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-BL01",
+      "primaryWave": "W2",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3"
+      ],
+      "specSections": [
+        "4"
+      ],
+      "approvalDependencies": [],
+      "given": "Registry công thức chưa được duyệt",
+      "when": "GET config/estimate, submit lead kèm fabricated amount/proof",
+      "then": "Emptyapprovedregistry=>OFF/inputSchemanull; fabricatedamount/proof rejected beforewrite; no syntheticsandboxformula production.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-AU3",
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-BL02",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Free capacity combined",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-BL02",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W1",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.1",
+        "3.2"
+      ],
+      "approvalDependencies": [
+        "P07"
+      ],
+      "given": "200placements nhưng uniqueassets/project khác nhau; transforms budget3500/tháng",
+      "when": "Thêm ảnh tới placementcap, duplicate/sharedsrc, reprocess/changeprofile; backup/GC concurrent",
+      "then": "52MB proposednewassetreservation settledactual;200placements notaccountcapacityproof; transforms3500planningceiling and sharedusage included, capchangeownerapproval.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-BL03",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Email headroom",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-BL03",
+      "primaryWave": "W1",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "2.2",
+        "3.2"
+      ],
+      "approvalDependencies": [
+        "P04",
+        "P09",
+        "P10"
+      ],
+      "given": "Cap100/day và3000/month; tổngaccountusage đã biết",
+      "when": "70leads/day trong31d + retry/manual sends",
+      "then": "70/day31d2170 exceeds2100monthlycap; firstsendquota reserved atomically, UTCrollover rebooked; rejectuncommittednewlead503, idempotentreplay201 and oldlead neverdiscarded.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "TRUST-BOUNDARY",
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    },
+    {
+      "scenarioId": "KGX-BL05",
+      "classification": "RELEASE_REQUIRED",
+      "status": "PASS_LOCAL_PENDING_W3_W4",
+      "severity": "High",
+      "gate": "Budget enforcement",
+      "oracleVersion": "readiness1.0",
+      "oracleId": "RR-BL05",
+      "primaryWave": "W4",
+      "requiredWaves": [
+        "W1",
+        "W2",
+        "W3",
+        "W4"
+      ],
+      "specSections": [
+        "3.2",
+        "5"
+      ],
+      "approvalDependencies": [
+        "P04",
+        "P08"
+      ],
+      "given": "Productionbudget0; alert70%, delayed billing/quota telemetry",
+      "when": "Usage accountkhác tăng, retryoverrun, alerts trễ hoặc provider free limit thay đổi",
+      "then": "Unknown/staleaccountquota orforecast<30%headroom blocksadmission/GO, not autoPaid; budget rebuild afterrestore notreset0; observe all quota dimensions independently.",
+      "blockerReason": null,
+      "requiredEvidence": [
+        "pinned source/schema/config and fixture hashes",
+        "actual handler state and ordered fault trace",
+        "safe HTTP/DB/object/provider diffs as applicable",
+        "wave-specific raw receipts and cleanup"
+      ],
+      "localEvidence": [
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Node-real-SQLite",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "checkId": "INT-SC2",
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        }
+      ],
+      "baselineReceipt": "reports/raw/scenario-review-2026-11-15T08-23-40-231Z/receipt.json"
+    }
+  ]
+}

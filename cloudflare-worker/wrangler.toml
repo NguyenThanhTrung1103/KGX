@@ -1,0 +1,19 @@
+name = "kgx-architecture-studio"
+main = "src/worker.ts"
+compatibility_date = "2025-04-01"
+workers_dev = true
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "none"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kgx-atelier-db"
+database_id = "e88fc3e1-ea6a-496b-8bc0-d3ca9488826e"
+
+[observability]
+enabled = true

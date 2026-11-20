@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270"><rect width="800" height="270" fill="white"/><g font-family="Arial" font-size="14" fill="#17243b"><text x="20" y="25">Historical local read p95: median of 3 runs (ms)</text>
+<text x="20" y="72">A-node R1</text><rect x="200" y="55" width="40.59813938351007" height="26" fill="#2463eb"/><text x="250.59813938351007" y="73">2.44</text>
+<text x="20" y="117">B-workers-local R0</text><rect x="200" y="100" width="480" height="26" fill="#2463eb"/><text x="690" y="118">28.88</text>
+<text x="20" y="162">C-bun R1</text><rect x="200" y="145" width="31.652223287854845" height="26" fill="#2463eb"/><text x="241.65222328785484" y="163">1.90</text>
+<text x="20" y="207">D-go R1</text><rect x="200" y="190" width="67.05365458444552" height="26" fill="#2463eb"/><text x="277.05365458444555" y="208">4.03</text>
+<text x="20" y="250">Loopback/Miniflare only; not a Cloudflare production ranking.</text></g></svg>

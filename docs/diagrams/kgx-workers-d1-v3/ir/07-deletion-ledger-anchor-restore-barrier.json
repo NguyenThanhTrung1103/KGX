@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "07 · Deletion Ledger, Anti-Rollback Anchor & Restore Barrier",
+    "subtitle": "INT-ST4, INT-CO2, INT-CO3: Chuoi bam khong PII, Trust Anchor chong rollback va thu hoi session khi restore",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toan canh",
+        "narrative": "Hien toan bo thanh phan va luong da noi trong he thong.",
+        "focus_nodes": []
+      },
+      {
+        "id": "export",
+        "title": "Sign & Hard Delete",
+        "narrative": "Loaibo PII trong <=7 ngay sau khi ledger export + anchor epoch xac nhan.",
+        "focus_nodes": [
+          "tombstone",
+          "schema4",
+          "hmac-exp",
+          "anchor",
+          "harddel"
+        ]
+      },
+      {
+        "id": "recovery",
+        "title": "Restore Replay & Key Lifecycle",
+        "narrative": "Fail-closed khi thieu ledger/rollback anchor, 14d backup & 30d purge gates.",
+        "focus_nodes": [
+          "backup14",
+          "barrier",
+          "replay",
+          "purge30"
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "s0",
+      "label": "Tombstone & Minimize",
+      "order": 0
+    },
+    {
+      "id": "s1",
+      "label": "Sign & Anchor Export",
+      "order": 1
+    },
+    {
+      "id": "s2",
+      "label": "Backup & Restore Barrier",
+      "order": 2
+    },
+    {
+      "id": "s3",
+      "label": "Replay & 30d Purge",
+      "order": 3
+    }
+  ],
+  "nodes": [
+    {
+      "id": "tombstone",
+      "label": "[L] tombstone + Suppress Email",
+      "description": "An lead ngay, dat hard_delete_due_at=7d, chan email; tao record_document.",
+      "role": "source",
+      "stage": "s0",
+      "classification": "pii"
+    },
+    {
+      "id": "schema4",
+      "label": "[L] validateCanonicalLedgerRecord",
+      "description": "Ep schema 4 keys (schemaVersion,eventId,leadId,requestedAt) <=1024B; trigger DB chan PII.",
+      "role": "filter",
+      "stage": "s0",
+      "classification": "restricted"
+    },
+    {
+      "id": "hmac-exp",
+      "label": "[L] exportDeletionLedgers (HMAC-SHA256)",
+      "description": "Ghi R2/store + SHA-256 readback + recovery_catalog_checkpoints (append-only trigger).",
+      "role": "transform",
+      "stage": "s1",
+      "classification": "confidential"
+    },
+    {
+      "id": "anchor",
+      "label": "[P] External Anti-Rollback Trust Anchor",
+      "description": "CAS epoch checkpoint ben ngoai D1 chong rollback snapshot backup.",
+      "role": "store",
+      "stage": "s1",
+      "classification": "restricted"
+    },
+    {
+      "id": "harddel",
+      "label": "[L] hardDelete Live Lead & Job PII",
+      "description": "Xoa leads, snapshots & payload_document chua PII <=7 ngay.",
+      "role": "sink",
+      "stage": "s1",
+      "classification": "restricted"
+    },
+    {
+      "id": "backup14",
+      "label": "[L] captureBackupSet / expireBackupSet (14d)",
+      "description": "Pin asset 14 ngay; giu pin neu store.head timeout/UNKNOWN truoc khi xoa.",
+      "role": "governance",
+      "stage": "s2",
+      "classification": "internal"
+    },
+    {
+      "id": "barrier",
+      "label": "[L] verifyAndReplayRestore (Barrier Guard)",
+      "description": "Block public/admin -> check anchor epoch -> fail closed LEDGER_INCOMPLETE neu thieu event.",
+      "role": "governance",
+      "stage": "s2",
+      "classification": "restricted"
+    },
+    {
+      "id": "replay",
+      "label": "[L] Crash-Safe Replay & Session Revoke",
+      "description": "Replay deletion len DB restore, xoa PII canary, thu hoi all sessions, nap quotaFeed doc lap.",
+      "role": "transform",
+      "stage": "s3",
+      "classification": "confidential"
+    },
+    {
+      "id": "purge30",
+      "label": "[L] purgeExpiredLedgerRecords & Retire Key",
+      "description": "Chi purge ledger >=30d sau khi pre-deletion backup DELETED; chi retire key khi 0 chu ky tham chieu.",
+      "role": "consumer",
+      "stage": "s3",
+      "classification": "internal"
+    }
+  ],
+  "flows": [
+    {
+      "from": "tombstone",
+      "to": "schema4",
+      "label": "4-key check"
+    },
+    {
+      "from": "schema4",
+      "to": "hmac-exp",
+      "label": "canonical JSON"
+    },
+    {
+      "from": "hmac-exp",
+      "to": "anchor",
+      "label": "CAS rolling SHA-256"
+    },
+    {
+      "from": "hmac-exp",
+      "to": "harddel",
+      "label": "phase=LEDGERED"
+    },
+    {
+      "from": "harddel",
+      "to": "backup14",
+      "label": "pre-delete backup pin"
+    },
+    {
+      "from": "anchor",
+      "to": "barrier",
+      "label": "verify epoch & chain"
+    },
+    {
+      "from": "backup14",
+      "to": "barrier",
+      "label": "snapshot restored"
+    },
+    {
+      "from": "barrier",
+      "to": "replay",
+      "label": "verified chain"
+    },
+    {
+      "from": "replay",
+      "to": "purge30",
+      "label": "barrier=READY"
+    }
+  ]
+}

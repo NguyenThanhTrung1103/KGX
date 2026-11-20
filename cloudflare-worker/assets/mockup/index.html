@@ -1,0 +1,5065 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Không Gian Xanh (KGX) — Architectural Monograph &amp; Studio Atelier (Unified Redesign Mockup)</title>
+  <meta name="description" content="Bản thiết kế đồng nhất Architectural Monograph & Studio Atelier v3.0 cho Không Gian Xanh (KGX): Trang chủ, Hồ sơ chuyên khảo công trình, Cổng xác thực Studio và Hệ thống Quản trị Atelier CMS/CRM.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap&subset=vietnamese,latin-ext" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   KHÔNG GIAN XANH (KGX) — MASTER ARCHITECTURAL DESIGN TOKENS (v3.0)
+   Unified across Public Monograph (/), Sub-Pages (/du-an/*, /dich-vu/*) & Studio Atelier (/admin)
+   WCAG 2.2 AA Verified • Zero SaaS Plastic • T-Square Drafting Geometry
+   ========================================================================== */
+:root {
+  /* Core KGX Architectural Material Palette */
+  --kgx-green: #236130;
+  --kgx-green-deep: #15391D;
+  --kgx-green-tint: rgba(35, 97, 48, 0.08);
+  --kgx-paper: #FFFFFF;
+  --kgx-vellum: #FAFAFA;
+  --kgx-surface-elevated: #FAFAFA;
+  --kgx-limestone: #F5F5F5;
+  --kgx-ink: #171715;
+  --kgx-muted-brand: #6B675E;
+  --kgx-muted: #565249; /* 6.42:1 on Paper, 5.74:1 on Limestone (WCAG AA) */
+  --kgx-line: #E5E5E5;
+  --kgx-line-subtle: rgba(23, 23, 21, 0.11);
+  --kgx-line-strong: #171715;
+  --kgx-grey-logo: #888B8D;
+
+  /* Deep Timber / Studio Spine Surface */
+  --kgx-charcoal: #141815;
+  --kgx-dark-bg: #141815;
+  --kgx-dark-elevated: #1C211D;
+  --kgx-dark-ink: #F4F1EA;
+  --kgx-dark-muted: #B6B1A5; /* 8.45:1 on #141815 */
+  --kgx-dark-accent: #9CC0A4;
+  --kgx-dark-line: rgba(244, 241, 234, 0.14);
+
+  /* Architectural Mineral Semantic & Tonal Data Colors (Zero Neon / Zero Rainbow) */
+  --status-success: #236130;
+  --status-success-bg: #E7F0E9;
+  --status-info: #234F63;
+  --status-info-bg: #E6EEF2;
+  --status-warn: #875912;
+  --status-warn-bg: #F6EFE0;
+  --status-danger: #8E251F;
+  --status-danger-bg: #F9E9E8;
+
+  --mineral-forest: #236130;
+  --mineral-pine: #35583D;
+  --mineral-slate: #26546B;
+  --mineral-ochre: #875912;
+  --mineral-terracotta: #964222;
+  --mineral-walnut: #5E493A;
+  --mineral-oxide: #8E251F;
+
+  /* Editorial & Technical Typography */
+  --font-serif: 'Montserrat', 'Be Vietnam Pro', Arial, sans-serif;
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Unified Drafting Geometry — 0px Across ALL Pages */
+  --radius-editorial: 0px;
+  --radius-admin: 0px;
+  --container-max: 1420px;
+  --focus-ring: 2px solid var(--kgx-green);
+
+  /* Motion Rhythm (ak-ui-ux-pro-max §7) */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+}
+
+/* Optional Studio Dusk Theme (only when triggered via ?tweaks=1) */
+[data-theme="studio-dusk"] {
+  --kgx-paper: #151816;
+  --kgx-vellum: #1D211E;
+  --kgx-surface-elevated: #1D211E;
+  --kgx-limestone: #222723;
+  --kgx-ink: #F4F1EA;
+  --kgx-muted: #BEB9AD;
+  --kgx-line: #323833;
+  --kgx-line-subtle: rgba(244, 241, 234, 0.13);
+  --kgx-line-strong: #F5F5F5;
+  --kgx-green: #3A8A4B;
+  --kgx-green-deep: #2C6E3B;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--kgx-green);
+  color: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--kgx-paper);
+  color: var(--kgx-ink);
+  font-size: 15.5px;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-sans {
+  font-family: var(--font-sans);
+}
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Universal Accessible Keyboard Focus Ring (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 10000;
+  background: var(--kgx-green);
+  color: #ffffff;
+  padding: 11px 20px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced Motion Compliance (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   KHÔNG GIAN XANH (KGX) — PUBLIC MONOGRAPH & SUB-PAGES STYLESHEET (v3.0)
+   Architectural Editorial Monograph • Unified 0px Drafting Grid • WCAG 2.2 AA
+   ========================================================================== */
+
+.container-kgx {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 44px;
+}
+
+@media (max-width: 1024px) {
+  .container-kgx {
+    padding: 0 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .container-kgx {
+    padding: 0 18px;
+  }
+}
+
+.italic-accent {
+  font-style: italic;
+  color: var(--kgx-green);
+}
+
+.dark-italic-accent {
+  font-style: italic;
+  color: var(--kgx-dark-accent);
+}
+
+/* Preview Draft Ribbon */
+.preview-banner {
+  background: var(--mineral-ochre);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 9px 20px;
+  text-align: center;
+  letter-spacing: 0.08em;
+  display: none;
+}
+.preview-banner.visible {
+  display: block;
+}
+
+/* ==========================================================================
+   1. STICKY ARCHITECTURAL HEADER
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--kgx-paper) 96%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--kgx-line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 82px;
+  gap: 20px;
+}
+
+.brand-logo {
+  display: block;
+  width: 184px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+.brand-logo svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--kgx-ink);
+  text-decoration: none;
+  padding: 8px 0;
+  border-bottom: 1.5px solid transparent;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+  white-space: nowrap;
+}
+.nav-idx {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--kgx-muted);
+}
+.nav-link:hover,
+.nav-link[aria-current="true"] {
+  color: var(--kgx-green);
+  border-bottom-color: var(--kgx-green);
+}
+.nav-link[aria-current="true"] .nav-idx {
+  color: var(--kgx-green);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Primary & Subordinate Architectural Buttons */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 24px;
+  background: var(--kgx-green);
+  color: #ffffff;
+  border: 1px solid var(--kgx-green);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.btn-primary:hover {
+  background: var(--kgx-green-deep);
+  border-color: var(--kgx-green-deep);
+}
+.btn-primary:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 12px 22px;
+  background: transparent;
+  color: var(--kgx-ink);
+  border: 1px solid var(--kgx-line-strong);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  cursor: pointer;
+  border-radius: 0;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.btn-secondary:hover {
+  background: var(--kgx-ink);
+  color: var(--kgx-paper);
+}
+
+.btn-editorial-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 10px 4px;
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--kgx-line-strong);
+  color: var(--kgx-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.btn-editorial-link:hover {
+  color: var(--kgx-green);
+  border-bottom-color: var(--kgx-green);
+}
+
+.btn-full-between {
+  width: 100%;
+  justify-content: space-between;
+}
+.btn-compact {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 11px;
+}
+
+.mobile-menu-btn {
+  display: none;
+  min-height: 44px;
+  padding: 0 12px;
+  background: transparent;
+  border: 1px solid var(--kgx-line-strong);
+  color: var(--kgx-ink);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--kgx-line);
+  background: var(--kgx-paper);
+  padding: 16px 20px 24px;
+}
+.mobile-drawer.open {
+  display: block;
+}
+.mobile-drawer-links {
+  display: grid;
+}
+.mobile-drawer-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 2px;
+  border-bottom: 1px solid var(--kgx-line);
+  font-family: var(--font-serif);
+  font-size: 22px;
+  color: var(--kgx-ink);
+  text-decoration: none;
+}
+.mobile-drawer-links a:hover {
+  color: var(--kgx-green);
+}
+
+@media (max-width: 1180px) {
+  .desktop-nav {
+    display: none;
+  }
+  .mobile-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-inner {
+    height: 66px;
+    gap: 8px;
+  }
+  .brand-logo {
+    width: 124px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header-cta-btn {
+    min-height: 40px;
+    padding: 8px 11px;
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+  .mobile-menu-btn {
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   2. HERO SECTION (Asymmetric Architectural Monograph)
+   ========================================================================== */
+.hero-section {
+  border-bottom: 1px solid var(--kgx-line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.hero-manifesto,
+.hero-plate-col {
+  min-width: 0;
+}
+
+.hero-manifesto {
+  padding: 58px 44px 48px;
+  border-right: 1px solid var(--kgx-line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  position: relative;
+}
+
+.eyebrow-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--kgx-muted);
+  padding-bottom: 18px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--kgx-line-subtle);
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 4.05vw, 3.7rem);
+  font-weight: 500;
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: var(--kgx-ink);
+}
+
+.hero-lead {
+  margin: 24px 0 0;
+  font-size: 15.5px;
+  line-height: 1.76;
+  color: var(--kgx-muted);
+  max-width: 54ch;
+}
+
+.hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  margin-top: 30px;
+}
+
+.hero-pillars {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--kgx-line);
+  padding-top: 24px;
+}
+
+.hero-pillar-item {
+  border-left: 1px solid var(--kgx-line);
+  padding: 0 14px;
+}
+.hero-pillar-item:first-child {
+  border-left: none;
+  padding-left: 0;
+}
+.pillar-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--kgx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.pillar-val {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 600;
+  color: var(--kgx-ink);
+  line-height: 1.15;
+  margin-top: 4px;
+}
+.pillar-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--kgx-muted);
+  margin-top: 3px;
+}
+
+.hero-plate-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--kgx-limestone);
+}
+
+.hero-img-frame {
+  position: relative;
+  flex: 1;
+  min-height: 500px;
+  overflow: hidden;
+  background: #DFD9CC;
+}
+.hero-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: opacity 0.28s ease;
+}
+
+.plate-folio-tag {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  background: color-mix(in srgb, var(--kgx-paper) 92%, transparent);
+  color: var(--kgx-ink);
+  border: 1px solid var(--kgx-line-strong);
+  padding: 5px 11px;
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+}
+
+.hero-caption-bar {
+  background: var(--kgx-paper);
+  border-top: 1px solid var(--kgx-line);
+  padding: 20px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.hero-caption-text {
+  min-width: 0;
+}
+.hero-caption-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kgx-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-caption-code {
+  color: var(--kgx-green);
+  font-weight: 600;
+}
+.hero-caption-title-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.24;
+  color: var(--kgx-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+.hero-caption-title-btn:hover {
+  color: var(--kgx-green);
+}
+
+.slide-switcher {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.slide-idx-btn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--kgx-line);
+  background: transparent;
+  color: var(--kgx-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.slide-idx-btn:hover {
+  border-color: var(--kgx-ink);
+  color: var(--kgx-ink);
+}
+.slide-idx-btn[aria-pressed="true"] {
+  background: var(--kgx-ink);
+  color: var(--kgx-paper);
+  border-color: var(--kgx-ink);
+}
+
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-manifesto {
+    border-right: none;
+    border-bottom: 1px solid var(--kgx-line);
+    padding: 40px 28px;
+  }
+  .hero-img-frame {
+    min-height: 360px;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-manifesto {
+    padding: 32px 18px;
+  }
+  .hero-pillars {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .hero-pillar-item {
+    border-left: none;
+    padding: 0 0 12px;
+    border-bottom: 1px solid var(--kgx-line-subtle);
+  }
+  .hero-pillar-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+  .hero-caption-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 18px;
+  }
+}
+
+/* ==========================================================================
+   3. GENERIC SECTION ARCHITECTURE
+   ========================================================================== */
+.section-block {
+  padding: 96px 0;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.section-last {
+  border-bottom: none;
+}
+.section-limestone {
+  background: color-mix(in srgb, var(--kgx-limestone) 58%, var(--kgx-paper));
+}
+.section-dark {
+  background: var(--kgx-dark-bg);
+  color: var(--kgx-dark-ink);
+  border-bottom-color: var(--kgx-dark-line);
+}
+
+@media (max-width: 768px) {
+  .section-block {
+    padding: 64px 0;
+  }
+}
+
+.section-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--kgx-green);
+  margin-bottom: 12px;
+}
+.section-dark .section-eyebrow {
+  color: var(--kgx-dark-accent);
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.3vw, 3.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.section-lead {
+  margin: 18px 0 30px;
+  color: var(--kgx-muted);
+  font-size: 15.5px;
+  line-height: 1.76;
+  max-width: 56ch;
+}
+
+/* ==========================================================================
+   4. PORTFOLIO EXHIBITION GRID & FILTERS
+   ========================================================================== */
+.portfolio-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--kgx-line);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+
+.filter-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 10px 2px;
+  min-height: 44px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kgx-muted);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.filter-tab:hover {
+  color: var(--kgx-ink);
+}
+.filter-tab[aria-selected="true"] {
+  color: var(--kgx-ink);
+  border-bottom-color: var(--kgx-green);
+}
+.filter-count {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--kgx-green);
+  margin-left: 3px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 54px 38px;
+  margin-top: 48px;
+}
+
+.project-card {
+  grid-column: span 6;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.project-card.span-7 { grid-column: span 7; }
+.project-card.span-5 { grid-column: span 5; }
+
+.project-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10.4;
+  overflow: hidden;
+  background: var(--kgx-limestone);
+  border: 1px solid var(--kgx-line);
+  cursor: pointer;
+}
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s var(--ease-architectural);
+}
+.project-card:hover .project-card-media img {
+  transform: scale(1.028);
+}
+
+.project-status-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: color-mix(in srgb, var(--kgx-paper) 94%, transparent);
+  color: var(--kgx-ink);
+  border: 1px solid var(--kgx-line-strong);
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.project-card-body {
+  padding-top: 16px;
+  border-top: 1px solid var(--kgx-line);
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--kgx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.project-card-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin: 2px 0 0;
+  color: var(--kgx-ink);
+}
+.project-card-title button {
+  all: unset;
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+.project-card-title button:hover {
+  color: var(--kgx-green);
+}
+
+.project-card-summary {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--kgx-muted);
+  line-height: 1.68;
+  max-width: 64ch;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 6px;
+}
+
+.project-detail-trigger {
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 8px 0;
+  min-height: 42px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kgx-green);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.project-detail-trigger:hover {
+  color: var(--kgx-green-deep);
+  border-bottom-color: var(--kgx-green-deep);
+}
+
+@media (max-width: 960px) {
+  .project-card,
+  .project-card.span-7,
+  .project-card.span-5 {
+    grid-column: span 12;
+  }
+  .projects-grid {
+    gap: 40px 0;
+  }
+}
+
+/* ==========================================================================
+   5. SERVICES (Sticky Architectural Plate + Specification Accordion)
+   ========================================================================== */
+.services-layout {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+.services-intro-col {
+  min-width: 0;
+}
+
+.services-sticky-card {
+  margin: 0;
+  border: 1px solid var(--kgx-line);
+  background: var(--kgx-vellum);
+  padding: 18px;
+}
+.services-preview-frame {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--kgx-limestone);
+  margin-bottom: 14px;
+}
+.services-preview-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.services-preview-code {
+  display: block;
+  font-size: 11.5px;
+  color: var(--kgx-green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.services-preview-caption p {
+  margin: 6px 0 0;
+  font-size: 13.5px;
+  color: var(--kgx-muted);
+  line-height: 1.62;
+}
+
+.services-list {
+  border-top: 1px solid var(--kgx-line-strong);
+}
+.service-item {
+  border-bottom: 1px solid var(--kgx-line);
+}
+.service-trigger {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 24px 0;
+  text-align: left;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+  color: var(--kgx-ink);
+}
+.service-trigger-left {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+.service-num {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  color: var(--kgx-green);
+  font-weight: 600;
+}
+.service-name {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 2.25vw, 1.95rem);
+  font-weight: 500;
+  margin: 0;
+  transition: color var(--dur-fast) ease;
+}
+.service-trigger:hover .service-name {
+  color: var(--kgx-green);
+}
+.service-icon {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--kgx-muted);
+}
+
+.service-panel {
+  display: none;
+  padding: 0 0 28px 42px;
+}
+.service-item.expanded .service-panel {
+  display: block;
+}
+.service-item.expanded .service-icon {
+  color: var(--kgx-green);
+}
+
+.service-features-tags {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 22px;
+  margin: 18px 0 22px;
+  padding: 16px 0;
+  border-top: 1px solid var(--kgx-line-subtle);
+  border-bottom: 1px solid var(--kgx-line-subtle);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--kgx-ink);
+}
+.service-features-tags li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.service-features-tags li::before {
+  content: '—';
+  color: var(--kgx-green);
+}
+
+@media (max-width: 1024px) {
+  .services-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .service-panel {
+    padding-left: 0;
+  }
+  .service-features-tags {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   6. ABOUT KGX (Shared-Hairline Philosophy Ledger & Editorial Voices)
+   ========================================================================== */
+.about-grid {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+.about-essay {
+  margin: 0;
+  font-size: 16.5px;
+  line-height: 1.84;
+  color: var(--kgx-ink);
+  max-width: 62ch;
+}
+
+/* Shared-Hairline Ledger (Replaces detached AI feature cards) */
+.philosophy-ledger {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 52px;
+  border-top: 1px solid var(--kgx-line-strong);
+  border-bottom: 1px solid var(--kgx-line);
+}
+.philosophy-cell {
+  padding: 32px 30px;
+  border-right: 1px solid var(--kgx-line);
+  background: transparent;
+}
+.philosophy-cell:first-child {
+  padding-left: 0;
+}
+.philosophy-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+.philosophy-cell-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.philosophy-roman {
+  font-size: 28px;
+  font-style: italic;
+  color: var(--kgx-green);
+  line-height: 1;
+}
+.pillar-box-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--kgx-muted);
+}
+.philosophy-cell h3 {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 500;
+  margin: 0 0 10px;
+  color: var(--kgx-ink);
+}
+.philosophy-cell p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--kgx-muted);
+  line-height: 1.72;
+}
+
+/* Editorial Monograph Client Voices */
+.voices-section {
+  margin-top: 56px;
+}
+.voices-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--kgx-muted);
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.voices-ledger {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+}
+.voice-entry {
+  margin: 0;
+  padding: 32px 36px 28px 0;
+  border-right: 1px solid var(--kgx-line);
+  border-bottom: 1px solid var(--kgx-line-subtle);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.voice-entry:nth-child(even) {
+  border-right: none;
+  padding-left: 36px;
+  padding-right: 0;
+}
+.voice-quote-mark {
+  font-family: var(--font-serif);
+  font-size: 46px;
+  line-height: 0.7;
+  color: var(--kgx-green);
+  display: block;
+  margin-bottom: 8px;
+}
+.voice-quote-text {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  line-height: 1.46;
+  color: var(--kgx-ink);
+  margin: 0;
+}
+.voice-meta {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--kgx-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kgx-line-subtle);
+}
+
+@media (max-width: 960px) {
+  .about-grid,
+  .philosophy-ledger,
+  .voices-ledger {
+    grid-template-columns: 1fr;
+  }
+  .philosophy-cell {
+    padding: 24px 0;
+    border-right: none;
+    border-bottom: 1px solid var(--kgx-line);
+  }
+  .philosophy-cell:last-child {
+    border-bottom: none;
+  }
+  .voice-entry,
+  .voice-entry:nth-child(even) {
+    padding: 26px 0;
+    border-right: none;
+  }
+}
+
+/* ==========================================================================
+   7. FACTORY 2,500m² & BEFORE / AFTER ARCHITECTURAL COMPARATOR
+   ========================================================================== */
+.factory-header-grid {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.factory-lead {
+  margin: 0;
+  font-size: 15px;
+  color: var(--kgx-dark-muted);
+  line-height: 1.76;
+}
+@media (max-width: 900px) {
+  .factory-header-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+
+.comparator-frame-wrap {
+  border: 1px solid var(--kgx-dark-line);
+  background: #0F1210;
+}
+
+.comparator-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 21 / 9.8;
+  background: #0F1210;
+  overflow: hidden;
+  user-select: none;
+  touch-action: pan-y;
+  cursor: ew-resize;
+}
+@media (max-width: 768px) {
+  .comparator-stage {
+    aspect-ratio: 16 / 11;
+  }
+}
+
+.comparator-after-img,
+.comparator-before-clip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.comparator-before-clip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 50%;
+  overflow: hidden;
+  border-right: 1.5px solid #F4F1EA;
+}
+.comparator-before-clip img {
+  max-width: none;
+  height: 100%;
+}
+
+.comparator-badge {
+  position: absolute;
+  bottom: 16px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  z-index: 4;
+  pointer-events: none;
+}
+.comparator-badge.before {
+  left: 16px;
+  background: var(--kgx-paper);
+  color: var(--kgx-ink);
+  border: 1px solid var(--kgx-ink);
+}
+.comparator-badge.after {
+  right: 16px;
+  background: rgba(20, 24, 21, 0.9);
+  color: var(--kgx-paper);
+  border: 1px solid rgba(244, 241, 234, 0.35);
+}
+
+.comparator-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: ew-resize;
+}
+.comparator-knob {
+  width: 42px;
+  height: 52px;
+  background: var(--kgx-paper);
+  color: var(--kgx-ink);
+  border: 1px solid var(--kgx-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+.comparator-handle:hover .comparator-knob {
+  background: var(--kgx-green);
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.comparator-scale-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 18px;
+  border-top: 1px solid var(--kgx-dark-line);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  color: var(--kgx-dark-muted);
+}
+@media (max-width: 640px) {
+  .comparator-scale-bar span:nth-child(2) {
+    display: none;
+  }
+}
+
+.materials-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin-top: 48px;
+  border-top: 1px solid var(--kgx-dark-line);
+  border-bottom: 1px solid var(--kgx-dark-line);
+}
+.material-cell {
+  padding: 28px 24px;
+  border-right: 1px solid var(--kgx-dark-line);
+}
+.material-cell:first-child {
+  padding-left: 0;
+}
+.material-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+@media (max-width: 960px) {
+  .materials-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .material-cell {
+    padding: 22px 16px;
+    border-bottom: 1px solid var(--kgx-dark-line);
+  }
+}
+@media (max-width: 580px) {
+  .materials-strip {
+    grid-template-columns: 1fr;
+  }
+  .material-cell {
+    padding: 20px 0;
+    border-right: none;
+  }
+}
+
+/* ==========================================================================
+   8. COST ESTIMATOR (Architectural BOQ Specification Sheet)
+   ========================================================================== */
+.estimator-intro-row {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 48px;
+  align-items: end;
+  margin-bottom: 40px;
+}
+.estimator-intro-note {
+  margin: 0;
+  font-size: 15px;
+  color: var(--kgx-muted);
+  line-height: 1.72;
+}
+@media (max-width: 900px) {
+  .estimator-intro-row {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.estimator-sheet {
+  border: 1px solid var(--kgx-line-strong);
+  background: var(--kgx-paper);
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+}
+
+.estimator-inputs-col,
+.estimator-output-col {
+  min-width: 0;
+}
+
+.estimator-inputs-col {
+  padding: 38px;
+  border-right: 1px solid var(--kgx-line-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.estimator-output-col {
+  padding: 38px;
+  background: var(--kgx-vellum);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.boq-step {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--kgx-line-subtle);
+}
+.boq-step:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.param-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kgx-muted);
+  margin-bottom: 12px;
+}
+
+.area-readout {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--kgx-green);
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(156px, 1fr));
+  gap: 10px;
+}
+.choice-grid-single {
+  grid-template-columns: 1fr;
+}
+
+.choice-card {
+  position: relative;
+  background: var(--kgx-vellum);
+  border: 1px solid var(--kgx-line);
+  padding: 14px 16px;
+  min-height: 52px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--kgx-ink);
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.choice-card:hover {
+  border-color: var(--kgx-ink);
+}
+.choice-card[aria-pressed="true"] {
+  background: var(--kgx-paper);
+  border-color: var(--kgx-green);
+  box-shadow: inset 0 2.5px 0 var(--kgx-green);
+}
+.choice-card[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 7px;
+  height: 7px;
+  background: var(--kgx-green);
+}
+.choice-card-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding-right: 14px;
+}
+.choice-card-sub {
+  display: block;
+  font-size: 12px;
+  margin-top: 4px;
+  color: var(--kgx-muted);
+  line-height: 1.45;
+}
+
+.area-control-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.arch-range {
+  flex: 1;
+  accent-color: var(--kgx-green);
+  height: 4px;
+  cursor: pointer;
+}
+.area-num-input {
+  width: 100px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid var(--kgx-line-strong);
+  background: var(--kgx-vellum);
+  color: var(--kgx-ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: right;
+  border-radius: 0;
+}
+
+.boq-header-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--kgx-line-strong);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--kgx-muted);
+}
+.boq-version-code {
+  color: var(--kgx-green);
+  font-weight: 600;
+}
+.boq-sub-caption {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kgx-muted);
+}
+.boq-total-block {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.est-total-number {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+  font-weight: 600;
+  color: var(--kgx-ink);
+  line-height: 1.08;
+  margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+}
+.boq-range-row {
+  font-size: 12.5px;
+  color: var(--kgx-ink);
+}
+.boq-discount-note {
+  font-size: 11.5px;
+  color: var(--kgx-green);
+  margin-top: 8px;
+}
+.boq-breakdown-block {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.breakdown-list {
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+  display: grid;
+  gap: 12px;
+}
+.breakdown-item {
+  font-size: 13px;
+}
+.breakdown-bar-track {
+  height: 4px;
+  background: var(--kgx-limestone);
+  margin-top: 6px;
+}
+.breakdown-bar-fill {
+  height: 100%;
+  background: var(--kgx-green);
+}
+
+.boq-schedule-block {
+  padding-top: 18px;
+  font-size: 13px;
+  display: grid;
+  gap: 10px;
+}
+.boq-meta-pair {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--kgx-muted);
+}
+.boq-meta-pair strong {
+  color: var(--kgx-ink);
+}
+.boq-factors-details {
+  margin-top: 6px;
+  padding-top: 12px;
+  border-top: 1px solid var(--kgx-line-subtle);
+}
+.boq-factors-details summary {
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  color: var(--kgx-ink);
+}
+.boq-factors-details ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: var(--kgx-muted);
+  line-height: 1.65;
+}
+.boq-disclaimer {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--kgx-muted);
+  line-height: 1.62;
+}
+
+@media (max-width: 1024px) {
+  .estimator-sheet {
+    grid-template-columns: 1fr;
+  }
+  .estimator-inputs-col {
+    border-right: none;
+    border-bottom: 1px solid var(--kgx-line-strong);
+    padding: 26px 20px;
+  }
+  .estimator-output-col {
+    padding: 26px 20px;
+  }
+}
+
+/* ==========================================================================
+   9. CONTACT & ARCHITECTURAL CONSULTATION BRIEF
+   ========================================================================== */
+.contact-split {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: 56px;
+  align-items: start;
+}
+.contact-split > * {
+  min-width: 0;
+}
+
+.offices-ledger {
+  border-top: 1px solid var(--kgx-line-strong);
+  display: grid;
+}
+.office-item {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.office-region {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--kgx-green);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  display: block;
+}
+.office-addr {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--kgx-ink);
+  line-height: 1.6;
+}
+
+.direct-channels-ledger {
+  margin-top: 20px;
+  display: grid;
+  gap: 10px;
+  font-size: 12.5px;
+}
+.channel-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--kgx-line-subtle);
+}
+.channel-row span {
+  color: var(--kgx-muted);
+}
+.channel-row a {
+  color: var(--kgx-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.channel-row a.channel-hotline {
+  color: var(--kgx-green);
+  font-weight: 700;
+}
+.channel-row a:hover {
+  text-decoration: underline;
+}
+
+.form-box {
+  background: var(--kgx-vellum);
+  border: 1px solid var(--kgx-line-strong);
+  padding: 38px 40px;
+}
+.form-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--kgx-line);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--kgx-muted);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.field-group {
+  margin-bottom: 20px;
+}
+.field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--kgx-ink);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.field-input,
+.field-select,
+.field-textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 13px;
+  background: var(--kgx-paper);
+  border: 1px solid var(--kgx-line);
+  color: var(--kgx-ink);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  border-radius: 0;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.field-input:focus,
+.field-select:focus,
+.field-textarea:focus {
+  border-color: var(--kgx-green);
+  background: #ffffff;
+}
+.field-input::placeholder,
+.field-textarea::placeholder {
+  color: var(--kgx-muted);
+  opacity: 0.72;
+}
+.field-input.invalid,
+.field-select.invalid {
+  border-color: var(--status-danger);
+}
+.field-error {
+  display: block;
+  color: var(--status-danger);
+  font-size: 12px;
+  margin-top: 5px;
+  min-height: 16px;
+}
+
+.attached-estimate-pill {
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 16px;
+  margin-bottom: 24px;
+  background: var(--status-success-bg);
+  border: 1px solid var(--kgx-green);
+  color: var(--kgx-ink);
+  font-size: 13px;
+}
+.attached-estimate-pill strong {
+  display: block;
+  color: var(--kgx-green);
+  margin-bottom: 3px;
+}
+.attached-estimate-pill.active {
+  display: flex;
+}
+
+.form-submit-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--kgx-line);
+}
+.form-privacy-note {
+  font-size: 11.5px;
+  color: var(--kgx-muted);
+}
+
+.status-banner {
+  display: none;
+  padding: 16px 18px;
+  margin-top: 20px;
+  border: 1px solid;
+  font-size: 14px;
+}
+.status-banner.visible {
+  display: block;
+}
+.status-banner.success {
+  background: var(--status-success-bg);
+  border-color: var(--kgx-green);
+  color: #12351A;
+}
+.status-banner.error {
+  background: var(--status-danger-bg);
+  border-color: var(--status-danger);
+  color: #7F1D1D;
+}
+
+@media (max-width: 960px) {
+  .contact-split,
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .form-grid-2 {
+    gap: 0;
+  }
+  .form-box {
+    padding: 26px 20px;
+  }
+}
+
+/* ==========================================================================
+   10. FULL-PAGE ARCHITECTURAL MONOGRAPH SUB-PAGES (/du-an/:slug & /dich-vu/:slug)
+   ========================================================================== */
+.subpage-monograph {
+  min-height: 75vh;
+  background: var(--kgx-paper);
+}
+
+.subpage-folio-bar {
+  border-bottom: 1px solid var(--kgx-line);
+  background: var(--kgx-vellum);
+}
+.subpage-folio-inner {
+  min-height: 54px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.subpage-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 14px 6px 0;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kgx-ink);
+  cursor: pointer;
+  transition: color var(--dur-fast) ease;
+}
+.subpage-back-btn:hover {
+  color: var(--kgx-green);
+}
+
+.subpage-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--kgx-muted);
+}
+.subpage-breadcrumb a {
+  color: var(--kgx-muted);
+  text-decoration: none;
+}
+.subpage-breadcrumb a:hover {
+  color: var(--kgx-green);
+}
+#detailDialogMeta {
+  color: var(--kgx-green);
+  font-weight: 600;
+}
+
+.subpage-body {
+  padding-top: 52px;
+  padding-bottom: 88px;
+}
+
+.monograph-header {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 48px;
+  align-items: end;
+  padding-bottom: 36px;
+  border-bottom: 1px solid var(--kgx-line-strong);
+}
+.monograph-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.2rem, 3.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  margin: 8px 0 0;
+}
+.monograph-summary-lead {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.76;
+  color: var(--kgx-muted);
+}
+
+.monograph-spec-strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--kgx-line);
+  margin-bottom: 40px;
+}
+.monograph-spec-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--kgx-line);
+}
+.monograph-spec-cell:first-child {
+  padding-left: 0;
+}
+.monograph-spec-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+.monograph-spec-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--kgx-muted);
+  margin-bottom: 4px;
+}
+.monograph-spec-val {
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kgx-ink);
+}
+
+.monograph-hero-plate {
+  aspect-ratio: 16 / 9.2;
+  background: var(--kgx-limestone);
+  border: 1px solid var(--kgx-line);
+  overflow: hidden;
+}
+.monograph-hero-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-gallery-thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+.thumb-btn {
+  width: 108px;
+  height: 72px;
+  padding: 0;
+  border: 1.5px solid var(--kgx-line);
+  cursor: pointer;
+  flex-shrink: 0;
+  background: var(--kgx-limestone);
+  opacity: 0.72;
+  transition: opacity var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.thumb-btn:hover,
+.thumb-btn[aria-current="true"] {
+  opacity: 1;
+  border-color: var(--kgx-green);
+}
+.thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.monograph-essay-grid {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 56px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--kgx-line);
+}
+
+.monograph-blueprint-grid {
+  display: grid;
+  grid-template-columns: 6fr 6fr;
+  gap: 48px;
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--kgx-line);
+}
+
+.timeline-ledger {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-top: 1px solid var(--kgx-line-strong);
+}
+.timeline-ledger li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--kgx-line);
+  font-size: 14.5px;
+}
+
+@media (max-width: 960px) {
+  .monograph-header,
+  .monograph-essay-grid,
+  .monograph-blueprint-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .monograph-spec-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .monograph-spec-cell {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--kgx-line);
+  }
+}
+
+/* ==========================================================================
+   11. BRAND COLOPHON FOOTER
+   ========================================================================== */
+.site-footer {
+  background: var(--kgx-charcoal);
+  color: #D5D0C5;
+  padding: 68px 0 42px;
+  border-top: 1px solid var(--kgx-dark-line);
+}
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 36px;
+  padding-bottom: 42px;
+  border-bottom: 1px solid var(--kgx-dark-line);
+}
+.footer-tagline {
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  color: var(--kgx-dark-muted);
+  max-width: 38ch;
+  line-height: 1.6;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 26px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+}
+.footer-links a {
+  color: #D5D0C5;
+  text-decoration: none;
+  transition: color var(--dur-fast) ease;
+}
+.footer-links a:hover {
+  color: #ffffff;
+}
+.footer-atelier-link {
+  padding: 6px 12px;
+  border: 1px solid var(--kgx-dark-line);
+  color: var(--kgx-dark-accent) !important;
+}
+.footer-atelier-link:hover {
+  border-color: var(--kgx-dark-accent);
+  background: rgba(156, 192, 164, 0.08);
+}
+.footer-bottom {
+  padding-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #ADA79B; /* >6.8:1 contrast on #141815 */
+}
+
+/* ==========================================================================
+   KHÔNG GIAN XANH (KGX) — STUDIO ATELIER ADMIN STYLESHEET (/admin v3.0)
+   100% Unified Architectural Materiality with Public Monograph Website
+   0px T-Square Geometry • Archival Paper & Vellum • Zero SaaS Plastic
+   ========================================================================== */
+
+body.admin-body {
+  background: var(--kgx-paper);
+  color: var(--kgx-ink);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+/* ==========================================================================
+   1. SPLIT-SCREEN ARCHITECTURAL ATELIER LOGIN GATE
+   ========================================================================== */
+.auth-screen {
+  min-height: 100vh;
+  display: flex;
+  background: var(--kgx-paper);
+}
+
+.auth-split-grid {
+  width: 100%;
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+}
+
+.auth-brand-panel {
+  background: var(--kgx-charcoal);
+  color: var(--kgx-dark-ink);
+  padding: 56px 52px;
+  border-right: 1px solid var(--kgx-dark-line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  background-image:
+    linear-gradient(to right, rgba(244, 241, 234, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(244, 241, 234, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.auth-eyebrow {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--kgx-dark-accent);
+  margin-bottom: 16px;
+}
+
+.auth-manifesto-heading {
+  font-size: clamp(2rem, 3.1vw, 2.9rem);
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0 0 20px;
+  color: var(--kgx-dark-ink);
+}
+.auth-manifesto-heading em {
+  color: var(--kgx-dark-accent);
+  font-style: italic;
+}
+
+.auth-manifesto-copy {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.76;
+  color: var(--kgx-dark-muted);
+  max-width: 48ch;
+}
+
+.auth-studio-ledger {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--kgx-dark-line);
+  padding-top: 22px;
+  gap: 20px;
+  font-size: 11.5px;
+}
+.auth-studio-ledger span {
+  display: block;
+  color: var(--kgx-dark-muted);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  margin-bottom: 4px;
+}
+.auth-studio-ledger strong {
+  color: var(--kgx-dark-ink);
+  font-weight: 500;
+}
+
+.auth-form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 32px;
+  background: var(--kgx-paper);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--kgx-vellum);
+  border: 1px solid var(--kgx-line-strong);
+  padding: 40px 42px;
+}
+
+.auth-sheet-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--kgx-muted);
+  padding-bottom: 14px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--kgx-line);
+}
+
+.auth-title {
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.14;
+  margin: 0 0 8px;
+  color: var(--kgx-ink);
+}
+
+.auth-subtitle {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--kgx-muted);
+  line-height: 1.6;
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.adm-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--kgx-ink);
+  margin-bottom: 6px;
+}
+
+.pw-field-wrap {
+  position: relative;
+}
+.pw-toggle-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: 1px solid var(--kgx-line);
+  color: var(--kgx-muted);
+  font-size: 10.5px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.pw-toggle-btn:hover {
+  border-color: var(--kgx-ink);
+  color: var(--kgx-ink);
+}
+
+.auth-error-msg {
+  color: var(--status-danger);
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  min-height: 46px;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.dev-rbac-ledger-wrap {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--kgx-line);
+}
+.dev-rbac-caption {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--kgx-muted);
+  margin-bottom: 12px;
+}
+
+.dev-role-pills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid var(--kgx-line);
+  border-left: 1px solid var(--kgx-line);
+}
+.dev-role-btn {
+  padding: 11px 12px;
+  background: var(--kgx-paper);
+  border: none;
+  border-right: 1px solid var(--kgx-line);
+  border-bottom: 1px solid var(--kgx-line);
+  text-align: left;
+  cursor: pointer;
+  color: var(--kgx-ink);
+  transition: background var(--dur-fast) ease;
+}
+.dev-role-btn:hover {
+  background: var(--status-success-bg);
+}
+.dev-role-idx {
+  display: block;
+  font-size: 10px;
+  color: var(--kgx-green);
+  letter-spacing: 0.06em;
+}
+.dev-role-btn strong {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.dev-role-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--kgx-muted);
+  margin-top: 2px;
+}
+
+.auth-return-row {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--kgx-line-subtle);
+}
+.auth-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--kgx-ink);
+  text-decoration: none;
+}
+.auth-return-link:hover {
+  color: var(--kgx-green);
+}
+
+@media (max-width: 980px) {
+  .auth-split-grid {
+    grid-template-columns: 1fr;
+  }
+  .auth-brand-panel {
+    padding: 36px 24px;
+    border-right: none;
+    border-bottom: 1px solid var(--kgx-dark-line);
+  }
+  .auth-form-panel {
+    padding: 32px 18px;
+  }
+  .auth-card {
+    padding: 28px 22px;
+  }
+}
+
+/* ==========================================================================
+   2. MAIN STUDIO ATELIER SHELL
+   ========================================================================== */
+.admin-shell {
+  display: none;
+  min-height: 100vh;
+}
+.admin-shell.authenticated {
+  display: grid;
+  grid-template-columns: 268px 1fr;
+}
+
+.admin-sidebar {
+  background: var(--kgx-charcoal);
+  color: var(--kgx-dark-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-right: 1px solid var(--kgx-dark-line);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+}
+
+.sidebar-brand {
+  padding: 22px 22px 18px;
+  border-bottom: 1px solid var(--kgx-dark-line);
+}
+.sidebar-logo-link {
+  display: block;
+  width: 148px;
+  margin-bottom: 8px;
+}
+.sidebar-logo-link svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.sidebar-brand-sub {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--kgx-dark-muted);
+  display: block;
+}
+
+.sidebar-nav {
+  padding: 12px 0;
+  display: grid;
+}
+
+.side-nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  background: transparent;
+  color: #CFCAC0;
+  border: none;
+  border-left: 2.5px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.side-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.side-idx {
+  font-size: 11px;
+  color: #8E8A80;
+}
+.side-nav-btn:hover {
+  background: rgba(244, 241, 234, 0.05);
+  color: #ffffff;
+}
+.side-nav-btn[aria-current="page"] {
+  background: rgba(35, 97, 48, 0.22);
+  border-left-color: var(--kgx-dark-accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.side-nav-btn[aria-current="page"] .side-idx {
+  color: var(--kgx-dark-accent);
+}
+
+.nav-count-pill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 2px 7px;
+  border: 1px solid var(--kgx-dark-line);
+  background: rgba(244, 241, 234, 0.08);
+  color: var(--kgx-dark-ink);
+}
+
+.sidebar-footer {
+  padding: 18px 22px;
+  border-top: 1px solid var(--kgx-dark-line);
+  display: grid;
+  gap: 8px;
+}
+.sidebar-ext-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--kgx-dark-accent);
+  font-size: 12.5px;
+  text-decoration: none;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--kgx-dark-line);
+}
+.sidebar-ext-link:hover {
+  color: #ffffff;
+}
+.sidebar-tech-meta {
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  color: #8E8A80;
+}
+
+/* Main Workspace */
+.admin-main-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: 68px;
+  background: color-mix(in srgb, var(--kgx-paper) 96%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--kgx-line);
+  padding: 10px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.mobile-side-toggle {
+  display: none;
+  min-height: 38px;
+  padding: 6px 10px;
+  background: var(--kgx-vellum);
+  border: 1px solid var(--kgx-line-strong);
+  cursor: pointer;
+}
+
+.breadcrumb-text {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--kgx-muted);
+  text-transform: uppercase;
+}
+.breadcrumb-text strong {
+  color: var(--kgx-ink);
+}
+
+.topbar-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.topbar-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--kgx-ink);
+}
+
+.role-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+  background: var(--status-success-bg);
+  color: var(--kgx-green);
+  border: 1px solid rgba(35, 97, 48, 0.35);
+  font-weight: 600;
+}
+.role-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--kgx-green);
+}
+
+.admin-workspace {
+  padding: 32px;
+  max-width: 1480px;
+  width: 100%;
+}
+
+/* Module Editorial Header */
+.atelier-module-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--kgx-line-strong);
+}
+.atelier-module-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--kgx-green);
+  margin-bottom: 6px;
+}
+.atelier-module-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 2.6vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.12;
+  margin: 0;
+  color: var(--kgx-ink);
+}
+.atelier-module-sub {
+  display: block;
+  font-size: 13.5px;
+  color: var(--kgx-muted);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   3. SHARED-HAIRLINE ARCHITECTURAL KPI LEDGER (Zero SaaS Rounded Boxes)
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--kgx-line-strong);
+  border-left: 1px solid var(--kgx-line);
+  background: var(--kgx-vellum);
+  margin-bottom: 28px;
+}
+.kpi-card {
+  background: var(--kgx-vellum);
+  border-right: 1px solid var(--kgx-line);
+  border-bottom: 1px solid var(--kgx-line);
+  padding: 22px 24px;
+  transition: background var(--dur-fast) ease;
+}
+.kpi-card:hover {
+  background: #ffffff;
+}
+.kpi-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--kgx-muted);
+  display: block;
+}
+.kpi-value {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.08;
+  color: var(--kgx-ink);
+  margin-top: 8px;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.kpi-value.kpi-code {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  padding-top: 8px;
+}
+.kpi-sub {
+  font-size: 12.5px;
+  color: var(--kgx-muted);
+  margin-top: 6px;
+  display: block;
+}
+
+/* ==========================================================================
+   4. DRAFTING SHEETS, CONTROLS & ARCHITECTURAL TABLES
+   ========================================================================== */
+.panel-card {
+  background: var(--kgx-vellum);
+  border: 1px solid var(--kgx-line);
+  border-top: 1px solid var(--kgx-line-strong);
+  border-radius: 0;
+  padding: 24px 26px;
+  margin-bottom: 24px;
+}
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--kgx-line);
+}
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.2;
+  margin: 0;
+  color: var(--kgx-ink);
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.adm-input,
+.adm-select,
+.adm-textarea {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--kgx-line);
+  border-radius: 0;
+  background: var(--kgx-paper);
+  color: var(--kgx-ink);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  transition: border-color var(--dur-fast) ease, background var(--dur-fast) ease;
+}
+.adm-input:focus,
+.adm-select:focus,
+.adm-textarea:focus {
+  border-color: var(--kgx-green);
+  background: #ffffff;
+}
+.adm-textarea {
+  width: 100%;
+  min-height: 88px;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 0;
+  border: 1px solid var(--kgx-line-strong);
+  background: var(--kgx-paper);
+  color: var(--kgx-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease;
+}
+.adm-btn:hover {
+  background: var(--kgx-ink);
+  color: var(--kgx-paper);
+}
+.adm-btn-primary {
+  background: var(--kgx-green);
+  border-color: var(--kgx-green);
+  color: #ffffff;
+}
+.adm-btn-primary:hover {
+  background: var(--kgx-green-deep);
+  border-color: var(--kgx-green-deep);
+  color: #ffffff;
+}
+.adm-btn-danger {
+  background: transparent;
+  border-color: var(--status-danger);
+  color: var(--status-danger);
+}
+.adm-btn-danger:hover {
+  background: var(--status-danger);
+  color: #ffffff;
+}
+.adm-btn-sm {
+  min-height: 32px;
+  padding: 5px 11px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border-color: var(--kgx-line);
+}
+.adm-btn-sm:hover {
+  border-color: var(--kgx-ink);
+}
+.topbar-alert-btn {
+  background: var(--kgx-vellum);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+.adm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.adm-table th {
+  text-align: left;
+  padding: 11px 14px;
+  background: color-mix(in srgb, var(--kgx-limestone) 65%, var(--kgx-paper));
+  border-top: 1px solid var(--kgx-line);
+  border-bottom: 1px solid var(--kgx-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--kgx-muted);
+  white-space: nowrap;
+}
+.adm-table td {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--kgx-line-subtle);
+  vertical-align: middle;
+}
+.adm-table tr:hover td {
+  background: var(--kgx-paper);
+}
+.num-col {
+  text-align: right !important;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* T-Square Architectural Status Tags (Square Dot + Hairline Border — Zero Pill) */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 0;
+  border: 1px solid currentColor;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.badge::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  flex-shrink: 0;
+}
+.badge-published, .badge-won {
+  background: var(--status-success-bg);
+  color: var(--status-success);
+}
+.badge-draft, .badge-warn {
+  background: var(--status-warn-bg);
+  color: var(--status-warn);
+}
+.badge-archived, .badge-lost {
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+.badge-new, .badge-info {
+  background: var(--status-info-bg);
+  color: var(--status-info);
+}
+
+/* Modal / Drafting Sheet */
+.adm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(20, 24, 21, 0.72);
+  backdrop-filter: blur(3px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 32px 16px;
+  overflow-y: auto;
+}
+.adm-modal-backdrop.open {
+  display: flex;
+}
+.adm-modal-box {
+  width: 100%;
+  max-width: 880px;
+  background: var(--kgx-vellum);
+  border-radius: 0;
+  border: 1px solid var(--kgx-line-strong);
+  overflow: hidden;
+  margin: auto 0;
+}
+.adm-modal-hdr {
+  padding: 16px 26px;
+  background: var(--kgx-paper);
+  border-bottom: 1px solid var(--kgx-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.adm-modal-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--kgx-ink);
+}
+.adm-modal-body {
+  padding: 26px;
+}
+
+/* Toast Notification */
+.adm-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 120;
+  background: var(--kgx-charcoal);
+  color: var(--kgx-dark-ink);
+  border: 1px solid var(--kgx-dark-line);
+  border-left: 3px solid var(--kgx-green);
+  padding: 13px 20px;
+  border-radius: 0;
+  font-size: 13.5px;
+  display: none;
+}
+.adm-toast.error {
+  border-left-color: var(--status-danger);
+}
+.adm-toast.visible {
+  display: block;
+}
+
+@media (max-width: 1120px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 920px) {
+  .admin-shell.authenticated {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: fixed;
+    left: -280px;
+    top: 0;
+    bottom: 0;
+    width: 268px;
+    z-index: 70;
+    transition: left var(--dur-base) var(--ease-architectural);
+  }
+  .admin-sidebar.mobile-open {
+    left: 0;
+  }
+  .mobile-side-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+  .admin-topbar {
+    padding: 10px 18px;
+  }
+  .admin-workspace {
+    padding: 22px 18px;
+  }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+  .dev-role-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
+    /* Unified Architectural Folio Switcher Ribbon (0px T-Square, Zero Plastic SaaS Pills) */
+    .folio-switcher-ribbon {
+      background: #141815;
+      color: #F4F1EA;
+      border-bottom: 1px solid rgba(244, 241, 234, 0.16);
+      padding: 0 24px;
+      min-height: 42px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      z-index: 80;
+      position: relative;
+    }
+    .folio-ribbon-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      color: #B6B1A5;
+    }
+    .folio-ribbon-brand strong {
+      color: #9CC0A4;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+    .folio-switch-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      border-left: 1px solid rgba(244, 241, 234, 0.14);
+    }
+    .folio-tab-btn {
+      background: transparent;
+      color: #CFCAC0;
+      border: none;
+      border-right: 1px solid rgba(244, 241, 234, 0.14);
+      border-radius: 0;
+      padding: 10px 16px;
+      min-height: 42px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+    .folio-tab-btn:hover {
+      background: rgba(244, 241, 234, 0.06);
+      color: #ffffff;
+    }
+    .folio-tab-btn[aria-selected="true"] {
+      background: var(--kgx-green);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    @media (max-width: 900px) {
+      .folio-switcher-ribbon {
+        padding: 8px 14px;
+      }
+      .folio-switch-tabs {
+        width: 100%;
+        border-top: 1px solid rgba(244, 241, 234, 0.14);
+      }
+      .folio-tab-btn {
+        flex: 1 1 48%;
+        border-bottom: 1px solid rgba(244, 241, 234, 0.12);
+      }
+    }
+
+    /* KGX white surfaces and Vietnamese typography, shared by every mockup view. */
+    body { font-feature-settings: "kern" 1, "liga" 1; font-kerning: normal; text-rendering: optimizeLegibility; }
+    h1, h2, h3, h4, .font-serif { font-synthesis: none; }
+    .hero-title, .section-title, .monograph-title { line-height: 1.3; letter-spacing: -0.025em; }
+    sup { font-size: .7em; line-height: 0; vertical-align: super; }
+    .site-header { background: #FFFFFF; }
+    .desktop-nav { gap: 20px; }
+    .nav-group { position: relative; }
+    .nav-toggle { align-items: center; min-height: 44px; font-family: var(--font-sans); background: transparent; border: 0; border-bottom: 1px solid transparent; cursor: pointer; letter-spacing: .025em; gap: 10px; }
+    .nav-chevron { width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid; transform: rotate(45deg); transition: transform 180ms ease; }
+    .nav-toggle[aria-expanded="true"] .nav-chevron { transform: rotate(225deg); }
+    .nav-dropdown { position: absolute; top: 100%; left: 0; width: max-content; min-width: 260px; max-width: min(360px, 90vw); padding: 8px; background: #FFFFFF; border: 1px solid #E5E5E5; border-top-color: #171715; z-index: 60; }
+    .nav-dropdown[hidden] { display: none; }
+    .desktop-nav .nav-group:last-child .nav-dropdown { left: auto; right: 0; }
+    .nav-dropdown a, .mobile-drawer-links .nav-dropdown a { display: flex; align-items: center; min-height: 44px; padding: 12px; font: 500 14px/1.6 var(--font-sans); color: #171715; text-decoration: none; border: 0; transition: background 180ms ease, color 180ms ease; white-space: normal; }
+    .nav-dropdown a:hover { background: #F5F5F5; color: var(--kgx-green); }
+    .nav-toggle:focus-visible, .nav-dropdown a:focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
+    .mobile-drawer { max-height: calc(100dvh - 80px); overflow-y: auto; background: #FFFFFF; }
+    .mobile-drawer .nav-toggle { width: 100%; justify-content: space-between; border-bottom: 1px solid #E5E5E5; padding: 14px 2px; text-align: left; font-size: 15px; }
+    .mobile-drawer .nav-dropdown { position: static; width: 100%; min-width: 0; max-width: none; background: #FAFAFA; }
+    .admin-sidebar { background: #FAFAFA; border-right: 1px solid #E5E5E5; color: #171715; }
+    .admin-sidebar .side-nav-btn, .admin-sidebar a, .admin-sidebar .sidebar-brand-sub, .admin-sidebar .sidebar-tech-meta { color: #171715; }
+    .admin-sidebar svg text { fill: #236130; }
+    .admin-sidebar .side-nav-btn:hover { background: #F5F5F5; color: #236130; } .admin-sidebar .side-nav-btn[aria-current="page"] { color: #236130; background: #F5F5F5; border-left-color: #236130; } .admin-sidebar .nav-count-pill { color: #171715; border-color: #E5E5E5; }
+    .admin-sidebar .sidebar-footer, .admin-sidebar .sidebar-brand { border-color: #E5E5E5; }
+    @media (max-width: 768px) { .header-cta-btn, .mobile-menu-btn { min-height: 44px; } }
+    @media (max-width: 374px) { .header-cta-btn { display: none; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+    .desktop-nav { gap: 14px; } .desktop-nav > .nav-link { align-items: center; } .desktop-nav > .nav-link, .desktop-nav .nav-toggle { font-size: 11px; letter-spacing: 0; min-height:44px; }
+    .menu-editor-group { padding:20px; margin:20px 0; border:1px solid #E5E5E5; min-width:0; }
+    .menu-editor-row { display:grid; grid-template-columns:1fr 1fr auto; gap:12px; align-items:end; margin:12px 0; }
+    .menu-editor-row label { display:grid; gap:8px; font-size:13px; } .menu-editor-children { padding-left:24px; border-left:1px solid #E5E5E5; }
+    .menu-row-actions, .menu-editor-actions { display:flex; flex-wrap:wrap; gap:8px; } .menu-row-actions button, .menu-editor-actions button { min-height:44px; min-width:44px; }
+    .mobile-drawer-links > .nav-link { min-height:48px; font:500 15px/1.6 var(--font-sans); }
+    @media (min-width:1181px) and (max-width:1350px) { .header-inner { gap:12px; } .desktop-nav { gap:9px; } .header-inner .brand-logo { width:150px; } .header-cta-btn { padding:12px; letter-spacing:0; } }
+    @media (max-width:768px) { .menu-editor-row { grid-template-columns:1fr; } .menu-editor-children { padding-left:12px; } }
+  </style>
+</head>
+<body>
+  <a href="#surfacePublicWrapper" class="skip-link">Chuyển đến nội dung chính</a>
+
+  <!-- Architectural Folio Switcher Ribbon (4 Unified Views) -->
+  <div class="folio-switcher-ribbon" role="region" aria-label="Chuyển đổi các mặt trang thiết kế đồng bộ KGX">
+    <div class="folio-ribbon-brand">
+      <strong>KGX MONOGRAPH &amp; ATELIER v3.0</strong>
+      <span>• Hệ thiết kế đồng nhất 04 phân khu (Bản chạy trực tiếp SQLite: http://127.0.0.1:4780)</span>
+    </div>
+    <div class="folio-switch-tabs" role="tablist">
+      <button type="button" role="tab" class="folio-tab-btn" data-surface="home" aria-selected="true">Trang chủ Chuyên khảo</button>
+      <button type="button" role="tab" class="folio-tab-btn" data-surface="subpage" aria-selected="false">Trang Chi tiết Công trình</button>
+      <button type="button" role="tab" class="folio-tab-btn" data-surface="login" aria-selected="false">Cổng Xác thực Studio</button>
+      <button type="button" role="tab" class="folio-tab-btn" data-surface="admin" aria-selected="false">Quản trị Atelier CMS/CRM</button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PUBLIC WEBSITE SHELL (SHARED HEADER + HOME + SUB-PAGE + FOOTER)       -->
+  <!-- ===================================================================== -->
+  <div id="surfacePublicWrapper">
+    <header class="site-header" id="mTopHeader">
+      <div class="container-kgx header-inner">
+        <a href="#m-hero" id="mLogoHomeLink" class="brand-logo" aria-label="Không Gian Xanh — Trang chủ">
+          <svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+            <polygon points="18,52 21,49.5 21,102 18,102" fill="#888B8D"/>
+            <polygon points="23,48 26,45.5 26,102 23,102" fill="#888B8D"/>
+            <polygon points="28,44 31,41.5 31,102 28,102" fill="#888B8D"/>
+            <polygon points="33,40 44,48 44,102 33,102" fill="#236130"/>
+            <polygon points="47,22 75,2 75,102 47,102" fill="#236130"/>
+            <polygon points="78,5 83,10 83,102 78,102" fill="#888B8D"/>
+            <polygon points="87,13 92,18 92,102 87,102" fill="#888B8D"/>
+            <polygon points="96,21 100,25 100,102 96,102" fill="#888B8D"/>
+            <polygon points="81,36 106,19 106,102 81,102" fill="#236130"/>
+            <polygon points="109,22 114,27 114,102 109,102" fill="#888B8D"/>
+            <polygon points="118,30 123,35 123,102 118,102" fill="#888B8D"/>
+            <polygon points="127,38 131,42 131,102 127,102" fill="#888B8D"/>
+            <polygon points="116,52 134,38 134,102 116,102" fill="#236130"/>
+            <polygon points="137,41 140,44 140,102 137,102" fill="#888B8D"/>
+            <polygon points="143,46 146,49 146,102 143,102" fill="#888B8D"/>
+            <polygon points="149,51 152,54 152,102 149,102" fill="#888B8D"/>
+            <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#236130"/>
+            <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#236130"/>
+            <polygon points="308,102 357,53 377,53 328,102" fill="#236130"/>
+            <polygon points="310,53 330,53 342,65 332,75" fill="#236130"/>
+            <polygon points="353,80 363,70 377,102 357,102" fill="#236130"/>
+            <rect x="14" y="106" width="363" height="3" fill="#888B8D"/>
+            <text x="195" y="129" text-anchor="middle" fill="#236130" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+            <text x="195" y="147" text-anchor="middle" fill="#236130" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+          </svg>
+        </a>
+
+        <nav class="desktop-nav" aria-label="Điều hướng chính"><div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="desktop-submenu-0">Dịch Vụ<span class="nav-chevron" aria-hidden="true"></span></button><div id="desktop-submenu-0" class="nav-dropdown" hidden><a href="#m-services" data-mnav="m-services" data-nav-action="service:0">Thiết Kế &amp; Thi Công Kiến Trúc</a><a href="#m-services" data-mnav="m-services" data-nav-action="service:2">Thiết Kế &amp; Thi Công Xây Dựng</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="desktop-submenu-1">Dự Án<span class="nav-chevron" aria-hidden="true"></span></button><div id="desktop-submenu-1" class="nav-dropdown" hidden><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:architecture">Thiết Kế Kiến Trúc</a><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:interior">Thiết Kế Nội Thất</a><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:completed">Thi Công &amp; Hoàn Thiện</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="desktop-submenu-2">Tin Tức<span class="nav-chevron" aria-hidden="true"></span></button><div id="desktop-submenu-2" class="nav-dropdown" hidden><a href="#m-about" data-mnav="m-about">Góc Nhìn Gia Chủ</a><a href="#m-estimator" data-mnav="m-estimator">Cẩm Nang Xây Nhà</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="desktop-submenu-3">Hồ Sơ & Báo Giá<span class="nav-chevron" aria-hidden="true"></span></button><div id="desktop-submenu-3" class="nav-dropdown" hidden><a href="#m-estimator" data-mnav="m-estimator" data-nav-action="quote:design">Tư Vấn &amp; Báo Giá Thiết Kế</a><a href="#m-estimator" data-mnav="m-estimator" data-nav-action="quote:build">Tư Vấn &amp; Báo Giá Thi Công</a></div></div></nav>
+
+        <div class="header-actions">
+          <a href="#m-contact" class="btn-primary header-cta-btn" data-mnav="m-contact">Đặt lịch tư vấn</a>
+          <button type="button" id="mMobileBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="mMobileDrawer" aria-label="Mở menu điều hướng">
+            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="0" y1="2" x2="18" y2="2"></line>
+              <line x1="0" y1="7" x2="18" y2="7"></line>
+              <line x1="0" y1="12" x2="18" y2="12"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <nav id="mMobileDrawer" class="mobile-drawer" aria-label="Điều hướng di động">
+        <div class="mobile-drawer-links"><div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="mobile-submenu-0">Dịch Vụ<span class="nav-chevron" aria-hidden="true"></span></button><div id="mobile-submenu-0" class="nav-dropdown" hidden><a href="#m-services" data-mnav="m-services" data-nav-action="service:0">Thiết Kế &amp; Thi Công Kiến Trúc</a><a href="#m-services" data-mnav="m-services" data-nav-action="service:2">Thiết Kế &amp; Thi Công Xây Dựng</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="mobile-submenu-1">Dự Án<span class="nav-chevron" aria-hidden="true"></span></button><div id="mobile-submenu-1" class="nav-dropdown" hidden><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:architecture">Thiết Kế Kiến Trúc</a><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:interior">Thiết Kế Nội Thất</a><a href="#m-projects" data-mnav="m-projects" data-nav-action="project:completed">Thi Công &amp; Hoàn Thiện</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="mobile-submenu-2">Tin Tức<span class="nav-chevron" aria-hidden="true"></span></button><div id="mobile-submenu-2" class="nav-dropdown" hidden><a href="#m-about" data-mnav="m-about">Góc Nhìn Gia Chủ</a><a href="#m-estimator" data-mnav="m-estimator">Cẩm Nang Xây Nhà</a></div></div>
+<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="mobile-submenu-3">Hồ Sơ & Báo Giá<span class="nav-chevron" aria-hidden="true"></span></button><div id="mobile-submenu-3" class="nav-dropdown" hidden><a href="#m-estimator" data-mnav="m-estimator" data-nav-action="quote:design">Tư Vấn &amp; Báo Giá Thiết Kế</a><a href="#m-estimator" data-mnav="m-estimator" data-nav-action="quote:build">Tư Vấn &amp; Báo Giá Thi Công</a></div></div></div>
+      </nav>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- SURFACE 01: HOME MONOGRAPH                                          -->
+    <!-- =================================================================== -->
+    <main id="protoHomeMain">
+      <!-- HERO -->
+      <section id="m-hero" class="hero-section">
+        <div class="hero-grid">
+          <div class="hero-manifesto">
+            <div>
+              <div class="eyebrow-row">
+                <span>THỰC HÀNH KIẾN TRÚC TỪ 2011</span>
+                <span>TP.HCM • VŨNG TÀU • ĐÀ NẴNG</span>
+              </div>
+
+              <h1 class="hero-title">
+                Kiến tạo không gian sống <em class="italic-accent">bền vững</em> từ giải pháp vi khí hậu &amp; xưởng chế tác riêng.
+              </h1>
+
+              <p class="hero-lead">
+                Không Gian Xanh (KGX) là đơn vị tư vấn thiết kế kiến trúc, thi công xây dựng và sản xuất nội thất trọn gói một đầu mối — bảo toàn trọn vẹn tỷ lệ bản vẽ đến từng chi tiết mộc tại nhà xưởng 2.500m².
+              </p>
+
+              <div class="hero-cta-group">
+                <a href="#m-projects" class="btn-primary">
+                  <span>Khám phá công trình</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                  </svg>
+                </a>
+                <a href="#m-contact" class="btn-editorial-link">
+                  <span>Nhận tư vấn cùng Kiến trúc sư chủ trì</span>
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+                    <path d="M3.5 10.5L10.5 3.5M5 3.5h5.5V9"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="hero-pillars" aria-label="Năng lực cốt lõi Không Gian Xanh">
+              <div class="hero-pillar-item">
+                <span class="pillar-label">Hành trình</span>
+                <span class="pillar-val tabular-nums">Từ 2011</span>
+                <span class="pillar-sub">TP.HCM • Vũng Tàu • Đà Nẵng</span>
+              </div>
+              <div class="hero-pillar-item">
+                <span class="pillar-label">Chế tác nội bộ</span>
+                <span class="pillar-val tabular-nums">2.500 m²</span>
+                <span class="pillar-sub">Xưởng mộc CNC &amp; Sơn 5 lớp</span>
+              </div>
+              <div class="hero-pillar-item">
+                <span class="pillar-label">Cam kết kỹ thuật</span>
+                <span class="pillar-val tabular-nums">05 – 10 Năm</span>
+                <span class="pillar-sub">Bảo hành kết cấu &amp; Nội thất</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-plate-col">
+            <div class="hero-img-frame" data-image-slot="mockup-hero">
+              <img id="mHeroImg" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=82" alt="Công trình tiêu biểu Không Gian Xanh">
+            </div>
+
+            <div class="hero-caption-bar">
+              <div>
+                <div class="hero-caption-meta">
+                  <span id="mHeroCode" class="hero-caption-code">HỒ SƠ #KGX—01</span>
+                  <span aria-hidden="true">—</span>
+                  <span id="mHeroLoc">ĐƯỜNG 3/2, VŨNG TÀU • 360 M²</span>
+                </div>
+                <button type="button" id="mHeroTitle" class="hero-caption-title-btn">
+                  Lavida Residences — Biệt thự nghỉ dưỡng nhiệt đới &amp; Nội thất gỗ Óc Chó
+                </button>
+              </div>
+              <div class="slide-switcher" id="mHeroSlides"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 01. PORTFOLIO -->
+      <section id="m-projects" class="section-block">
+        <div class="container-kgx">
+          <div class="portfolio-toolbar">
+            <div>
+              <span class="section-eyebrow">Danh mục Hồ sơ Công trình</span>
+              <h2 class="section-heading">Tuyển tập dự án thiết kế &amp; thi công</h2>
+            </div>
+            <div class="filter-bar" id="mPortfolioFilters" role="tablist"></div>
+          </div>
+          <div id="mProjectsGrid" class="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 02. SERVICES -->
+      <section id="m-services" class="section-block section-limestone">
+        <div class="container-kgx">
+          <div class="services-layout">
+            <div class="services-intro-col">
+              <span class="section-eyebrow">Năng lực Thực hành Chuyên sâu</span>
+              <h2 class="section-heading">Một đầu mối chịu trách nhiệm xuyên suốt.</h2>
+              <p class="services-lead">
+                Kiến trúc sư chủ trì phối hợp trực tiếp cùng Kỹ sư kết cấu và Quản đốc nhà xưởng ngay từ bản phác thảo đầu tiên — triệt tiêu hoàn toàn độ vênh giữa bản vẽ 3D và công trình thực tế.
+              </p>
+
+              <div class="services-sticky-card">
+                <div class="services-preview-frame" data-image-slot="mockup-service-preview">
+                  <img id="mSvcImg" src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80" alt="Minh họa dịch vụ">
+                </div>
+                <div class="services-plate-meta">
+                  <span id="mSvcCaption" class="font-mono">CHUYÊN MÔN — THIẾT KẾ KIẾN TRÚC</span>
+                  <p id="mSvcSubText">Phân tích vi khí hậu nhiệt đới, tổ chức thông gió tự nhiên và mặt bằng công năng đa thế hệ.</p>
+                </div>
+              </div>
+            </div>
+
+            <div id="mServicesList" class="services-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. ABOUT KGX (Shared-Hairline Philosophy Ledger + Monograph Voices) -->
+      <section id="m-about" class="section-block">
+        <div class="container-kgx">
+          <div class="about-grid">
+            <div>
+              <span class="section-eyebrow">Bản sắc Không Gian Xanh</span>
+              <h2 class="section-heading">Mười lăm năm kiên định với giá trị thật của không gian ở.</h2>
+            </div>
+            <p class="about-lead">
+              Ra đời năm 2011, Không Gian Xanh phát triển mô hình khép kín Thiết kế – Xây dựng – Xưởng chế tác nội thất tại TP.HCM, Bà Rịa – Vũng Tàu và Đà Nẵng, lấy giải pháp vi khí hậu nhiệt đới và độ bền vật liệu làm thước đo chất lượng.
+            </p>
+          </div>
+
+          <div class="pillars-ledger">
+            <article class="pillar-ledger-cell">
+              <span class="pillar-roman font-serif">I.</span>
+              <span class="pillar-box-code">TRIẾT LÝ KIẾN TRÚC</span>
+              <h3>Tổ chức Vi khí hậu Tự nhiên</h3>
+              <p>Phân tích hướng nắng gắt và luồng gió biển/đô thị để bố trí giếng trời đối lưu, khoảng đệm xanh và hệ lam chắn bức xạ nhiệt hiệu quả.</p>
+            </article>
+            <article class="pillar-ledger-cell">
+              <span class="pillar-roman font-serif">II.</span>
+              <span class="pillar-box-code">NĂNG LỰC CHẾ TÁC</span>
+              <h3>Xưởng Mộc Nội bộ 2.500m²</h3>
+              <p>Chủ động 100% dây chuyền CNC, dán cạnh không đường line PUR và phòng sơn 5 lớp tiêu chuẩn xuất khẩu — không qua trung gian thương mại.</p>
+            </article>
+            <article class="pillar-ledger-cell">
+              <span class="pillar-roman font-serif">III.</span>
+              <span class="pillar-box-code">CAM KẾT MINH BẠCH</span>
+              <h3>Dự toán BOQ &amp; Nghiệm thu Mộc</h3>
+              <p>Bóc tách định lượng rõ ràng từng mã cốt ván E0, đá tự nhiên, phụ kiện Blum/Hafele; mời Gia chủ nghiệm thu mộc thô tại xưởng trước khi lắp đặt.</p>
+            </article>
+          </div>
+
+          <div class="voices-monograph-wrap">
+            <div class="voices-header-row">
+              <span class="font-mono">GHI NHẬN TỪ GIA CHỦ ĐÃ BÀN GIAO</span>
+              <span class="font-mono">NGHIỆM THU THỰC TẾ 2024 – 2026</span>
+            </div>
+            <div class="testimonials-row">
+              <blockquote class="testimonial-card">
+                <p>“Điều gia đình tôi trân trọng nhất ở KGX là sự đồng bộ tuyệt đối giữa bản vẽ của Kiến trúc sư và chất lượng tủ gỗ Óc Chó lắp đặt thực tế. Căn biệt thự đón gió biển rất thoáng mát.”</p>
+                <footer>
+                  <strong>Gia đình Anh Minh &amp; Chị Thảo</strong>
+                  <span>Biệt thự Lavida Residences, TP. Vũng Tàu • 360 m²</span>
+                </footer>
+              </blockquote>
+              <blockquote class="testimonial-card">
+                <p>“Tôi trực tiếp xuống xưởng 2.500m² nghiệm thu phần mộc thô và kiểm tra từng tấm cốt ván chống ẩm E0 trước khi sơn hoàn thiện. Mọi đường ghép mí đá và veneer đều sắc sảo.”</p>
+                <footer>
+                  <strong>Anh Hoàng Quốc Bảo</strong>
+                  <span>The River Sky Penthouse, Thủ Thiêm, TP.HCM • 295 m²</span>
+                </footer>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. FACTORY & BEFORE/AFTER -->
+      <section id="m-factory" class="section-block section-dark">
+        <div class="container-kgx">
+          <div class="factory-header">
+            <div>
+              <span class="section-eyebrow">Xưởng Chế tác 2.500m² &amp; Đối chiếu Hiện trường</span>
+              <h2 class="section-heading">Kiểm chứng sự chuyển hóa từ khung bê tông thô đến không gian hoàn thiện.</h2>
+            </div>
+            <p class="factory-lead">
+              Mỗi chi tiết mộc đều trải qua kiểm định độ ẩm 8–12%, xử lý cốt gỗ đạt chuẩn phát thải Formaldehyde E0 an toàn sức khỏe trước khi xuất xưởng lắp đặt tại công trình.
+            </p>
+          </div>
+
+          <div class="comparator-frame-wrap">
+            <div class="comparator-top-caption font-mono">
+              <span>HỒ SƠ ĐỐI CHIẾU THỰC TẾ — LAVIDA RESIDENCES (360 M²)</span>
+              <span>KÉO THANH TRƯỢT HOẶC DÙNG PHÍM MŨI TÊN ← →</span>
+            </div>
+
+            <div id="mComparator" class="comparator-stage" data-image-slot="mockup-before-after">
+              <img class="comparator-after-img" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=82" alt="Thực tế sau khi bàn giao nội thất">
+              <span class="comparator-badge after">SAU: Hoàn thiện bàn giao thực tế</span>
+
+              <div id="mBeforeClip" class="comparator-before-clip">
+                <img id="mBeforeImg" src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1400&q=80" alt="Hiện trạng khung xây thô trước khi thi công nội thất">
+              </div>
+              <span class="comparator-badge before">TRƯỚC: Hiện trạng khung xây thô</span>
+
+              <button type="button" id="mCompareHandle" class="comparator-handle" role="slider" aria-label="Thanh trượt đối chiếu ảnh Trước và Sau" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+                <span class="comparator-knob" aria-hidden="true">
+                  <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M5 2L1 6l4 4M13 2l4 4-4 4"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+
+            <div class="comparator-scale-bar font-mono" aria-hidden="true">
+              <span>0% HIỆN TRẠNG THÔ</span>
+              <span>50% MẶT CẮT ĐỐI CHIẾU</span>
+              <span>100% BÀN GIAO NỘI THẤT</span>
+            </div>
+          </div>
+
+          <div class="factory-specs-ledger">
+            <div class="factory-spec-cell">
+              <span class="font-mono">TIÊU CHUẨN CỐT VÁN</span>
+              <strong>An Cường E0 / Gỗ Óc Chó FAS</strong>
+              <p>Độ ẩm sấy tiêu chuẩn 10±2% kháng cong vênh khí hậu nhiệt đới ẩm.</p>
+            </div>
+            <div class="factory-spec-cell">
+              <span class="font-mono">CÔNG NGHỆ GIA CÔNG</span>
+              <strong>CNC Nesting &amp; Dán cạnh PUR</strong>
+              <p>Đường keo chống thấm nước tuyệt đối, khe hở lắp dựng chuẩn xác ≤ 1.5mm.</p>
+            </div>
+            <div class="factory-spec-cell">
+              <span class="font-mono">HOÀN THIỆN BỀ MẶT</span>
+              <strong>Buồng sơn Tĩnh điện 5 Lớp</strong>
+              <p>Hệ sơn Inchem (Mỹ) giữ nguyên tom gỗ tự nhiên và chống trầy xước bề mặt.</p>
+            </div>
+            <div class="factory-spec-cell">
+              <span class="font-mono">QUY TRÌNH NGHIỆM THU</span>
+              <strong>Kiểm định 03 Cấp độ</strong>
+              <p>Nghiệm thu mộc thô tại xưởng → Lắp đặt chuẩn laser → Bàn giao hồ sơ bảo hành.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. COST ESTIMATOR (BOQ SPECIFICATION SHEET) -->
+      <section id="m-estimator" class="section-block">
+        <div class="container-kgx">
+          <div class="estimator-header-row">
+            <div>
+              <span class="section-eyebrow">Bảng Khái toán Ngân sách Đầu tư</span>
+              <h2 class="section-heading">Hoạch định ngân sách minh bạch theo cấu hình thực tế</h2>
+            </div>
+            <p class="estimator-lead">
+              Hệ thống tự động nội suy từ bảng định mức đơn giá quản trị tại Admin Atelier. Bạn có thể đính kèm trực tiếp cấu hình này vào phiếu yêu cầu tư vấn.
+            </p>
+          </div>
+
+          <div class="estimator-sheet">
+            <div class="estimator-inputs-col">
+              <div class="est-step-block">
+                <div class="param-label-row">
+                  <span>Loại hình công trình</span>
+                  <span id="mPriceVerLabel" class="font-mono est-ver-tag">PHIÊN BẢN GIÁ: KGX-PRC-2026.01</span>
+                </div>
+                <div id="mEstTypes" class="choice-grid"></div>
+              </div>
+
+              <div class="est-step-block">
+                <div class="param-label-row">
+                  <label for="mEstArea">Tổng diện tích sàn xây dựng / nội thất (m²)</label>
+                  <strong class="tabular-nums"><span id="mEstAreaVal">160</span> m²</strong>
+                </div>
+                <input type="range" id="mEstArea" class="arch-range" style="width:100%;" min="40" max="700" step="10" value="160">
+                <div class="range-marks font-mono" aria-hidden="true">
+                  <span>40 m²</span>
+                  <span>200 m²</span>
+                  <span>400 m²</span>
+                  <span>700 m²</span>
+                </div>
+              </div>
+
+              <div class="est-step-block">
+                <div class="param-label-row"><span>Định hướng phong cách kiến trúc &amp; nội thất</span></div>
+                <div id="mEstStyles" class="choice-grid"></div>
+              </div>
+
+              <div class="est-step-block">
+                <div class="param-label-row"><span>Cấp độ vật liệu &amp; hoàn thiện chế tác</span></div>
+                <div id="mEstGrades" class="choice-grid"></div>
+              </div>
+
+              <div class="est-step-block" style="border-bottom: none; padding-bottom: 0;">
+                <div class="param-label-row"><span>Phạm vi hợp đồng triển khai</span></div>
+                <div id="mEstScopes" class="choice-grid choice-grid-single"></div>
+              </div>
+            </div>
+
+            <div class="estimator-output-col" aria-live="polite">
+              <div>
+                <div class="boq-sheet-header font-mono">
+                  <span>PHIẾU TỔNG HỢP KHÁI TOÁN SƠ BỘ</span>
+                  <span>ĐƠN VỊ: VNĐ</span>
+                </div>
+                <span class="boq-label">TỔNG MỨC ĐẦU TƯ DỰ KIẾN</span>
+                <div id="mEstTotal" class="est-total-number">0 VNĐ</div>
+                <div class="est-range-band">
+                  <span class="font-mono">BIÊN ĐỘ DAO ĐỘNG (±8%):</span>
+                  <strong id="mEstRange" class="font-mono tabular-nums">—</strong>
+                </div>
+                <div id="mEstNote" class="est-Incentive-note"></div>
+
+                <div class="boq-section-divider font-mono">PHÂN BỔ TỶ TRỌNG HẠNG MỤC CHÍNH</div>
+                <ul id="mEstBreakdown" class="breakdown-list"></ul>
+              </div>
+
+              <div class="boq-footer-cta">
+                <button type="button" id="mTransferEstBtn" class="btn-primary boq-submit-btn">
+                  <span>Nhận bảng bóc tách dự toán BOQ chi tiết</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                  </svg>
+                </button>
+                <p class="boq-disclaimer">
+                  *Lưu ý: Khái toán mang tính chất hoạch định ngân sách sơ bộ (chưa bao gồm VAT, ép cọc gia cố nền móng đặc thù hoặc thiết bị điện tử rời).
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. CONTACT & STUDIO DIRECTORY -->
+      <section id="m-contact" class="section-block contact-section">
+        <div class="container-kgx">
+          <div class="contact-split">
+            <div class="studio-directory-col">
+              <span class="section-eyebrow">Liên hệ &amp; Đặt lịch Tư vấn</span>
+              <h2 class="section-heading">Trò chuyện trực tiếp cùng Kiến trúc sư chủ trì</h2>
+              <p class="contact-lead">
+                Mời bạn ghé thăm văn phòng hoặc trực tiếp tham quan nhà xưởng sản xuất nội thất 2.500m² của Không Gian Xanh trước khi quyết định phương án đầu tư.
+              </p>
+
+              <div class="offices-ledger">
+                <div class="office-card">
+                  <h4>Văn phòng TP. Hồ Chí Minh</h4>
+                  <p>Số 248 Nguyễn Công Trứ, Quận 1 &amp; Khu đô thị Vạn Phúc, TP. Thủ Đức</p>
+                </div>
+                <div class="office-card">
+                  <h4>Văn phòng Bà Rịa — Vũng Tàu</h4>
+                  <p>Số 24 Bế Văn Đàn, Phường Tam Thắng, TP. Vũng Tàu</p>
+                </div>
+                <div class="office-card">
+                  <h4>Văn phòng TP. Đà Nẵng &amp; Xưởng 2.500m²</h4>
+                  <p>Quận Hải Châu, TP. Đà Nẵng • Nhà xưởng chế tác: Hóc Môn &amp; Bà Rịa</p>
+                </div>
+              </div>
+
+              <div class="direct-hotline-bar">
+                <div>
+                  <span class="font-mono">ĐƯỜNG DÂY NÓNG KIẾN TRÚC SƯ</span>
+                  <a href="tel:0909888234" class="hotline-num tabular-nums">0909 888 234</a>
+                </div>
+                <div>
+                  <span class="font-mono">ĐIỆN THOẠI VĂN PHÒNG</span>
+                  <a href="tel:02835532468" class="hotline-sub tabular-nums">028 3553 2468</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-box">
+              <div class="form-sheet-header">
+                <div>
+                  <span class="font-mono form-sheet-code">PHIẾU ĐĂNG KÝ TƯ VẤN CHUYÊN SÂU</span>
+                  <h3 class="form-box-title">Gửi thông tin nhu cầu công trình</h3>
+                </div>
+                <span class="font-mono form-sla-tag">PHẢN HỒI TRONG 24H</span>
+              </div>
+
+              <div id="mAttachedPill" class="attached-estimate-pill">
+                <span id="mAttachedText" class="font-mono" style="font-size:12px;"></span>
+                <button type="button" id="mClearEstBtn" class="clear-pill-btn">Gỡ đính kèm</button>
+              </div>
+
+              <form id="mLeadForm" novalidate>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="mName">Họ và tên Gia chủ *</label>
+                    <input class="field-input" id="mName" required placeholder="Nguyễn Minh Quân">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mPhone">Số điện thoại liên hệ *</label>
+                    <input class="field-input tabular-nums" id="mPhone" required placeholder="0909 888 234">
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="mEmail">Địa chỉ Email (Không bắt buộc)</label>
+                    <input class="field-input" type="email" id="mEmail" placeholder="minhquan@domain.com">
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mLoc">Khu vực công trình</label>
+                    <select class="field-select" id="mLoc">
+                      <option>TP. Hồ Chí Minh</option>
+                      <option>Bà Rịa — Vũng Tàu</option>
+                      <option>TP. Đà Nẵng</option>
+                      <option>Tỉnh / Thành phố khác</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field-group">
+                    <label class="field-label" for="mType">Loại hình công trình</label>
+                    <select class="field-select" id="mType">
+                      <option>Biệt thự</option>
+                      <option>Nhà phố</option>
+                      <option>Căn hộ</option>
+                      <option>Penthouse</option>
+                      <option>Công trình thương mại</option>
+                    </select>
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="mNeed">Phạm vi quan tâm</label>
+                    <select class="field-select" id="mNeed">
+                      <option>Thiết kế &amp; Thi công trọn gói</option>
+                      <option>Thiết kế kiến trúc / nội thất</option>
+                      <option>Thi công hoàn thiện nội thất xưởng</option>
+                      <option>Cải tạo nâng cấp công trình</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="mNote">Ghi chú hiện trạng &amp; Mong muốn không gian</label>
+                  <textarea class="field-textarea" id="mNote" rows="3" placeholder="Chia sẻ sơ bộ diện tích đất/sàn, số phòng ngủ hoặc thời điểm dự kiến khởi công..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-primary form-submit-btn">
+                  <span>Gửi yêu cầu tư vấn (Đồng bộ trực tiếp sang Sổ cái CRM)</span>
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                    <path d="M3 8h10M9 4l4 4-4 4"/>
+                  </svg>
+                </button>
+              </form>
+              <div id="mLeadBanner" class="status-banner" role="alert"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- SURFACE 02: FULL-PAGE ARCHITECTURAL PROJECT MONOGRAPH (/du-an/:slug)-->
+    <!-- =================================================================== -->
+    <section id="protoSubpageView" class="subpage-monograph" style="display:none;">
+      <div class="subpage-crumb-bar">
+        <div class="container-kgx subpage-crumb-inner">
+          <button type="button" id="mSubpageBackBtn" class="subpage-back-btn">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+              <path d="M13 8H3M7 4L3 8l4 4"/>
+            </svg>
+            <span>Quay lại Danh mục Công trình</span>
+          </button>
+          <span id="mSubpageCrumbMeta" class="font-mono subpage-crumb-meta">HỒ SƠ CÔNG TRÌNH</span>
+        </div>
+      </div>
+      <div class="container-kgx">
+        <article id="mSubpageBody" class="subpage-article-body"></article>
+      </div>
+    </section>
+
+    <!-- SHARED ARCHITECTURAL FOOTER -->
+    <footer class="site-footer">
+      <div class="container-kgx">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div style="width: 172px; margin-bottom: 18px;">
+              <svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Không Gian Xanh">
+                <polygon points="18,52 21,49.5 21,102 18,102" fill="#8A8E91"/>
+                <polygon points="23,48 26,45.5 26,102 23,102" fill="#8A8E91"/>
+                <polygon points="28,44 31,41.5 31,102 28,102" fill="#8A8E91"/>
+                <polygon points="33,40 44,48 44,102 33,102" fill="#F4F1EA"/>
+                <polygon points="47,22 75,2 75,102 47,102" fill="#F4F1EA"/>
+                <polygon points="78,5 83,10 83,102 78,102" fill="#8A8E91"/>
+                <polygon points="87,13 92,18 92,102 87,102" fill="#8A8E91"/>
+                <polygon points="96,21 100,25 100,102 96,102" fill="#8A8E91"/>
+                <polygon points="81,36 106,19 106,102 81,102" fill="#F4F1EA"/>
+                <polygon points="109,22 114,27 114,102 109,102" fill="#8A8E91"/>
+                <polygon points="118,30 123,35 123,102 118,102" fill="#8A8E91"/>
+                <polygon points="127,38 131,42 131,102 127,102" fill="#8A8E91"/>
+                <polygon points="116,52 134,38 134,102 116,102" fill="#F4F1EA"/>
+                <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#F4F1EA"/>
+                <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#F4F1EA"/>
+                <polygon points="308,102 357,53 377,53 328,102" fill="#F4F1EA"/>
+                <polygon points="310,53 330,53 342,65 332,75" fill="#F4F1EA"/>
+                <polygon points="353,80 363,70 377,102 357,102" fill="#F4F1EA"/>
+                <rect x="14" y="106" width="363" height="3" fill="#8A8E91"/>
+                <text x="195" y="129" text-anchor="middle" fill="#F4F1EA" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+                <text x="195" y="147" text-anchor="middle" fill="#B6B1A5" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+              </svg>
+            </div>
+            <p class="footer-desc">
+              Công ty Cổ phần Kiến trúc Không Gian Xanh — Đơn vị tư vấn thiết kế kiến trúc, thi công xây dựng và chế tác nội thất gỗ cao cấp với hệ thống văn phòng &amp; nhà xưởng 2.500m².
+            </p>
+          </div>
+          <div>
+            <span class="footer-col-title">Danh mục Chuyên môn</span>
+            <ul class="footer-links">
+              <li><a href="#m-projects" data-mnav="m-projects">Hồ sơ Dự án tiêu biểu</a></li>
+              <li><a href="#m-services" data-mnav="m-services">Thiết kế Kiến trúc &amp; Nội thất</a></li>
+              <li><a href="#m-factory" data-mnav="m-factory">Xưởng Sản xuất Mộc 2.500m²</a></li>
+              <li><a href="#m-estimator" data-mnav="m-estimator">Khái toán Ngân sách Đầu tư</a></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-col-title">Tiêu chuẩn Bàn giao</span>
+            <ul class="footer-links">
+              <li><span>Cốt ván chống ẩm chuẩn E0</span></li>
+              <li><span>Nghiệm thu mộc thô tại xưởng</span></li>
+              <li><span>Bảo hành kết cấu 05 – 10 năm</span></li>
+              <li><span>Bảo trì kỹ thuật định kỳ 6 tháng</span></li>
+            </ul>
+          </div>
+          <div>
+            <span class="footer-col-title">Hệ thống Quản trị</span>
+            <ul class="footer-links">
+              <li><a href="#admin" id="mFooterOpenLogin">Cổng Xác thực Nhân sự (/admin)</a></li>
+              <li><a href="#admin-atelier" id="mFooterOpenAdmin">Không gian Quản trị Atelier</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2011–2026 CÔNG TY CỔ PHẦN KIẾN TRÚC KHÔNG GIAN XANH (KGX). BẢO LƯU MỌI QUYỀN.</span>
+          <span>TP. HỒ CHÍ MINH • BÀ RỊA – VŨNG TÀU • ĐÀ NẴNG</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SURFACE 03: ARCHITECTURAL ATELIER SPLIT-SCREEN LOGIN GATE (/admin)    -->
+  <!-- ===================================================================== -->
+  <section id="surfaceAdminLogin" class="admin-body" style="display:none;">
+    <div class="auth-screen" style="min-height: calc(100vh - 42px);">
+      <div class="auth-split-grid" style="min-height: calc(100vh - 42px);">
+        <div class="auth-brand-panel">
+          <div>
+            <div style="width: 186px; margin-bottom: 36px;">
+              <svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Không Gian Xanh">
+                <polygon points="18,52 21,49.5 21,102 18,102" fill="#8A8E91"/>
+                <polygon points="23,48 26,45.5 26,102 23,102" fill="#8A8E91"/>
+                <polygon points="28,44 31,41.5 31,102 28,102" fill="#8A8E91"/>
+                <polygon points="33,40 44,48 44,102 33,102" fill="#F4F1EA"/>
+                <polygon points="47,22 75,2 75,102 47,102" fill="#F4F1EA"/>
+                <polygon points="78,5 83,10 83,102 78,102" fill="#8A8E91"/>
+                <polygon points="87,13 92,18 92,102 87,102" fill="#8A8E91"/>
+                <polygon points="96,21 100,25 100,102 96,102" fill="#8A8E91"/>
+                <polygon points="81,36 106,19 106,102 81,102" fill="#F4F1EA"/>
+                <polygon points="109,22 114,27 114,102 109,102" fill="#8A8E91"/>
+                <polygon points="118,30 123,35 123,102 118,102" fill="#8A8E91"/>
+                <polygon points="127,38 131,42 131,102 127,102" fill="#8A8E91"/>
+                <polygon points="116,52 134,38 134,102 116,102" fill="#F4F1EA"/>
+                <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#F4F1EA"/>
+                <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#F4F1EA"/>
+                <polygon points="308,102 357,53 377,53 328,102" fill="#F4F1EA"/>
+                <polygon points="310,53 330,53 342,65 332,75" fill="#F4F1EA"/>
+                <polygon points="353,80 363,70 377,102 357,102" fill="#F4F1EA"/>
+                <rect x="14" y="106" width="363" height="3" fill="#8A8E91"/>
+                <text x="195" y="129" text-anchor="middle" fill="#F4F1EA" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+                <text x="195" y="147" text-anchor="middle" fill="#B6B1A5" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+              </svg>
+            </div>
+            <span class="font-mono auth-eyebrow">HỆ THỐNG ĐIỀU HÀNH NỘI BỘ — ATELIER PORTAL</span>
+            <h2 class="font-serif auth-manifesto-heading">
+              Đồng bộ dữ liệu từ <em>bản vẽ kiến trúc</em> đến định mức nhà xưởng 2.500m².
+            </h2>
+            <p class="auth-manifesto-copy">
+              Nền tảng quản trị tập trung hồ sơ công trình thực tế, thư viện nhiếp ảnh thi công, phiên bản đơn giá Khái toán BOQ và lịch sử chăm sóc Gia chủ xuyên suốt 3 văn phòng TP.HCM, Vũng Tàu và Đà Nẵng.
+            </p>
+          </div>
+
+          <div class="auth-studio-ledger font-mono">
+            <div>
+              <span>CƠ SỞ DỮ LIỆU</span>
+              <strong>SQLite WAL • 15 Bảng quan hệ</strong>
+            </div>
+            <div>
+              <span>CƠ CHẾ BẢO MẬT</span>
+              <strong>Scrypt • HttpOnly Session • CSRF</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="auth-form-panel">
+          <div class="auth-card">
+            <div class="auth-sheet-top font-mono">
+              <span>CỔNG XÁC THỰC NHÂN SỰ KGX</span>
+              <span>RBAC 04 CẤP ĐỘ</span>
+            </div>
+            <h1 class="font-serif auth-title">Đăng nhập Quản trị Hệ thống</h1>
+            <p class="auth-subtitle">Sử dụng tài khoản công vụ Không Gian Xanh để truy cập phân hệ được cấp quyền.</p>
+
+            <form id="protoLoginForm" class="auth-form">
+              <div>
+                <label for="pLoginEmail" class="adm-label">Email công vụ *</label>
+                <input type="email" id="pLoginEmail" class="adm-input" style="width:100%;" required value="admin@khonggianxanh.com">
+              </div>
+              <div>
+                <label for="pLoginPw" class="adm-label">Mật khẩu xác thực *</label>
+                <div class="pw-field-wrap">
+                  <input type="password" id="pLoginPw" class="adm-input" style="width:100%; padding-right:74px;" required value="Kgx@Admin2026!">
+                  <button type="button" id="pTogglePw" class="pw-toggle-btn font-mono">HIỆN</button>
+                </div>
+              </div>
+              <button type="submit" class="adm-btn adm-btn-primary auth-submit-btn">
+                <span>Truy cập Không gian Quản trị Atelier</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                  <path d="M3 8h10M9 4l4 4-4 4"/>
+                </svg>
+              </button>
+            </form>
+
+            <div class="dev-rbac-ledger-wrap">
+              <span class="font-mono dev-rbac-caption">CHỌN NHANH VAI TRÒ KIỂM THỬ PHÂN QUYỀN (RBAC):</span>
+              <div class="dev-role-pills">
+                <button type="button" class="dev-role-btn" data-p-role="QUẢN TRỊ TỐI CAO" data-p-email="admin@khonggianxanh.com">
+                  <span class="font-mono dev-role-idx">SUPER ADMIN</span>
+                  <strong>Quản trị tối cao</strong>
+                  <span class="dev-role-sub">Toàn quyền hệ thống &amp; Bảng giá</span>
+                </button>
+                <button type="button" class="dev-role-btn" data-p-role="BIÊN TẬP NỘI DUNG" data-p-email="editor@khonggianxanh.com">
+                  <span class="font-mono dev-role-idx">EDITOR</span>
+                  <strong>Biên tập nội dung</strong>
+                  <span class="dev-role-sub">Công trình, Dịch vụ, Media, SEO</span>
+                </button>
+                <button type="button" class="dev-role-btn" data-p-role="CHUYÊN VIÊN TƯ VẤN" data-p-email="sales@khonggianxanh.com">
+                  <span class="font-mono dev-role-idx">CONSULTANT</span>
+                  <strong>Chuyên viên Tư vấn</strong>
+                  <span class="dev-role-sub">Sổ cái CRM Lead, CSV &amp; Lịch hẹn</span>
+                </button>
+                <button type="button" class="dev-role-btn" data-p-role="KIỂM SOÁT VIÊN" data-p-email="viewer@khonggianxanh.com">
+                  <span class="font-mono dev-role-idx">AUDITOR</span>
+                  <strong>Kiểm soát viên</strong>
+                  <span class="dev-role-sub">Chế độ chỉ đọc báo cáo &amp; Audit</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SURFACE 04: STUDIO ATELIER CMS & CRM WORKSPACE (/admin)               -->
+  <!-- ===================================================================== -->
+  <section id="surfaceAdminAtelier" class="admin-body" style="display:none; min-height:calc(100vh - 42px);">
+    <div class="admin-shell authenticated" style="min-height:calc(100vh - 42px);">
+      <aside class="admin-sidebar" style="height:calc(100vh - 42px);">
+        <div>
+          <div class="sidebar-brand">
+            <div class="sidebar-logo-link">
+              <svg viewBox="0 0 380 108" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <polygon points="18,52 21,49.5 21,102 18,102" fill="#8A8E91"/>
+                <polygon points="23,48 26,45.5 26,102 23,102" fill="#8A8E91"/>
+                <polygon points="28,44 31,41.5 31,102 28,102" fill="#8A8E91"/>
+                <polygon points="33,40 44,48 44,102 33,102" fill="#9CC0A4"/>
+                <polygon points="47,22 75,2 75,102 47,102" fill="#9CC0A4"/>
+                <polygon points="78,5 83,10 83,102 78,102" fill="#8A8E91"/>
+                <polygon points="87,13 92,18 92,102 87,102" fill="#8A8E91"/>
+                <polygon points="96,21 100,25 100,102 96,102" fill="#8A8E91"/>
+                <polygon points="81,36 106,19 106,102 81,102" fill="#9CC0A4"/>
+                <polygon points="109,22 114,27 114,102 109,102" fill="#8A8E91"/>
+                <polygon points="118,30 123,35 123,102 118,102" fill="#8A8E91"/>
+                <polygon points="127,38 131,42 131,102 127,102" fill="#8A8E91"/>
+                <polygon points="116,52 134,38 134,102 116,102" fill="#9CC0A4"/>
+                <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="#F4F1EA"/>
+                <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="#F4F1EA"/>
+                <polygon points="308,102 357,53 377,53 328,102" fill="#F4F1EA"/>
+                <polygon points="310,53 330,53 342,65 332,75" fill="#F4F1EA"/>
+                <polygon points="353,80 363,70 377,102 357,102" fill="#F4F1EA"/>
+              </svg>
+            </div>
+            <span class="sidebar-brand-sub font-mono">STUDIO ATELIER • CMS &amp; CRM</span>
+          </div>
+
+          <nav class="sidebar-nav">
+            <button type="button" class="side-nav-btn" data-pview="overview" aria-current="page">
+              <span class="side-nav-left">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="1.5" y="1.5" width="5.5" height="5.5"/><rect x="9" y="1.5" width="5.5" height="5.5"/><rect x="1.5" y="9" width="5.5" height="5.5"/><rect x="9" y="9" width="5.5" height="5.5"/></svg>
+                
+                <span>Tổng quan</span>
+              </span>
+            </button>
+            <button type="button" class="side-nav-btn" data-pview="projects">
+              <span class="side-nav-left">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><path d="M2 14.5h12M3.5 14.5V5.5L8 2l4.5 3.5v9M6.5 14.5v-4h3v4"/></svg>
+                
+                <span>Hồ sơ Công trình</span>
+              </span>
+              <span class="nav-count-pill tabular-nums" id="pProjCount">6</span>
+            </button>
+            <button type="button" class="side-nav-btn" data-pview="leads">
+              <span class="side-nav-left">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><circle cx="8" cy="5.2" r="2.7"/><path d="M2.5 14c.6-2.8 2.8-4.3 5.5-4.3s4.9 1.5 5.5 4.3"/></svg>
+                
+                <span>Sổ cái CRM Lead</span>
+              </span>
+              <span class="nav-count-pill tabular-nums" id="pLeadCount">3</span>
+            </button>
+            <button type="button" class="side-nav-btn" data-pview="pricing">
+              <span class="side-nav-left">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true"><rect x="2.5" y="1.5" width="11" height="13"/><path d="M5 5h6M5 8.5h3M10.5 8.5h.5M5 11.5h3M10.5 11.5h.5"/></svg>
+                
+                <span>Đơn giá BOQ</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="sidebar-footer">
+          <button type="button" id="pBackToPublicBtn" class="adm-btn adm-btn-sm" style="width:100%; justify-content:space-between;">
+            <span>Xem Trang chủ</span><span>↗</span>
+          </button>
+          <span class="font-mono sidebar-tech-meta">ĐỒNG BỘ 2 CHIỀU TỨC THÌ</span>
+        </div>
+      </aside>
+
+      <div class="admin-main-wrap">
+        <header class="admin-topbar">
+          <div class="breadcrumb-text">KGX ATELIER / <strong id="pBreadcrumb">TỔNG QUAN VẬN HÀNH</strong></div>
+          <div class="topbar-right">
+            <span id="pActiveRoleChip" class="role-chip">QUẢN TRỊ TỐI CAO</span>
+            <button type="button" id="pLogoutToGateBtn" class="adm-btn adm-btn-sm">Đổi tài khoản</button>
+          </div>
+        </header>
+        <main id="pAdminMain" class="admin-workspace"></main>
+      </div>
+    </div>
+  </section>
+
+  <script>
+/**
+ * tweaks-panel.js — Universal In-Page Design Tweaks & Iteration Panel
+ *
+ * Replaces claude.ai's iframe-bound `postMessage({ type: '__edit_mode_available' })`
+ * with a standalone, harness-agnostic floating control panel that works in any
+ * browser (`http://localhost`, `file://`, Agy preview, or Codex browser).
+ *
+ * Usage:
+ *   <script src="./tweaks-panel.js"><\/script>
+ *   <script>
+ *     window.UDTweaks.init({
+ *       storageKey: 'my-design-tweaks',
+ *       controls: [
+ *         { id: 'theme', label: 'Theme Mode', type: 'select', options: ['dark', 'light'], default: 'dark', attr: 'data-theme' },
+ *         { id: 'accent', label: 'Primary Accent', type: 'color', default: '#3b82f6', cssVar: '--accent' },
+ *         { id: 'density', label: 'Layout Density', type: 'select', options: ['comfortable', 'compact'], default: 'comfortable', attr: 'data-density' },
+ *         { id: 'radius', label: 'Corner Radius (px)', type: 'range', min: 0, max: 24, step: 2, default: 10, cssVar: '--radius', unit: 'px' }
+ *       ],
+ *       onChange(values) { console.log('Tweaks updated:', values); }
+ *     });
+ *   <\/script>
+ */
+(function () {
+  if (window.UDTweaks) return;
+
+  function init(config = {}) {
+    const storageKey = config.storageKey || 'ud-tweaks:' + location.pathname;
+    const controls = Array.isArray(config.controls) ? config.controls : [];
+    const rootEl = config.root || document.documentElement;
+
+    let saved = {};
+    try {
+      saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
+    } catch {
+      saved = {};
+    }
+
+    const state = {};
+    for (const c of controls) {
+      state[c.id] = saved[c.id] !== undefined ? saved[c.id] : c.default;
+    }
+
+    function applyState() {
+      for (const c of controls) {
+        const val = state[c.id];
+        if (c.cssVar) {
+          rootEl.style.setProperty(c.cssVar, c.unit ? `${val}${c.unit}` : String(val));
+        }
+        if (c.attr) {
+          rootEl.setAttribute(c.attr, String(val));
+        }
+      }
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(state));
+      } catch {}
+      if (typeof config.onChange === 'function') {
+        config.onChange({ ...state });
+      }
+      window.dispatchEvent(new CustomEvent('ud:tweaks-change', { detail: { ...state } }));
+    }
+
+    function mountUI() {
+      const existing = document.getElementById('ud-tweaks-host');
+      if (existing) existing.remove();
+
+      const host = document.createElement('div');
+      host.id = 'ud-tweaks-host';
+      const shadow = host.attachShadow({ mode: 'open' });
+
+      shadow.innerHTML = `
+        <style>
+          :host { all: initial; position: fixed; right: 16px; bottom: 16px; z-index: 99999; font-family: system-ui, -apple-system, sans-serif; }
+          .fab {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: #0f172a; color: #f8fafc; border: 1px solid rgba(255,255,255,0.16);
+            padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+            cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+            transition: transform 0.15s ease, background 0.15s ease;
+          }
+          .fab:hover { transform: translateY(-1px); background: #1e293b; }
+          .panel {
+            display: none; width: 290px; background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(12px); color: #f8fafc;
+            border: 1px solid rgba(255,255,255,0.14); border-radius: 14px;
+            padding: 14px; margin-bottom: 10px; box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+          }
+          .panel.open { display: block; }
+          .hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+          .title { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; }
+          .actions { display: flex; gap: 6px; }
+          .mini-btn {
+            background: rgba(255,255,255,0.08); color: #cbd5e1; border: none;
+            border-radius: 6px; padding: 4px 8px; font-size: 11px; cursor: pointer;
+          }
+          .mini-btn:hover { background: rgba(255,255,255,0.16); color: #fff; }
+          .row { margin-bottom: 10px; display: flex; flex-direction: column; gap: 4px; }
+          label { font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; }
+          select, input[type="text"], input[type="range"] {
+            width: 100%; box-sizing: border-box; background: #1e293b; color: #f8fafc;
+            border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; padding: 5px 8px; font-size: 12px;
+          }
+          input[type="color"] { width: 100%; height: 28px; border: none; border-radius: 6px; background: transparent; cursor: pointer; }
+          @media print { :host { display: none !important; } }
+        </style>
+        <div class="panel" id="panel" role="dialog" aria-label="Design Tweaks">
+          <div class="hdr">
+            <span class="title">Design Tweaks</span>
+            <div class="actions">
+              <button class="mini-btn" id="copy-btn" title="Copy JSON state">Copy</button>
+              <button class="mini-btn" id="reset-btn" title="Reset defaults">Reset</button>
+            </div>
+          </div>
+          <div id="controls-body"></div>
+        </div>
+        <button class="fab" id="toggle-btn" aria-expanded="false">
+          <span>⚙ Tweaks</span>
+        </button>
+      `;
+
+      const body = shadow.getElementById('controls-body');
+      const inputsMap = new Map();
+
+      for (const c of controls) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        const lbl = document.createElement('label');
+        const valSpan = document.createElement('span');
+        valSpan.textContent = String(state[c.id]);
+        lbl.innerHTML = `<span>${c.label || c.id}</span>`;
+        lbl.appendChild(valSpan);
+        row.appendChild(lbl);
+
+        let input;
+        if (c.type === 'select') {
+          input = document.createElement('select');
+          for (const opt of c.options || []) {
+            const o = document.createElement('option');
+            o.value = opt;
+            o.textContent = opt;
+            if (String(state[c.id]) === String(opt)) o.selected = true;
+            input.appendChild(o);
+          }
+        } else {
+          input = document.createElement('input');
+          input.type = c.type || 'text';
+          if (c.min !== undefined) input.min = c.min;
+          if (c.max !== undefined) input.max = c.max;
+          if (c.step !== undefined) input.step = c.step;
+          input.value = state[c.id];
+        }
+
+        input.addEventListener('input', (e) => {
+          const v = c.type === 'range' ? Number(e.target.value) : e.target.value;
+          state[c.id] = v;
+          valSpan.textContent = String(v);
+          applyState();
+        });
+
+        inputsMap.set(c.id, { input, valSpan });
+        row.appendChild(input);
+        body.appendChild(row);
+      }
+
+      const panel = shadow.getElementById('panel');
+      const toggleBtn = shadow.getElementById('toggle-btn');
+      toggleBtn.addEventListener('click', () => {
+        const open = panel.classList.toggle('open');
+        toggleBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      shadow.getElementById('reset-btn').addEventListener('click', () => {
+        for (const c of controls) {
+          state[c.id] = c.default;
+          const entry = inputsMap.get(c.id);
+          if (entry) {
+            entry.input.value = c.default;
+            entry.valSpan.textContent = String(c.default);
+          }
+        }
+        applyState();
+      });
+
+      const copyBtn = shadow.getElementById('copy-btn');
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(state, null, 2));
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => (copyBtn.textContent = 'Copy'), 1200);
+        } catch {}
+      });
+
+      document.body.appendChild(host);
+    }
+
+    applyState();
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', mountUI);
+    } else {
+      mountUI();
+    }
+
+    return {
+      getState: () => ({ ...state }),
+      set: (id, value) => {
+        state[id] = value;
+        applyState();
+      },
+    };
+  }
+
+  window.UDTweaks = { init };
+})();
+
+</script>
+  <script>
+/**
+ * chart-stage.js — Universal Data Visualization & Accessible SVG Chart Helper
+ *
+ * Provides tooltip positioning, SVG export, and clean multi-series SVG line/bar
+ * rendering with direct series labels and tabular-nums formatting.
+ */
+(function () {
+  if (window.UDCharts) return;
+
+  function createTooltip() {
+    let tip = document.getElementById('ud-chart-tooltip');
+    if (!tip) {
+      tip = document.createElement('div');
+      tip.id = 'ud-chart-tooltip';
+      tip.style.cssText =
+        'position:fixed;pointer-events:none;z-index:9999;background:rgba(15,23,42,0.95);' +
+        'color:#f8fafc;border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:8px 10px;' +
+        'font-size:12px;font-variant-numeric:tabular-nums;box-shadow:0 10px 25px rgba(0,0,0,0.4);' +
+        'opacity:0;transition:opacity 0.12s ease;';
+      document.body.appendChild(tip);
+    }
+    return {
+      show(html, clientX, clientY) {
+        tip.innerHTML = html;
+        tip.style.opacity = '1';
+        tip.style.left = Math.min(window.innerWidth - 220, clientX + 14) + 'px';
+        tip.style.top = Math.max(12, clientY - 28) + 'px';
+      },
+      hide() {
+        tip.style.opacity = '0';
+      },
+    };
+  }
+
+  function exportSvg(svgElement, filename = 'chart.svg') {
+    if (!svgElement) return;
+    const serializer = new XMLSerializer();
+    const raw = serializer.serializeToString(svgElement);
+    const blob = new Blob([raw], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  window.UDCharts = { createTooltip, exportSvg };
+})();
+
+</script>
+  <script>
+    (function(){
+      const LEAD_STATUS_VN = {
+        New: 'Mới tiếp nhận',
+        Contacted: 'Đã liên hệ',
+        Qualified: 'Đủ điều kiện khảo sát',
+        'Quotation Sent': 'Đã gửi dự toán BOQ',
+        Negotiating: 'Đang thương thảo HĐ',
+        Won: 'Đã ký hợp đồng',
+        Lost: 'Tạm dừng / Huỷ'
+      };
+
+      const store = {
+        activeRole: 'QUẢN TRỊ TỐI CAO',
+        priceVersion: 'KGX-PRC-2026.01',
+        designRate: 260000,
+        buildRate: 4500000,
+        activeCat: 'all',
+        selectedProjectId: 1,
+        est: { typeMult: 1.22, typeLabel: 'Biệt thự', area: 160, styleMult: 1.0, styleLabel: 'Modern Tropical', gradeMult: 1.0, gradeLabel: 'Tiêu chuẩn E0', scope: 'turnkey' },
+        attachedSnapshot: null,
+        projects: [
+          { id: 1, slug: 'lavida-residences-vung-tau', code: 'KGX—01', name: 'Lavida Residences — Biệt thự Song lập 3 Thế hệ', cat: 'biet-thu', catLabel: 'Biệt thự', loc: 'Đường 3/2, TP. Vũng Tàu', area: 360, year: 2025, status: 'PUBLISHED', stateLabel: 'Đã bàn giao', img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80', beforeImg: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80', afterImg: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80', summary: 'Không gian mở kết nối vườn nhiệt đới, sử dụng gỗ Óc Chó Bắc Mỹ nhập khẩu và đá Travertine tự nhiên.', desc: 'Tọa lạc tại khu đô thị biển Lavida Vũng Tàu, công trình được thiết kế cho gia đình 3 thế hệ với bài toán đối lưu gió biển tự nhiên, hạn chế bức xạ hướng Tây và sử dụng vật liệu kháng ẩm mặn bền bỉ.', concept: 'Modern Tropical — Xóa nhòa ranh giới trong và ngoài qua hệ cửa trượt khổ lớn, khoảng hiên sâu chắn nắng và lõi thông tầng xanh mát.', materials: 'Gỗ Óc Chó Bắc Mỹ FAS sấy chuẩn 10%, Cốt ván chống ẩm E0 An Cường, Đá Travertine lỗ mộc Ý, Hệ sơn Inchem 5 lớp.' },
+          { id: 2, slug: 'the-river-sky-penthouse', code: 'KGX—02', name: 'The River Sky Penthouse — Tĩnh lặng Giữa Tầng Không', cat: 'penthouse', catLabel: 'Penthouse', loc: 'Thủ Thiêm, TP.HCM', area: 295, year: 2025, status: 'PUBLISHED', stateLabel: 'Đã bàn giao', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80', beforeImg: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1200&q=80', afterImg: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80', summary: 'Penthouse thông tầng tầm nhìn sông Sài Gòn, Veneer Sồi xông khói và đá đối vân tự nhiên.', desc: 'Không gian Penthouse thông tầng rộng 295m² tại bán đảo Thủ Thiêm ưu tiên những mảng diện phẳng, âm thanh tĩnh lặng và kịch bản chiếu sáng CRI 97 tôn vinh chất cảm vật liệu tự nhiên.', concept: 'Quiet Luxury — Phẳng phiu, tiết chế chi tiết thừa, chuẩn xác từng khe âm 2mm giữa vách gỗ và trần thạch cao.', materials: 'Veneer Sồi xông khói chọn vân, Đá thạch anh tự nhiên khổ lớn, Da bò Ý thảo mộc, Đèn kiến trúc âm trần chống chói.' },
+          { id: 3, slug: 'h-house-phu-nhuan', code: 'KGX—03', name: 'H’House — Khoảng Thở Giếng Trời Phố Thị', cat: 'nha-pho', catLabel: 'Nhà phố', loc: 'Phú Nhuận, TP.HCM', area: 260, year: 2024, status: 'PUBLISHED', stateLabel: 'Đã bàn giao', img: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1200&q=80', beforeImg: '', afterImg: '', summary: 'Giếng trời kép so le đưa nắng sớm và luồng gió tươi xuống toàn bộ các tầng nhà ống.', desc: 'Giải quyết triệt để nhược điểm thiếu sáng của nhà ống đô thị sâu 22m bằng hai khoảng thông tầng đặt lệch trục, tạo áp suất chênh lệch hút khí nóng thoát lên mái.', concept: 'Tropical Breathing Tube — Ống thở nhiệt đới giữa lòng đô thị nén, giảm 40% thời gian phụ thuộc điều hòa.', materials: 'Gỗ Tần Bì tự nhiên, Gạch gốm đất nung thủ công, Đá mài Terrazzo hạt cẩm thạch, Lam nhôm sơn tĩnh điện.' },
+          { id: 4, slug: 'qa-home-wabi-sabi', code: 'KGX—04', name: 'QA’Home — Căn hộ Nghỉ dưỡng Wabi Sabi Bên Biển', cat: 'can-ho', catLabel: 'Căn hộ', loc: 'Bãi Sau, TP. Vũng Tàu', area: 118, year: 2025, status: 'PUBLISHED', stateLabel: 'Đã bàn giao', img: 'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=1200&q=80', beforeImg: '', afterImg: '', summary: 'Vữa hiệu ứng đất sét thủ công, đường cong mềm mại ở trần và hệ tủ gỗ Sồi thấp sàn.', desc: 'Căn hộ nghỉ dưỡng cuối tuần được tái cấu trúc mặt bằng mở liên hoàn từ bếp đảo ra logia đón gió biển.', concept: 'Tactile Wabi Sabi — Tôn vinh vẻ đẹp mộc mạc của bề mặt vữa trát tay và vân gỗ tự nhiên.', materials: 'Vữa đất sét Nhật Bản, Gỗ Sồi trắng Bắc Mỹ, Cốt ván MDF chống ẩm chuẩn E0, Vải Linen thô.' },
+          { id: 5, slug: 'an-maison-atelier-da-nang', code: 'KGX—05', name: 'An Maison Atelier & Tea Lounge', cat: 'thuong-mai', catLabel: 'Công trình thương mại', loc: 'Hải Châu, TP. Đà Nẵng', area: 310, year: 2025, status: 'PUBLISHED', stateLabel: 'Đã bàn giao', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80', beforeImg: '', afterImg: '', summary: 'Showroom gốm thủ công và trà thất tĩnh lặng bên sông Hàn thi công đồng bộ trong 28 ngày.', desc: 'Toàn bộ hệ kệ trưng bày và quầy bar gỗ nguyên tấm được chế tác sẵn tại xưởng KGX và lắp dựng hoàn thiện trong 28 ngày.', concept: 'Experiential Retail Architecture — Kiến trúc dẫn dắt cảm xúc qua nhịp điệu ánh sáng và tiêu âm tự nhiên.', materials: 'Gỗ Tần Bì hun trầm, Đá bazan khò nhám Đà Nẵng, Hệ đèn ray từ tính CRI 97.' },
+          { id: 6, slug: 'ho-tram-sanctuary-villa', code: 'KGX—06', name: 'Hồ Tràm Sanctuary Villa (Đang lưu Bản nháp nội bộ)', cat: 'biet-thu', catLabel: 'Biệt thự', loc: 'Hồ Tràm, BR-VT', area: 520, year: 2026, status: 'DRAFT', stateLabel: 'Đang thi công', img: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80', beforeImg: '', afterImg: '', summary: 'Biệt thự biển gỗ Teak Myanmar — Đang lưu Bản nháp trong Admin Atelier, bấm Xuất bản để hiển thị công khai.', desc: 'Tổ hợp biệt thự nghỉ dưỡng ven biển Hồ Tràm sử dụng hệ mái hiên vươn rộng 3.2m và gỗ Teak kháng thời tiết biển.', concept: 'Coastal Sanctuary — Kiến trúc ẩn mình dưới tán rừng dương biển.', materials: 'Gỗ Teak Myanmar, Đá vôi tự nhiên mài mờ, Kính hộp cách nhiệt Low-E.' }
+        ],
+        services: [
+          { code: '01', title: 'Thiết kế Kiến trúc', desc: 'Phân tích vi khí hậu nắng gió nhiệt đới, quy hoạch mặt bằng công năng đa thế hệ và hồ sơ kỹ thuật thi công đồng bộ.', tags: ['Phân tích nắng & thông gió đối lưu', 'Mặt bằng công năng chuẩn nhân trắc', 'Hồ sơ kết cấu & M&E đồng bộ'], img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1100&q=80' },
+          { code: '02', title: 'Thiết kế Nội thất', desc: 'May đo tỷ lệ không gian sống tinh tế, trình duyệt bảng mẫu vật liệu thật (Material Board) và kịch bản ánh sáng CRI > 95.', tags: ['Bảng mẫu vật liệu thật tại Studio', 'Chiếu sáng kiến trúc CRI > 95', 'Bản vẽ tách chi tiết sản xuất CNC'], img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1100&q=80' },
+          { code: '03', title: 'Thi công Xây dựng', desc: 'Thi công kết cấu phần thô & hoàn thiện chuẩn trắc đạc laser, nhật ký hiện trường minh bạch, bảo hành kết cấu 10 năm.', tags: ['Kỹ sư chỉ huy trưởng thường trực', 'Nghiệm thu trắc đạc laser từng giai đoạn', 'Bảo hành kết cấu lên đến 10 năm'], img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1100&q=80' },
+          { code: '04', title: 'Thi công Nội thất Trọn gói', desc: 'Lắp đặt đồng bộ trần sàn, đá tự nhiên đối vân và hệ tủ may đo chuẩn xác khe hở ≤ 1.5mm; hoàn 100% phí thiết kế.', tags: ['Cam kết 100% đúng chủng loại cốt gỗ E0', 'Nghiệm thu mộc thô trước khi sơn', 'Hoàn 100% phí thiết kế khi thi công'], img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1100&q=80' },
+          { code: '05', title: 'Xưởng Chế tác Nội thất 2.500m²', desc: 'Nhà xưởng trực tiếp trang bị dây chuyền CNC Nesting, dán cạnh không đường line PUR và buồng sơn tĩnh điện 5 lớp Inchem.', tags: ['Không qua trung gian thương mại', 'Dán cạnh PUR chống ẩm tuyệt đối', 'Sơn Inchem 5 lớp bền màu tự nhiên'], img: 'https://images.unsplash.com/photo-1581428982868-e410dd047a90?auto=format&fit=crop&w=1100&q=80' },
+          { code: '06', title: 'Cải tạo Nâng cấp Công trình', desc: 'Thẩm định kết cấu hiện hữu, xử lý chống thấm – thông sáng và tái cấu trúc toàn diện biệt thự, nhà phố đã xuống cấp.', tags: ['Khảo sát siêu âm & thẩm định kết cấu', 'Bổ sung giếng trời & thang máy kính', 'Tối ưu tiến độ bàn giao gọn sạch'], img: 'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1100&q=80' }
+        ],
+        leads: [
+          { id: 1, code: 'LEAD-2026-01', name: 'Nguyễn Minh Quân', phone: '0909312456', loc: 'Thảo Điền, TP.HCM', type: 'Biệt thự', budget: 2450000000, ver: 'KGX-PRC-2026.01', status: 'New', staff: 'KTS. Trần Hoàng Khôi' },
+          { id: 2, code: 'LEAD-2026-02', name: 'Đặng Thu Hà', phone: '0918445789', loc: 'TP. Vũng Tàu', type: 'Nhà phố', budget: 1680000000, ver: 'KGX-PRC-2026.01', status: 'Quotation Sent', staff: 'KTS. Trần Hoàng Khôi' },
+          { id: 3, code: 'LEAD-2026-03', name: 'Lê Hoàng Nam', phone: '0903882190', loc: 'Hải Châu, Đà Nẵng', type: 'Penthouse', budget: 3120000000, ver: 'KGX-PRC-2026.01', status: 'Won', staff: 'KTS. Nguyễn Thành Trung' }
+        ]
+      };
+
+      function esc(s){ return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+      // =====================================================================
+      // 1. UNIFIED 4-SURFACE SWITCHER
+      // =====================================================================
+      const pubWrap = document.getElementById('surfacePublicWrapper');
+      const homeMain = document.getElementById('protoHomeMain');
+      const subView = document.getElementById('protoSubpageView');
+      const loginSurf = document.getElementById('surfaceAdminLogin');
+      const adminSurf = document.getElementById('surfaceAdminAtelier');
+
+      function switchSurface(target, projectId) {
+        document.querySelectorAll('.folio-tab-btn').forEach(btn => {
+          btn.setAttribute('aria-selected', String(btn.getAttribute('data-surface') === target));
+        });
+
+        pubWrap.style.display = (target === 'home' || target === 'subpage') ? 'block' : 'none';
+        homeMain.style.display = target === 'home' ? 'block' : 'none';
+        subView.style.display = target === 'subpage' ? 'block' : 'none';
+        loginSurf.style.display = target === 'login' ? 'block' : 'none';
+        adminSurf.style.display = target === 'admin' ? 'block' : 'none';
+
+        if (target === 'home') {
+          renderPublicProjects();
+          renderEstimator();
+        } else if (target === 'subpage') {
+          if (projectId) store.selectedProjectId = projectId;
+          renderProjectMonographSubpage(store.selectedProjectId);
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (target === 'admin') {
+          document.getElementById('pActiveRoleChip').textContent = store.activeRole;
+          renderProtoAdmin('overview');
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        } else if (target === 'login') {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+
+      document.querySelectorAll('.folio-tab-btn').forEach(btn => {
+        btn.onclick = () => switchSurface(btn.getAttribute('data-surface'));
+      });
+
+      ﻿// Navigation is shared by desktop, mobile and the mockup menu editor.
+const menuKey = 'kgx-navigation-v1';
+const existingGroups = [...document.querySelectorAll('.desktop-nav .nav-group')].map(group => ({
+  label: group.querySelector('.nav-toggle').childNodes[0].textContent.trim(),
+  href: '#', children: [...group.querySelectorAll('.nav-dropdown a')].map(a => ({label:a.textContent, href:a.getAttribute('href'), action:a.dataset.navAction || ''}))
+}));
+const defaults = [
+  {label:'Trang chủ',href:'#m-hero',children:[]},
+  {label:'Giới Thiệu',href:'#m-about',children:[]},
+  existingGroups[0], existingGroups[1], existingGroups[3], existingGroups[2],
+  {label:'Liên Hệ',href:'#m-contact',children:[]}
+];
+let menus = structuredClone(defaults);
+try { const saved=JSON.parse(localStorage.getItem(menuKey)); if(Array.isArray(saved) && saved.length && saved.every(m=>typeof m.label==='string' && typeof m.href==='string' && Array.isArray(m.children) && m.children.every(c=>typeof c.label==='string' && typeof c.href==='string'))) menus=saved; } catch {}
+function safeHref(href) {
+  const value=String(href || '').trim();
+  if (/^#[\w-]+$/.test(value)) return value;
+  try { const url=new URL(value,location.href); if(['https:','http:'].includes(url.protocol)) return url.href; } catch {}
+  return '#m-hero';
+}
+function closeNav(except) {
+ document.querySelectorAll('.nav-group').forEach(g=>{ if(g===except)return; g.querySelector('.nav-toggle')?.setAttribute('aria-expanded','false'); const panel=g.querySelector('.nav-dropdown'); if(panel)panel.hidden=true; });
+}
+function renderMenus() {
+ const link=item=>'<a class="nav-link" href="'+esc(safeHref(item.href))+'" data-menu-link data-nav-action="'+esc(item.action || '')+'">'+esc(item.label)+'</a>';
+ for(const [selector,prefix] of [['.desktop-nav','desktop'],['.mobile-drawer-links','mobile']]) {
+  document.querySelector(selector).innerHTML=menus.map((m,i)=>m.children.length?'<div class="nav-group"><button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="'+prefix+'-submenu-'+i+'">'+esc(m.label)+'<span class="nav-chevron" aria-hidden="true"></span></button><div class="nav-dropdown" id="'+prefix+'-submenu-'+i+'" hidden>'+m.children.map(link).join('')+'</div></div>':link(m)).join('');
+ }
+ document.querySelectorAll('.nav-toggle').forEach(trigger=>{
+  const group=trigger.closest('.nav-group'), panel=group.querySelector('.nav-dropdown');
+  trigger.onclick=()=>{const open=panel.hidden;closeNav();panel.hidden=!open;trigger.setAttribute('aria-expanded',String(open));};
+  trigger.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();closeNav(group);panel.hidden=false;trigger.setAttribute('aria-expanded','true');panel.querySelector('a').focus();}};
+  group.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeNav();trigger.focus();}};
+  group.onfocusout=()=>setTimeout(()=>{if(!group.contains(document.activeElement)){panel.hidden=true;trigger.setAttribute('aria-expanded','false');}},0);
+ });
+ document.querySelectorAll('[data-menu-link]').forEach(a=>a.onclick=e=>{
+  const href=a.getAttribute('href'); if(!href.startsWith('#'))return;
+  e.preventDefault(); const action=a.dataset.navAction || '';
+  if(action.startsWith('service:')){activeSvc=Number(action.split(':')[1]);renderServices();const svc=store.services[activeSvc];if(svc){document.getElementById('mSvcImg').src=svc.img;document.getElementById('mSvcCaption').textContent='CHUYÊN MÔN — '+svc.title.toUpperCase();}}
+  if(action.startsWith('project:')){store.activeCat='all';store.projectDiscipline=action.split(':')[1];}
+  if(action.startsWith('quote:'))store.est.scope=action==='quote:design'?'design':'turnkey';
+  switchSurface('home'); closeNav();document.getElementById('mMobileDrawer').classList.remove('open');document.getElementById('mMobileBtn').setAttribute('aria-expanded','false');
+  requestAnimationFrame(()=>document.querySelector(href)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+ });
+}
+renderMenus();
+document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeNav();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeNav();const drawer=document.getElementById('mMobileDrawer');if(drawer.classList.contains('open')){drawer.classList.remove('open');const b=document.getElementById('mMobileBtn');b.setAttribute('aria-expanded','false');b.focus();}}});
+const menuButton=document.createElement('button');menuButton.type='button';menuButton.className='side-nav-btn';menuButton.textContent='Menu & Submenu';menuButton.id='pMenuEditorBtn';document.querySelector('.sidebar-nav').append(menuButton);
+menuButton.onclick=()=>renderMenuEditor();
+function renderMenuEditor(message='') {
+ document.getElementById('pBreadcrumb').textContent='MENU & SUBMENU';
+ document.querySelectorAll('[data-pview]').forEach(b=>b.removeAttribute('aria-current'));menuButton.setAttribute('aria-current','page');
+ const main=document.getElementById('pAdminMain');
+ const row=(item,i,j)=>'<div class="menu-editor-row" data-parent="'+i+'" data-child="'+j+'"><label>Tên hiển thị<input class="field-input" data-menu-field="label" value="'+esc(item.label)+'" required maxlength="100"></label><label>Liên kết<input class="field-input" data-menu-field="href" value="'+esc(item.href)+'" required placeholder="#m-contact hoặc https://..."></label><div class="menu-row-actions"><button type="button" class="adm-btn" data-menu-up aria-label="Chuyển '+esc(item.label)+' lên">↑</button><button type="button" class="adm-btn" data-menu-down aria-label="Chuyển '+esc(item.label)+' xuống">↓</button><button type="button" class="adm-btn" data-menu-remove>Xóa</button></div></div>';
+ main.innerHTML='<section class="atelier-module"><h1 class="section-heading">Menu & Submenu</h1><p>Chỉnh tên, liên kết và thứ tự menu. Thay đổi được lưu trên trình duyệt này và dùng chung cho desktop, mobile cùng trang chi tiết.</p><p>Dùng liên kết #m-hero, #m-about, #m-services, #m-projects, #m-estimator, #m-contact hoặc URL http/https.</p><p role="status" id="menuEditorStatus">'+esc(message)+'</p><form id="menuEditorForm">'+menus.map((m,i)=>'<fieldset class="menu-editor-group"><legend>'+esc(m.label)+'</legend>'+row(m,i,-1)+'<div class="menu-editor-children">'+m.children.map((c,j)=>row(c,i,j)).join('')+'</div><button type="button" class="adm-btn" data-add-child="'+i+'">Thêm submenu</button></fieldset>').join('')+'<div class="menu-editor-actions"><button type="submit" class="btn-primary">Lưu menu</button><button type="button" class="adm-btn" id="addMainMenu">Thêm menu chính</button><button type="button" class="adm-btn" id="resetMenus">Khôi phục mặc định</button></div></form></section>';
+ function collect(){main.querySelectorAll('.menu-editor-row').forEach(r=>{const m=menus[+r.dataset.parent];const item=+r.dataset.child<0?m:m.children[+r.dataset.child];const newLabel=r.querySelector('[data-menu-field="label"]').value.trim(),newHref=r.querySelector('[data-menu-field="href"]').value.trim();if(item.href!==newHref)delete item.action;item.label=newLabel;item.href=newHref;});}
+ main.querySelectorAll('[data-add-child]').forEach(b=>b.onclick=()=>{collect();menus[+b.dataset.addChild].children.push({label:'Mục con mới',href:'#m-contact'});renderMenuEditor();});
+ main.querySelectorAll('[data-menu-up],[data-menu-down],[data-menu-remove]').forEach(b=>b.onclick=()=>{collect();const r=b.closest('.menu-editor-row'),i=+r.dataset.parent,j=+r.dataset.child;const list=j<0?menus:menus[i].children,index=j<0?i:j;if(b.hasAttribute('data-menu-remove'))list.splice(index,1);else{const next=index+(b.hasAttribute('data-menu-up')?-1:1);if(next>=0&&next<list.length)[list[index],list[next]]=[list[next],list[index]];}renderMenuEditor();});
+ document.getElementById('addMainMenu').onclick=()=>{collect();menus.push({label:'Menu mới',href:'#m-contact',children:[]});renderMenuEditor();};
+ document.getElementById('resetMenus').onclick=()=>{menus=structuredClone(defaults);renderMenuEditor('Đã khôi phục bản mặc định. Bấm Lưu menu để áp dụng.');};
+ document.getElementById('menuEditorForm').onsubmit=e=>{e.preventDefault();collect();const items=menus.flatMap(m=>m.children.length ? m.children : [m]);if(!menus.length || items.some(m=>!m.label || !m.href || safeHref(m.href)!==m.href && !/^https?:\/\//.test(m.href))){document.getElementById('menuEditorStatus').textContent='Nhập tên và liên kết hợp lệ cho tất cả các mục; cần ít nhất một menu chính.';return;}try{localStorage.setItem(menuKey,JSON.stringify(menus));renderMenus();renderMenuEditor('Đã lưu menu và submenu.');}catch{document.getElementById('menuEditorStatus').textContent='Không thể lưu trong trình duyệt này. Hãy cho phép lưu trữ và thử lại.';}};
+}
+
+
+      document.querySelectorAll('[data-mnav]').forEach(link => {
+        link.addEventListener('click', (e) => {
+          const secId = link.getAttribute('data-mnav');
+          const action = link.dataset.navAction || '';
+          if (action.startsWith('service:')) { activeSvc = Number(action.split(':')[1]); renderServices(); const svc = store.services[activeSvc]; document.getElementById('mSvcImg').src = svc.img; document.getElementById('mSvcCaption').textContent = 'CHUYÊN MÔN — ' + svc.title.toUpperCase(); }
+          if (action.startsWith('project:')) { store.activeCat = 'all'; store.projectDiscipline = action.split(':')[1]; renderPublicProjects(); }
+          if (action.startsWith('quote:')) { store.est.scope = action === 'quote:design' ? 'design' : 'turnkey'; renderEstimator(); }
+          closeNav();
+          if (homeMain.style.display === 'none') {
+            e.preventDefault();
+            switchSurface('home');
+            setTimeout(() => {
+              const el = document.getElementById(secId);
+              if (el) el.scrollIntoView({ behavior: 'smooth' });
+            }, 40);
+          }
+          document.getElementById('mMobileDrawer').classList.remove('open');
+          document.getElementById('mMobileBtn').setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.getElementById('mLogoHomeLink').onclick = (e) => {
+        if (homeMain.style.display === 'none') {
+          e.preventDefault();
+          switchSurface('home');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      };
+
+      document.getElementById('mSubpageBackBtn').onclick = () => {
+        switchSurface('home');
+        setTimeout(() => document.getElementById('m-projects').scrollIntoView({ behavior: 'smooth' }), 30);
+      };
+
+      document.getElementById('mFooterOpenLogin').onclick = (e) => { e.preventDefault(); switchSurface('login'); };
+      document.getElementById('mFooterOpenAdmin').onclick = (e) => { e.preventDefault(); switchSurface('admin'); };
+      document.getElementById('pBackToPublicBtn').onclick = () => switchSurface('home');
+      document.getElementById('pLogoutToGateBtn').onclick = () => switchSurface('login');
+
+
+      // Mobile nav
+      document.getElementById('mMobileBtn').onclick = () => {
+        const d = document.getElementById('mMobileDrawer');
+        const open = d.classList.toggle('open');
+        document.getElementById('mMobileBtn').setAttribute('aria-expanded', String(open));
+      };
+
+      // =====================================================================
+      // 2. HERO SLIDES & PORTFOLIO EXHIBITION GRID
+      // =====================================================================
+      const slides = [
+        { code: 'HỒ SƠ #KGX—01', loc: 'ĐƯỜNG 3/2, VŨNG TÀU • 360 M²', title: 'Lavida Residences — Biệt thự nghỉ dưỡng nhiệt đới & Nội thất gỗ Óc Chó', img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=82', pid: 1 },
+        { code: 'HỒ SƠ #KGX—02', loc: 'THỦ THIÊM, TP.HCM • 295 M²', title: 'The River Sky Penthouse — Tĩnh lặng giữa tầng không', img: 'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=82', pid: 2 },
+        { code: 'HỒ SƠ #KGX—05', loc: 'HẢI CHÂU, ĐÀ NẴNG • 310 M²', title: 'An Maison Atelier & Tea Lounge — Không gian thương mại đương đại', img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=82', pid: 5 }
+      ];
+      let activeSlideIdx = 0;
+      const slideWrap = document.getElementById('mHeroSlides');
+      slideWrap.innerHTML = slides.map((_,i)=>`<button type="button" class="slide-idx-btn" data-ms="${i}" aria-pressed="${i===0}" aria-label="Chuyển đến ảnh ${i+1}"><span aria-hidden="true">—</span></button>`).join('');
+      slideWrap.querySelectorAll('[data-ms]').forEach(b => b.onclick = () => {
+        activeSlideIdx = Number(b.getAttribute('data-ms'));
+        const s = slides[activeSlideIdx];
+        document.getElementById('mHeroImg').src = s.img;
+        document.getElementById('mHeroCode').textContent = s.code;
+        document.getElementById('mHeroLoc').textContent = s.loc;
+        document.getElementById('mHeroTitle').textContent = s.title;
+        slideWrap.querySelectorAll('[data-ms]').forEach((x,k)=>x.setAttribute('aria-pressed', String(k===activeSlideIdx)));
+      });
+      document.getElementById('mHeroTitle').onclick = () => switchSurface('subpage', slides[activeSlideIdx].pid);
+
+      const cats = [
+        { k: 'all', l: 'Tất cả' }, { k: 'biet-thu', l: 'Biệt thự' }, { k: 'nha-pho', l: 'Nhà phố' },
+        { k: 'can-ho', l: 'Căn hộ' }, { k: 'penthouse', l: 'Penthouse' }, { k: 'thuong-mai', l: 'Công trình thương mại' }
+      ];
+      function renderPublicProjects(){
+        const pubList = store.projects.filter(p => p.status === 'PUBLISHED');
+        document.getElementById('pProjCount').textContent = String(store.projects.length);
+        document.getElementById('mPortfolioFilters').innerHTML = cats.map(c => {
+          const cnt = c.k === 'all' ? pubList.length : pubList.filter(p => p.cat === c.k).length;
+          return `<button type="button" role="tab" class="filter-tab" data-mcat="${c.k}" aria-selected="${store.activeCat===c.k}">${c.l} <span class="filter-count">${String(cnt).padStart(2,'0')}</span></button>`;
+        }).join('');
+        document.querySelectorAll('[data-mcat]').forEach(b => b.onclick = () => { store.activeCat = b.getAttribute('data-mcat'); store.projectDiscipline = ''; renderPublicProjects(); });
+
+        const disciplineProjects = pubList.filter(p => !store.projectDiscipline || (store.projectDiscipline === 'interior' ? ['can-ho','penthouse'].includes(p.cat) : store.projectDiscipline === 'architecture' ? ['biet-thu','nha-pho','thuong-mai'].includes(p.cat) : p.stateLabel === 'Đã bàn giao'));
+        const shown = store.activeCat === 'all' ? disciplineProjects : disciplineProjects.filter(p => p.cat === store.activeCat);
+        document.getElementById('mProjectsGrid').innerHTML = shown.map(p => `
+          <article class="project-card" data-open-pid="${p.id}" style="cursor:pointer;">
+            <div class="project-card-media">
+              <img src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">
+              <span class="project-status-badge">${esc(p.stateLabel)} • ${p.year}</span>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta-line">
+                <span>${esc(p.code)} — ${esc(p.catLabel)} — ${esc(p.loc)}</span>
+                <span class="tabular-nums">${p.area} m²</span>
+              </div>
+              <h3 class="project-card-title">${esc(p.name)}</h3>
+              <p class="project-card-summary">${esc(p.summary)}</p>
+              <div class="project-card-footer">
+                <span class="font-mono" style="font-size: 11px; color: var(--kgx-muted);">NĂM HOÀN THIỆN: ${p.year}</span>
+                <button type="button" class="project-detail-trigger" data-mpid="${p.id}">
+                  <span>Xem hồ sơ công trình</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        `).join('');
+
+        document.querySelectorAll('[data-open-pid]').forEach(card => {
+          card.onclick = () => switchSurface('subpage', Number(card.getAttribute('data-open-pid')));
+        });
+      }
+
+      // =====================================================================
+      // 3. FULL-PAGE PROJECT MONOGRAPH RENDERER (SURFACE 02)
+      // =====================================================================
+      function bindComparator(stageEl, clipEl, beforeImgEl, handleEl) {
+        if (!stageEl || !clipEl || !handleEl) return;
+        let pct = 50, dragging = false;
+        function apply(next) {
+          pct = Math.max(5, Math.min(95, Math.round(next)));
+          clipEl.style.width = pct + '%';
+          handleEl.style.left = pct + '%';
+          handleEl.setAttribute('aria-valuenow', String(pct));
+          if (beforeImgEl && stageEl.clientWidth > 0) beforeImgEl.style.width = stageEl.clientWidth + 'px';
+        }
+        stageEl.addEventListener('pointerdown', e => { dragging = true; const r = stageEl.getBoundingClientRect(); apply(((e.clientX - r.left)/r.width)*100); });
+        window.addEventListener('pointerup', () => dragging = false);
+        window.addEventListener('pointermove', e => { if (!dragging) return; const r = stageEl.getBoundingClientRect(); apply(((e.clientX - r.left)/r.width)*100); });
+        handleEl.addEventListener('keydown', e => {
+          if (e.key === 'ArrowLeft') { e.preventDefault(); apply(pct - 5); }
+          if (e.key === 'ArrowRight') { e.preventDefault(); apply(pct + 5); }
+        });
+        if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => apply(pct)).observe(stageEl);
+        apply(50);
+      }
+
+      function renderProjectMonographSubpage(pid) {
+        const p = store.projects.find(x => x.id === Number(pid)) || store.projects[0];
+        document.getElementById('mSubpageCrumbMeta').textContent = `${p.code} — ${p.catLabel.toUpperCase()} — ${p.area} M²`;
+        const related = store.projects.filter(x => x.id !== p.id && x.status === 'PUBLISHED').slice(0, 2);
+
+        document.getElementById('mSubpageBody').innerHTML = `
+          <header class="monograph-header">
+            <div>
+              <span class="section-eyebrow">HỒ SƠ KIẾN TRÚC &amp; NỘI THẤT — ${esc(p.code)}</span>
+              <h1 class="monograph-title">${esc(p.name)}</h1>
+            </div>
+            <p class="monograph-lead">${esc(p.desc)}</p>
+          </header>
+
+          <div class="monograph-hero-grid">
+            <div>
+              <div class="monograph-gallery-stage">
+                <img src="${esc(p.img)}" alt="${esc(p.name)}">
+              </div>
+              <div class="font-mono" style="font-size:11.5px; color:var(--kgx-muted); margin-top:10px;">
+                BẢN ẢNH CHÍNH — NGHIỆM THU THỰC TẾ TẠI ${esc(p.loc.toUpperCase())}
+              </div>
+            </div>
+
+            <aside class="monograph-spec-sheet">
+              <div>
+                <span class="font-mono" style="font-size:11px; letter-spacing:0.12em; color:var(--kgx-green);">THÔNG SỐ KỸ THUẬT HỒ SƠ</span>
+                <dl class="monograph-spec-dl" style="margin-top:16px;">
+                  <div><dt>Mã lưu trữ</dt><dd class="font-mono">${esc(p.code)}</dd></div>
+                  <div><dt>Phân loại</dt><dd>${esc(p.catLabel)}</dd></div>
+                  <div><dt>Vị trí</dt><dd>${esc(p.loc)}</dd></div>
+                  <div><dt>Quy mô sàn</dt><dd class="font-mono tabular-nums">${p.area} m²</dd></div>
+                  <div><dt>Năm bàn giao</dt><dd class="font-mono tabular-nums">${p.year}</dd></div>
+                  <div><dt>Hiện trạng</dt><dd style="color:var(--kgx-green);">${esc(p.stateLabel)}</dd></div>
+                </dl>
+              </div>
+              <div style="display:grid; gap:10px; margin-top:28px;">
+                <button type="button" class="btn-primary" id="subInquireBtn" style="width:100%;">
+                  <span>Yêu cầu tư vấn công trình tương tự</span><span>→</span>
+                </button>
+                <button type="button" class="btn-secondary" id="subEstBtn" style="width:100%;">
+                  <span>Tính khái toán theo quy mô ${p.area}m²</span>
+                </button>
+              </div>
+            </aside>
+          </div>
+
+          <section class="monograph-two-col">
+            <div>
+              <span class="section-eyebrow">Ý tưởng Kiến trúc &amp; Vi khí hậu</span>
+              <h2 class="font-serif" style="font-size:28px; font-weight:500; margin:0 0 12px;">Tổ chức không gian &amp; Ánh sáng tự nhiên</h2>
+              <p style="margin:0; font-size:15px; line-height:1.82; color:var(--kgx-ink-soft);">${esc(p.concept)}</p>
+            </div>
+            <div>
+              <span class="section-eyebrow">Bảng Vật liệu &amp; Hoàn thiện Xưởng</span>
+              <h2 class="font-serif" style="font-size:28px; font-weight:500; margin:0 0 12px;">Chế tác tại nhà xưởng 2.500m²</h2>
+              <p style="margin:0; font-size:15px; line-height:1.82; color:var(--kgx-ink-soft);">${esc(p.materials)}</p>
+            </div>
+          </section>
+
+          ${p.beforeImg && p.afterImg ? `
+          <section style="margin-top:52px; padding-top:42px; border-top:1px solid var(--kgx-line);">
+            <span class="section-eyebrow">Đối chiếu Hiện trạng &amp; Thực tế Bàn giao</span>
+            <h2 class="font-serif" style="font-size:30px; font-weight:500; margin:0 0 22px;">Kiểm chứng chất lượng hoàn thiện tại công trường</h2>
+            <div class="comparator-frame-wrap">
+              <div id="subComparator" class="comparator-stage" style="aspect-ratio:16/8.6;">
+                <img class="comparator-after-img" src="${esc(p.afterImg)}" alt="Sau hoàn thiện">
+                <span class="comparator-badge after">SAU: Hoàn thiện bàn giao</span>
+                <div id="subBeforeClip" class="comparator-before-clip">
+                  <img id="subBeforeImg" src="${esc(p.beforeImg)}" alt="Trước hoàn thiện">
+                </div>
+                <span class="comparator-badge before">TRƯỚC: Hiện trạng xây thô</span>
+                <button type="button" id="subCompareHandle" class="comparator-handle" role="slider" aria-label="Đối chiếu Trước và Sau" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+                  <span class="comparator-knob" aria-hidden="true">
+                    <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 2L1 6l4 4M13 2l4 4-4 4"/></svg>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </section>
+          ` : ''}
+
+          <section style="margin-top:56px; padding-top:42px; border-top:1px solid var(--kgx-line);">
+            <span class="section-eyebrow">Hồ sơ Liên quan</span>
+            <h2 class="font-serif" style="font-size:30px; font-weight:500; margin:0 0 28px;">Công trình tiêu biểu khác</h2>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:32px;">
+              ${related.map(rp => `
+                <article style="cursor:pointer;" data-rel-pid="${rp.id}">
+                  <div style="aspect-ratio:16/10.4; overflow:hidden; border:1px solid var(--kgx-line); background:var(--kgx-limestone);">
+                    <img src="${esc(rp.img)}" alt="${esc(rp.name)}" style="width:100%; height:100%; object-fit:cover; display:block;">
+                  </div>
+                  <div style="padding-top:12px; margin-top:12px; border-top:1px solid var(--kgx-line);">
+                    <span class="font-mono" style="font-size:11px; color:var(--kgx-green);">${esc(rp.code)} — ${esc(rp.loc)} — ${rp.area} m²</span>
+                    <h3 class="font-serif" style="font-size:23px; font-weight:500; margin:4px 0 0;">${esc(rp.name)}</h3>
+                  </div>
+                </article>
+              `).join('')}
+            </div>
+          </section>
+        `;
+
+        if (p.beforeImg && p.afterImg) {
+          bindComparator(
+            document.getElementById('subComparator'),
+            document.getElementById('subBeforeClip'),
+            document.getElementById('subBeforeImg'),
+            document.getElementById('subCompareHandle')
+          );
+        }
+
+        document.querySelectorAll('[data-rel-pid]').forEach(el => {
+          el.onclick = () => switchSurface('subpage', Number(el.getAttribute('data-rel-pid')));
+        });
+
+        document.getElementById('subInquireBtn').onclick = () => {
+          switchSurface('home');
+          document.getElementById('mType').value = p.catLabel;
+          document.getElementById('mNote').value = `Tôi quan tâm đến giải pháp kiến trúc & nội thất của công trình "${p.name}" (${p.area}m²).`;
+          setTimeout(() => { document.getElementById('m-contact').scrollIntoView({ behavior: 'smooth' }); document.getElementById('mName').focus(); }, 60);
+        };
+
+        document.getElementById('subEstBtn').onclick = () => {
+          store.est.typeLabel = p.catLabel;
+          store.est.area = p.area;
+          document.getElementById('mEstArea').value = String(Math.min(700, p.area));
+          switchSurface('home');
+          setTimeout(() => document.getElementById('m-estimator').scrollIntoView({ behavior: 'smooth' }), 60);
+        };
+      }
+
+      // =====================================================================
+      // 4. SERVICES, COMPARATOR & ESTIMATOR ON HOME
+      // =====================================================================
+      let activeSvc = 0;
+      function renderServices(){
+        document.getElementById('mServicesList').innerHTML = store.services.map((s, i) => `
+          <div class="service-item ${i===activeSvc ? 'expanded' : ''}">
+            <button type="button" class="service-trigger" data-msv="${i}" aria-expanded="${i===activeSvc}">
+              <span class="service-trigger-left"><h3 class="service-name">${esc(s.title)}</h3></span>
+              <span class="service-icon">${i===activeSvc ? '—' : '+'}</span>
+            </button>
+            <div class="service-panel">
+              <p style="margin:0; font-size:15px; color:var(--kgx-muted); line-height:1.76; max-width:62ch;">${esc(s.desc)}</p>
+              <ul class="service-features-tags">${s.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+            </div>
+          </div>
+        `).join('');
+        document.querySelectorAll('[data-msv]').forEach(b => b.onclick = () => {
+          activeSvc = Number(b.getAttribute('data-msv'));
+          const s = store.services[activeSvc];
+          document.getElementById('mSvcImg').src = s.img;
+          document.getElementById('mSvcCaption').textContent = `CHUYÊN MÔN — ${s.title.toUpperCase()}`;
+          document.getElementById('mSvcSubText').textContent = s.desc;
+          renderServices();
+        });
+      }
+
+      bindComparator(
+        document.getElementById('mComparator'),
+        document.getElementById('mBeforeClip'),
+        document.getElementById('mBeforeImg'),
+        document.getElementById('mCompareHandle')
+      );
+
+      const typeOpts = [{ l:'Căn hộ', m:1.0 }, { l:'Nhà phố', m:1.08 }, { l:'Biệt thự', m:1.22 }, { l:'Penthouse', m:1.32 }, { l:'Công trình thương mại', m:1.15 }];
+      const styleOpts = [{ l:'Modern Tropical', m:1.0 }, { l:'Wabi Sabi', m:1.05 }, { l:'Indochine Đương đại', m:1.12 }, { l:'Quiet Luxury', m:1.18 }];
+      const gradeOpts = [{ l:'Tiêu chuẩn E0', m:1.0 }, { l:'Gỗ Tự Nhiên Sồi/Tần Bì', m:1.28 }, { l:'Óc Chó Bắc Mỹ & Đá Ý', m:1.62 }];
+      const scopeOpts = [{ c:'turnkey', l:'Thiết kế & Thi công Nội thất Trọn gói (Khấu trừ 100% phí Thiết kế)' }, { c:'design', l:'Riêng Hồ sơ Thiết kế Kiến trúc & Phối cảnh 3D' }];
+
+      function renderEstimator(){
+        document.getElementById('mPriceVerLabel').textContent = 'PHIÊN BẢN GIÁ: ' + store.priceVersion;
+        document.getElementById('mEstTypes').innerHTML = typeOpts.map(o => `<button type="button" class="choice-card" data-et="${o.l}" data-em="${o.m}" aria-pressed="${store.est.typeLabel===o.l}"><span class="choice-card-title">${o.l}</span><span class="choice-card-sub font-mono">Hệ số ×${o.m}</span></button>`).join('');
+        document.getElementById('mEstStyles').innerHTML = styleOpts.map(o => `<button type="button" class="choice-card" data-es="${o.l}" data-em="${o.m}" aria-pressed="${store.est.styleLabel===o.l}"><span class="choice-card-title">${o.l}</span></button>`).join('');
+        document.getElementById('mEstGrades').innerHTML = gradeOpts.map(o => `<button type="button" class="choice-card" data-eg="${o.l}" data-em="${o.m}" aria-pressed="${store.est.gradeLabel===o.l}"><span class="choice-card-title">${o.l}</span></button>`).join('');
+        document.getElementById('mEstScopes').innerHTML = scopeOpts.map(o => `<button type="button" class="choice-card" data-esc="${o.c}" aria-pressed="${store.est.scope===o.c}"><span class="choice-card-title">${o.l}</span></button>`).join('');
+
+        document.querySelectorAll('[data-et]').forEach(b => b.onclick = () => { store.est.typeLabel = b.getAttribute('data-et'); store.est.typeMult = Number(b.getAttribute('data-em')); renderEstimator(); });
+        document.querySelectorAll('[data-es]').forEach(b => b.onclick = () => { store.est.styleLabel = b.getAttribute('data-es'); store.est.styleMult = Number(b.getAttribute('data-em')); renderEstimator(); });
+        document.querySelectorAll('[data-eg]').forEach(b => b.onclick = () => { store.est.gradeLabel = b.getAttribute('data-eg'); store.est.gradeMult = Number(b.getAttribute('data-em')); renderEstimator(); });
+        document.querySelectorAll('[data-esc]').forEach(b => b.onclick = () => { store.est.scope = b.getAttribute('data-esc'); renderEstimator(); });
+
+        const mult = store.est.typeMult * store.est.styleMult * store.est.gradeMult;
+        const dFee = Math.round((store.est.area * store.designRate * mult)/1e6)*1e6;
+        const bFee = Math.round((store.est.area * store.buildRate * mult)/1e6)*1e6;
+        const total = store.est.scope === 'turnkey' ? bFee : dFee;
+        store.est.computedTotal = total;
+
+        document.getElementById('mEstAreaVal').textContent = String(store.est.area);
+        document.getElementById('mEstTotal').textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+        document.getElementById('mEstRange').textContent = Math.round(total*0.92/1e6) + 'tr — ' + Math.round(total*1.08/1e6) + 'tr VNĐ';
+        document.getElementById('mEstNote').textContent = store.est.scope === 'turnkey'
+          ? 'Đã áp dụng chính sách miễn giảm 100% phí thiết kế (' + dFee.toLocaleString('vi-VN') + ' VNĐ) khi ký hợp đồng thi công trọn gói.'
+          : 'Bao gồm hồ sơ bản vẽ kỹ thuật thi công, phối cảnh 3D và bảng bóc tách khối lượng BOQ (' + store.priceVersion + ').';
+
+        document.getElementById('mEstBreakdown').innerHTML = [
+          { l: 'Chế tác nội thất gỗ tại xưởng KGX 2.500m²', p: 52 },
+          { l: 'Đá tự nhiên, kính kiến trúc & Phụ kiện Blum/Hafele', p: 28 },
+          { l: 'Hoàn thiện M&E, chiếu sáng CRI>95 & Đồ rời', p: 20 }
+        ].map(x => `<li class="breakdown-item"><div class="breakdown-head"><span>${x.l} (${x.p}%)</span><strong class="font-mono tabular-nums">${Math.round(total*x.p/100/1e6)} triệu</strong></div><div class="breakdown-bar-track"><div class="breakdown-bar-fill" style="width:${x.p}%"></div></div></li>`).join('');
+      }
+      document.getElementById('mEstArea').oninput = e => { store.est.area = Number(e.target.value); renderEstimator(); };
+
+      document.getElementById('mTransferEstBtn').onclick = () => {
+        store.attachedSnapshot = { ...store.est, ver: store.priceVersion };
+        document.getElementById('mAttachedPill').classList.add('active');
+        document.getElementById('mAttachedText').textContent = `ĐÍNH KÈM KHÁI TOÁN: ${store.est.typeLabel} ${store.est.area}m² • ${store.est.gradeLabel} (~${store.est.computedTotal.toLocaleString('vi-VN')} đ | ${store.priceVersion})`;
+        document.getElementById('m-contact').scrollIntoView({ behavior: 'smooth' });
+        document.getElementById('mName').focus();
+      };
+      document.getElementById('mClearEstBtn').onclick = () => {
+        store.attachedSnapshot = null;
+        document.getElementById('mAttachedPill').classList.remove('active');
+      };
+
+      document.getElementById('mLeadForm').onsubmit = e => {
+        e.preventDefault();
+        const name = document.getElementById('mName').value.trim();
+        const phone = document.getElementById('mPhone').value.trim().replace(/[\s.-]/g,'');
+        const banner = document.getElementById('mLeadBanner');
+        if (name.length < 2 || !/^(0|\+84)(3|5|7|8|9)[0-9]{8}$/.test(phone)) {
+          banner.className = 'status-banner error visible';
+          banner.textContent = 'Vui lòng nhập Họ tên hợp lệ và Số điện thoại di động Việt Nam (10 chữ số).';
+          return;
+        }
+        const code = 'LEAD-2026-0' + (store.leads.length + 1);
+        store.leads.unshift({
+          id: Date.now(),
+          code,
+          name,
+          phone,
+          loc: document.getElementById('mLoc').value,
+          type: document.getElementById('mType').value,
+          budget: store.attachedSnapshot ? store.attachedSnapshot.computedTotal : 0,
+          ver: store.attachedSnapshot ? store.attachedSnapshot.ver : store.priceVersion,
+          status: 'New',
+          staff: 'Chưa phân công'
+        });
+        document.getElementById('pLeadCount').textContent = String(store.leads.length);
+        e.target.reset();
+        store.attachedSnapshot = null;
+        document.getElementById('mAttachedPill').classList.remove('active');
+        banner.className = 'status-banner success visible';
+        banner.innerHTML = `<strong>Đã ghi nhận mã hồ sơ ${code}!</strong> Mở phân khu <strong>Quản trị Atelier CMS/CRM</strong> trên thanh đầu trang để xem hồ sơ Gia chủ vừa đồng bộ.`;
+      };
+
+      // =====================================================================
+      // 5. STUDIO LOGIN GATE & ATELIER ADMIN WORKSPACE (SURFACES 03 & 04)
+      // =====================================================================
+      const pPwInput = document.getElementById('pLoginPw');
+      const pTogglePw = document.getElementById('pTogglePw');
+      pTogglePw.onclick = () => {
+        const hidden = pPwInput.type === 'password';
+        pPwInput.type = hidden ? 'text' : 'password';
+        pTogglePw.textContent = hidden ? 'ẨN' : 'HIỆN';
+      };
+
+      document.querySelectorAll('[data-p-role]').forEach(btn => {
+        btn.onclick = () => {
+          store.activeRole = btn.getAttribute('data-p-role');
+          document.getElementById('pLoginEmail').value = btn.getAttribute('data-p-email');
+        };
+      });
+
+      document.getElementById('protoLoginForm').onsubmit = e => {
+        e.preventDefault();
+        switchSurface('admin');
+      };
+
+      function renderTonalBarSvg(items, colors) {
+        const total = Math.max(1, items.reduce((a, x) => a + x.v, 0));
+        const max = Math.max(1, ...items.map(x => x.v));
+        const h = items.length * 40 + 12;
+        return `
+          <svg viewBox="0 0 540 ${h}" style="width:100%; height:auto; display:block;" role="img" aria-label="Biểu đồ thống kê tỷ trọng">
+            ${items.map((it, idx) => {
+              const y = idx * 40 + 8;
+              const w = Math.max(8, Math.round((it.v / max) * 250));
+              const pct = Math.round((it.v / total) * 100);
+              return `
+                <g>
+                  <text x="0" y="${y+16}" fill="#141815" font-family="Be Vietnam Pro, sans-serif" font-size="12.5" font-weight="500">${esc(it.l)}</text>
+                  <rect x="186" y="${y+3}" width="250" height="18" rx="0" fill="#EAE5DA"></rect>
+                  <rect x="186" y="${y+3}" width="${w}" height="18" rx="0" fill="${colors[idx % colors.length]}"></rect>
+                  <text x="448" y="${y+16}" fill="#141815" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">${it.v} <tspan fill="#656158" font-weight="400">(${pct}%)</tspan></text>
+                </g>
+              `;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      function renderProtoAdmin(view){
+        const titles = {
+          overview: '01. TỔNG QUAN VẬN HÀNH',
+          projects: '02. HỒ SƠ CÔNG TRÌNH',
+          leads: '03. SỔ CÁI KHÁCH HÀNG CRM',
+          pricing: '04. ĐỊNH MỨC ĐƠN GIÁ BOQ'
+        };
+        document.getElementById('pBreadcrumb').textContent = titles[view] || view.toUpperCase();
+        document.querySelectorAll('[data-pview]').forEach(b => {
+          if (b.getAttribute('data-pview') === view) b.setAttribute('aria-current','page');
+          else b.removeAttribute('aria-current');
+        });
+        const main = document.getElementById('pAdminMain');
+
+        if (view === 'overview') {
+          const pubCnt = store.projects.filter(p=>p.status==='PUBLISHED').length;
+          const drfCnt = store.projects.filter(p=>p.status==='DRAFT').length;
+          const newCnt = store.leads.filter(l=>l.status==='New').length;
+          const wonCnt = store.leads.filter(l=>l.status==='Won').length;
+
+          const statusChart = [
+            { l: 'Mới tiếp nhận', v: newCnt },
+            { l: 'Đã gửi dự toán BOQ', v: store.leads.filter(l=>l.status==='Quotation Sent').length },
+            { l: 'Đã ký hợp đồng', v: wonCnt }
+          ];
+          const catChart = [
+            { l: 'Biệt thự', v: store.projects.filter(p=>p.cat==='biet-thu').length },
+            { l: 'Nhà phố & Căn hộ', v: store.projects.filter(p=>p.cat==='nha-pho'||p.cat==='can-ho').length },
+            { l: 'Penthouse & Thương mại', v: store.projects.filter(p=>p.cat==='penthouse'||p.cat==='thuong-mai').length }
+          ];
+
+          main.innerHTML = `
+            <header class="atelier-module-banner">
+              <div>
+                <span class="atelier-module-eyebrow">BẢNG ĐIỀU HÀNH TRUNG TÂM</span>
+                <h1 class="atelier-module-title">Tổng quan Hồ sơ Công trình &amp; Chuyển đổi Gia chủ</h1>
+                <span class="atelier-module-sub">Hệ thống đồng bộ dữ liệu hai chiều giữa Giao diện Khách hàng và Quản trị Studio Atelier.</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button type="button" class="adm-btn adm-btn-primary" id="pGoProjectsBtn">Quản lý Xuất bản (${store.projects.length})</button>
+                <button type="button" class="adm-btn" id="pGoPricingBtn">Đơn giá (${esc(store.priceVersion)})</button>
+              </div>
+            </header>
+
+            <div class="kpi-grid">
+              <div class="kpi-card"><span class="kpi-label">Tổng hồ sơ công trình</span><span class="kpi-value">${store.projects.length}</span><span class="kpi-sub">${pubCnt} Xuất bản • ${drfCnt} Bản nháp</span></div>
+              <div class="kpi-card"><span class="kpi-label">Tổng hồ sơ Gia chủ</span><span class="kpi-value">${store.leads.length}</span><span class="kpi-sub">${wonCnt} Hợp đồng đã ký kết</span></div>
+              <div class="kpi-card"><span class="kpi-label">Hồ sơ mới chờ tư vấn</span><span class="kpi-value" style="color:var(--status-info);">${newCnt}</span><span class="kpi-sub">Phản hồi trong vòng 24h</span></div>
+              <div class="kpi-card"><span class="kpi-label">Phiên bản Đơn giá BOQ</span><span class="kpi-value kpi-code">${esc(store.priceVersion)}</span><span class="kpi-sub">Áp dụng trên Khái toán</span></div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(380px, 1fr)); gap:24px;">
+              <div class="panel-card" style="margin-bottom:0;">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Phễu chuyển đổi Hồ sơ Khách hàng</h2>
+                    <span class="font-mono" style="font-size:11px; color:var(--kgx-muted);">TỶ TRỌNG THEO GIAI ĐOẠN TƯ VẤN</span>
+                  </div>
+                </div>
+                ${renderTonalBarSvg(statusChart, ['#236130', '#35583D', '#516156'])}
+              </div>
+              <div class="panel-card" style="margin-bottom:0;">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Cơ cấu Hồ sơ theo Loại hình Kiến trúc</h2>
+                    <span class="font-mono" style="font-size:11px; color:var(--kgx-muted);">PHÂN BỔ DANH MỤC DỰ ÁN</span>
+                  </div>
+                </div>
+                ${renderTonalBarSvg(catChart, ['#236130', '#26546B', '#4F6956'])}
+              </div>
+            </div>
+          `;
+          document.getElementById('pGoProjectsBtn').onclick = () => renderProtoAdmin('projects');
+          document.getElementById('pGoPricingBtn').onclick = () => renderProtoAdmin('pricing');
+        } else if (view === 'projects') {
+          main.innerHTML = `
+            <header class="atelier-module-banner">
+              <div>
+                <span class="atelier-module-eyebrow">QUẢN LÝ DANH MỤC CÔNG TRÌNH</span>
+                <h1 class="atelier-module-title">Kiểm soát Xuất bản Hồ sơ Kiến trúc</h1>
+                <span class="atelier-module-sub">Thử bấm "Xuất bản" công trình Hồ Tràm Sanctuary Villa — dự án sẽ lập tức xuất hiện trên Trang chủ Chuyên khảo.</span>
+              </div>
+            </header>
+            <div class="panel-card">
+              <div class="table-scroll">
+                <table class="adm-table">
+                  <thead><tr><th>Mã hồ sơ</th><th>Tên công trình</th><th>Loại hình</th><th class="num-col">Diện tích</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                  <tbody>
+                    ${store.projects.map(p => `
+                      <tr>
+                        <td class="font-mono">${esc(p.code)}</td>
+                        <td><strong>${esc(p.name)}</strong><br><span class="font-mono" style="font-size:11px; color:var(--kgx-muted);">${esc(p.loc)}</span></td>
+                        <td>${esc(p.catLabel)}</td>
+                        <td class="num-col">${p.area} m²</td>
+                        <td><span class="badge ${p.status==='PUBLISHED'?'badge-published':'badge-draft'}">${p.status==='PUBLISHED'?'Đang xuất bản':'Bản nháp nội bộ'}</span></td>
+                        <td>
+                          <div style="display:flex; gap:6px;">
+                            <button type="button" class="adm-btn adm-btn-sm" data-pview-sub="${p.id}">Xem trang ↗</button>
+                            <button type="button" class="adm-btn adm-btn-sm ${p.status==='PUBLISHED'?'':'adm-btn-primary'}" data-ptoggle="${p.id}">
+                              ${p.status === 'PUBLISHED' ? 'Gỡ về Bản nháp' : 'Xuất bản công khai'}
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          main.querySelectorAll('[data-ptoggle]').forEach(b => b.onclick = () => {
+            const p = store.projects.find(x => x.id === Number(b.getAttribute('data-ptoggle')));
+            if (p) p.status = p.status === 'PUBLISHED' ? 'DRAFT' : 'PUBLISHED';
+            renderProtoAdmin('projects');
+          });
+          main.querySelectorAll('[data-pview-sub]').forEach(b => b.onclick = () => {
+            switchSurface('subpage', Number(b.getAttribute('data-pview-sub')));
+          });
+        } else if (view === 'leads') {
+          main.innerHTML = `
+            <header class="atelier-module-banner">
+              <div>
+                <span class="atelier-module-eyebrow">SỔ CÁI KHÁCH HÀNG TIỀM NĂNG (CRM)</span>
+                <h1 class="atelier-module-title">Quản lý Yêu cầu Tư vấn &amp; Snapshot Khái toán</h1>
+                <span class="atelier-module-sub">Mọi phiếu gửi từ Trang chủ kèm cấu hình Khái toán đều được lưu vết phiên bản đơn giá tại đây.</span>
+              </div>
+            </header>
+            <div class="panel-card">
+              <div class="table-scroll">
+                <table class="adm-table">
+                  <thead><tr><th>Mã hồ sơ</th><th>Gia chủ &amp; Điện thoại</th><th>Khu vực &amp; Loại hình</th><th class="num-col">Ngân sách dự kiến</th><th>Kiến trúc sư phụ trách</th><th>Giai đoạn tư vấn</th></tr></thead>
+                  <tbody>
+                    ${store.leads.map(l => `
+                      <tr>
+                        <td class="font-mono"><strong>${esc(l.code)}</strong></td>
+                        <td><strong>${esc(l.name)}</strong><br><span class="font-mono tabular-nums" style="font-size:12px;">${esc(l.phone)}</span></td>
+                        <td>${esc(l.type)} — ${esc(l.loc)}</td>
+                        <td class="num-col">${l.budget ? l.budget.toLocaleString('vi-VN') + ' đ' : '—'}<br><span style="font-size:11px; color:var(--kgx-green);">${esc(l.ver)}</span></td>
+                        <td>
+                          <select class="adm-select" data-lstaff="${l.id}" style="min-height:34px; font-size:12.5px;">
+                            ${['Chưa phân công','KTS. Trần Hoàng Khôi','KTS. Nguyễn Thành Trung'].map(st=>`<option ${l.staff===st?'selected':''}>${st}</option>`).join('')}
+                          </select>
+                        </td>
+                        <td>
+                          <select class="adm-select" data-lstat="${l.id}" style="min-height:34px; font-size:12.5px;">
+                            ${Object.entries(LEAD_STATUS_VN).map(([k,v])=>`<option value="${k}" ${l.status===k?'selected':''}>${v}</option>`).join('')}
+                          </select>
+                        </td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          `;
+          main.querySelectorAll('[data-lstaff]').forEach(s => s.onchange = () => {
+            const l = store.leads.find(x => x.id === Number(s.getAttribute('data-lstaff')));
+            if (l) l.staff = s.value;
+          });
+          main.querySelectorAll('[data-lstat]').forEach(s => s.onchange = () => {
+            const l = store.leads.find(x => x.id === Number(s.getAttribute('data-lstat')));
+            if (l) l.status = s.value;
+          });
+        } else if (view === 'pricing') {
+          main.innerHTML = `
+            <header class="atelier-module-banner">
+              <div>
+                <span class="atelier-module-eyebrow">ĐỊNH MỨC ĐƠN GIÁ KHÁI TOÁN BOQ</span>
+                <h1 class="atelier-module-title">Ban hành Phiên bản Đơn giá — <span class="font-mono" style="font-size:0.78em; color:var(--kgx-green);">${esc(store.priceVersion)}</span></h1>
+                <span class="atelier-module-sub">Điều chỉnh đơn giá cơ sở và ban hành phiên bản mới — Bảng Khái toán ngoài Trang chủ tự động cập nhật theo phiên bản mới.</span>
+              </div>
+            </header>
+            <div class="panel-card">
+              <form id="pPriceForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; align-items:end;">
+                <div><label class="adm-label">Đơn giá Thiết kế chuẩn / m² (VNĐ)</label><input type="number" id="pDrate" class="adm-input tabular-nums" style="width:100%;" value="${store.designRate}"></div>
+                <div><label class="adm-label">Đơn giá Thi công chuẩn / m² (VNĐ)</label><input type="number" id="pBrate" class="adm-input tabular-nums" style="width:100%;" value="${store.buildRate}"></div>
+                <button type="submit" class="adm-btn adm-btn-primary">Ban hành Phiên bản Đơn giá Mới</button>
+              </form>
+            </div>
+          `;
+          document.getElementById('pPriceForm').onsubmit = ev => {
+            ev.preventDefault();
+            store.designRate = Number(document.getElementById('pDrate').value);
+            store.buildRate = Number(document.getElementById('pBrate').value);
+            const nextNum = Number(store.priceVersion.split('.').pop() || 1) + 1;
+            store.priceVersion = 'KGX-PRC-2026.0' + nextNum;
+            renderProtoAdmin('pricing');
+          };
+        }
+      }
+
+      document.querySelectorAll('[data-pview]').forEach(b => b.onclick = () => renderProtoAdmin(b.getAttribute('data-pview')));
+
+      renderPublicProjects();
+      renderServices();
+      renderEstimator();
+
+      // Opt-in Design Tweaks ONLY via ?tweaks=1
+      const q = new URLSearchParams(window.location.search);
+      if (q.get('tweaks') === '1' && window.UDTweaks) {
+        window.UDTweaks.init({
+          storageKey: 'kgx-mockup-v3-tweaks',
+          controls: [
+            { id: 'theme', label: 'Chế độ Bề mặt', type: 'select', options: ['paper-light', 'studio-dusk'], default: 'paper-light', attr: 'data-theme' },
+            { id: 'accent', label: 'Sắc Xanh KGX', type: 'color', default: '#236130', cssVar: '--kgx-green' }
+          ]
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

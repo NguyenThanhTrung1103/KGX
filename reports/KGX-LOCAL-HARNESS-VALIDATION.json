@@ -1,0 +1,260 @@
+{
+  "at": "2026-11-15T04:18:53.869Z",
+  "scope": "Harness validation only; not remote performance",
+  "compatibilityDate": "2025-04-01",
+  "remoteCompatibilityDate": "2026-11-15",
+  "checks": [
+    "SQL fixture NULL and quote serialization",
+    "Identical project seed hash",
+    "Percentiles/status/error/RPS arithmetic",
+    "Budget exhaustion stops before request",
+    "Ramp abort has no negative duration or phantom request",
+    "Unapproved HTTPS origin rejected before dispatch",
+    "Atomic quota reservation and unknown-usage rejection",
+    "NaN/infinite/negative/fractional quota rejected without mutation",
+    "Unexpected 5xx stops group"
+  ],
+  "queries": {
+    "indexed": {
+      "plan": [
+        {
+          "id": 3,
+          "parent": 0,
+          "notused": 39,
+          "detail": "SEARCH projects USING INDEX sqlite_autoindex_projects_3 (slug=?)"
+        }
+      ],
+      "meta": {
+        "served_by": "miniflare.db",
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 401,
+        "changed_db": false,
+        "size_after": 462848,
+        "rows_read": 1,
+        "rows_written": 0
+      },
+      "scope": "Local D1 diagnostic; never Cloudflare query-latency evidence"
+    },
+    "list": {
+      "plan": [
+        {
+          "id": 5,
+          "parent": 0,
+          "notused": 62,
+          "detail": "SEARCH projects USING INDEX projects_public (status=?)"
+        }
+      ],
+      "meta": {
+        "served_by": "miniflare.db",
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 401,
+        "changed_db": false,
+        "size_after": 462848,
+        "rows_read": 20,
+        "rows_written": 0
+      },
+      "scope": "Local D1 diagnostic; never Cloudflare query-latency evidence"
+    },
+    "nonindexedDiagnostic": {
+      "plan": [
+        {
+          "id": 2,
+          "parent": 0,
+          "notused": 216,
+          "detail": "SCAN projects"
+        }
+      ],
+      "meta": {
+        "served_by": "miniflare.db",
+        "duration": 0,
+        "changes": 0,
+        "last_row_id": 401,
+        "changed_db": false,
+        "size_after": 462848,
+        "rows_read": 200,
+        "rows_written": 0
+      },
+      "scope": "Local D1 diagnostic; never Cloudflare query-latency evidence"
+    }
+  },
+  "trials": [
+    {
+      "workload": "health",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "indexed",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "list",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "create",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "update",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "mixed",
+      "vu": 1,
+      "status": "PASS",
+      "requests": 1
+    },
+    {
+      "workload": "health",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 5
+    },
+    {
+      "workload": "indexed",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 5
+    },
+    {
+      "workload": "list",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 5
+    },
+    {
+      "workload": "create",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 7
+    },
+    {
+      "workload": "update",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 5
+    },
+    {
+      "workload": "mixed",
+      "vu": 5,
+      "status": "PASS",
+      "requests": 5
+    },
+    {
+      "workload": "health",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "indexed",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "list",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "create",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "update",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "mixed",
+      "vu": 10,
+      "status": "PASS",
+      "requests": 10
+    },
+    {
+      "workload": "health",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    },
+    {
+      "workload": "indexed",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    },
+    {
+      "workload": "list",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    },
+    {
+      "workload": "create",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    },
+    {
+      "workload": "update",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    },
+    {
+      "workload": "mixed",
+      "vu": 20,
+      "status": "PASS",
+      "requests": 20
+    }
+  ],
+  "seedHash": "5184fd1a9117b78812289154c53decb294076ada9559965cbac13312ceaf6021",
+  "localQuotaCalibration": {
+    "health": {
+      "rowsRead": 0,
+      "rowsWritten": 0
+    },
+    "indexed": {
+      "rowsRead": 1,
+      "rowsWritten": 0
+    },
+    "list": {
+      "rowsRead": 20,
+      "rowsWritten": 0
+    },
+    "create": {
+      "rowsRead": 2,
+      "rowsWritten": 10
+    },
+    "update": {
+      "rowsRead": 3,
+      "rowsWritten": 2
+    },
+    "reset400Jobs": {
+      "rowsRead": 801,
+      "rowsWritten": 800
+    },
+    "cleanupOneLeadAndJob": {
+      "rowsRead": 403,
+      "rowsWritten": 2
+    }
+  },
+  "status": "PASS"
+}

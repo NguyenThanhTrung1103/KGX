@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-11-15T12:18:47.353Z",
+  "production": "NO-GO",
+  "tdVersion": "2.2 FINAL",
+  "approvals": "P01-P12 APPROVED_DESIGN",
+  "protectedUnexpectedChanges": [],
+  "archivedBaselineProof": [
+    {
+      "oldPath": "docs/TDD.md",
+      "archive": "docs/history/TDD-v2.1-FINAL.md",
+      "matches": true
+    },
+    {
+      "oldPath": "docs/KGX-ARCHITECTURE.md",
+      "archive": "docs/history/KGX-ARCHITECTURE-v2.1.md",
+      "matches": true
+    }
+  ],
+  "codeSourceDrift": [],
+  "authSourceMatches": true,
+  "missingLinks": [],
+  "tests": {
+    "entrypoint": {
+      "PASS": 82,
+      "FAIL": 0,
+      "HARNESS_ERROR": 0
+    },
+    "wave1": [
+      {
+        "runtime": "Node-inprocess-SQLite",
+        "PASS": 34,
+        "FAIL": 0,
+        "BLOCKED_PENDING_OWNER": 0
+      },
+      {
+        "runtime": "Workers-Miniflare-D1",
+        "PASS": 34,
+        "FAIL": 0,
+        "BLOCKED_PENDING_OWNER": 0
+      }
+    ],
+    "policy": {
+      "PASS": 26,
+      "FAIL": 0
+    },
+    "auth": [
+      {
+        "script": "auth-regression.mjs",
+        "pass": 7,
+        "exitCode": 0
+      },
+      {
+        "script": "auth-worker-regression.mjs",
+        "pass": 6,
+        "exitCode": 0
+      }
+    ]
+  },
+  "scenarios": {
+    "mode": "one-shot",
+    "dimensions": 12,
+    "perDimension": 4,
+    "total": 48,
+    "status": {
+      "COVERED_LOCAL": 24,
+      "RELEASE_GAP": 15,
+      "NEEDS_ADDITIONAL_TEST": 7,
+      "OUT_OF_MVP": 2
+    },
+    "severity": {
+      "Critical": 21,
+      "High": 26,
+      "Medium": 1
+    },
+    "novelty": {
+      "Repeat": 10,
+      "New": 16,
+      "Variant": 20,
+      "OutOfScope": 2
+    },
+    "production": "NO-GO",
+    "newExecutionsFromScenarioGeneration": 0
+  },
+  "scenarioIdsUnique": 48,
+  "scope": "Local execution plus scenario review; no cloud deployment/provider/performance certification"
+}

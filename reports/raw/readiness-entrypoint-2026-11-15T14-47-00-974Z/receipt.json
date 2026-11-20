@@ -1,0 +1,439 @@
+{
+  "runId": "2026-11-15T14-47-00-974Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "sourceBefore": {
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/server.mjs": "1ba9b0948dec56693550fc1d072325930986b47cc5c998c29545f696c06b3b4a",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness-entrypoint-test.mjs": "121ee98c4229311f51cf95976689da10f547ceca49fd6f910dc31b1417f9392f",
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d",
+    "docs/diagrams/kgx-workers-d1-v2/build-manifest.json": "10d7583f839eb3515ab3e87de5485a3468714ed6f4064031ebc85250611ac753"
+  },
+  "sourceAfter": {
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/server.mjs": "1ba9b0948dec56693550fc1d072325930986b47cc5c998c29545f696c06b3b4a",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness-entrypoint-test.mjs": "121ee98c4229311f51cf95976689da10f547ceca49fd6f910dc31b1417f9392f",
+    "docs/TDD.md": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d",
+    "docs/diagrams/kgx-workers-d1-v2/build-manifest.json": "10d7583f839eb3515ab3e87de5485a3468714ed6f4064031ebc85250611ac753"
+  },
+  "unchangedDuringExecution": true,
+  "results": [
+    {
+      "runtime": "Node-server-entrypoint",
+      "mode": "legacy-off",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "feature off leaves new routes absent",
+          "status": "PASS"
+        },
+        {
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Node-server-entrypoint",
+      "mode": "enabled-missing-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Node-server-entrypoint",
+      "mode": "enabled-missing-profile-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Node-server-entrypoint",
+      "mode": "enabled-ready",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        },
+        {
+          "name": "missing account quota fails closed before lead commit",
+          "status": "PASS"
+        },
+        {
+          "name": "L1 real HTTP commits lead job prepared intent and two quota reservations",
+          "status": "PASS"
+        },
+        {
+          "name": "replay stable receipt no second quota charge; payload conflict409",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        },
+        {
+          "name": "Origin spoof cannot write readiness commands",
+          "status": "PASS"
+        },
+        {
+          "name": "tombstone via entrypoint hides lead read and suppresses prepared intent",
+          "status": "PASS"
+        },
+        {
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        },
+        {
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        },
+        {
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        },
+        {
+          "name": "bad readiness body returns safe422 not internal SQL",
+          "status": "PASS"
+        },
+        {
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        },
+        {
+          "name": "Node-compatible image adapter enforces approved max axis",
+          "status": "PASS"
+        },
+        {
+          "name": "Node-compatible image adapter maps over40MP to413",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Bun-server-entrypoint",
+      "mode": "legacy-off",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "feature off leaves new routes absent",
+          "status": "PASS"
+        },
+        {
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Bun-server-entrypoint",
+      "mode": "enabled-missing-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Bun-server-entrypoint",
+      "mode": "enabled-missing-profile-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Bun-server-entrypoint",
+      "mode": "enabled-ready",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        },
+        {
+          "name": "missing account quota fails closed before lead commit",
+          "status": "PASS"
+        },
+        {
+          "name": "L1 real HTTP commits lead job prepared intent and two quota reservations",
+          "status": "PASS"
+        },
+        {
+          "name": "replay stable receipt no second quota charge; payload conflict409",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        },
+        {
+          "name": "Origin spoof cannot write readiness commands",
+          "status": "PASS"
+        },
+        {
+          "name": "tombstone via entrypoint hides lead read and suppresses prepared intent",
+          "status": "PASS"
+        },
+        {
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        },
+        {
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        },
+        {
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        },
+        {
+          "name": "bad readiness body returns safe422 not internal SQL",
+          "status": "PASS"
+        },
+        {
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        },
+        {
+          "name": "Node-compatible image adapter enforces approved max axis",
+          "status": "PASS"
+        },
+        {
+          "name": "Node-compatible image adapter maps over40MP to413",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-fetch-entrypoint",
+      "mode": "legacy-off",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "feature off leaves new routes absent",
+          "status": "PASS"
+        },
+        {
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-fetch-entrypoint",
+      "mode": "enabled-missing-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-fetch-entrypoint",
+      "mode": "enabled-missing-profile-migration",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-fetch-entrypoint",
+      "mode": "enabled-ready",
+      "checks": [
+        {
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        },
+        {
+          "name": "missing account quota fails closed before lead commit",
+          "status": "PASS"
+        },
+        {
+          "name": "L1 real HTTP commits lead job prepared intent and two quota reservations",
+          "status": "PASS"
+        },
+        {
+          "name": "replay stable receipt no second quota charge; payload conflict409",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        },
+        {
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        },
+        {
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        },
+        {
+          "name": "Origin spoof cannot write readiness commands",
+          "status": "PASS"
+        },
+        {
+          "name": "tombstone via entrypoint hides lead read and suppresses prepared intent",
+          "status": "PASS"
+        },
+        {
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        },
+        {
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        },
+        {
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        },
+        {
+          "name": "bad readiness body returns safe422 not internal SQL",
+          "status": "PASS"
+        },
+        {
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 82,
+    "FAIL": 0,
+    "HARNESS_ERROR": 0
+  },
+  "limitations": [
+    "Local actual entrypoint tests only; no Access/R2/Images/Resend/account telemetry or production conformance",
+    "Enabled readiness remains explicit opt-in and scheduler/provider gates are fail-closed"
+  ]
+}

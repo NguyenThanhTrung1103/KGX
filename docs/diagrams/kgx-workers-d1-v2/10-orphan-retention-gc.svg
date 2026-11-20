@@ -1,0 +1,138 @@
+<svg class="ak-diagram-svg" viewBox="0 0 1964.5 618" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="10 · Orphan &amp; retention GC" data-diagram-type="workflow" data-preset="classic" data-theme="light" data-animation="none" data-motion="play"><title>10 · Orphan &amp; retention GC</title><desc>Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.</desc><defs><style>svg{--ak-bg:#ffffff;--ak-surface:#f8fafc;--ak-surface-border:#e2e8f0;--ak-text-primary:#0f172a;--ak-text-secondary:#475569;--ak-text-muted:#94a3b8;--ak-accent:#2563eb;--ak-accent-light:#dbeafe;--ak-node-bg:#ffffff;--ak-node-border:#cbd5e1;--ak-edge-stroke:#64748b;--ak-edge-active:#2563eb;--ak-badge-bg:#f1f5f9;--ak-font-sans:system-ui, -apple-system, sans-serif;--ak-font-mono:ui-monospace, monospace;font-family:var(--ak-font-sans);}
+.ak-diagram-root,svg.ak-diagram-svg{--ak-role-client-stroke:#0e7490;--ak-role-client-fill:rgba(14,116,144,0.1);--ak-role-service-stroke:#4f46e5;--ak-role-service-fill:rgba(79,70,229,0.1);--ak-role-data-stroke:#b45309;--ak-role-data-fill:rgba(180,83,9,0.1);--ak-role-queue-stroke:#7c3aed;--ak-role-queue-fill:rgba(124,58,237,0.1);--ak-role-cache-stroke:#c2410c;--ak-role-cache-fill:rgba(194,65,12,0.1);--ak-role-gateway-stroke:#0369a1;--ak-role-gateway-fill:rgba(3,105,161,0.1);--ak-role-security-stroke:#be123c;--ak-role-security-fill:rgba(190,18,60,0.1);--ak-role-external-stroke:#475569;--ak-role-external-fill:rgba(71,85,105,0.1);--ak-role-worker-stroke:#0f766e;--ak-role-worker-fill:rgba(15,118,110,0.1);--ak-role-start-stroke:#047857;--ak-role-start-fill:rgba(4,120,87,0.1);--ak-role-success-stroke:#059669;--ak-role-success-fill:rgba(5,150,105,0.1);--ak-role-failure-stroke:#b91c1c;--ak-role-failure-fill:rgba(185,28,28,0.1);--ak-role-waiting-stroke:#a16207;--ak-role-waiting-fill:rgba(161,98,7,0.1);--ak-role-decision-stroke:#a21caf;--ak-role-decision-fill:rgba(162,28,175,0.1);--ak-role-process-stroke:#1d4ed8;--ak-role-process-fill:rgba(29,78,216,0.1);--ak-role-governance-stroke:#6d28d9;--ak-role-governance-fill:rgba(109,40,217,0.1);--ak-role-transform-stroke:#4338ca;--ak-role-transform-fill:rgba(67,56,202,0.1);--ak-role-filter-stroke:#4d7c0f;--ak-role-filter-fill:rgba(77,124,15,0.1);}
+.ak-diagram-root[data-theme="dark"],svg.ak-diagram-svg[data-theme="dark"]{--ak-role-client-stroke:#22d3ee;--ak-role-client-fill:rgba(34,211,238,0.16);--ak-role-service-stroke:#818cf8;--ak-role-service-fill:rgba(129,140,248,0.16);--ak-role-data-stroke:#fbbf24;--ak-role-data-fill:rgba(251,191,36,0.16);--ak-role-queue-stroke:#a78bfa;--ak-role-queue-fill:rgba(167,139,250,0.16);--ak-role-cache-stroke:#fb923c;--ak-role-cache-fill:rgba(251,146,60,0.16);--ak-role-gateway-stroke:#38bdf8;--ak-role-gateway-fill:rgba(56,189,248,0.16);--ak-role-security-stroke:#fb7185;--ak-role-security-fill:rgba(251,113,133,0.16);--ak-role-external-stroke:#94a3b8;--ak-role-external-fill:rgba(148,163,184,0.16);--ak-role-worker-stroke:#2dd4bf;--ak-role-worker-fill:rgba(45,212,191,0.16);--ak-role-start-stroke:#34d399;--ak-role-start-fill:rgba(52,211,153,0.16);--ak-role-success-stroke:#34d399;--ak-role-success-fill:rgba(52,211,153,0.16);--ak-role-failure-stroke:#f87171;--ak-role-failure-fill:rgba(248,113,113,0.16);--ak-role-waiting-stroke:#facc15;--ak-role-waiting-fill:rgba(250,204,21,0.16);--ak-role-decision-stroke:#e879f9;--ak-role-decision-fill:rgba(232,121,249,0.16);--ak-role-process-stroke:#60a5fa;--ak-role-process-fill:rgba(96,165,250,0.16);--ak-role-governance-stroke:#c4b5fd;--ak-role-governance-fill:rgba(196,181,253,0.16);--ak-role-transform-stroke:#a5b4fc;--ak-role-transform-fill:rgba(165,180,252,0.16);--ak-role-filter-stroke:#a3e635;--ak-role-filter-fill:rgba(163,230,53,0.16);}
+.ak-node[data-family="client"]{--ak-node-stroke:var(--ak-role-client-stroke);--ak-node-fill:var(--ak-role-client-fill);}.ak-legend-item[data-family="client"] .ak-legend-swatch{fill:var(--ak-role-client-fill);stroke:var(--ak-role-client-stroke);}
+.ak-node[data-family="service"]{--ak-node-stroke:var(--ak-role-service-stroke);--ak-node-fill:var(--ak-role-service-fill);}.ak-legend-item[data-family="service"] .ak-legend-swatch{fill:var(--ak-role-service-fill);stroke:var(--ak-role-service-stroke);}
+.ak-node[data-family="data"]{--ak-node-stroke:var(--ak-role-data-stroke);--ak-node-fill:var(--ak-role-data-fill);}.ak-legend-item[data-family="data"] .ak-legend-swatch{fill:var(--ak-role-data-fill);stroke:var(--ak-role-data-stroke);}
+.ak-node[data-family="queue"]{--ak-node-stroke:var(--ak-role-queue-stroke);--ak-node-fill:var(--ak-role-queue-fill);}.ak-legend-item[data-family="queue"] .ak-legend-swatch{fill:var(--ak-role-queue-fill);stroke:var(--ak-role-queue-stroke);}
+.ak-node[data-family="cache"]{--ak-node-stroke:var(--ak-role-cache-stroke);--ak-node-fill:var(--ak-role-cache-fill);}.ak-legend-item[data-family="cache"] .ak-legend-swatch{fill:var(--ak-role-cache-fill);stroke:var(--ak-role-cache-stroke);}
+.ak-node[data-family="gateway"]{--ak-node-stroke:var(--ak-role-gateway-stroke);--ak-node-fill:var(--ak-role-gateway-fill);}.ak-legend-item[data-family="gateway"] .ak-legend-swatch{fill:var(--ak-role-gateway-fill);stroke:var(--ak-role-gateway-stroke);}
+.ak-node[data-family="security"]{--ak-node-stroke:var(--ak-role-security-stroke);--ak-node-fill:var(--ak-role-security-fill);}.ak-legend-item[data-family="security"] .ak-legend-swatch{fill:var(--ak-role-security-fill);stroke:var(--ak-role-security-stroke);}
+.ak-node[data-family="external"]{--ak-node-stroke:var(--ak-role-external-stroke);--ak-node-fill:var(--ak-role-external-fill);}.ak-legend-item[data-family="external"] .ak-legend-swatch{fill:var(--ak-role-external-fill);stroke:var(--ak-role-external-stroke);}
+.ak-node[data-family="worker"]{--ak-node-stroke:var(--ak-role-worker-stroke);--ak-node-fill:var(--ak-role-worker-fill);}.ak-legend-item[data-family="worker"] .ak-legend-swatch{fill:var(--ak-role-worker-fill);stroke:var(--ak-role-worker-stroke);}
+.ak-node[data-family="start"]{--ak-node-stroke:var(--ak-role-start-stroke);--ak-node-fill:var(--ak-role-start-fill);}.ak-legend-item[data-family="start"] .ak-legend-swatch{fill:var(--ak-role-start-fill);stroke:var(--ak-role-start-stroke);}
+.ak-node[data-family="success"]{--ak-node-stroke:var(--ak-role-success-stroke);--ak-node-fill:var(--ak-role-success-fill);}.ak-legend-item[data-family="success"] .ak-legend-swatch{fill:var(--ak-role-success-fill);stroke:var(--ak-role-success-stroke);}
+.ak-node[data-family="failure"]{--ak-node-stroke:var(--ak-role-failure-stroke);--ak-node-fill:var(--ak-role-failure-fill);}.ak-legend-item[data-family="failure"] .ak-legend-swatch{fill:var(--ak-role-failure-fill);stroke:var(--ak-role-failure-stroke);}
+.ak-node[data-family="waiting"]{--ak-node-stroke:var(--ak-role-waiting-stroke);--ak-node-fill:var(--ak-role-waiting-fill);}.ak-legend-item[data-family="waiting"] .ak-legend-swatch{fill:var(--ak-role-waiting-fill);stroke:var(--ak-role-waiting-stroke);}
+.ak-node[data-family="decision"]{--ak-node-stroke:var(--ak-role-decision-stroke);--ak-node-fill:var(--ak-role-decision-fill);}.ak-legend-item[data-family="decision"] .ak-legend-swatch{fill:var(--ak-role-decision-fill);stroke:var(--ak-role-decision-stroke);}
+.ak-node[data-family="process"]{--ak-node-stroke:var(--ak-role-process-stroke);--ak-node-fill:var(--ak-role-process-fill);}.ak-legend-item[data-family="process"] .ak-legend-swatch{fill:var(--ak-role-process-fill);stroke:var(--ak-role-process-stroke);}
+.ak-node[data-family="governance"]{--ak-node-stroke:var(--ak-role-governance-stroke);--ak-node-fill:var(--ak-role-governance-fill);}.ak-legend-item[data-family="governance"] .ak-legend-swatch{fill:var(--ak-role-governance-fill);stroke:var(--ak-role-governance-stroke);}
+.ak-node[data-family="transform"]{--ak-node-stroke:var(--ak-role-transform-stroke);--ak-node-fill:var(--ak-role-transform-fill);}.ak-legend-item[data-family="transform"] .ak-legend-swatch{fill:var(--ak-role-transform-fill);stroke:var(--ak-role-transform-stroke);}
+.ak-node[data-family="filter"]{--ak-node-stroke:var(--ak-role-filter-stroke);--ak-node-fill:var(--ak-role-filter-fill);}.ak-legend-item[data-family="filter"] .ak-legend-swatch{fill:var(--ak-role-filter-fill);stroke:var(--ak-role-filter-stroke);}
+/* ak-diagram core SVG styles: shared by the reader fragment and standalone SVG.
+   Colour comes from --ak-* palette variables and --ak-role-* family tokens. */
+
+.ak-diagram-svg { font-family: var(--ak-font-sans); display: block; }
+.ak-diagram-svg text { user-select: none; }
+
+.ak-canvas { fill: var(--ak-bg); }
+.ak-grid-dot { fill: var(--ak-text-muted); opacity: 0.28; }
+
+.ak-title { font-size: 16px; font-weight: 700; fill: var(--ak-text-primary); letter-spacing: -0.01em; }
+.ak-subtitle { font-size: 11px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Frames: boundaries, lanes, stages */
+.ak-frame { fill: var(--ak-surface); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-frame-boundary { fill: transparent; stroke-dasharray: 6 4; stroke-width: 1.5; }
+.ak-frame-stage { stroke-dasharray: 4 3; }
+.ak-frame-label { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-secondary); }
+.ak-frame-role { font-size: 10px; fill: var(--ak-text-muted); }
+
+/* Nodes */
+.ak-node { cursor: pointer; }
+.ak-node-mask { fill: var(--ak-node-bg); }
+.ak-node-card { fill: var(--ak-node-fill, var(--ak-node-bg)); stroke: var(--ak-node-stroke, var(--ak-node-border)); stroke-width: 1.5; transition: stroke-width 160ms ease; }
+.ak-node[data-shape="notch"] .ak-node-card { stroke-width: 2; }
+.ak-node-accent { fill: var(--ak-node-stroke, var(--ak-accent)); }
+.ak-sigil path { fill: none; stroke: var(--ak-node-stroke, var(--ak-accent)); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ak-node-label { font-size: 13px; font-weight: 600; fill: var(--ak-text-primary); }
+.ak-node-sub { font-size: 9.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ak-text-muted); }
+.ak-node:hover .ak-node-card, .ak-node:focus-visible .ak-node-card { stroke-width: 2.5; }
+.ak-node:focus-visible { outline: none; }
+
+/* Edges */
+.ak-edge-path { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 160ms ease, stroke-width 160ms ease; }
+.ak-edge-dashed { stroke-dasharray: 5 4; }
+.ak-edge[data-tone="failure"] .ak-edge-path { stroke: var(--ak-role-failure-stroke); }
+.ak-edge[data-tone="decision"] .ak-edge-path { stroke: var(--ak-role-decision-stroke); }
+.ak-edge-flow { fill: none; stroke: var(--ak-edge-active); stroke-width: 2.25; stroke-linecap: round; opacity: 0; pointer-events: none; }
+.ak-edge-label-mask { fill: var(--ak-bg); stroke: var(--ak-surface-border); stroke-width: 1; }
+.ak-edge-label text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+.ak-arrowhead { fill: var(--ak-edge-stroke); }
+.ak-arrowhead-open { fill: none; stroke: var(--ak-edge-stroke); stroke-width: 1.25; }
+
+/* Sequence extras */
+.ak-lifeline { stroke: var(--ak-edge-stroke); stroke-width: 1.25; stroke-dasharray: 4 4; opacity: 0.55; }
+.ak-activation { fill: var(--ak-accent-light); stroke: var(--ak-accent); stroke-width: 1; }
+
+/* Legend */
+.ak-legend-swatch { stroke-width: 1.5; }
+.ak-legend-item text { font-size: 10.5px; font-weight: 500; fill: var(--ak-text-secondary); }
+
+/* Motion: staggered entrance, edge draw, optional finite trace pass.
+   Total budget stays under 8 s because --step is capped at 40 by the compiler. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="play"] [data-animate="node"] {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ak-node-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--step, 0) * 110ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-path {
+    stroke-dasharray: 100;
+    stroke-dashoffset: 100;
+    animation: ak-edge-draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 140ms);
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-dashed {
+    animation-name: ak-edge-draw-dashed;
+  }
+  [data-motion="play"] [data-animate="edge"] .ak-edge-label {
+    opacity: 0;
+    animation: ak-fade-in 0.4s ease forwards;
+    animation-delay: calc(var(--step, 0) * 110ms + 520ms);
+  }
+  [data-motion="play"] [data-animate="frame"] {
+    opacity: 0;
+    animation: ak-fade-in 0.5s ease forwards;
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="edge"] .ak-edge-flow,
+  [data-motion="play"] [data-animation="trace"] [data-animate="edge"] .ak-edge-flow {
+    stroke-dasharray: 5 9;
+    animation: ak-edge-flow 1.3s linear 3;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+  [data-motion="play"][data-animation="trace"] [data-animate="node"] .ak-node-card,
+  [data-motion="play"] [data-animation="trace"] [data-animate="node"] .ak-node-card {
+    animation: ak-node-pulse 1.6s ease-in-out 1;
+    animation-delay: calc(var(--step, 0) * 110ms + 900ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ak-diagram-svg *, .ak-diagram-svg { animation: none !important; transition: none !important; }
+}
+
+@keyframes ak-node-in {
+  from { opacity: 0; transform: translateY(10px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-edge-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ak-edge-draw-dashed {
+  to { stroke-dashoffset: 0; stroke-dasharray: 5 4; }
+}
+@keyframes ak-fade-in {
+  to { opacity: 1; }
+}
+@keyframes ak-edge-flow {
+  0% { stroke-dashoffset: 28; opacity: 0; }
+  15% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes ak-node-pulse {
+  0%, 100% { stroke-width: 1.5; }
+  50% { stroke-width: 3; }
+}
+</style><marker id="ak-arrowhead-2446019c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead" d="M0 0L9 3.5L0 7z"/></marker><marker id="ak-arrowhead-open-2446019c" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path class="ak-arrowhead-open" d="M0 0L8 3.5L0 7"/></marker><pattern id="ak-grid-2446019c" width="24" height="24" patternUnits="userSpaceOnUse"><circle class="ak-grid-dot" cx="1" cy="1" r="1"/></pattern></defs><rect class="ak-canvas" x="0" y="0" width="1964.5" height="618"/><rect class="ak-canvas-grid" x="0" y="0" width="1964.5" height="618" fill="url(#ak-grid-2446019c)"/><g class="ak-header"><text class="ak-title" x="40" y="34">10 · Orphan &amp; retention GC</text><text class="ak-subtitle" x="40" y="52">Target maintenance workflow; deletion fence và ledger chưa phải schema/code đã triển khai</text></g><g class="ak-lane" data-lane-id="cron" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="92" width="1906.5" height="110" rx="12"/><text class="ak-frame-label" x="32" y="113">Bounded scheduled chunks</text><text class="ak-frame-role" x="234.4" y="113">worker</text></g><g class="ak-lane" data-lane-id="db" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="212" width="1906.5" height="194" rx="12"/><text class="ak-frame-label" x="32" y="233">D1 / fencing / retention</text><text class="ak-frame-role" x="214.6" y="233">orchestrator</text></g><g class="ak-lane" data-lane-id="r2" data-animate="frame"><rect class="ak-frame ak-frame-lane" x="18" y="416" width="1906.5" height="110" rx="12"/><text class="ak-frame-label" x="32" y="437">R2 / reconciliation</text><text class="ak-frame-role" x="179" y="437">system</text></g><g class="ak-edge" data-from="tick" data-to="scan" data-edge-id="e0" data-kind="forward" data-animate="edge" data-route="240.7,146 280.7,146 280.7,273 332.7,273" style="--step:1"><path class="ak-edge-path" d="M240.7 146 L270.7 146 Q280.7 146 280.7 156 L280.7 263 Q280.7 273 290.7 273 L332.7 273" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/></g><g class="ak-edge" data-from="scan" data-to="fence" data-edge-id="e1" data-kind="forward" data-animate="edge" data-route="582.7,273 628.7,273 628.7,279 674.7,279" style="--step:2"><path class="ak-edge-path" d="M582.7 273 L625.7 273 Q628.7 273 628.7 276 L628.7 276 Q628.7 279 631.7 279 L674.7 279" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/></g><g class="ak-edge" data-from="fence" data-to="keep" data-edge-id="e2" data-kind="forward" data-animate="edge" data-route="924.7,272 964.7,272 964.7,315 1016.7,315" style="--step:3"><path class="ak-edge-path" d="M924.7 272 L954.7 272 Q964.7 272 964.7 282 L964.7 305 Q964.7 315 974.7 315 L1016.7 315" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="941.2" y="294" width="99.1" height="18" rx="9"/><text x="990.7" y="306.5" text-anchor="middle">ref / pin / not due</text></g></g><g class="ak-edge" data-from="fence" data-to="delete" data-edge-id="e3" data-kind="forward" data-animate="edge" data-route="924.7,286 976.7,286 976.7,477 1016.7,477" style="--step:3"><path class="ak-edge-path" d="M924.7 286 L966.7 286 Q976.7 286 976.7 296 L976.7 467 Q976.7 477 986.7 477 L1016.7 477" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="904.3" y="265" width="92.8" height="18" rx="9"/><text x="950.7" y="277.5" text-anchor="middle">eligible + fenced</text></g></g><g class="ak-edge" data-from="delete" data-to="verify" data-edge-id="e4" data-kind="forward" data-animate="edge" data-route="1266.7,477 1358.7,477" style="--step:4"><path class="ak-edge-path" d="M1266.7 477 L1358.7 477" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/></g><g class="ak-edge" data-from="verify" data-to="retry" data-edge-id="e5" data-kind="forward" data-animate="edge" data-route="1560.5,470 1600.5,470 1600.5,153 1652.5,153" style="--step:5"><path class="ak-edge-path" d="M1560.5 470 L1590.5 470 Q1600.5 470 1600.5 460 L1600.5 163 Q1600.5 153 1610.5 153 L1652.5 153" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1577.2" y="132" width="98.6" height="18" rx="9"/><text x="1626.5" y="144.5" text-anchor="middle">unknown / failure</text></g></g><g class="ak-edge" data-from="verify" data-to="finish" data-edge-id="e6" data-kind="forward" data-animate="edge" data-route="1560.5,484 1612.5,484 1612.5,315 1652.5,315" style="--step:5"><path class="ak-edge-path" d="M1560.5 484 L1602.5 484 Q1612.5 484 1612.5 474 L1612.5 325 Q1612.5 315 1622.5 315 L1652.5 315" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/><g class="ak-edge-label"><rect class="ak-edge-label-mask" x="1538.7" y="463" width="95.5" height="18" rx="9"/><text x="1586.5" y="475.5" text-anchor="middle">confirmed absent</text></g></g><g class="ak-edge" data-from="tick" data-to="retention" data-edge-id="e7" data-kind="forward" data-animate="edge" data-route="240.7,160 292.7,160 292.7,357 332.7,357" style="--step:1"><path class="ak-edge-path" d="M240.7 160 L282.7 160 Q292.7 160 292.7 170 L292.7 347 Q292.7 357 302.7 357 L332.7 357" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/></g><g class="ak-edge" data-from="retention" data-to="ledger" data-edge-id="e8" data-kind="forward" data-animate="edge" data-route="582.7,357 674.7,357" style="--step:2"><path class="ak-edge-path" d="M582.7 357 L674.7 357" pathLength="100" marker-end="url(#ak-arrowhead-2446019c)"/></g><g class="ak-node" data-node-id="tick" data-label="[T] Cron / saved cursor" data-role="start" data-desc="Free CPU10ms applies; bounded work, durable progress, never one unbounded scan." data-family="start" data-shape="pill" tabindex="0" data-animate="node" style="--step:0"><rect class="ak-node-mask" x="40" y="132" width="200.7" height="42" rx="21"/><rect class="ak-node-card" x="40" y="132" width="200.7" height="42" rx="21"/><g class="ak-sigil" transform="translate(54 145)"><path d="M5 3l8 5-8 5z"/></g><text class="ak-node-label" x="80" y="157.5">[T] Cron / saved cursor</text></g><g class="ak-node" data-node-id="scan" data-label="[T] Mark eligible candidates" data-role="action" data-desc="No draft/public/import/job/backup pins; 7day orphan grace, no hard project DELETE MVP." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="332.7" y="246" width="250" height="54" rx="10"/><rect class="ak-node-card" x="332.7" y="246" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="333.7" y="256" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(346.7 265)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="372.7" y="271">[T] Mark eligible candidates</text><text class="ak-node-sub" x="372.7" y="286">Process</text></g><g class="ak-node" data-node-id="fence" data-label="[T] Recheck + deletion fence" data-role="decision" data-desc="Atomic candidate mark; attach/publish must reject candidates already marked deleting. New durable GC metadata needs reviewed migration." data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="674.7" y="252" width="250" height="54" rx="4"/><rect class="ak-node-card" x="674.7" y="252" width="250" height="54" rx="4"/><g class="ak-sigil" transform="translate(688.7 271)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="714.7" y="277">[T] Recheck + deletion fence</text><text class="ak-node-sub" x="714.7" y="292">Decision</text></g><g class="ak-node" data-node-id="keep" data-label="[T] Keep / defer candidate" data-role="terminal-success" data-desc="Unpublish alone is not orphan; active refs and restore-set pins retain object." data-family="success" data-shape="pill" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="1016.7" y="294" width="250" height="42" rx="21"/><rect class="ak-node-card" x="1016.7" y="294" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(1030.7 307)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="1056.7" y="319.5">[T] Keep / defer candidate</text></g><g class="ak-node" data-node-id="delete" data-label="[T] Delete exact owned object keys" data-role="subprocess" data-desc="External IO outside D1 transaction; unknown delete checks HEAD and retries idempotently, never bucket-wide delete." data-family="service" data-shape="card" tabindex="0" data-animate="node" style="--step:3"><rect class="ak-node-mask" x="1016.7" y="450" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1016.7" y="450" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1017.7" y="460" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1030.7 469)"><path d="M3 3h10v10H3zM6 6h4M6 8h4M6 10h2"/></g><text class="ak-node-label" x="1056.7" y="475">[T] Delete exact owned object…</text><text class="ak-node-sub" x="1056.7" y="490">Service</text></g><g class="ak-node" data-node-id="verify" data-label="[T] Deletion confirmed?" data-role="decision" data-desc="" data-family="decision" data-shape="notch" tabindex="0" data-animate="node" style="--step:4"><rect class="ak-node-mask" x="1358.7" y="450" width="201.8" height="54" rx="4"/><rect class="ak-node-card" x="1358.7" y="450" width="201.8" height="54" rx="4"/><g class="ak-sigil" transform="translate(1372.7 469)"><path d="M8 2l6 6-6 6-6-6z"/></g><text class="ak-node-label" x="1398.7" y="475">[T] Deletion confirmed?</text><text class="ak-node-sub" x="1398.7" y="490">Decision</text></g><g class="ak-node" data-node-id="retry" data-label="[T] Persist progress / bounded retry" data-role="wait" data-desc="" data-family="waiting" data-shape="card" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1652.5" y="126" width="250" height="54" rx="10"/><rect class="ak-node-card" x="1652.5" y="126" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="1653.5" y="136" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(1666.5 145)"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM8 5v3l2 2"/></g><text class="ak-node-label" x="1692.5" y="151">[T] Persist progress / bounded…</text><text class="ak-node-sub" x="1692.5" y="166">Waiting</text></g><g class="ak-node" data-node-id="finish" data-label="[T] Finalize metadata with fence" data-role="terminal-success" data-desc="Only after absent objects; FK-safe cleanup, no resurrection or stale worker finalization." data-family="success" data-shape="pill" tabindex="0" data-animate="node" style="--step:5"><rect class="ak-node-mask" x="1652.5" y="294" width="250" height="42" rx="21"/><rect class="ak-node-card" x="1652.5" y="294" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(1666.5 307)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="1692.5" y="319.5">[T] Finalize metadata with fen…</text></g><g class="ak-node" data-node-id="retention" data-label="[T] Lead expiry / deletion request" data-role="action" data-desc="12mo retention; hide immediately and suppress notification. Hard-delete within7days of request; dependent PII minimized." data-family="process" data-shape="card" tabindex="0" data-animate="node" style="--step:1"><rect class="ak-node-mask" x="332.7" y="330" width="250" height="54" rx="10"/><rect class="ak-node-card" x="332.7" y="330" width="250" height="54" rx="10"/><rect class="ak-node-accent" x="333.7" y="340" width="3" height="34" rx="1.5"/><g class="ak-sigil" transform="translate(346.7 349)"><path d="M3 4h10M3 8h10M3 12h6"/></g><text class="ak-node-label" x="372.7" y="355">[T] Lead expiry / deletion req…</text><text class="ak-node-sub" x="372.7" y="370">Process</text></g><g class="ak-node" data-node-id="ledger" data-label="[T] Deletion ledger / backup expiry" data-role="terminal-success" data-desc="Jobs/audit/UNKNOWN metadata &gt;=30days without deleted PII; backup rolling14days, replay deletion ledger before restored service." data-family="success" data-shape="pill" tabindex="0" data-animate="node" style="--step:2"><rect class="ak-node-mask" x="674.7" y="336" width="250" height="42" rx="21"/><rect class="ak-node-card" x="674.7" y="336" width="250" height="42" rx="21"/><g class="ak-sigil" transform="translate(688.7 349)"><path d="M3 8l3 3 7-7"/></g><text class="ak-node-label" x="714.7" y="361.5">[T] Deletion ledger / backup e…</text></g><g class="ak-legend"><g class="ak-legend-item" data-family="service"><rect class="ak-legend-swatch" x="40" y="572" width="12" height="12" rx="3"/><text x="58" y="582">Service</text></g><g class="ak-legend-item" data-family="start"><rect class="ak-legend-swatch" x="115.9" y="572" width="12" height="12" rx="3"/><text x="133.9" y="582">Start</text></g><g class="ak-legend-item" data-family="success"><rect class="ak-legend-swatch" x="178" y="572" width="12" height="12" rx="3"/><text x="196" y="582">Success</text></g><g class="ak-legend-item" data-family="waiting"><rect class="ak-legend-swatch" x="258.9" y="572" width="12" height="12" rx="3"/><text x="276.9" y="582">Waiting</text></g><g class="ak-legend-item" data-family="decision"><rect class="ak-legend-swatch" x="334.4" y="572" width="12" height="12" rx="3"/><text x="352.4" y="582">Decision</text></g><g class="ak-legend-item" data-family="process"><rect class="ak-legend-swatch" x="416" y="572" width="12" height="12" rx="3"/><text x="434" y="582">Process</text></g></g></svg>

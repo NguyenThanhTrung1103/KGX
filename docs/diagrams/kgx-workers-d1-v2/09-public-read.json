@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "09 · Public read và cache policy",
+    "subtitle": "Giữ no-store đã chốt; không thêm KV hoặc cache nội dung để che latency D1",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "client",
+      "label": "Browser",
+      "role": "user"
+    },
+    {
+      "id": "app",
+      "label": "Worker guards / queries",
+      "role": "orchestrator"
+    },
+    {
+      "id": "io",
+      "label": "D1 / private R2",
+      "role": "system"
+    }
+  ],
+  "steps": [
+    {
+      "id": "get",
+      "label": "[T] GET public / media",
+      "lane": "client",
+      "kind": "start",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "static",
+      "label": "[T] Fingerprinted asset?",
+      "lane": "app",
+      "kind": "decision",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "immutable",
+      "label": "[T] Static immutable cache",
+      "lane": "client",
+      "kind": "terminal-success",
+      "description": "CSS/JS/fonts only; no content or media authorization bypass.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "limit",
+      "label": "[T] Bounded query / abuse limits",
+      "lane": "app",
+      "kind": "action",
+      "description": "Signed cursor, max100, canonical contract routes; rate policy and budget include bots.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "query",
+      "label": "[T] Indexed published query",
+      "lane": "io",
+      "kind": "action",
+      "description": "Prepared D1 query checks current PUBLISHED state; no content KV/Cache API.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "kind",
+      "label": "[T] Media request?",
+      "lane": "app",
+      "kind": "decision",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "response",
+      "label": "[T] HTML/API no-store",
+      "lane": "client",
+      "kind": "terminal-success",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "ref",
+      "label": "[T] Current published ref exists?",
+      "lane": "io",
+      "kind": "decision",
+      "description": "Draft/other project refs retain storage but do not grant public access.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "hidden",
+      "label": "[T] 404 / no-store",
+      "lane": "client",
+      "kind": "terminal-failure",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "object",
+      "label": "[T] Read private variant",
+      "lane": "io",
+      "kind": "action",
+      "description": "Never serve original as fallback; private R2 cannot bypass gateway.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "media",
+      "label": "[T] Variant no-store",
+      "lane": "client",
+      "kind": "terminal-success",
+      "description": "No CDN cache override or browser max-age; prior downloaded bytes cannot be recalled.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "get",
+      "to": "static",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "static",
+      "to": "immutable",
+      "label": "static",
+      "kind": "branch-true"
+    },
+    {
+      "from": "static",
+      "to": "limit",
+      "label": "content",
+      "kind": "branch-false"
+    },
+    {
+      "from": "limit",
+      "to": "query",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "query",
+      "to": "kind",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "kind",
+      "to": "response",
+      "label": "HTML / API",
+      "kind": "branch-false"
+    },
+    {
+      "from": "kind",
+      "to": "ref",
+      "label": "media",
+      "kind": "branch-true"
+    },
+    {
+      "from": "ref",
+      "to": "hidden",
+      "label": "no current ref",
+      "kind": "branch-false"
+    },
+    {
+      "from": "ref",
+      "to": "object",
+      "label": "authorized",
+      "kind": "branch-true"
+    },
+    {
+      "from": "object",
+      "to": "media",
+      "label": "",
+      "kind": "normal"
+    }
+  ]
+}

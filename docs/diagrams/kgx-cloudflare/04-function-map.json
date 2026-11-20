@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "04 · Function & module map",
+    "subtitle": "Một codebase; các ô là trách nhiệm logic, không phải microservices",
+    "description": "Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.",
+    "locale": "vi",
+    "visual_preset": "editorial",
+    "theme": "light",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Tổng quan",
+        "narrative": "Hiện toàn bộ topology; nhãn L/P/G phân biệt local evidence và target design.",
+        "focus_nodes": []
+      },
+      {
+        "id": "implemented",
+        "title": "Đã có trong lab",
+        "narrative": "Input guards, public query, submit slice, DB atomic và lease primitives có evidence local.",
+        "focus_nodes": [
+          "public-routes",
+          "input",
+          "query-fn",
+          "submit-fn",
+          "lease-fn",
+          "sql"
+        ]
+      },
+      {
+        "id": "cms",
+        "title": "CMS / Import",
+        "narrative": "Full CMS, homepage forms, CSV23 cột và preview/confirm/row outcomes vẫn là target design.",
+        "focus_nodes": [
+          "admin-routes",
+          "auth-fn",
+          "cms-fn",
+          "import-fn",
+          "sql"
+        ]
+      },
+      {
+        "id": "media-estimate",
+        "title": "Media / Estimator",
+        "narrative": "Images/R2, estimate proof và formula cần thiết kế/đầu vào đầy đủ; estimator ra mắt OFF được.",
+        "focus_nodes": [
+          "media-fn",
+          "estimate-fn",
+          "media-port",
+          "proof-port"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "public-routes",
+      "label": "[L] Public routes",
+      "role": "gateway",
+      "layer": 0,
+      "description": "GET projects/detail và POST leads có subset local; không phải toàn bộ API public. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "admin-routes",
+      "label": "[P] Admin routes",
+      "role": "gateway",
+      "layer": 0,
+      "description": "Full session-protected CMS/Inbox/Media/Estimator chưa triển khai. | Nguồn: docs/contracts/openapi.json"
+    },
+    {
+      "id": "job-entry",
+      "label": "[P] Scheduled entry",
+      "role": "worker",
+      "layer": 0,
+      "description": "Scheduled chunks thay vì giữ HTTP request khách. | Nguồn: docs/TDD.md B.6"
+    },
+    {
+      "id": "input",
+      "label": "[L] boundedText / validUUID",
+      "role": "auth",
+      "layer": 1,
+      "description": "Byte cap, fatal UTF-8 và UUID structure. | Nguồn: sandbox-lab/transport.mjs"
+    },
+    {
+      "id": "auth-fn",
+      "label": "[G] Login / Session / CSRF",
+      "role": "auth",
+      "layer": 1,
+      "description": "Hashing deployment cần verify; lab capability không thay auth. | Nguồn: docs/SDD.md B.4"
+    },
+    {
+      "id": "query-fn",
+      "label": "[L] List / GetPublished",
+      "role": "backend",
+      "layer": 2,
+      "description": "SELECT PUBLISHED, prepared filters, draft404; full pagination/schema vẫn thiếu. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "submit-fn",
+      "label": "[L] submit() · Lead + job",
+      "role": "backend",
+      "layer": 2,
+      "description": "Validate/idempotency; Lead+job atomic; receipt sau commit. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "lease-fn",
+      "label": "[L] Claim / Complete lease",
+      "role": "worker",
+      "layer": 2,
+      "description": "Expired reclaim, attempts budget, stale token fencing. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "cms-fn",
+      "label": "[P] Project / Homepage CMS",
+      "role": "backend",
+      "layer": 2,
+      "description": "CreateDraft, UpdateProject, Publish/Unpublish, UpdateHomepageSection. | Nguồn: docs/DDD.md E.1"
+    },
+    {
+      "id": "import-fn",
+      "label": "[P] CSV Preview / Confirm",
+      "role": "backend",
+      "layer": 2,
+      "description": "Full23 cột, Batch/Row outcomes. Lab chỉ import fixture3 cột. | Nguồn: docs/DDD.md E.4"
+    },
+    {
+      "id": "estimate-fn",
+      "label": "[P] Estimator · OFF / ON",
+      "role": "backend",
+      "layer": 2,
+      "description": "SaveDraft, SaveApproveAndEnable atomic, Calculate; formula KGX chưa có. | Nguồn: docs/DDD.md E.6"
+    },
+    {
+      "id": "media-fn",
+      "label": "[P] Ingest / AuthorizeMedia",
+      "role": "backend",
+      "layer": 2,
+      "description": "Kiểm file/SSRF, resize, READY, tham chiếu public. | Nguồn: docs/SDD.md B.6"
+    },
+    {
+      "id": "sql",
+      "label": "[L] db.all / get / atomic",
+      "role": "database",
+      "layer": 3,
+      "description": "Adapter prepared D1 binding/batch; CHECK rollback local. | Nguồn: sandbox-lab/worker.mjs"
+    },
+    {
+      "id": "media-port",
+      "label": "[P] MediaStore / Processor",
+      "role": "storage",
+      "layer": 3,
+      "description": "R2 private + Images; không native Sharp trong Worker. | Nguồn: docs/TDD.md B.4"
+    },
+    {
+      "id": "proof-port",
+      "label": "[P] EstimateSigner",
+      "role": "auth",
+      "layer": 3,
+      "description": "HMAC proof/config fingerprint; không hạ security floor. | Nguồn: docs/TDD.md C.4"
+    },
+    {
+      "id": "mail-port",
+      "label": "[P] EmailSender",
+      "role": "external",
+      "layer": 3,
+      "description": "Provider adapter sau commit; retry có quan sát. | Nguồn: docs/TDD.md E.3"
+    },
+    {
+      "id": "db",
+      "label": "[L] D1 tables",
+      "role": "database",
+      "layer": 4,
+      "description": "Projects, refs, leads, estimates, jobs, sessions, imports; schema tồn tại không đồng nghĩa mọi module đã code. | Nguồn: docs/contracts/schema.sqlite.sql"
+    },
+    {
+      "id": "objects",
+      "label": "[P] Private R2",
+      "role": "storage",
+      "layer": 4,
+      "description": "Original + WebP variants, immutable keys, backup manifest. | Nguồn: docs/SDD.md B.6"
+    },
+    {
+      "id": "provider",
+      "label": "[P] Email service",
+      "role": "external",
+      "layer": 4,
+      "description": "Chưa chọn provider hoặc kiểm integration production. | Nguồn: docs/TDD.md E.3"
+    }
+  ],
+  "connections": [
+    {
+      "from": "public-routes",
+      "to": "input",
+      "label": "Validate",
+      "kind": "sync"
+    },
+    {
+      "from": "admin-routes",
+      "to": "auth-fn",
+      "label": "Authorize",
+      "kind": "sync"
+    },
+    {
+      "from": "input",
+      "to": "query-fn",
+      "label": "GET",
+      "kind": "sync"
+    },
+    {
+      "from": "input",
+      "to": "submit-fn",
+      "label": "POST",
+      "kind": "sync"
+    },
+    {
+      "from": "job-entry",
+      "to": "lease-fn",
+      "label": "Claim jobs",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-fn",
+      "to": "cms-fn",
+      "label": "CMS command",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-fn",
+      "to": "import-fn",
+      "label": "Import command",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-fn",
+      "to": "estimate-fn",
+      "label": "Config command",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-fn",
+      "to": "media-fn",
+      "label": "Upload / update",
+      "kind": "sync"
+    },
+    {
+      "from": "query-fn",
+      "to": "sql",
+      "label": "Read",
+      "kind": "sync"
+    },
+    {
+      "from": "submit-fn",
+      "to": "sql",
+      "label": "Lead+job batch",
+      "kind": "sync"
+    },
+    {
+      "from": "lease-fn",
+      "to": "sql",
+      "label": "Conditional writes",
+      "kind": "sync"
+    },
+    {
+      "from": "lease-fn",
+      "to": "mail-port",
+      "label": "Send · P",
+      "kind": "async"
+    },
+    {
+      "from": "cms-fn",
+      "to": "sql",
+      "label": "Revision + refs",
+      "kind": "sync"
+    },
+    {
+      "from": "import-fn",
+      "to": "sql",
+      "label": "Row commit",
+      "kind": "sync"
+    },
+    {
+      "from": "estimate-fn",
+      "to": "sql",
+      "label": "Config approval",
+      "kind": "sync"
+    },
+    {
+      "from": "estimate-fn",
+      "to": "proof-port",
+      "label": "Snapshot proof",
+      "kind": "sync"
+    },
+    {
+      "from": "media-fn",
+      "to": "media-port",
+      "label": "Storage / resize",
+      "kind": "sync"
+    },
+    {
+      "from": "media-fn",
+      "to": "sql",
+      "label": "Metadata / refs",
+      "kind": "sync"
+    },
+    {
+      "from": "sql",
+      "to": "db",
+      "label": "D1 binding",
+      "kind": "sync"
+    },
+    {
+      "from": "media-port",
+      "to": "objects",
+      "label": "Private objects",
+      "kind": "sync"
+    },
+    {
+      "from": "mail-port",
+      "to": "provider",
+      "label": "HTTP API",
+      "kind": "sync"
+    }
+  ]
+}

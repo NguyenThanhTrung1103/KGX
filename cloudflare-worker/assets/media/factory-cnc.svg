@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 910" width="1400" height="910">
+  <rect width="1400" height="910" fill="#141815"/>
+  <g stroke="rgba(244,241,234,0.16)" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="910"/>
+    <line x1="1280" y1="0" x2="1280" y2="910"/>
+    <line x1="0" y1="110" x2="1400" y2="110"/>
+    <line x1="0" y1="740" x2="1400" y2="740"/>
+  </g>
+  
+      <rect x="340" y="150" width="720" height="510" fill="#1C211D" stroke="#F4F1EA" stroke-width="2"/>
+      <rect x="390" y="200" width="620" height="120" fill="#9CC0A4" opacity="0.22" stroke="#9CC0A4" stroke-width="1.5"/>
+      <rect x="390" y="350" width="290" height="260" fill="#141815" stroke="#F4F1EA" stroke-width="1.5"/>
+      <rect x="720" y="350" width="290" height="310" fill="#9CC0A4" opacity="0.86"/>
+      <line x1="220" y1="660" x2="1180" y2="660" stroke="#F4F1EA" stroke-width="2"/>
+  <text x="140" y="795" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#9CC0A4">KGX WORKSHOP 2500M2</text>
+  <text x="140" y="838" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="34" font-weight="500" fill="#F4F1EA">Xưởng Chế tác Nội thất May đo CNC</text>
+  <text x="1260" y="838" text-anchor="end" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="2" fill="#9CC0A4">KGX ARCHIVE</text>
+</svg>

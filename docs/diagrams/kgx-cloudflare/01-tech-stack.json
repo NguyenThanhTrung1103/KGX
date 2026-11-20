@@ -1,0 +1,294 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 · Tech stack KGX",
+    "subtitle": "Worker modular monolith — kiến trúc được đề xuất",
+    "description": "Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.",
+    "locale": "vi",
+    "visual_preset": "editorial",
+    "theme": "light",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Tổng quan",
+        "narrative": "Hiện toàn bộ topology; nhãn L/P/G phân biệt local evidence và target design.",
+        "focus_nodes": []
+      },
+      {
+        "id": "request",
+        "title": "Request",
+        "narrative": "Khách/Admin tới Worker; D1/R2 không cho browser truy cập trực tiếp.",
+        "focus_nodes": [
+          "visitor",
+          "admin",
+          "edge",
+          "hono",
+          "input",
+          "auth"
+        ]
+      },
+      {
+        "id": "runtime",
+        "title": "Runtime",
+        "narrative": "Core và D1 binding đã thử local. Node/Bun chỉ làm tooling; bundle slice26987bytes.",
+        "focus_nodes": [
+          "tooling",
+          "hono",
+          "input",
+          "core",
+          "d1",
+          "lease"
+        ]
+      },
+      {
+        "id": "gates",
+        "title": "Readiness gates",
+        "narrative": "R2, Images, email, session production và Access/MFA chưa được chứng nhận.",
+        "focus_nodes": [
+          "auth",
+          "media",
+          "r2",
+          "images",
+          "email",
+          "cron"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "label": "[P] Khách truy cập",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Public showcase: / và /du-an/:slug; UI mới chưa triển khai đầy đủ. | Nguồn: docs/PRODUCT_BRIEF.md"
+    },
+    {
+      "id": "admin",
+      "label": "[P] Solo Admin",
+      "role": "frontend",
+      "layer": 0,
+      "description": "CMS, homepage forms, CSV, Inbox và khái toán. | Nguồn: docs/SDD.md C.1"
+    },
+    {
+      "id": "tooling",
+      "label": "[L] Node / Bun tooling",
+      "role": "external",
+      "layer": 0,
+      "description": "Build/test local; không phải Node/Bun server trong Workers production. | Nguồn: sandbox-lab/cloudflare-fit.mjs"
+    },
+    {
+      "id": "edge",
+      "label": "[P] HTTPS / Edge ingress",
+      "role": "gateway",
+      "layer": 1,
+      "description": "Đích triển khai Cloudflare; chưa đo endpoint production. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md"
+    },
+    {
+      "id": "hono",
+      "label": "[L] Hono · Workers",
+      "role": "worker",
+      "layer": 2,
+      "description": "Entrypoint fetch; Hono app singleton trong isolate; bundle không có Sharp/native SQLite. | Nguồn: sandbox-lab/worker.mjs"
+    },
+    {
+      "id": "ui",
+      "label": "[P] SSR / HTML + CSS + JS",
+      "role": "frontend",
+      "layer": 2,
+      "description": "Public SSR và Admin forms; nội dung theo mockup v3.0. | Nguồn: docs/reports/261114-2337-cloudflare-stack-retest.md"
+    },
+    {
+      "id": "input",
+      "label": "[L] Input / UUID / UTF-8",
+      "role": "auth",
+      "layer": 3,
+      "description": "Bounded bytes, strict UTF-8, valid UUID; không dùng raw body chưa kiểm tra. | Nguồn: sandbox-lab/transport.mjs"
+    },
+    {
+      "id": "auth",
+      "label": "[G] Session / CSRF / MFA",
+      "role": "auth",
+      "layer": 3,
+      "description": "Session và CSRF production còn thiếu. Access/MFA chỉ là lớp ngoài được đề xuất; không tự thay auth flow. | Nguồn: docs/SDD.md B.4"
+    },
+    {
+      "id": "cron",
+      "label": "[P] Scheduled handler",
+      "role": "worker",
+      "layer": 3,
+      "description": "Điều phối job chunks bền vững; scheduler/email production chưa chạy. | Nguồn: docs/TDD.md B.6"
+    },
+    {
+      "id": "core",
+      "label": "[L] Core nghiệp vụ slice",
+      "role": "backend",
+      "layer": 4,
+      "description": "Đã kiểm các phần query public, lead+job, import hẹp và lease; không phải toàn bộ45 APIs. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "lease",
+      "label": "[L] Lease + fencing",
+      "role": "worker",
+      "layer": 4,
+      "description": "Reclaim RUNNING hết hạn, token mới; hết5 attempts chuyển FAILED. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "media",
+      "label": "[P] Media gateway",
+      "role": "backend",
+      "layer": 4,
+      "description": "Kiểm READY và tham chiếu public trước khi phục vụ ảnh; original luôn private. | Nguồn: docs/SDD.md B.6.2"
+    },
+    {
+      "id": "d1",
+      "label": "[L] D1 · prepared / batch",
+      "role": "database",
+      "layer": 5,
+      "description": "Binding local + CHECK assertion rollback đã kiểm. Content/leads/jobs/metadata, không chứa binary ảnh. | Nguồn: sandbox-lab/worker.mjs"
+    },
+    {
+      "id": "r2",
+      "label": "[P] R2 · private objects",
+      "role": "storage",
+      "layer": 5,
+      "description": "Original và variants immutable; nguồn riêng tư, backup riêng DB. | Nguồn: docs/SDD.md B.6"
+    },
+    {
+      "id": "images",
+      "label": "[P] Images · WebP / resize",
+      "role": "external",
+      "layer": 5,
+      "description": "Adapter xử lý ảnh Worker chưa kiểm chứng với Images production; không đưa Sharp vào Worker. | Nguồn: docs/SDD.md B.6.3"
+    },
+    {
+      "id": "email",
+      "label": "[P] Email provider",
+      "role": "external",
+      "layer": 6,
+      "description": "Thông báo tối thiểu PII sau commit; provider timeout không làm mất lead. | Nguồn: docs/TDD.md E.3"
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "worker-boundary",
+      "label": "Một Worker · TypeScript + Hono",
+      "role": "cluster",
+      "components": [
+        "hono",
+        "input",
+        "auth",
+        "core",
+        "lease",
+        "media",
+        "cron"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "visitor",
+      "to": "edge",
+      "label": "HTTPS public",
+      "kind": "sync"
+    },
+    {
+      "from": "admin",
+      "to": "edge",
+      "label": "HTTPS Admin",
+      "kind": "sync"
+    },
+    {
+      "from": "tooling",
+      "to": "hono",
+      "label": "Build artifact; không runtime",
+      "kind": "async"
+    },
+    {
+      "from": "edge",
+      "to": "hono",
+      "label": "fetch(request, env)",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "ui",
+      "label": "Render · P",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "input",
+      "label": "All input",
+      "kind": "sync"
+    },
+    {
+      "from": "hono",
+      "to": "auth",
+      "label": "Admin writes · G",
+      "kind": "sync"
+    },
+    {
+      "from": "input",
+      "to": "core",
+      "label": "Validated command/query",
+      "kind": "sync"
+    },
+    {
+      "from": "auth",
+      "to": "core",
+      "label": "Authorize · G",
+      "kind": "sync"
+    },
+    {
+      "from": "core",
+      "to": "d1",
+      "label": "Prepared SQL / atomic batch",
+      "kind": "sync"
+    },
+    {
+      "from": "cron",
+      "to": "lease",
+      "label": "Claim due jobs · P",
+      "kind": "sync"
+    },
+    {
+      "from": "lease",
+      "to": "d1",
+      "label": "Claim/complete · L",
+      "kind": "sync"
+    },
+    {
+      "from": "lease",
+      "to": "email",
+      "label": "Dispatch sau commit · P",
+      "kind": "async"
+    },
+    {
+      "from": "core",
+      "to": "media",
+      "label": "Media use case · P",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "d1",
+      "label": "Check references · P",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "r2",
+      "label": "Private read/write · P",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "images",
+      "label": "Transform · P",
+      "kind": "sync"
+    }
+  ]
+}

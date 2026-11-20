@@ -1,0 +1,5 @@
+node_modules/
+.state/
+.tools/
+results/
+go-lab/kgx-go.exe

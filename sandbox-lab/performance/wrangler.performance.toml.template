@@ -1,0 +1,14 @@
+# Template only. Fill a newly approved and verified D1 UUID after creation.
+# Do not substitute a historical UUID or run against production.
+name = "kgx-perf-20261115-r0-worker"
+main = "../worker.mjs"
+compatibility_date = "2026-11-15"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kgx-perf-20261115-r0-db"
+database_id = "PENDING_EXPLICIT_APPROVAL_AND_CREATION"
+
+[vars]
+ARCH = "R0"

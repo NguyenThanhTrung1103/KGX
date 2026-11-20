@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "09 · Populated-DB Backfill & GC Cutover Lifecycle",
+    "subtitle": "INT-ST3 (KGX-DI04): Backfill xong toan bo media_assets roi moi quet import_rows (da va race theo UUID order) va khoa mixed-version",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "pre",
+      "label": "Cutover Gate & Handler Compat"
+    },
+    {
+      "id": "bf",
+      "label": "Keyset Paginated Backfill"
+    }
+  ],
+  "states": [
+    {
+      "id": "locked",
+      "label": "[L] LOCKED (Initial / Pre-Backfill)",
+      "description": "GC bi chan 503 GC_CUTOVER_LOCKED; handlerVersion < min_ver bi chan 409 MIXED_VERSION_FORBIDDEN.",
+      "lane": "pre",
+      "kind": "initial"
+    },
+    {
+      "id": "media-bf",
+      "label": "[L] BACKFILLING: Media Keyset Scan",
+      "description": "runPopulatedDbBackfillPage quet media_assets theo cursor id > lastMediaId -> tao asset_generations & objects.",
+      "lane": "bf",
+      "kind": "active"
+    },
+    {
+      "id": "import-bf",
+      "label": "[L] BACKFILLING: Import Work-Pin Scan",
+      "description": "Chi chay khi remainingMedia == 0! Quet import_rows tao IMPORT asset_work_pins chong skip theo thu tu UUID.",
+      "lane": "bf",
+      "kind": "waiting"
+    },
+    {
+      "id": "ready",
+      "label": "[L] READY (GC_CUTOVER Open)",
+      "description": "remainingMedia == 0 & importRows < pageSize -> verified_at set; cho phep Orchestrator chay GC v2.",
+      "lane": "pre",
+      "kind": "terminal-success"
+    },
+    {
+      "id": "mixed-err",
+      "label": "[L] 409 MIXED_VERSION_FORBIDDEN",
+      "description": "Legacy handler v1 bi cam ghi/GC khi cutover gate yeu cau min_handler_version=2.",
+      "lane": "pre",
+      "kind": "failure-fatal"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "locked",
+      "to": "media-bf",
+      "event": "runPopulatedDbBackfillPage",
+      "kind": "normal"
+    },
+    {
+      "from": "media-bf",
+      "to": "media-bf",
+      "event": "remainingMedia > 0 (next keyset page)",
+      "kind": "retry"
+    },
+    {
+      "from": "media-bf",
+      "to": "import-bf",
+      "event": "remainingMedia == 0",
+      "kind": "normal"
+    },
+    {
+      "from": "import-bf",
+      "to": "import-bf",
+      "event": "importRows == pageSize",
+      "kind": "retry"
+    },
+    {
+      "from": "import-bf",
+      "to": "ready",
+      "event": "importRows < pageSize & 0 remaining",
+      "kind": "normal"
+    },
+    {
+      "from": "locked",
+      "to": "mixed-err",
+      "event": "handlerVersion < min_handler_version",
+      "kind": "fail"
+    },
+    {
+      "from": "ready",
+      "to": "mixed-err",
+      "event": "v1 handler tries GC",
+      "kind": "fail"
+    }
+  ]
+}

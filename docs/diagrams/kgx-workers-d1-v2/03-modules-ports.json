@@ -1,0 +1,437 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "03 · Module, port và adapter",
+    "subtitle": "Hướng phụ thuộc code đi vào core; adapter biết provider, domain không biết SDK",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toàn cảnh",
+        "narrative": "Hiện toàn bộ topology. Chọn chapter khác để tập trung vào từng luồng.",
+        "focus_nodes": []
+      },
+      {
+        "id": "seams",
+        "title": "Chỗ cắm",
+        "narrative": "Port là interface nhỏ theo nghiệp vụ, không phải endpoint cho arbitrary plugin.",
+        "focus_nodes": [
+          "mail",
+          "store",
+          "image",
+          "auth-port",
+          "atomic",
+          "future-port"
+        ]
+      },
+      {
+        "id": "providers",
+        "title": "Đổi provider",
+        "narrative": "Đổi adapter + config + contract tests; không bảo đảm semantics mọi provider giống nhau.",
+        "focus_nodes": [
+          "registry",
+          "email-a",
+          "image-adapter",
+          "r2-adapter",
+          "services"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "entry",
+      "label": "[T] HTTP / Cron / future hook",
+      "role": "gateway",
+      "layer": 0,
+      "description": "Inbound adapters xác minh transport rồi gọi application.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "publishing",
+      "label": "[T] Publishing + Import",
+      "role": "backend",
+      "layer": 1,
+      "description": "Publication/revision/Media READY; import chỉ tạo draft; domain không import env.DB.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "inquiry",
+      "label": "[T] Inquiry + Estimation",
+      "role": "backend",
+      "layer": 1,
+      "description": "Lead/idempotency/snapshot/proof, notification sau commit.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "media",
+      "label": "[T] Media",
+      "role": "backend",
+      "layer": 1,
+      "description": "Quyền original/variant, readiness và manifest.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "identity",
+      "label": "[T] Identity",
+      "role": "auth",
+      "layer": 1,
+      "description": "Actor/session/permission; auth provider mới giữ contract đã duyệt.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "notification",
+      "label": "[T] Notification",
+      "role": "worker",
+      "layer": 1,
+      "description": "Lease/retry/delivery state; không tự sửa lead business status.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "atomic",
+      "label": "[T] Atomic command / Query port",
+      "role": "backend",
+      "layer": 2,
+      "description": "Port theo use case, không expose raw SQL cho HTTP; D1 không có transaction callback nhiều await.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "store",
+      "label": "[T] MediaStore port",
+      "role": "storage",
+      "layer": 2,
+      "description": "Immutable put/readPrivate/manifest/checksum; quyền thuộc domain/gateway.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "image",
+      "label": "[T] ImageProcessor port",
+      "role": "backend",
+      "layer": 2,
+      "description": "Profile, EXIF/alpha/no-upscale; không che khác biệt semantics.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "auth-port",
+      "label": "[T] Identity / crypto port",
+      "role": "auth",
+      "layer": 2,
+      "description": "Implementation crypto/auth phải được xác minh trên Worker.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "mail",
+      "label": "[T] EmailSender port",
+      "role": "backend",
+      "layer": 2,
+      "description": "DTO nghiệp vụ, typed result và failure classes.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "registry",
+      "label": "[T] Composition registry",
+      "role": "backend",
+      "layer": 3,
+      "description": "Factory allowlist trong build; secret từ binding, không dynamic code/plugin download.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "d1-adapter",
+      "label": "[T] D1 adapter",
+      "role": "backend",
+      "layer": 3,
+      "description": "Query SQL + fixed atomic plan; mapping domain error.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "r2-adapter",
+      "label": "[T] R2 adapter",
+      "role": "backend",
+      "layer": 3,
+      "description": "Object storage IO; R2/D1 không có chung transaction.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "image-adapter",
+      "label": "[T] Images binding adapter",
+      "role": "backend",
+      "layer": 3,
+      "description": "Four fixed WebP profiles; stream private source, no arbitrary formats; managed image CPU distinct from Worker CPU.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "auth-adapter",
+      "label": "[T] Access JWT + app session",
+      "role": "auth",
+      "layer": 3,
+      "description": "No password fallback. JWKS/issuer/audience/expiry/subject allowlist plus session, CSRF and controlled logout.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "email-a",
+      "label": "[T] Resend adapter",
+      "role": "backend",
+      "layer": 3,
+      "description": "Approved default; stable idempotency key within24h, UNKNOWN reconciliation before any retry beyond window.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "[T] D1",
+      "role": "database",
+      "layer": 4,
+      "description": "Provider ban đầu có điều kiện.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "services",
+      "label": "[T] Object / image / email APIs",
+      "role": "external",
+      "layer": 4,
+      "description": "Mỗi connection có config, credential, timeout và tests riêng.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "future-port",
+      "label": "[F] CRM / Payment ports",
+      "role": "backend",
+      "layer": 2,
+      "description": "Nghiệp vụ mới và adapters tương lai, chưa có schema/feature.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "public-policy",
+      "label": "[T] Public abuse policy",
+      "role": "auth",
+      "layer": 1,
+      "description": "Origin and bounded schema/rate budget for lead writes. Optional Turnstile never replaces server validation.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "domain",
+      "label": "Application + Domain: business contract ổn định",
+      "role": "cluster",
+      "components": [
+        "publishing",
+        "inquiry",
+        "media",
+        "identity",
+        "notification"
+      ]
+    },
+    {
+      "id": "ports",
+      "label": "Ports theo năng lực nghiệp vụ",
+      "role": "trust-boundary",
+      "components": [
+        "atomic",
+        "store",
+        "image",
+        "auth-port",
+        "mail",
+        "future-port"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "entry",
+      "to": "publishing",
+      "label": "use case",
+      "kind": "sync"
+    },
+    {
+      "from": "entry",
+      "to": "inquiry",
+      "label": "use case",
+      "kind": "sync"
+    },
+    {
+      "from": "entry",
+      "to": "media",
+      "label": "use case",
+      "kind": "sync"
+    },
+    {
+      "from": "entry",
+      "to": "identity",
+      "label": "use case",
+      "kind": "sync"
+    },
+    {
+      "from": "entry",
+      "to": "notification",
+      "label": "use case",
+      "kind": "sync"
+    },
+    {
+      "from": "publishing",
+      "to": "atomic",
+      "label": "query / command",
+      "kind": "sync"
+    },
+    {
+      "from": "inquiry",
+      "to": "atomic",
+      "label": "lead + job atomic",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "store",
+      "label": "object contract",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "image",
+      "label": "profile contract",
+      "kind": "sync"
+    },
+    {
+      "from": "identity",
+      "to": "auth-port",
+      "label": "identity contract",
+      "kind": "sync"
+    },
+    {
+      "from": "notification",
+      "to": "mail",
+      "label": "email contract",
+      "kind": "sync"
+    },
+    {
+      "from": "atomic",
+      "to": "d1-adapter",
+      "label": "implemented by",
+      "kind": "sync"
+    },
+    {
+      "from": "store",
+      "to": "r2-adapter",
+      "label": "implemented by",
+      "kind": "sync"
+    },
+    {
+      "from": "image",
+      "to": "image-adapter",
+      "label": "implemented by",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-port",
+      "to": "auth-adapter",
+      "label": "implemented by",
+      "kind": "sync"
+    },
+    {
+      "from": "mail",
+      "to": "email-a",
+      "label": "implemented by",
+      "kind": "sync"
+    },
+    {
+      "from": "d1-adapter",
+      "to": "data",
+      "label": "SQL/batch",
+      "kind": "sync"
+    },
+    {
+      "from": "r2-adapter",
+      "to": "services",
+      "label": "object IO",
+      "kind": "sync"
+    },
+    {
+      "from": "image-adapter",
+      "to": "services",
+      "label": "resize IO",
+      "kind": "sync"
+    },
+    {
+      "from": "email-a",
+      "to": "services",
+      "label": "email IO",
+      "kind": "sync"
+    },
+    {
+      "from": "registry",
+      "to": "email-a",
+      "label": "allowlisted selection",
+      "kind": "sync"
+    },
+    {
+      "from": "registry",
+      "to": "image-adapter",
+      "label": "composition",
+      "kind": "sync"
+    },
+    {
+      "from": "inquiry",
+      "to": "future-port",
+      "label": "future integration DTO",
+      "kind": "fallback"
+    },
+    {
+      "from": "entry",
+      "to": "public-policy",
+      "label": "public write guards",
+      "kind": "sync"
+    },
+    {
+      "from": "public-policy",
+      "to": "inquiry",
+      "label": "validated command",
+      "kind": "sync"
+    }
+  ]
+}

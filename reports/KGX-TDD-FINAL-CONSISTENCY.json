@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-11-15T07:56:41.029Z",
+  "baseline": "TDD2.1 FINAL / production NO-GO",
+  "scope": "Documentation and diagrams only; no application conformance claims",
+  "missingLinks": [],
+  "brokenEncoding": [],
+  "diagrams": 10,
+  "entities": 130,
+  "browser": "PASS",
+  "files": [
+    {
+      "path": "docs/TDD.md",
+      "sha256": "ac012238ed3a0150159f56a3368280b98de385a2b9247659729e76868c4409a9"
+    },
+    {
+      "path": "docs/KGX-ARCHITECTURE.md",
+      "sha256": "0281bf2c53e031785d1aecd042217fdde50233a93f2ee6af81e8dd7015ba424d"
+    },
+    {
+      "path": "docs/README.md",
+      "sha256": "dbb3150d05f8749579b7e392b4f2cb9ef2f124331908e5697b0f31da0dde6880"
+    },
+    {
+      "path": "docs/diagrams/kgx-workers-d1-v2/README.md",
+      "sha256": "ae194591c94896031324c724b2739738c3958adb6b567a83a4b642a403ba2906"
+    },
+    {
+      "path": "reports/KGX-ARCHITECTURE-LIFECYCLE-REVIEW.md",
+      "sha256": "7fe11fdb1eec0f3c52abe973c376677a7e28929a8639f1eb5f338e3510798645"
+    }
+  ]
+}

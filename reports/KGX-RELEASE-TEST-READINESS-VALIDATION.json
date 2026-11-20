@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-15T16:19:46.270Z",
+  "scope": "Local W1/W2 multi-runtime readiness verification & oracle mapping reconciliation; SPEC.md and approved design baseline preserved; W3/W4 cloud gates remain open",
+  "caseCount": 46,
+  "unique": 46,
+  "missingCases": [],
+  "extraCases": [],
+  "changedBaselineFiles": [],
+  "missingLinks": [],
+  "badProposals": [],
+  "primaryWaves": {
+    "W1": 20,
+    "W2": 8,
+    "W3": 9,
+    "W4": 9
+  },
+  "byStatus": {
+    "PASS_LOCAL_PENDING_W3": 32,
+    "PASS_LOCAL_PENDING_W3_W4": 13,
+    "BLOCKED_W3_W4_CLOUD_RUNTIME": 1
+  },
+  "executions": 45,
+  "blockedCloud": 1,
+  "trustBoundaryClosed": true,
+  "specSha256": "df53ebd1caa7ed29cb0b9c4d2ebc5ef9fe0fc6110decb785ef303e14abf4317a",
+  "architectureLineage": {
+    "v21Snapshot": "docs/history/KGX-ARCHITECTURE-v2.1.md",
+    "v22Current": "docs/KGX-ARCHITECTURE.md",
+    "atlasV3Manifest": "docs/diagrams/kgx-workers-d1-v3/build-manifest.json",
+    "browserValidation": "PASS"
+  },
+  "aggregateReceipt": "reports/raw/post-integration-audit-2026-11-15T16-17-37-917Z/receipt.json",
+  "completeReceipt": "reports/raw/readiness-complete-2026-11-15T16-18-48-846Z/receipt.json",
+  "newTestExecutions": 45,
+  "production": "NO-GO"
+}

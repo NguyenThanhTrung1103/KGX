@@ -1,0 +1,175 @@
+{
+  "runId": "2026-11-15T15-35-02-304Z",
+  "stamp": "20261115-153502",
+  "status": "FAILED",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-153502-worker",
+    "dbName": "kgx-w3w4-20261115-153502-db",
+    "kvTitle": "kgx-w3w4-20261115-153502-anchor-kv"
+  },
+  "preflight": {
+    "existingWorkerCount": 6,
+    "existingDbCount": 2,
+    "existingKvCount": 0,
+    "protectedVerified": true
+  },
+  "externalGates": {
+    "workers": {
+      "status": "SUPPORTED",
+      "liveWorkerCount": 6
+    },
+    "d1": {
+      "status": "SUPPORTED",
+      "liveDbCount": 2
+    },
+    "kv": {
+      "status": "SUPPORTED",
+      "liveKvCount": 0
+    },
+    "graphqlAnalytics": {
+      "status": "SUPPORTED",
+      "baselineUsage": {
+        "requests": 7880,
+        "errors": 0,
+        "cpuTimeUs": 10857991,
+        "rowsRead": 58629,
+        "rowsWritten": 33803
+      }
+    },
+    "r2": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10042,
+          "message": "Please enable R2 through the Cloudflare Dashboard."
+        }
+      ]
+    },
+    "images": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/images/subresources/v1/subresources/stats/methods/get"
+        }
+      ]
+    },
+    "cloudflareAccessLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "appsHttpStatus": 200,
+      "appsCount": 0,
+      "orgHttpStatus": 403,
+      "orgErrors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/list"
+        }
+      ]
+    },
+    "billingProfile": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/billing/subresources/profiles/methods/get"
+        }
+      ]
+    },
+    "resendLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "reason": "MISSING_ENV_SECRET: RESEND_API_KEY not configured"
+    }
+  },
+  "provisioning": {
+    "dbCreated": true,
+    "kvCreated": true,
+    "workerDeployed": true,
+    "workerVersionId": "e362d274-ac73-4b66-95ef-19064841b4c2",
+    "cpuLimitNote": "Workers Free plan rejected explicit [limits] cpu_ms override and natively enforces 10ms CPU limit"
+  },
+  "gates": [
+    {
+      "id": "GATE-1-EDGE-ERRORS",
+      "name": "Live Cloudflare Edge error envelopes, no-store headers, and estimator fail-closed",
+      "status": "PASS",
+      "durationMs": 9154,
+      "details": {
+        "cfRaySample": "a5af554a0ccaf4a9-SIN",
+        "statusesVerified": [
+          200,
+          401,
+          403,
+          404,
+          409,
+          422,
+          503
+        ],
+        "allHeadersNoStore": true
+      }
+    },
+    {
+      "id": "GATE-2-EDGE-RS256-AUTH",
+      "name": "Live Edge cold/warm RS256 JWKS, 403 ACCESS_FORBIDDEN, HttpOnly session, CSRF & logout",
+      "status": "PASS",
+      "durationMs": 8044,
+      "details": {
+        "coldCsrfLatencyMs": 454.44,
+        "warmCsrfLatencyMs": 3147.94,
+        "logoutUrl": "/cdn-cgi/access/logout"
+      }
+    },
+    {
+      "id": "GATE-3-EDGE-RATELIMIT-LEADS",
+      "name": "Live Edge CF-Connecting-IP HMAC rate limiter (ignores XFF) & idempotent lead replay",
+      "status": "PASS",
+      "durationMs": 22474,
+      "details": {
+        "lead4BlockedCode": "RATE_LIMITED",
+        "lead4RetryAfter": "30171",
+        "readBurstStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          429,
+          200,
+          429,
+          200,
+          200
+        ]
+      }
+    },
+    {
+      "id": "GATE-4-EDGE-MULTIPART-MEMORY",
+      "name": "Live Edge streaming multipart guard (<128MB 20MB+ abort, APNG 415, >40MP 413, dup-name 400)",
+      "status": "FAIL",
+      "durationMs": 92709,
+      "error": "TimeoutError: The operation was aborted due to timeout"
+    }
+  ],
+  "telemetry": null,
+  "headroom": null,
+  "cleanup": {
+    "status": "FAILED_VERIFICATION",
+    "at": "2026-11-15T15:38:54.305Z",
+    "workerAbsent": false,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T15-35-02-304Z",
+  "error": "TimeoutError: The operation was aborted due to timeout"
+}

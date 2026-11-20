@@ -1,0 +1,297 @@
+{
+  "runId": "2026-11-15T14-11-33-856Z",
+  "timestamp": "2026-11-15T14:11:45.450Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "scope": "Local multi-runtime W1/W2 verification of 11 completed readiness modules and trust-boundary closure; no cloud/staging calls",
+  "sourceBefore": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "fa01fff67c609876300cd0fccd764f9f9a9ba73dced631d5c84a69d8d108593c",
+    "sandbox-lab/readiness/service.mjs": "19870b974edda764ef41f1effc04fea39681ca269514f4533c688ea7a6124bac",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/multipart.mjs": "979b9596054e2c5b45d44ce5ac9f6b42038da99059620aa912b60e5e4accbf5c",
+    "sandbox-lab/readiness/rate-limiter.mjs": "eb07ef828dc9dfeed7f7a5df077041e4e5dd835057623d519c30fdd87576a4a5",
+    "sandbox-lab/readiness/storage-admission.mjs": "5ee7fbe0641c3fe07d17e0f52120dc7eedff9c17aaa874bd7b4e3caf73c2cd48",
+    "sandbox-lab/readiness/media-pipeline.mjs": "14febcedd4ee7939fa7a008d42fbaefb1af2d93b60dbfcff85841930fe44df13",
+    "sandbox-lab/readiness/csv-import.mjs": "b3c58acd0ffb268de02d3238c0be1d97d8ed7ae94bf983b974a9dd96e89b9967",
+    "sandbox-lab/readiness/backfill.mjs": "df13b40c5d47b7155e61f7e598867a34f1748ec1d6bd352e140850842a4f25d7",
+    "sandbox-lab/readiness/ledger-recovery.mjs": "f5069c231da69eeee2666f534496c19a215adab76a2d6b129b0bfb8547987c74",
+    "sandbox-lab/readiness/orchestrator.mjs": "8184f06597986a83200a941aeb8fed5cb3cdc8d61d34485511bca4c4909a03a0",
+    "sandbox-lab/readiness/admin-composition.mjs": "3fe6d6518467a84b3107b39b16388cbb4e00bcb13af5f517c551405b3ab4b8d8",
+    "sandbox-lab/readiness/complete-checks.mjs": "ace31b772cf5cb39f5acd5d36a7c3bf1adfdc53cdc2f3e080de07646f8167993",
+    "sandbox-lab/readiness-complete-test.mjs": "1537c05d9826d0cce0ff0a394c05685d61e4b0f4fee604c561a629ab87a71698"
+  },
+  "sourceAfter": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "fa01fff67c609876300cd0fccd764f9f9a9ba73dced631d5c84a69d8d108593c",
+    "sandbox-lab/readiness/service.mjs": "19870b974edda764ef41f1effc04fea39681ca269514f4533c688ea7a6124bac",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/multipart.mjs": "979b9596054e2c5b45d44ce5ac9f6b42038da99059620aa912b60e5e4accbf5c",
+    "sandbox-lab/readiness/rate-limiter.mjs": "eb07ef828dc9dfeed7f7a5df077041e4e5dd835057623d519c30fdd87576a4a5",
+    "sandbox-lab/readiness/storage-admission.mjs": "5ee7fbe0641c3fe07d17e0f52120dc7eedff9c17aaa874bd7b4e3caf73c2cd48",
+    "sandbox-lab/readiness/media-pipeline.mjs": "14febcedd4ee7939fa7a008d42fbaefb1af2d93b60dbfcff85841930fe44df13",
+    "sandbox-lab/readiness/csv-import.mjs": "b3c58acd0ffb268de02d3238c0be1d97d8ed7ae94bf983b974a9dd96e89b9967",
+    "sandbox-lab/readiness/backfill.mjs": "df13b40c5d47b7155e61f7e598867a34f1748ec1d6bd352e140850842a4f25d7",
+    "sandbox-lab/readiness/ledger-recovery.mjs": "f5069c231da69eeee2666f534496c19a215adab76a2d6b129b0bfb8547987c74",
+    "sandbox-lab/readiness/orchestrator.mjs": "8184f06597986a83200a941aeb8fed5cb3cdc8d61d34485511bca4c4909a03a0",
+    "sandbox-lab/readiness/admin-composition.mjs": "3fe6d6518467a84b3107b39b16388cbb4e00bcb13af5f517c551405b3ab4b8d8",
+    "sandbox-lab/readiness/complete-checks.mjs": "ace31b772cf5cb39f5acd5d36a7c3bf1adfdc53cdc2f3e080de07646f8167993",
+    "sandbox-lab/readiness-complete-test.mjs": "1537c05d9826d0cce0ff0a394c05685d61e4b0f4fee604c561a629ab87a71698"
+  },
+  "unchangedDuringExecution": true,
+  "summary": {
+    "PASS": 22,
+    "FAIL": 0,
+    "HARNESS_ERROR": 0
+  },
+  "results": [
+    {
+      "runtime": "Node-real-SQLite",
+      "checks": [
+        {
+          "id": "INT-UT3",
+          "scenarioIds": [
+            "KGX-UT03",
+            "KGX-AU03",
+            "KGX-SC03"
+          ],
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IE3",
+          "scenarioIds": [
+            "KGX-IE01",
+            "KGX-IE02",
+            "KGX-IE03",
+            "KGX-IE05",
+            "KGX-EN03",
+            "KGX-EN04"
+          ],
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IE4",
+          "scenarioIds": [
+            "KGX-IE03",
+            "KGX-EN03"
+          ],
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-SC2",
+          "scenarioIds": [
+            "KGX-SC02",
+            "KGX-BL02",
+            "KGX-BL05"
+          ],
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IN2",
+          "scenarioIds": [
+            "KGX-ST03",
+            "KGX-IN04"
+          ],
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST3",
+          "scenarioIds": [
+            "KGX-DI04"
+          ],
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST4-CO2",
+          "scenarioIds": [
+            "KGX-DI03",
+            "KGX-EC04",
+            "KGX-CO01"
+          ],
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-CO3",
+          "scenarioIds": [
+            "KGX-CO02",
+            "KGX-CO04"
+          ],
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-AU3",
+          "scenarioIds": [
+            "KGX-UT02",
+            "KGX-UT04",
+            "KGX-AU01",
+            "KGX-AU02",
+            "KGX-AU03",
+            "KGX-AU04",
+            "KGX-AU05",
+            "KGX-EN01",
+            "KGX-BL01",
+            "KGX-SC01",
+            "KGX-TM03"
+          ],
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-DI2",
+          "scenarioIds": [
+            "KGX-DI01",
+            "KGX-IN03"
+          ],
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "TRUST-BOUNDARY",
+          "scenarioIds": [
+            "KGX-SC04",
+            "KGX-BL03",
+            "KGX-EC04"
+          ],
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-Miniflare-D1",
+      "checks": [
+        {
+          "id": "INT-UT3",
+          "scenarioIds": [
+            "KGX-UT03",
+            "KGX-AU03",
+            "KGX-SC03"
+          ],
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IE3",
+          "scenarioIds": [
+            "KGX-IE01",
+            "KGX-IE02",
+            "KGX-IE03",
+            "KGX-IE05",
+            "KGX-EN03",
+            "KGX-EN04"
+          ],
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IE4",
+          "scenarioIds": [
+            "KGX-IE03",
+            "KGX-EN03"
+          ],
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-SC2",
+          "scenarioIds": [
+            "KGX-SC02",
+            "KGX-BL02",
+            "KGX-BL05"
+          ],
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IN2",
+          "scenarioIds": [
+            "KGX-ST03",
+            "KGX-IN04"
+          ],
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST3",
+          "scenarioIds": [
+            "KGX-DI04"
+          ],
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST4-CO2",
+          "scenarioIds": [
+            "KGX-DI03",
+            "KGX-EC04",
+            "KGX-CO01"
+          ],
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-CO3",
+          "scenarioIds": [
+            "KGX-CO02",
+            "KGX-CO04"
+          ],
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-AU3",
+          "scenarioIds": [
+            "KGX-UT02",
+            "KGX-UT04",
+            "KGX-AU01",
+            "KGX-AU02",
+            "KGX-AU03",
+            "KGX-AU04",
+            "KGX-AU05",
+            "KGX-EN01",
+            "KGX-BL01",
+            "KGX-SC01",
+            "KGX-TM03"
+          ],
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-DI2",
+          "scenarioIds": [
+            "KGX-DI01",
+            "KGX-IN03"
+          ],
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "TRUST-BOUNDARY",
+          "scenarioIds": [
+            "KGX-SC04",
+            "KGX-BL03",
+            "KGX-EC04"
+          ],
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}

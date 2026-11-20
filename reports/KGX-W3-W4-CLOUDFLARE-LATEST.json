@@ -1,0 +1,6 @@
+{
+  "runId": "2026-11-15T16-10-58-152Z",
+  "receipt": "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json",
+  "status": "PASS_STAGING_GATES",
+  "production": "NO-GO"
+}

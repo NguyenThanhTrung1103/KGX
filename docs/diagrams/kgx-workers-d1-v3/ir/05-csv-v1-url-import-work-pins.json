@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "05 · CSV v1 Import, Atomic Work Pins & SSRF Guard",
+    "subtitle": "INT-DI2 (KGX-DI01, KGX-IN03): Full 23-column CSV v1, chong GC xoa nham khi cho confirm va chong SSRF/DNS rebinding",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "csv",
+      "label": "CSV v1 Validator & Batch",
+      "role": "orchestrator"
+    },
+    {
+      "id": "ssrf",
+      "label": "Controlled Remote Fetcher",
+      "role": "system"
+    },
+    {
+      "id": "gc",
+      "label": "Work Pins & GC Protection",
+      "role": "worker"
+    }
+  ],
+  "steps": [
+    {
+      "id": "upload-csv",
+      "label": "[L] uploadAndValidateCsvImport",
+      "lane": "csv",
+      "kind": "start",
+      "description": "Parse du 23 cot chuan projects-import-v1.csv, <=5MiB, <=500 dong (>500 -> 413 CSV_ROW_LIMIT).",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "ssrf-url",
+      "label": "[L] fetchControlledRemoteImage",
+      "lane": "ssrf",
+      "kind": "decision",
+      "description": "Chi cho phep https:, host trong allowedHosts, redact user:pass trong loi/log.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "dns-hop",
+      "label": "[L] Hop Redirects <=3 & DNS Rebind Guard",
+      "lane": "ssrf",
+      "kind": "decision",
+      "description": "20s deadline; resolveHostIps chan 127.0.0.1, 10.x, 169.254.169.254, ::1 o moi hop.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "reject-ssrf",
+      "label": "[L] 422 REMOTE_SOURCE_FORBIDDEN / REDIRECT_LIMIT",
+      "lane": "ssrf",
+      "kind": "terminal-failure",
+      "description": "Fail closed khong ro ri credential khi host/IP/redirect khong hop le.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "validated",
+      "label": "[L] Commit VALIDATED + Atomic IMPORT Pins",
+      "lane": "gc",
+      "kind": "action",
+      "description": "Tao asset_work_pins(owner_type=IMPORT) ngay trong batch VALIDATED cho moi media:<uuid>.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "gc-blocked",
+      "label": "[L] GC Mark Blocked (422 MEDIA_REFERENCE_INVALID)",
+      "lane": "gc",
+      "kind": "action",
+      "description": "Khong cho phep GC xoa asset dang nam trong batch import cho confirm.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "confirm",
+      "label": "[L] confirmCsvImportBatch -> DRAFT + Release Pins",
+      "lane": "csv",
+      "kind": "terminal-success",
+      "description": "Tao projects status=DRAFT (khong ghi de project cu) va giai phong pin theo tung dong.",
+      "tags": [
+        "L"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "upload-csv",
+      "to": "validated",
+      "label": "schema & <=500 rows OK",
+      "kind": "branch-true"
+    },
+    {
+      "from": "upload-csv",
+      "to": "ssrf-url",
+      "label": "remote cover/gallery URLs",
+      "kind": "normal"
+    },
+    {
+      "from": "ssrf-url",
+      "to": "reject-ssrf",
+      "label": "credentials / bad host",
+      "kind": "branch-false"
+    },
+    {
+      "from": "ssrf-url",
+      "to": "dns-hop",
+      "label": "https allowlisted",
+      "kind": "branch-true"
+    },
+    {
+      "from": "dns-hop",
+      "to": "reject-ssrf",
+      "label": "private IP / >3 hops",
+      "kind": "branch-false"
+    },
+    {
+      "from": "dns-hop",
+      "to": "validated",
+      "label": "valid static image bytes",
+      "kind": "branch-true"
+    },
+    {
+      "from": "validated",
+      "to": "gc-blocked",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "validated",
+      "to": "confirm",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "confirm",
+      "to": "gc-blocked",
+      "label": "IMPORT pin deleted",
+      "kind": "normal"
+    }
+  ]
+}

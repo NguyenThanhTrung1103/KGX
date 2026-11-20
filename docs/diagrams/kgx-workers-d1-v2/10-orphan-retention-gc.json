@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "10 · Orphan & retention GC",
+    "subtitle": "Target maintenance workflow; deletion fence và ledger chưa phải schema/code đã triển khai",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "cron",
+      "label": "Bounded scheduled chunks",
+      "role": "worker"
+    },
+    {
+      "id": "db",
+      "label": "D1 / fencing / retention",
+      "role": "orchestrator"
+    },
+    {
+      "id": "r2",
+      "label": "R2 / reconciliation",
+      "role": "system"
+    }
+  ],
+  "steps": [
+    {
+      "id": "tick",
+      "label": "[T] Cron / saved cursor",
+      "lane": "cron",
+      "kind": "start",
+      "description": "Free CPU10ms applies; bounded work, durable progress, never one unbounded scan.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "scan",
+      "label": "[T] Mark eligible candidates",
+      "lane": "db",
+      "kind": "action",
+      "description": "No draft/public/import/job/backup pins; 7day orphan grace, no hard project DELETE MVP.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "fence",
+      "label": "[T] Recheck + deletion fence",
+      "lane": "db",
+      "kind": "decision",
+      "description": "Atomic candidate mark; attach/publish must reject candidates already marked deleting. New durable GC metadata needs reviewed migration.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "keep",
+      "label": "[T] Keep / defer candidate",
+      "lane": "db",
+      "kind": "terminal-success",
+      "description": "Unpublish alone is not orphan; active refs and restore-set pins retain object.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "delete",
+      "label": "[T] Delete exact owned object keys",
+      "lane": "r2",
+      "kind": "subprocess",
+      "description": "External IO outside D1 transaction; unknown delete checks HEAD and retries idempotently, never bucket-wide delete.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "verify",
+      "label": "[T] Deletion confirmed?",
+      "lane": "r2",
+      "kind": "decision",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "retry",
+      "label": "[T] Persist progress / bounded retry",
+      "lane": "cron",
+      "kind": "wait",
+      "description": "",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "finish",
+      "label": "[T] Finalize metadata with fence",
+      "lane": "db",
+      "kind": "terminal-success",
+      "description": "Only after absent objects; FK-safe cleanup, no resurrection or stale worker finalization.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "retention",
+      "label": "[T] Lead expiry / deletion request",
+      "lane": "db",
+      "kind": "action",
+      "description": "12mo retention; hide immediately and suppress notification. Hard-delete within7days of request; dependent PII minimized.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "ledger",
+      "label": "[T] Deletion ledger / backup expiry",
+      "lane": "db",
+      "kind": "terminal-success",
+      "description": "Jobs/audit/UNKNOWN metadata >=30days without deleted PII; backup rolling14days, replay deletion ledger before restored service.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "tick",
+      "to": "scan",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "scan",
+      "to": "fence",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "fence",
+      "to": "keep",
+      "label": "ref / pin / not due",
+      "kind": "branch-false"
+    },
+    {
+      "from": "fence",
+      "to": "delete",
+      "label": "eligible + fenced",
+      "kind": "branch-true"
+    },
+    {
+      "from": "delete",
+      "to": "verify",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "verify",
+      "to": "retry",
+      "label": "unknown / failure",
+      "kind": "branch-false"
+    },
+    {
+      "from": "verify",
+      "to": "finish",
+      "label": "confirmed absent",
+      "kind": "branch-true"
+    },
+    {
+      "from": "tick",
+      "to": "retention",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "retention",
+      "to": "ledger",
+      "label": "",
+      "kind": "normal"
+    }
+  ]
+}

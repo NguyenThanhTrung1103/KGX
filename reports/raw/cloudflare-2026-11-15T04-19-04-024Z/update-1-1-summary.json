@@ -1,0 +1,36 @@
+{
+  "workload": "update",
+  "vu": 1,
+  "repeat": 1,
+  "startedAt": "2026-11-15T04:58:56.686Z",
+  "finishedAt": "2026-11-15T04:59:31.690Z",
+  "status": "COMPLETE",
+  "stopReason": null,
+  "requests": 15,
+  "p50Ms": 165.95520000020042,
+  "p95Ms": 472.428399999626,
+  "p99Ms": 472.428399999626,
+  "rps": 0.4999461274717899,
+  "successRate": 1,
+  "errorRate": 0,
+  "http4xx": 0,
+  "http5xx": 0,
+  "networkErrors": 0,
+  "elapsedMs": 30003.23270000005,
+  "cpuTimeMs": "NOT_AVAILABLE",
+  "workerWallTimeMs": "NOT_AVAILABLE",
+  "d1RowsRead": "NOT_AVAILABLE",
+  "d1RowsWritten": "NOT_AVAILABLE",
+  "databaseQueryLatencyMs": "NOT_AVAILABLE",
+  "rawEvidence": "reports\\raw\\cloudflare-2026-11-15T04-19-04-024Z\\update-1-1.jsonl",
+  "deployment": "1250e74a-382c-418e-be60-ea5b5012d99e",
+  "costProjectionUSD": 0.063579895,
+  "quotaProjection": {
+    "requests": 7560,
+    "rowsRead": 173895,
+    "rowsWritten": 44626
+  },
+  "mix": {
+    "update": 15
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-11-15T04:49:49.827Z",
+  "workload": "indexed",
+  "window": [
+    "2026-11-15T04:31:03.475Z",
+    "2026-11-15T04:31:38.491Z"
+  ],
+  "data": {
+    "viewer": {
+      "accounts": [
+        {
+          "d": [
+            {
+              "avg": {
+                "queryBatchTimeMs": 0.15329444444444448,
+                "sampleInterval": 1
+              },
+              "sum": {
+                "rowsRead": 19,
+                "rowsWritten": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

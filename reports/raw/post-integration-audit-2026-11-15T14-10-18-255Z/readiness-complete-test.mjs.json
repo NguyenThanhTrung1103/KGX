@@ -1,0 +1,8 @@
+{
+  "script": "readiness-complete-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"runId\":\"2026-11-15T14-11-33-856Z\",\"summary\":{\"PASS\":22,\"FAIL\":0,\"HARNESS_ERROR\":0},\"unchanged\":true,\"failures\":[],\"harnessErrors\":[]}\n",
+  "stderr": "",
+  "durationMs": 14555
+}

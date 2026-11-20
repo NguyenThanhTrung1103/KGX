@@ -1,0 +1,38 @@
+[
+  {
+    "databaseId": "b9385f61-cf10-472b-8801-092bbadba810",
+    "start": "2026-11-15T04:19:06.542Z",
+    "end": "2026-11-15T05:02:09.325Z",
+    "queriedAt": "2026-11-15T05:06:09.026Z",
+    "data": [
+      {
+        "avg": {
+          "sampleInterval": 1
+        },
+        "sum": {
+          "rowsRead": 55271,
+          "rowsWritten": 29090
+        }
+      }
+    ],
+    "scope": "All staging DB operations including setup/reset/benchmark; adaptive/lagged, not trial-specific"
+  },
+  {
+    "databaseId": "726d08f4-6484-4e67-b87c-8c16684a39a7",
+    "start": "2026-11-15T04:15:59.190Z",
+    "end": "2026-11-15T04:16:43.850Z",
+    "queriedAt": "2026-11-15T05:06:09.448Z",
+    "data": [
+      {
+        "avg": {
+          "sampleInterval": 1
+        },
+        "sum": {
+          "rowsRead": 270,
+          "rowsWritten": 1305
+        }
+      }
+    ],
+    "scope": "All staging DB operations including setup/reset/benchmark; adaptive/lagged, not trial-specific"
+  }
+]

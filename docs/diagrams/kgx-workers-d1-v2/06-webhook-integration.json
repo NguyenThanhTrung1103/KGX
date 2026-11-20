@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "06 · Nhiều cổng webhook vào",
+    "subtitle": "FUTURE: chưa có inbox/schema/provider. Chữ ký và dedupe phải theo semantics từng cổng",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "participants": [
+    {
+      "id": "external",
+      "label": "[F] Provider",
+      "role": "external"
+    },
+    {
+      "id": "hook",
+      "label": "[F] Webhook adapter",
+      "role": "gateway"
+    },
+    {
+      "id": "verify",
+      "label": "[F] Provider verifier",
+      "role": "service"
+    },
+    {
+      "id": "inbox",
+      "label": "[F] D1 inbox + job",
+      "role": "database"
+    },
+    {
+      "id": "runner",
+      "label": "[F] Integration runner",
+      "role": "service"
+    },
+    {
+      "id": "domain",
+      "label": "[F] Domain use case",
+      "role": "service"
+    }
+  ],
+  "messages": [
+    {
+      "from": "external",
+      "to": "hook",
+      "label": "Signed delivery + raw bytes",
+      "kind": "sync-call"
+    },
+    {
+      "from": "hook",
+      "to": "verify",
+      "label": "Bounded raw bytes / connection ID",
+      "kind": "sync-call"
+    },
+    {
+      "from": "verify",
+      "to": "verify",
+      "label": "Signature + provider replay policy",
+      "kind": "self-call"
+    },
+    {
+      "from": "verify",
+      "to": "hook",
+      "label": "Verified identity or reject",
+      "kind": "return"
+    },
+    {
+      "from": "hook",
+      "to": "hook",
+      "label": "Parse API version → internal event v1",
+      "kind": "self-call"
+    },
+    {
+      "from": "hook",
+      "to": "inbox",
+      "label": "Atomic dedupe receipt + process job",
+      "kind": "sync-call"
+    },
+    {
+      "from": "inbox",
+      "to": "hook",
+      "label": "Already persisted / committed / failure",
+      "kind": "return"
+    },
+    {
+      "from": "hook",
+      "to": "external",
+      "label": "ACK only after durable persist",
+      "kind": "return",
+      "note": "Invalid request rejects; persist failure must not acknowledge success."
+    },
+    {
+      "from": "runner",
+      "to": "inbox",
+      "label": "Claim lease + event identity",
+      "kind": "sync-call"
+    },
+    {
+      "from": "inbox",
+      "to": "runner",
+      "label": "Event + current lease",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "domain",
+      "label": "Idempotent command / order policy",
+      "kind": "sync-call"
+    },
+    {
+      "from": "domain",
+      "to": "inbox",
+      "label": "Atomic guarded mutation + outcome",
+      "kind": "sync-call"
+    },
+    {
+      "from": "inbox",
+      "to": "domain",
+      "label": "Success / conflict / already processed",
+      "kind": "return"
+    },
+    {
+      "from": "domain",
+      "to": "runner",
+      "label": "Typed outcome",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "inbox",
+      "label": "Complete / retry / reconciliation",
+      "kind": "sync-call"
+    }
+  ]
+}

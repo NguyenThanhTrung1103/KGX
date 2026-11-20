@@ -1,0 +1,283 @@
+{
+  "runId": "2026-11-15T16-10-58-152Z",
+  "stamp": "20261115-161058",
+  "status": "PASS_STAGING_GATES",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-161058-worker",
+    "dbName": "kgx-w3w4-20261115-161058-db",
+    "kvTitle": "kgx-w3w4-20261115-161058-anchor-kv"
+  },
+  "preflight": {
+    "existingWorkerCount": 5,
+    "existingDbCount": 2,
+    "existingKvCount": 0,
+    "protectedVerified": true
+  },
+  "externalGates": {
+    "workers": {
+      "status": "SUPPORTED",
+      "liveWorkerCount": 5
+    },
+    "d1": {
+      "status": "SUPPORTED",
+      "liveDbCount": 2
+    },
+    "kv": {
+      "status": "SUPPORTED",
+      "liveKvCount": 0
+    },
+    "graphqlAnalytics": {
+      "status": "SUPPORTED",
+      "baselineUsage": {
+        "requests": 8391,
+        "errors": 0,
+        "cpuTimeUs": 15011475,
+        "rowsRead": 66186,
+        "rowsWritten": 40812
+      }
+    },
+    "r2": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10042,
+          "message": "Please enable R2 through the Cloudflare Dashboard."
+        }
+      ]
+    },
+    "images": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/images/subresources/v1/subresources/stats/methods/get"
+        }
+      ]
+    },
+    "cloudflareAccessLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "appsHttpStatus": 200,
+      "appsCount": 0,
+      "orgHttpStatus": 403,
+      "orgErrors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/list"
+        }
+      ]
+    },
+    "billingProfile": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/billing/subresources/profiles/methods/get"
+        }
+      ]
+    },
+    "resendLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "reason": "MISSING_ENV_SECRET: RESEND_API_KEY not configured"
+    }
+  },
+  "provisioning": {
+    "dbCreated": true,
+    "kvCreated": true,
+    "workerDeployed": true,
+    "workerVersionId": "4b9489ab-5592-4c35-9894-7b551441fcfd",
+    "cpuLimitNote": "Workers Free plan rejected explicit [limits] cpu_ms override and natively enforces 10ms CPU limit"
+  },
+  "gates": [
+    {
+      "id": "GATE-1-EDGE-ERRORS",
+      "name": "Live Cloudflare Edge error envelopes, no-store headers, and estimator fail-closed",
+      "status": "PASS",
+      "durationMs": 5585,
+      "details": {
+        "cfRaySample": "a5af89c05bbfa988-SIN",
+        "statusesVerified": [
+          200,
+          401,
+          403,
+          404,
+          409,
+          422,
+          503
+        ],
+        "allHeadersNoStore": true
+      }
+    },
+    {
+      "id": "GATE-2-EDGE-RS256-AUTH",
+      "name": "Live Edge cold/warm RS256 JWKS, 403 ACCESS_FORBIDDEN, HttpOnly session, CSRF & logout",
+      "status": "PASS",
+      "durationMs": 7229,
+      "details": {
+        "coldCsrfLatencyMs": 514.79,
+        "warmCsrfLatencyMs": 1392.09,
+        "logoutUrl": "/cdn-cgi/access/logout"
+      }
+    },
+    {
+      "id": "GATE-3-EDGE-RATELIMIT-LEADS",
+      "name": "Live Edge CF-Connecting-IP HMAC rate limiter (ignores XFF) & idempotent lead replay",
+      "status": "PASS",
+      "durationMs": 12109,
+      "details": {
+        "lead4BlockedCode": "RATE_LIMITED",
+        "lead4RetryAfter": "28028",
+        "readBurstStatuses": [
+          200,
+          200,
+          200,
+          429,
+          429,
+          200,
+          200,
+          200,
+          429,
+          200,
+          429,
+          200,
+          200,
+          429,
+          200
+        ]
+      }
+    },
+    {
+      "id": "GATE-4-EDGE-MULTIPART-MEMORY",
+      "name": "Live Edge streaming multipart guard (<128MB 20MB+ abort, APNG 415, >40MP 413, dup-name 400)",
+      "status": "PASS",
+      "durationMs": 7762,
+      "details": {
+        "validPngStatus": 200,
+        "apngCode": "UNSUPPORTED_MEDIA_TYPE",
+        "over40MpCode": "IMAGE_PIXEL_LIMIT",
+        "smuggleCode": "MALFORMED_MULTIPART",
+        "edgeStream256KbBytes": 262225
+      }
+    },
+    {
+      "id": "GATE-5-LIVE-D1-KV-RESTORE-DRILL",
+      "name": "Live Cloudflare D1 + KV trust anchor ledger export, rollback reject, and restore replay",
+      "status": "PASS",
+      "durationMs": 16498,
+      "details": {
+        "kvEpochVerified": 1,
+        "rollbackCode": "RESTORE_ANCHOR_MISMATCH",
+        "replayedEvents": 1,
+        "restoredPiiPurged": true,
+        "sessionsRevoked": true
+      }
+    },
+    {
+      "id": "GATE-6-EDGE-CPU-TELEMETRY-HEADROOM",
+      "name": "Bounded staging burst + live Cloudflare GraphQL CPU <= 10ms & Free-tier headroom >= 30%",
+      "status": "PASS",
+      "durationMs": 25990,
+      "details": {
+        "burstRequests": 40,
+        "clientWallP95Ms": 957.85,
+        "workersSampledRequests": 47,
+        "burstSampledRequests": 2,
+        "burstCpuTimeMs": {
+          "p50": 0.663,
+          "p95": 0.756,
+          "p99": 0.756
+        },
+        "fullSessionCpuTimeMs": {
+          "p50": 7.63,
+          "p95": 30.057,
+          "p99": 48.132
+        },
+        "headroom": {
+          "requests": 0.9156,
+          "rowsRead": 0.9868,
+          "rowsWritten": 0.5919
+        }
+      }
+    },
+    {
+      "id": "GATE-7-EDGE-KGX-EN01-FAILCLOSED",
+      "name": "Live Edge PRODUCTION_MODE=true fails closed 503 UNSAFE_AUTH_COMPOSITION when staging overrides exist",
+      "status": "PASS",
+      "durationMs": 24795,
+      "details": {
+        "status": 503,
+        "code": "UNSAFE_AUTH_COMPOSITION",
+        "cfRay": "a5af8c2f2e548bc7-SIN"
+      }
+    }
+  ],
+  "telemetry": {
+    "windowStartIso": "2026-11-15T16:12:27.878Z",
+    "burstStartIso": "2026-11-15T16:13:18.593Z",
+    "windowEndIso": "2026-11-15T16:13:25.588Z",
+    "burstRequests": 40,
+    "clientWallMs": {
+      "p50": 343.54,
+      "p95": 957.85,
+      "p99": 2895.25
+    },
+    "workersAnalyticsAvailable": true,
+    "workersSampledRequests": 47,
+    "workersErrors": 0,
+    "cpuTimeUs": {
+      "p50": 7630,
+      "p95": 30057,
+      "p99": 48132
+    },
+    "cpuTimeMs": {
+      "p50": 7.63,
+      "p95": 30.057,
+      "p99": 48.132
+    },
+    "burstSampledRequests": 2,
+    "burstCpuTimeUs": {
+      "p50": 663,
+      "p95": 756,
+      "p99": 756
+    },
+    "burstCpuTimeMs": {
+      "p50": 0.663,
+      "p95": 0.756,
+      "p99": 0.756
+    },
+    "wallTimeUs": {
+      "p99": 1549325
+    },
+    "d1Analytics": [],
+    "accountDailyUsageAfter": {
+      "requests": 8438,
+      "errors": 0,
+      "cpuTimeUs": 15496820,
+      "rowsRead": 66186,
+      "rowsWritten": 40812
+    }
+  },
+  "headroom": {
+    "requests": 0.9156,
+    "rowsRead": 0.9868,
+    "rowsWritten": 0.5919
+  },
+  "cleanup": {
+    "status": "VERIFIED",
+    "at": "2026-11-15T16:14:13.209Z",
+    "workerAbsent": true,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z"
+}

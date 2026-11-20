@@ -1,0 +1,154 @@
+{
+  "runId": "2026-11-15T13-54-49-790Z",
+  "before": {
+    "sandbox-lab/readiness/guards.mjs": "211d6d161f31e128df38450877faa819f940a569570f9345c07bfe87bd32b708",
+    "sandbox-lab/readiness/access-verifier.mjs": "11bacb938a84024978eadf7432c0be5e737fde54a873bc8f941b01503b8d7c68",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/policy-checks.mjs": "bf08c0e327bd6939412d31f930600105982f53d36318d6375b1a7b67c35bec43"
+  },
+  "after": {
+    "sandbox-lab/readiness/guards.mjs": "211d6d161f31e128df38450877faa819f940a569570f9345c07bfe87bd32b708",
+    "sandbox-lab/readiness/access-verifier.mjs": "11bacb938a84024978eadf7432c0be5e737fde54a873bc8f941b01503b8d7c68",
+    "sandbox-lab/readiness/profile.mjs": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635",
+    "sandbox-lab/readiness/policy-checks.mjs": "bf08c0e327bd6939412d31f930600105982f53d36318d6375b1a7b67c35bec43"
+  },
+  "sourceUnchanged": true,
+  "scope": "Local real verifier with synthetic signed tokens and fault loaders; not Access/IdP/network conformance",
+  "production": "NO-GO",
+  "results": [
+    {
+      "runtime": "Node-WebCrypto",
+      "checks": [
+        {
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        },
+        {
+          "name": "missing fixed audience and subject cannot accept signed missing claims",
+          "status": "PASS"
+        },
+        {
+          "name": "low-level verifier requires nonempty policy audience and subject",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS warm valid key does not refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "new kid refresh uses rotated key and fixed endpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown kid storm cannot exceed two refreshes per minute",
+          "status": "PASS"
+        },
+        {
+          "name": "new minute allows bounded refresh but unknown key still denied",
+          "status": "PASS"
+        },
+        {
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicate key IDs rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        },
+        {
+          "name": "header/load stall bounded by2s deadline",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-WebCrypto-Miniflare",
+      "checks": [
+        {
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        },
+        {
+          "name": "missing fixed audience and subject cannot accept signed missing claims",
+          "status": "PASS"
+        },
+        {
+          "name": "low-level verifier requires nonempty policy audience and subject",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS warm valid key does not refresh",
+          "status": "PASS"
+        },
+        {
+          "name": "new kid refresh uses rotated key and fixed endpoint",
+          "status": "PASS"
+        },
+        {
+          "name": "unknown kid storm cannot exceed two refreshes per minute",
+          "status": "PASS"
+        },
+        {
+          "name": "new minute allows bounded refresh but unknown key still denied",
+          "status": "PASS"
+        },
+        {
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        },
+        {
+          "name": "duplicate key IDs rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        },
+        {
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        },
+        {
+          "name": "header/load stall bounded by2s deadline",
+          "status": "PASS"
+        },
+        {
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 30,
+    "FAIL": 0
+  }
+}

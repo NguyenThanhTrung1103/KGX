@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "01 · System Topology (v2.2 Post-Readiness)",
+    "subtitle": "Modular monolith pure Web-API da hoan thien local; R2/Images/Resend live van la cong W3/W4 (Production NO-GO)",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toan canh",
+        "narrative": "Hien toan bo thanh phan va luong da noi trong he thong.",
+        "focus_nodes": []
+      },
+      {
+        "id": "public-edge",
+        "title": "Public & Rate Limit",
+        "narrative": "Request public di qua CF-Connecting-IP HMAC limiter truoc khi vao D1.",
+        "focus_nodes": [
+          "visitor",
+          "edge",
+          "hono-core",
+          "rate-limit",
+          "media-gw",
+          "d1-db"
+        ]
+      },
+      {
+        "id": "admin-sec",
+        "title": "Admin & Import",
+        "narrative": "Access JWKS + sub allowlist + DB session + CSRF + Streaming upload + CSV v1.",
+        "focus_nodes": [
+          "admin-ui",
+          "auth-comp",
+          "media-pipe",
+          "csv-ssrf",
+          "d1-db"
+        ]
+      },
+      {
+        "id": "worker-bg",
+        "title": "Background & Recovery",
+        "narrative": "Bounded orchestrator, deletion ledger, backfill cutover va cong W3/W4.",
+        "focus_nodes": [
+          "orch",
+          "ledger-rec",
+          "backfill",
+          "domain-svc",
+          "ext-apis",
+          "r2-store"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "visitor",
+      "label": "[L] Public Browser / Client",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Doc cong trinh PUBLISHED, khong bao gio truy cap truc tiep D1/R2.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "admin-ui",
+      "label": "[P] Solo Admin via Access",
+      "role": "frontend",
+      "layer": 0,
+      "description": "Quan tri CMS/Media/CSV/Leads qua Cloudflare Access + IdP MFA.",
+      "tags": [
+        "P"
+      ]
+    },
+    {
+      "id": "edge",
+      "label": "[L] HTTPS & CF-Connecting-IP",
+      "role": "gateway",
+      "layer": 1,
+      "description": "Bo qua X-Forwarded-For/X-Real-IP gia mao; chuan hoa IPv6 /64.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "hono-core",
+      "label": "[L] Hono Entrypoint (core/worker)",
+      "role": "gateway",
+      "layer": 1,
+      "description": "Pure Web-API router, security headers (no-store, CSP none), DomainError Retry-After.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "rate-limit",
+      "label": "[L] HMAC Edge Rate Limiter",
+      "role": "auth",
+      "layer": 2,
+      "description": "Atomic rate_limit_windows: 10/10s + 60/1m read, 3/10m + 10/day lead.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "auth-comp",
+      "label": "[L] Access JWT + DB Session + CSRF",
+      "role": "auth",
+      "layer": 2,
+      "description": "RS256 JWKS + sub allowlist (403) + HttpOnly session + Origin/CSRF + fail-closed config.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "media-gw",
+      "label": "[L] Private Media Gateway",
+      "role": "gateway",
+      "layer": 2,
+      "description": "Chi serve w480..w2400 khi ref PUBLISHED/homepage active; SOURCE luon 404; no-store.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "domain-svc",
+      "label": "[L] ReadinessService & Domain",
+      "role": "backend",
+      "layer": 3,
+      "description": "Transaction assertions plan(), lead/job atomic, sendBudgetPlan requireAdmissionProof.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "media-pipe",
+      "label": "[L] Multipart + Image + Storage Quota",
+      "role": "backend",
+      "layer": 3,
+      "description": "Streaming 20MB cancel, static PNG/JPEG/WebP <=40MP, 52MB + 4 transforms admission.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "csv-ssrf",
+      "label": "[L] CSV v1 + SSRF Remote Fetcher",
+      "role": "backend",
+      "layer": 3,
+      "description": "23-col CSV v1 atomic IMPORT pins + HTTPS allowlist <=3 hops, chong DNS rebind.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "orch",
+      "label": "[L] Bounded Orchestrator",
+      "role": "worker",
+      "layer": 3,
+      "description": "Reclaim expired RUNNING, uu tien SLA <=7d -> Email (proof) -> Images -> GC cutover.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "ledger-rec",
+      "label": "[L] Deletion Ledger & Restore Barrier",
+      "role": "backend",
+      "layer": 4,
+      "description": "Canonical 4-key <=1024B, HMAC-SHA256, external Trust Anchor, 14d/30d gates.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "backfill",
+      "label": "[L] Migration Checksums & Backfill",
+      "role": "backend",
+      "layer": 4,
+      "description": "Tamper check M-001..M-003, keyset media backfill truoc khi pin import va mo GC.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "d1-db",
+      "label": "[L] D1 / SQLite (M-001..M-003)",
+      "role": "database",
+      "layer": 5,
+      "description": "Canonical schema + readiness triggers/assertions, Miniflare D1 & Node SQLite verified.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "r2-store",
+      "label": "[G] R2 Private Object Store",
+      "role": "storage",
+      "layer": 5,
+      "description": "Memory/local store verified [L]; R2 binding cloud that can do kiem chung o W3 [G].",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "ext-apis",
+      "label": "[G] Resend / CF Images / Access Live",
+      "role": "external",
+      "layer": 5,
+      "description": "External providers ngoai DB transaction; live conformance & 10ms CPU dang cho W3/W4.",
+      "tags": [
+        "G"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "worker-monolith",
+      "label": "Pure Web-API Worker Monolith (zero node:* / Buffer)",
+      "role": "cluster",
+      "components": [
+        "hono-core",
+        "rate-limit",
+        "auth-comp",
+        "media-gw",
+        "domain-svc",
+        "media-pipe",
+        "csv-ssrf",
+        "orch",
+        "ledger-rec",
+        "backfill"
+      ]
+    },
+    {
+      "id": "cloud-gates",
+      "label": "Open Cloud Gates W3/W4 (Production NO-GO)",
+      "role": "external-zone",
+      "components": [
+        "r2-store",
+        "ext-apis"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "visitor",
+      "to": "edge",
+      "label": "public GET / POST",
+      "kind": "sync"
+    },
+    {
+      "from": "admin-ui",
+      "to": "edge",
+      "label": "Admin HTTPS + Access JWT",
+      "kind": "sync"
+    },
+    {
+      "from": "edge",
+      "to": "hono-core",
+      "label": "fetch(req, env)",
+      "kind": "sync"
+    },
+    {
+      "from": "hono-core",
+      "to": "rate-limit",
+      "label": "/api/v1/public/* & /media/*",
+      "kind": "sync"
+    },
+    {
+      "from": "hono-core",
+      "to": "auth-comp",
+      "label": "/api/v1/auth/* & /admin/*",
+      "kind": "sync"
+    },
+    {
+      "from": "hono-core",
+      "to": "media-gw",
+      "label": "/media/:id/:profile",
+      "kind": "sync"
+    },
+    {
+      "from": "rate-limit",
+      "to": "domain-svc",
+      "label": "allowed public lead",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-comp",
+      "to": "domain-svc",
+      "label": "verified admin command",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-comp",
+      "to": "media-pipe",
+      "label": "admin upload",
+      "kind": "sync"
+    },
+    {
+      "from": "auth-comp",
+      "to": "csv-ssrf",
+      "label": "admin CSV import",
+      "kind": "sync"
+    },
+    {
+      "from": "media-gw",
+      "to": "d1-db",
+      "label": "verify PUBLISHED ref",
+      "kind": "sync"
+    },
+    {
+      "from": "media-gw",
+      "to": "r2-store",
+      "label": "stream variant bytes",
+      "kind": "stream"
+    },
+    {
+      "from": "domain-svc",
+      "to": "d1-db",
+      "label": "atomic batch + assertions",
+      "kind": "sync"
+    },
+    {
+      "from": "media-pipe",
+      "to": "d1-db",
+      "label": "PUT_UNKNOWN -> VERIFIED",
+      "kind": "sync"
+    },
+    {
+      "from": "media-pipe",
+      "to": "r2-store",
+      "label": "private source + 4 WebP",
+      "kind": "stream"
+    },
+    {
+      "from": "csv-ssrf",
+      "to": "d1-db",
+      "label": "IMPORT work pins",
+      "kind": "sync"
+    },
+    {
+      "from": "orch",
+      "to": "domain-svc",
+      "label": "dispatchEmail(proof=true)",
+      "kind": "sync"
+    },
+    {
+      "from": "orch",
+      "to": "ledger-rec",
+      "label": "SLA export / hardDelete",
+      "kind": "sync"
+    },
+    {
+      "from": "orch",
+      "to": "media-pipe",
+      "label": "PROCESS_IMAGE",
+      "kind": "sync"
+    },
+    {
+      "from": "orch",
+      "to": "backfill",
+      "label": "assertHandlerCompatible",
+      "kind": "sync"
+    },
+    {
+      "from": "ledger-rec",
+      "to": "d1-db",
+      "label": "checkpoints & barriers",
+      "kind": "sync"
+    },
+    {
+      "from": "backfill",
+      "to": "d1-db",
+      "label": "keyset cursors & GC_CUTOVER",
+      "kind": "sync"
+    },
+    {
+      "from": "orch",
+      "to": "ext-apis",
+      "label": "Resend / Images (W3 gate)",
+      "kind": "async"
+    }
+  ]
+}

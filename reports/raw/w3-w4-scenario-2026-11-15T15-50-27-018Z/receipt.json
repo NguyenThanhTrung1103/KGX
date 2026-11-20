@@ -1,0 +1,100 @@
+{
+  "runId": "2026-11-15T15-50-27-018Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "scope": "Local multi-runtime W3/W4 cloud-adapter conformance & SCEN-01..10 edge-case suite (Node SQLite + Workers Miniflare D1/R2/KV)",
+  "sourceBefore": {
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/orchestrator.mjs": "35672146182ce996b9a90fb155d59ea66f104ea56c1f88131c891c88f9f82afe",
+    "sandbox-lab/readiness/csv-import.mjs": "2c766f4d3b459586b8411626a984aaf0f6ea3d4263a55a9e2036c8bcf1bd4b4f",
+    "sandbox-lab/readiness/rate-limiter.mjs": "f6386aabe04b33e99e6fff9eaaf2fcdccb2472dc5cc3766318d42caf11db3fe4",
+    "sandbox-lab/readiness/admin-composition.mjs": "63bf17cb093ada69433324e3c554916a07db97271c76c47fb72efc67652a30fc",
+    "sandbox-lab/readiness/multipart.mjs": "fad2aefcdaad6d25a3b85900761eb65258b35a9f62431e287119e11a93d41e79",
+    "sandbox-lab/readiness/cloud-adapters.mjs": "5c78a507af154e35c1eb9d82f516dea4ff60d842ef4b3139bc57eb459c7214e4",
+    "sandbox-lab/worker.mjs": "24e5b6d8a6fc512033f303509853801588d6358ff8c8d70c544ff005e0919041",
+    "sandbox-lab/w3-w4-adapter-scenario-test.mjs": "88d33ce9fe206ed37ea4bd997e6728961dec32f62ea9e17421be5ebc8ddc33ca"
+  },
+  "sourceAfter": {
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/orchestrator.mjs": "35672146182ce996b9a90fb155d59ea66f104ea56c1f88131c891c88f9f82afe",
+    "sandbox-lab/readiness/csv-import.mjs": "2c766f4d3b459586b8411626a984aaf0f6ea3d4263a55a9e2036c8bcf1bd4b4f",
+    "sandbox-lab/readiness/rate-limiter.mjs": "f6386aabe04b33e99e6fff9eaaf2fcdccb2472dc5cc3766318d42caf11db3fe4",
+    "sandbox-lab/readiness/admin-composition.mjs": "63bf17cb093ada69433324e3c554916a07db97271c76c47fb72efc67652a30fc",
+    "sandbox-lab/readiness/multipart.mjs": "fad2aefcdaad6d25a3b85900761eb65258b35a9f62431e287119e11a93d41e79",
+    "sandbox-lab/readiness/cloud-adapters.mjs": "5c78a507af154e35c1eb9d82f516dea4ff60d842ef4b3139bc57eb459c7214e4",
+    "sandbox-lab/worker.mjs": "24e5b6d8a6fc512033f303509853801588d6358ff8c8d70c544ff005e0919041",
+    "sandbox-lab/w3-w4-adapter-scenario-test.mjs": "88d33ce9fe206ed37ea4bd997e6728961dec32f62ea9e17421be5ebc8ddc33ca"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "runtime": "Node-real-SQLite",
+      "checks": [
+        {
+          "id": "SCEN-01",
+          "name": "gcObject handles { present: false } and completes finalize() to DELETED",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-02",
+          "name": "GC_SWEEP respects externalUnits=1 cap without livelocking when draining objects across ticks",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-03",
+          "name": "Resend adapter classifies 200 CONFIRMED, 422 PERMANENT_FAILURE (no retry), 429 retryAfter & 503 UNKNOWN",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-05",
+          "name": "SSRF guard blocks expanded IPv6 loopback, ::ffff AWS metadata, NAT64, multicast & trailing dot",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-06",
+          "name": "Rate limiter unifies ::ffff:203.0.113.5, ::ffff:cb00:7105 & 203.0.113.5 and blocks 0.0.0.0/::",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-09",
+          "name": "Multipart rejects non-CRLF preamble smuggling and duplicate Content-Disposition attributes",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-10",
+          "name": "Cloud adapters (R2 immutable ledger, KV trust anchor, Workers IMAGES) + worker.mjs KGX-EN01 fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-04-07-08",
+          "name": "Admin HTTP PUT homepage clears MARKED GC, mediaPublic serves homepage ref & lead PATCH/DELETE guards",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-Miniflare-D1-R2-KV",
+      "checks": [
+        {
+          "id": "WORKERS-R2-AUTH-SCEN04-07",
+          "name": "Miniflare Workers auth, R2Bucket /media/:id/w960 & homepage GC cancel pass",
+          "status": "PASS"
+        },
+        {
+          "id": "WORKERS-R2-KV-RESTORE-DRILL",
+          "name": "Miniflare Workers real R2 ledger + KV trust anchor + restore replay pass & rollback fails",
+          "status": "PASS"
+        },
+        {
+          "id": "WORKERS-SCHEDULED-FAILCLOSED-AND-SCEN06-09",
+          "name": "Workers scheduled fails closed without Resend secret + multipart/ratelimit edge cases pass",
+          "status": "PASS"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 11,
+    "FAIL": 0
+  }
+}

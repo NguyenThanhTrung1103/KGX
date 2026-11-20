@@ -1,0 +1,151 @@
+{
+  "runId": "2026-11-15T15-58-50-786Z",
+  "stamp": "20261115-155850",
+  "status": "FAILED",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-155850-worker",
+    "dbName": "kgx-w3w4-20261115-155850-db",
+    "kvTitle": "kgx-w3w4-20261115-155850-anchor-kv"
+  },
+  "preflight": {
+    "existingWorkerCount": 5,
+    "existingDbCount": 2,
+    "existingKvCount": 0,
+    "protectedVerified": true
+  },
+  "externalGates": {
+    "workers": {
+      "status": "SUPPORTED",
+      "liveWorkerCount": 5
+    },
+    "d1": {
+      "status": "SUPPORTED",
+      "liveDbCount": 2
+    },
+    "kv": {
+      "status": "SUPPORTED",
+      "liveKvCount": 0
+    },
+    "graphqlAnalytics": {
+      "status": "SUPPORTED",
+      "baselineUsage": {
+        "requests": 8216,
+        "errors": 0,
+        "cpuTimeUs": 13604181,
+        "rowsRead": 63700,
+        "rowsWritten": 38553
+      }
+    },
+    "r2": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10042,
+          "message": "Please enable R2 through the Cloudflare Dashboard."
+        }
+      ]
+    },
+    "images": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/images/subresources/v1/subresources/stats/methods/get"
+        }
+      ]
+    },
+    "cloudflareAccessLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "appsHttpStatus": 200,
+      "appsCount": 0,
+      "orgHttpStatus": 403,
+      "orgErrors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/list"
+        }
+      ]
+    },
+    "billingProfile": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/billing/subresources/profiles/methods/get"
+        }
+      ]
+    },
+    "resendLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "reason": "MISSING_ENV_SECRET: RESEND_API_KEY not configured"
+    }
+  },
+  "provisioning": {
+    "dbCreated": true,
+    "kvCreated": true,
+    "workerDeployed": true,
+    "workerVersionId": "e7ba70d8-56a4-466e-af22-7dc399f6ad0a",
+    "cpuLimitNote": "Workers Free plan rejected explicit [limits] cpu_ms override and natively enforces 10ms CPU limit"
+  },
+  "gates": [
+    {
+      "id": "GATE-1-EDGE-ERRORS",
+      "name": "Live Cloudflare Edge error envelopes, no-store headers, and estimator fail-closed",
+      "status": "PASS",
+      "durationMs": 5470,
+      "details": {
+        "cfRaySample": "a5af7832d84e40d4-SIN",
+        "statusesVerified": [
+          200,
+          401,
+          403,
+          404,
+          409,
+          422,
+          503
+        ],
+        "allHeadersNoStore": true
+      }
+    },
+    {
+      "id": "GATE-2-EDGE-RS256-AUTH",
+      "name": "Live Edge cold/warm RS256 JWKS, 403 ACCESS_FORBIDDEN, HttpOnly session, CSRF & logout",
+      "status": "PASS",
+      "durationMs": 21006,
+      "details": {
+        "coldCsrfLatencyMs": 757.67,
+        "warmCsrfLatencyMs": 2415.41,
+        "logoutUrl": "/cdn-cgi/access/logout"
+      }
+    },
+    {
+      "id": "GATE-3-EDGE-RATELIMIT-LEADS",
+      "name": "Live Edge CF-Connecting-IP HMAC rate limiter (ignores XFF) & idempotent lead replay",
+      "status": "FAIL",
+      "durationMs": 38004,
+      "error": "AssertionError [ERR_ASSERTION]: Expected 429 in public read burst, got 200,200,200,200,200,200,200,200,200,200,200,200\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:902:5\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runGate (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:393:21)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:842:3"
+    }
+  ],
+  "telemetry": null,
+  "headroom": null,
+  "cleanup": {
+    "status": "VERIFIED",
+    "at": "2026-11-15T16:01:38.695Z",
+    "workerAbsent": true,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T15-58-50-786Z",
+  "error": "AssertionError [ERR_ASSERTION]: Expected 429 in public read burst, got 200,200,200,200,200,200,200,200,200,200,200,200\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:902:5\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async runGate (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:393:21)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:842:3"
+}

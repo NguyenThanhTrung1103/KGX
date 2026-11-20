@@ -1,0 +1,8 @@
+{
+  "script": "w3-w4-adapter-scenario-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\n  \"runId\": \"2026-11-15T15-02-06-008Z\",\n  \"summary\": {\n    \"PASS\": 11,\n    \"FAIL\": 0\n  },\n  \"unchanged\": true,\n  \"failures\": []\n}\n",
+  "stderr": "",
+  "durationMs": 6737
+}

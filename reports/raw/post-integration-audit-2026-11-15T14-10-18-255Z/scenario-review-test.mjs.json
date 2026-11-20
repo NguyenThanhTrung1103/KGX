@@ -1,0 +1,8 @@
+{
+  "script": "scenario-review-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "Node-inprocess-SQLite {\"PASS\":26,\"NOT_IMPLEMENTED\":15,\"NOT_TESTED\":6,\"ENVIRONMENT_BLOCKED\":1}\nWorkers-Miniflare-D1 {\"PASS\":26,\"NOT_IMPLEMENTED\":15,\"NOT_TESTED\":6,\"ENVIRONMENT_BLOCKED\":1}\nReceipt: reports\\raw\\scenario-review-2026-11-15T14-11-10-916Z\\receipt.json\n",
+  "stderr": "",
+  "durationMs": 23939
+}

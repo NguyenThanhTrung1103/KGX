@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "02 · Traffic & data flow",
+    "subtitle": "Public read, lead write, CMS write và notification",
+    "description": "Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.",
+    "locale": "vi",
+    "visual_preset": "editorial",
+    "theme": "light",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Tổng quan",
+        "narrative": "Hiện toàn bộ topology; nhãn L/P/G phân biệt local evidence và target design.",
+        "focus_nodes": []
+      },
+      {
+        "id": "read",
+        "title": "Public read",
+        "narrative": "Query chỉ PUBLISHED; response HTML/API nội dung no-store để lần đọc tiếp có dữ liệu mới.",
+        "focus_nodes": [
+          "visit",
+          "query",
+          "content",
+          "html",
+          "reader"
+        ]
+      },
+      {
+        "id": "lead",
+        "title": "Contact write",
+        "narrative": "PII chỉ vào Inbox. Lead + optional snapshot + notification job commit cùng một transaction.",
+        "focus_nodes": [
+          "form",
+          "validate",
+          "lead",
+          "jobs",
+          "receipt"
+        ]
+      },
+      {
+        "id": "notify",
+        "title": "Async notification",
+        "narrative": "Scheduled worker đọc job sau commit; email chỉ chứa receipt/time/link Inbox.",
+        "focus_nodes": [
+          "jobs",
+          "dispatcher",
+          "notice",
+          "inbox"
+        ]
+      }
+    ]
+  },
+  "stages": [
+    {
+      "id": "entry",
+      "label": "1 · Browser / dữ liệu vào",
+      "order": 0
+    },
+    {
+      "id": "worker",
+      "label": "2 · Worker boundary",
+      "order": 1
+    },
+    {
+      "id": "state",
+      "label": "3 · Durable state",
+      "order": 2
+    },
+    {
+      "id": "output",
+      "label": "4 · Xử lý / phản hồi",
+      "order": 3
+    },
+    {
+      "id": "receiver",
+      "label": "5 · Người nhận",
+      "order": 4
+    }
+  ],
+  "nodes": [
+    {
+      "id": "visit",
+      "label": "[P] GET công trình",
+      "role": "source",
+      "stage": "entry",
+      "classification": "public",
+      "description": "Browser gửi request công khai. | Nguồn: docs/SDD.md B.2"
+    },
+    {
+      "id": "form",
+      "label": "[P] POST liên hệ",
+      "role": "source",
+      "stage": "entry",
+      "classification": "pii",
+      "description": "Tên + phone; tùy chọn email/khu vực/lời nhắn và estimate proof. | Nguồn: docs/PRODUCT_BRIEF.md FR-08"
+    },
+    {
+      "id": "cms",
+      "label": "[P] Admin content / CSV",
+      "role": "source",
+      "stage": "entry",
+      "classification": "internal",
+      "description": "Mutation phải có session/CSRF; import mới tạo DRAFT. | Nguồn: docs/SDD.md C.1"
+    },
+    {
+      "id": "query",
+      "label": "[L] Query PUBLISHED",
+      "role": "filter",
+      "stage": "worker",
+      "classification": "public",
+      "description": "Dùng prepared bindings; draft detail trả404. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "validate",
+      "label": "[L] Validate + idempotency",
+      "role": "filter",
+      "stage": "worker",
+      "classification": "pii",
+      "description": "Strict UTF-8/UUID và fingerprint; full form/proof còn thiếu. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "admin-guard",
+      "label": "[G] Session / CSRF",
+      "role": "governance",
+      "stage": "worker",
+      "classification": "restricted",
+      "description": "Capability lab không phải auth production. | Nguồn: docs/SDD.md B.4"
+    },
+    {
+      "id": "content",
+      "label": "[L] D1 · content / refs",
+      "role": "store",
+      "stage": "state",
+      "classification": "internal",
+      "description": "Public query local đã kiểm; CMS/full schema behaviors chưa hoàn thiện. | Nguồn: docs/contracts/schema.sqlite.sql"
+    },
+    {
+      "id": "lead",
+      "label": "[L] D1 · lead / snapshot",
+      "role": "store",
+      "stage": "state",
+      "classification": "pii",
+      "description": "Snapshot immutable; full proof chưa triển khai. | Nguồn: docs/contracts/schema.sqlite.sql"
+    },
+    {
+      "id": "jobs",
+      "label": "[L] D1 · notification jobs",
+      "role": "store",
+      "stage": "state",
+      "classification": "internal",
+      "description": "Cùng atomic batch với Lead; đây là bảng jobs, không phải Cloudflare Queues. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "html",
+      "label": "[P] SSR / JSON output",
+      "role": "transform",
+      "stage": "output",
+      "classification": "public",
+      "description": "Nội dung no-store; fingerprinted assets có thể cache riêng. | Nguồn: docs/SDD.md B.2"
+    },
+    {
+      "id": "receipt",
+      "label": "[L] 201 · receipt",
+      "role": "transform",
+      "stage": "output",
+      "classification": "public",
+      "description": "Chỉ sau commit; receipt không public endpoint tra cứu lead. | Nguồn: sandbox-lab/core.mjs"
+    },
+    {
+      "id": "dispatcher",
+      "label": "[P] Claim + dispatch",
+      "role": "transform",
+      "stage": "output",
+      "classification": "internal",
+      "description": "Lease primitive local đã kiểm; scheduler và email thật chưa chạy. | Nguồn: docs/TDD.md E.3"
+    },
+    {
+      "id": "inbox",
+      "label": "[P] Admin Inbox",
+      "role": "consumer",
+      "stage": "receiver",
+      "classification": "pii",
+      "description": "Admin xem đầy đủ contact; NEW/PROCESSED. | Nguồn: docs/PRODUCT_BRIEF.md FR-09"
+    },
+    {
+      "id": "reader",
+      "label": "[P] Khách xem hồ sơ",
+      "role": "consumer",
+      "stage": "receiver",
+      "classification": "public",
+      "description": "Chỉ nhận nội dung public và receipt, không đọc D1 trực tiếp. | Nguồn: docs/PRODUCT_BRIEF.md"
+    },
+    {
+      "id": "notice",
+      "label": "[P] Email tối thiểu PII",
+      "role": "consumer",
+      "stage": "receiver",
+      "classification": "internal",
+      "description": "Mã liên hệ + thời điểm + link Admin; không đưa full message/phone vào email. | Nguồn: docs/TDD.md E.3"
+    }
+  ],
+  "flows": [
+    {
+      "from": "visit",
+      "to": "query",
+      "label": "GET / /du-an/:slug"
+    },
+    {
+      "from": "query",
+      "to": "content",
+      "label": "SELECT status=PUBLISHED"
+    },
+    {
+      "from": "content",
+      "to": "html",
+      "label": "Public projection"
+    },
+    {
+      "from": "html",
+      "to": "reader",
+      "label": "HTML / JSON"
+    },
+    {
+      "from": "form",
+      "to": "validate",
+      "label": "Contact + Idempotency-Key"
+    },
+    {
+      "from": "validate",
+      "to": "lead",
+      "label": "ATOMIC batch · Lead/snapshot"
+    },
+    {
+      "from": "validate",
+      "to": "jobs",
+      "label": "CÙNG batch · pending job"
+    },
+    {
+      "from": "lead",
+      "to": "receipt",
+      "label": "Commit thành công"
+    },
+    {
+      "from": "receipt",
+      "to": "reader",
+      "label": "201 receipt"
+    },
+    {
+      "from": "jobs",
+      "to": "dispatcher",
+      "label": "Sau commit; lease + fencing"
+    },
+    {
+      "from": "dispatcher",
+      "to": "notice",
+      "label": "Provider adapter · P"
+    },
+    {
+      "from": "lead",
+      "to": "inbox",
+      "label": "Authorized query · P"
+    },
+    {
+      "from": "cms",
+      "to": "admin-guard",
+      "label": "Session + CSRF · G"
+    },
+    {
+      "from": "admin-guard",
+      "to": "content",
+      "label": "Validated mutation · P"
+    }
+  ]
+}

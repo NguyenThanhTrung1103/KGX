@@ -1,0 +1,373 @@
+{
+  "at": "2026-11-15T05:10:17.483Z",
+  "trials": [
+    {
+      "workload": "health",
+      "vu": 1,
+      "repeat": 1,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 1,
+      "repeat": 2,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 1,
+      "repeat": 3,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 5,
+      "repeat": 1,
+      "samplesVerified": 73,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 5,
+      "repeat": 2,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 5,
+      "repeat": 3,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 10,
+      "repeat": 1,
+      "samplesVerified": 150,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 10,
+      "repeat": 2,
+      "samplesVerified": 149,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 10,
+      "repeat": 3,
+      "samplesVerified": 151,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 20,
+      "repeat": 1,
+      "samplesVerified": 299,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 20,
+      "repeat": 2,
+      "samplesVerified": 299,
+      "status": "PASS"
+    },
+    {
+      "workload": "health",
+      "vu": 20,
+      "repeat": 3,
+      "samplesVerified": 300,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 1,
+      "repeat": 1,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 1,
+      "repeat": 2,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 1,
+      "repeat": 3,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 5,
+      "repeat": 1,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 5,
+      "repeat": 2,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 5,
+      "repeat": 3,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 10,
+      "repeat": 1,
+      "samplesVerified": 150,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 10,
+      "repeat": 2,
+      "samplesVerified": 150,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 10,
+      "repeat": 3,
+      "samplesVerified": 149,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 20,
+      "repeat": 1,
+      "samplesVerified": 300,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 20,
+      "repeat": 2,
+      "samplesVerified": 296,
+      "status": "PASS"
+    },
+    {
+      "workload": "indexed",
+      "vu": 20,
+      "repeat": 3,
+      "samplesVerified": 300,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 1,
+      "repeat": 1,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 1,
+      "repeat": 2,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 1,
+      "repeat": 3,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 5,
+      "repeat": 1,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 5,
+      "repeat": 2,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 5,
+      "repeat": 3,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 10,
+      "repeat": 1,
+      "samplesVerified": 150,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 10,
+      "repeat": 2,
+      "samplesVerified": 149,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 10,
+      "repeat": 3,
+      "samplesVerified": 150,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 20,
+      "repeat": 1,
+      "samplesVerified": 295,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 20,
+      "repeat": 2,
+      "samplesVerified": 297,
+      "status": "PASS"
+    },
+    {
+      "workload": "list",
+      "vu": 20,
+      "repeat": 3,
+      "samplesVerified": 299,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 1,
+      "repeat": 1,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 1,
+      "repeat": 2,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 1,
+      "repeat": 3,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 5,
+      "repeat": 1,
+      "samplesVerified": 73,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 5,
+      "repeat": 2,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 5,
+      "repeat": 3,
+      "samplesVerified": 75,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 10,
+      "repeat": 1,
+      "samplesVerified": 143,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 10,
+      "repeat": 2,
+      "samplesVerified": 149,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 10,
+      "repeat": 3,
+      "samplesVerified": 144,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 20,
+      "repeat": 1,
+      "samplesVerified": 296,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 20,
+      "repeat": 2,
+      "samplesVerified": 299,
+      "status": "PASS"
+    },
+    {
+      "workload": "create",
+      "vu": 20,
+      "repeat": 3,
+      "samplesVerified": 297,
+      "status": "PASS"
+    },
+    {
+      "workload": "update",
+      "vu": 1,
+      "repeat": 1,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "update",
+      "vu": 1,
+      "repeat": 2,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "update",
+      "vu": 1,
+      "repeat": 3,
+      "samplesVerified": 15,
+      "status": "PASS"
+    },
+    {
+      "workload": "update",
+      "vu": 5,
+      "repeat": 1,
+      "samplesVerified": 60,
+      "status": "PASS"
+    }
+  ],
+  "deployment": "1250e74a-382c-418e-be60-ea5b5012d99e",
+  "databaseId": "b9385f61-cf10-472b-8801-092bbadba810",
+  "status": "PASS",
+  "fullMatrix": false
+}

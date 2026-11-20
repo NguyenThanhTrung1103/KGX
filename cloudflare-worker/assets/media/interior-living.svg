@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 910" width="1400" height="910">
+  <rect width="1400" height="910" fill="#F4F1EA"/>
+  <g stroke="rgba(23,23,21,0.14)" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="910"/>
+    <line x1="1280" y1="0" x2="1280" y2="910"/>
+    <line x1="0" y1="110" x2="1400" y2="110"/>
+    <line x1="0" y1="740" x2="1400" y2="740"/>
+  </g>
+  
+      <rect x="210" y="180" width="980" height="480" fill="#FAF8F3" stroke="#171715" stroke-width="2"/>
+      <line x1="210" y1="530" x2="1190" y2="530" stroke="#171715" stroke-width="1.5"/>
+      <rect x="290" y="230" width="340" height="240" fill="#F4F1EA" stroke="#171715" stroke-width="1.5"/>
+      <rect x="700" y="230" width="410" height="300" fill="#35583D" opacity="0.16" stroke="#35583D" stroke-width="1.5"/>
+      <rect x="330" y="555" width="460" height="65" fill="#35583D" opacity="0.85"/>
+      <rect x="840" y="450" width="210" height="170" fill="#F4F1EA" stroke="#171715" stroke-width="1.5"/>
+  <text x="140" y="795" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#35583D">ATELIER INTERIOR</text>
+  <text x="140" y="838" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="34" font-weight="500" fill="#171715">Phòng khách Thông tầng & Ánh sáng Tự nhiên</text>
+  <text x="1260" y="838" text-anchor="end" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="2" fill="#35583D">KGX ARCHIVE</text>
+</svg>

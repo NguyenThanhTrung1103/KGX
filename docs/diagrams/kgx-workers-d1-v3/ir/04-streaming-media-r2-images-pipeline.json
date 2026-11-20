@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "04 · Streaming Multipart, Image Guard & Media Pipeline",
+    "subtitle": "INT-IE3, INT-IE4, INT-SC2, INT-IN2: Streaming cancel, static image guard, 52MB admission va 4 WebP resume",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toan canh",
+        "narrative": "Hien toan bo thanh phan va luong da noi trong he thong.",
+        "focus_nodes": []
+      },
+      {
+        "id": "ingest",
+        "title": "Upload & Image Guards",
+        "narrative": "Kiem soat byte/header/animation va stream cancellation truoc khi ghi R2.",
+        "focus_nodes": [
+          "upload",
+          "bounds",
+          "abort",
+          "header",
+          "reserve"
+        ]
+      },
+      {
+        "id": "process",
+        "title": "Crash-Resumable Variants & Gateway",
+        "narrative": "Resume khong lap transform, settle bytes chinh xac va gateway no-store.",
+        "focus_nodes": [
+          "put-unk",
+          "job",
+          "variants",
+          "settle",
+          "gateway",
+          "serve"
+        ]
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "stream",
+      "label": "Streaming Edge Guard",
+      "role": "frontend"
+    },
+    {
+      "id": "quota",
+      "label": "Storage & Image Admission",
+      "role": "orchestrator"
+    },
+    {
+      "id": "worker",
+      "label": "R2 & Images Worker",
+      "role": "worker"
+    },
+    {
+      "id": "delivery",
+      "label": "Private Media Gateway",
+      "role": "approver"
+    }
+  ],
+  "steps": [
+    {
+      "id": "upload",
+      "label": "[L] POST multipart stream",
+      "lane": "stream",
+      "kind": "start",
+      "description": "parseStreamingMultipartUpload doc ReadableStream tung chunk.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "bounds",
+      "label": "[L] Bounds & Timeout Check",
+      "lane": "stream",
+      "kind": "decision",
+      "description": "20MB file / 20.06MB env / 16KB hdr / 255B name / 10s idle / 60s wall -> reader.cancel().",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "abort",
+      "label": "[L] 413/400/422/503 + Cancel Reader",
+      "lane": "stream",
+      "kind": "terminal-failure",
+      "description": "Huy stream ngay khi vuot gioi han hoac timeout, khong buffer tron file.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "header",
+      "label": "[L] inspectImageHeader (No Anim)",
+      "lane": "stream",
+      "kind": "decision",
+      "description": "Tu choi GIF, APNG acTL, animated WebP ANIM/ANMF, file cut (415) & >16384px/40MP (413).",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "reserve",
+      "label": "[L] reserveMediaUploadQuota",
+      "lane": "quota",
+      "kind": "action",
+      "description": "Dat cho 52MB STORAGE + 4 TRANSFORMS; tinh backup factor <= 7GB & <= 3500.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "put-unk",
+      "label": "[L] Mark PUT_UNKNOWN -> R2 Put/Head",
+      "lane": "worker",
+      "kind": "action",
+      "description": "Ghi PUT_UNKNOWN truoc R2 put; doi soat SHA-256 + byteSize thanh VERIFIED.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "job",
+      "label": "[L] Enqueue PROCESS_IMAGE Job",
+      "lane": "worker",
+      "kind": "action",
+      "description": "Luu background_jobs + journal UPLOADING sau khi source verified.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "variants",
+      "label": "[L] 4 WebP Profiles w480..w2400",
+      "lane": "worker",
+      "kind": "subprocess",
+      "description": "Chay tuan tu, resume dung object key/checksum khong transform lai profile da VERIFIED; IMAGES auto_retry_until=NULL.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "settle",
+      "label": "[L] settleMediaUploadQuota -> READY",
+      "lane": "quota",
+      "kind": "action",
+      "description": "Quyet toan dung so bytes thuc te (source + 4 WebP), giai phong pin va chuyen READY.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "gateway",
+      "label": "[L] GET /media/:id/:profile",
+      "lane": "delivery",
+      "kind": "decision",
+      "description": "Chi serve w480..w2400 cho asset gắn project PUBLISHED hoac homepage_media_refs; SOURCE luon 404.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "serve",
+      "label": "[L] Serve WebP (Cache-Control: no-store)",
+      "lane": "delivery",
+      "kind": "terminal-success",
+      "description": "Tra anh private kem nosniff & no-store; unpublish lap tuc chan request moi (404).",
+      "tags": [
+        "L"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "upload",
+      "to": "bounds",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "bounds",
+      "to": "abort",
+      "label": "overflow / multi-part / timeout",
+      "kind": "branch-false"
+    },
+    {
+      "from": "bounds",
+      "to": "header",
+      "label": "within stream bounds",
+      "kind": "branch-true"
+    },
+    {
+      "from": "header",
+      "to": "abort",
+      "label": "anim / corrupt / >40MP",
+      "kind": "branch-false"
+    },
+    {
+      "from": "header",
+      "to": "reserve",
+      "label": "static valid image",
+      "kind": "branch-true"
+    },
+    {
+      "from": "reserve",
+      "to": "abort",
+      "label": "headroom exhausted (503)",
+      "kind": "exception"
+    },
+    {
+      "from": "reserve",
+      "to": "put-unk",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "put-unk",
+      "to": "job",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "job",
+      "to": "variants",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "variants",
+      "to": "settle",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "settle",
+      "to": "gateway",
+      "label": "",
+      "kind": "normal"
+    },
+    {
+      "from": "gateway",
+      "to": "abort",
+      "label": "SOURCE or unpublished (404)",
+      "kind": "branch-false"
+    },
+    {
+      "from": "gateway",
+      "to": "serve",
+      "label": "published ref active",
+      "kind": "branch-true"
+    }
+  ]
+}

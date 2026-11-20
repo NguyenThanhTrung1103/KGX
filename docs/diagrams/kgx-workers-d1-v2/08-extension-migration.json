@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "08 · Mở rộng và thay hạ tầng",
+    "subtitle": "Giữ phần ổn định, thay phần phụ thuộc. Multi-tenant/DB migration vẫn là thay đổi đáng kể",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Toàn cảnh",
+        "narrative": "Hiện toàn bộ topology. Chọn chapter khác để tập trung vào từng luồng.",
+        "focus_nodes": []
+      },
+      {
+        "id": "provider",
+        "title": "Thêm cổng",
+        "narrative": "Giữ use cases/ports phù hợp; thêm adapters và kiểm chứng semantics.",
+        "focus_nodes": [
+          "core",
+          "delivery",
+          "provider-a",
+          "provider-b",
+          "providers"
+        ]
+      },
+      {
+        "id": "database",
+        "title": "Đổi database",
+        "narrative": "Giữ domain khi tách đúng; viết SQL/migration/conformance/cutover mới.",
+        "focus_nodes": [
+          "core",
+          "query",
+          "d1",
+          "pg",
+          "d1db",
+          "pgdb"
+        ]
+      },
+      {
+        "id": "domain",
+        "title": "Nghiệp vụ mới",
+        "narrative": "Payment không chỉ là email provider khác: cần module và contracts mới.",
+        "focus_nodes": [
+          "api",
+          "new-module",
+          "core",
+          "delivery"
+        ]
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "api",
+      "label": "[T] Public / Admin API contracts",
+      "role": "gateway",
+      "layer": 0,
+      "description": "Giữ contract khi có thể; API breaking change cần version/migration.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "core",
+      "label": "[T] Domain / use cases",
+      "role": "backend",
+      "layer": 1,
+      "description": "Mục tiêu giữ business rules độc lập provider; hiện core.mjs cần tách dần.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "new-module",
+      "label": "[F] New CRM / Payment module",
+      "role": "backend",
+      "layer": 1,
+      "description": "Thêm domain/schema/UI khi có nghiệp vụ thật; không đụng toàn bộ CMS.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "query",
+      "label": "[T] Atomic command / Query ports",
+      "role": "backend",
+      "layer": 2,
+      "description": "Không hứa mọi DB hỗ trợ cùng transaction semantics.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "delivery",
+      "label": "[T] Email / CRM / Payment ports",
+      "role": "backend",
+      "layer": 2,
+      "description": "Narrow capabilities và typed errors; contract khác nhau theo nghiệp vụ.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "media",
+      "label": "[T] MediaStore / ImageProcessor",
+      "role": "backend",
+      "layer": 2,
+      "description": "Stable Media IDs và output policy; dữ liệu vẫn phải migrate.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "d1",
+      "label": "[T] D1 adapter ban đầu",
+      "role": "backend",
+      "layer": 3,
+      "description": "Triển khai SQL/atomic plans đã chọn có điều kiện.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "pg",
+      "label": "[F] PostgreSQL adapter mới",
+      "role": "backend",
+      "layer": 3,
+      "description": "SQL/schema/conformance/cutover riêng, không chỉ sửa env var.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "provider-a",
+      "label": "[T] Adapter provider A",
+      "role": "backend",
+      "layer": 3,
+      "description": "Allowlisted provider được test; chỗ cắm interface không tự tạo adapter.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "provider-b",
+      "label": "[F] Adapter provider B",
+      "role": "backend",
+      "layer": 3,
+      "description": "Thêm adapter + mapping/secret/tests; không blind failover.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "storage-a",
+      "label": "[T] R2 / image adapter",
+      "role": "backend",
+      "layer": 3,
+      "description": "Thiết kế mục tiêu, chưa có full deployed Media evidence.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "storage-b",
+      "label": "[F] Storage / image adapter khác",
+      "role": "backend",
+      "layer": 3,
+      "description": "Copy, checksum, ACL, URL transition và rollback.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "d1db",
+      "label": "[T] D1 source of truth",
+      "role": "database",
+      "layer": 4,
+      "description": "Một write source ở mỗi giai đoạn cutover.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "pgdb",
+      "label": "[F] DB mới sau migration",
+      "role": "database",
+      "layer": 4,
+      "description": "Backfill, invariant tests, kiểm chứng tải/restore, cutover có kiểm soát.",
+      "tags": [
+        "F"
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "[T] External providers",
+      "role": "external",
+      "layer": 4,
+      "description": "Không có transaction chung với DB; delivery/reconciliation cần riêng.",
+      "tags": [
+        "T"
+      ]
+    },
+    {
+      "id": "storage",
+      "label": "[T] Object / image services",
+      "role": "storage",
+      "layer": 4,
+      "description": "Không gắn storage key/provider URL vào domain như public identity.",
+      "tags": [
+        "T"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "api",
+      "to": "core",
+      "label": "stable commands/DTOs",
+      "kind": "sync"
+    },
+    {
+      "from": "api",
+      "to": "new-module",
+      "label": "future routes",
+      "kind": "fallback"
+    },
+    {
+      "from": "core",
+      "to": "query",
+      "label": "DB port",
+      "kind": "sync"
+    },
+    {
+      "from": "core",
+      "to": "delivery",
+      "label": "provider port",
+      "kind": "sync"
+    },
+    {
+      "from": "core",
+      "to": "media",
+      "label": "media port",
+      "kind": "sync"
+    },
+    {
+      "from": "new-module",
+      "to": "delivery",
+      "label": "new capabilities",
+      "kind": "fallback"
+    },
+    {
+      "from": "query",
+      "to": "d1",
+      "label": "ban đầu",
+      "kind": "sync"
+    },
+    {
+      "from": "query",
+      "to": "pg",
+      "label": "future adapter + tests",
+      "kind": "fallback"
+    },
+    {
+      "from": "delivery",
+      "to": "provider-a",
+      "label": "select A",
+      "kind": "sync"
+    },
+    {
+      "from": "delivery",
+      "to": "provider-b",
+      "label": "future select B",
+      "kind": "fallback"
+    },
+    {
+      "from": "media",
+      "to": "storage-a",
+      "label": "ban đầu",
+      "kind": "sync"
+    },
+    {
+      "from": "media",
+      "to": "storage-b",
+      "label": "future migration",
+      "kind": "fallback"
+    },
+    {
+      "from": "d1",
+      "to": "d1db",
+      "label": "prepared SQL/batch",
+      "kind": "sync"
+    },
+    {
+      "from": "pg",
+      "to": "pgdb",
+      "label": "new transaction semantics",
+      "kind": "fallback"
+    },
+    {
+      "from": "provider-a",
+      "to": "providers",
+      "label": "typed external IO",
+      "kind": "sync"
+    },
+    {
+      "from": "provider-b",
+      "to": "providers",
+      "label": "provider-specific IO",
+      "kind": "fallback"
+    },
+    {
+      "from": "storage-a",
+      "to": "storage",
+      "label": "object contract",
+      "kind": "sync"
+    },
+    {
+      "from": "storage-b",
+      "to": "storage",
+      "label": "migration + verification",
+      "kind": "fallback"
+    }
+  ]
+}

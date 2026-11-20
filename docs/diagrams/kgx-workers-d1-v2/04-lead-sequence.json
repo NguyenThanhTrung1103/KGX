@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "04 · Lead → commit → notification",
+    "subtitle": "Lead+job có slice; provider/scheduled flow là target. At-least-once, không hứa exactly-once",
+    "description": "Workers/Hono + D1 được chọn có điều kiện. S: source/test slice; T: target; F: tương lai; G: gate. Production NO-GO; staging cũ đã cleanup.",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "participants": [
+    {
+      "id": "browser",
+      "label": "[T] Visitor",
+      "role": "client"
+    },
+    {
+      "id": "http",
+      "label": "[T] Hono / guards",
+      "role": "gateway"
+    },
+    {
+      "id": "app",
+      "label": "[T] Inquiry use case",
+      "role": "service"
+    },
+    {
+      "id": "db",
+      "label": "[S] D1 + jobs",
+      "role": "database"
+    },
+    {
+      "id": "runner",
+      "label": "[T] Scheduled runner",
+      "role": "service"
+    },
+    {
+      "id": "provider",
+      "label": "[T] Email provider",
+      "role": "external"
+    }
+  ],
+  "messages": [
+    {
+      "from": "browser",
+      "to": "http",
+      "label": "POST lead + idempotency UUID",
+      "kind": "sync-call"
+    },
+    {
+      "from": "http",
+      "to": "http",
+      "label": "Bounded input / schema / rate policy",
+      "kind": "self-call"
+    },
+    {
+      "from": "http",
+      "to": "app",
+      "label": "Validated lead + verified proof if any",
+      "kind": "sync-call"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "label": "Lookup fingerprint / receipt",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "app",
+      "label": "Replay receipt / conflict / continue",
+      "kind": "return"
+    },
+    {
+      "from": "app",
+      "to": "db",
+      "label": "Atomic lead + snapshot + job",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "app",
+      "label": "Commit success or domain error",
+      "kind": "return"
+    },
+    {
+      "from": "app",
+      "to": "http",
+      "label": "Receipt only after commit",
+      "kind": "return"
+    },
+    {
+      "from": "http",
+      "to": "browser",
+      "label": "201 receipt; no email wait",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "db",
+      "label": "Sweep expired leases; CAS new fence token",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "runner",
+      "label": "No provider call / ambiguous previous attempt",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "runner",
+      "label": "Ambiguous send: reconcile stable key; no blind resend",
+      "kind": "self-call"
+    },
+    {
+      "from": "runner",
+      "to": "db",
+      "label": "Claim due job + fencing token",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "runner",
+      "label": "Lease or no job",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "provider",
+      "label": "Send with stable delivery key",
+      "kind": "sync-call"
+    },
+    {
+      "from": "provider",
+      "to": "runner",
+      "label": "Accepted / retryable / UNKNOWN",
+      "kind": "return"
+    },
+    {
+      "from": "runner",
+      "to": "db",
+      "label": "Persist result; complete if lease valid",
+      "kind": "sync-call"
+    },
+    {
+      "from": "db",
+      "to": "runner",
+      "label": "Complete / retry state / stale lease",
+      "kind": "return"
+    }
+  ]
+}

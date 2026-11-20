@@ -1,0 +1,308 @@
+{
+  "runId": "2026-11-15T13-58-18-593Z",
+  "timestamp": "2026-11-15T13:58:28.931Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "scope": "Local multi-runtime W1/W2 verification of 11 completed readiness modules and trust-boundary closure; no cloud/staging calls",
+  "sourceBefore": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "fa01fff67c609876300cd0fccd764f9f9a9ba73dced631d5c84a69d8d108593c",
+    "sandbox-lab/readiness/service.mjs": "19870b974edda764ef41f1effc04fea39681ca269514f4533c688ea7a6124bac",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/multipart.mjs": "979b9596054e2c5b45d44ce5ac9f6b42038da99059620aa912b60e5e4accbf5c",
+    "sandbox-lab/readiness/rate-limiter.mjs": "eb07ef828dc9dfeed7f7a5df077041e4e5dd835057623d519c30fdd87576a4a5",
+    "sandbox-lab/readiness/storage-admission.mjs": "5ee7fbe0641c3fe07d17e0f52120dc7eedff9c17aaa874bd7b4e3caf73c2cd48",
+    "sandbox-lab/readiness/media-pipeline.mjs": "14febcedd4ee7939fa7a008d42fbaefb1af2d93b60dbfcff85841930fe44df13",
+    "sandbox-lab/readiness/csv-import.mjs": "b3c58acd0ffb268de02d3238c0be1d97d8ed7ae94bf983b974a9dd96e89b9967",
+    "sandbox-lab/readiness/backfill.mjs": "b133af060c17d98b01f97d0fc515d214b9ba55cc333ddf6c8261c3a6b268ab4c",
+    "sandbox-lab/readiness/ledger-recovery.mjs": "e303c6c453d8e9333ae5559e126b47bf89e07d62f092b43d67f4b0c1724843bc",
+    "sandbox-lab/readiness/orchestrator.mjs": "dd71cfb3b587495be2f165e5bc050e1c42327e4484455cd3c6f0d2fe12877453",
+    "sandbox-lab/readiness/admin-composition.mjs": "3fe6d6518467a84b3107b39b16388cbb4e00bcb13af5f517c551405b3ab4b8d8",
+    "sandbox-lab/readiness/complete-checks.mjs": "4b34163d649912d7be5cf71c1558267f7d7b815648293557d5e360017dbb8c3e",
+    "sandbox-lab/readiness-complete-test.mjs": "1537c05d9826d0cce0ff0a394c05685d61e4b0f4fee604c561a629ab87a71698"
+  },
+  "sourceAfter": {
+    "docs/contracts/schema.sqlite.sql": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130",
+    "sandbox-lab/readiness/migrations/M-next-readiness-001.sql": "da5922b98c1606a2ed60d17eeb3743e54053fc5ed63912909af986b718946ed9",
+    "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58",
+    "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03",
+    "sandbox-lab/core.mjs": "04807115f63b5b439d4b08cf97e09a2e5de36f99d149fb518be92b1d62970f96",
+    "sandbox-lab/worker.mjs": "fa01fff67c609876300cd0fccd764f9f9a9ba73dced631d5c84a69d8d108593c",
+    "sandbox-lab/readiness/service.mjs": "19870b974edda764ef41f1effc04fea39681ca269514f4533c688ea7a6124bac",
+    "sandbox-lab/readiness/integration.mjs": "96fd7c9c136951fb8fe33cb3021b0ece2778b681e4aca1161dd7c1b05191caa9",
+    "sandbox-lab/readiness/multipart.mjs": "979b9596054e2c5b45d44ce5ac9f6b42038da99059620aa912b60e5e4accbf5c",
+    "sandbox-lab/readiness/rate-limiter.mjs": "eb07ef828dc9dfeed7f7a5df077041e4e5dd835057623d519c30fdd87576a4a5",
+    "sandbox-lab/readiness/storage-admission.mjs": "5ee7fbe0641c3fe07d17e0f52120dc7eedff9c17aaa874bd7b4e3caf73c2cd48",
+    "sandbox-lab/readiness/media-pipeline.mjs": "14febcedd4ee7939fa7a008d42fbaefb1af2d93b60dbfcff85841930fe44df13",
+    "sandbox-lab/readiness/csv-import.mjs": "b3c58acd0ffb268de02d3238c0be1d97d8ed7ae94bf983b974a9dd96e89b9967",
+    "sandbox-lab/readiness/backfill.mjs": "b133af060c17d98b01f97d0fc515d214b9ba55cc333ddf6c8261c3a6b268ab4c",
+    "sandbox-lab/readiness/ledger-recovery.mjs": "e303c6c453d8e9333ae5559e126b47bf89e07d62f092b43d67f4b0c1724843bc",
+    "sandbox-lab/readiness/orchestrator.mjs": "dd71cfb3b587495be2f165e5bc050e1c42327e4484455cd3c6f0d2fe12877453",
+    "sandbox-lab/readiness/admin-composition.mjs": "3fe6d6518467a84b3107b39b16388cbb4e00bcb13af5f517c551405b3ab4b8d8",
+    "sandbox-lab/readiness/complete-checks.mjs": "4b34163d649912d7be5cf71c1558267f7d7b815648293557d5e360017dbb8c3e",
+    "sandbox-lab/readiness-complete-test.mjs": "1537c05d9826d0cce0ff0a394c05685d61e4b0f4fee604c561a629ab87a71698"
+  },
+  "unchangedDuringExecution": true,
+  "summary": {
+    "PASS": 11,
+    "FAIL": 11,
+    "HARNESS_ERROR": 0
+  },
+  "results": [
+    {
+      "runtime": "Node-real-SQLite",
+      "checks": [
+        {
+          "id": "INT-UT3",
+          "scenarioIds": [
+            "KGX-UT03",
+            "KGX-AU03",
+            "KGX-SC03"
+          ],
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "FAIL",
+          "error": "Error: Expected 201 daily slot 7\n    at assert (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:152:52)\n    at file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:273:9\n    at async test (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:165:7)\n    at async runCompleteChecks (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:192:3)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:132:17"
+        },
+        {
+          "id": "INT-IE3",
+          "scenarioIds": [
+            "KGX-IE01",
+            "KGX-IE02",
+            "KGX-IE03",
+            "KGX-IE05",
+            "KGX-EN03",
+            "KGX-EN04"
+          ],
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "FAIL",
+          "error": "Error: Stream reader was not cancelled on 20MB+1 overflow\n    at assert (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:152:52)\n    at file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:362:5\n    at async test (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:165:7)\n    at async runCompleteChecks (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:293:3)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:132:17"
+        },
+        {
+          "id": "INT-IE4",
+          "scenarioIds": [
+            "KGX-IE03",
+            "KGX-EN03"
+          ],
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-SC2",
+          "scenarioIds": [
+            "KGX-SC02",
+            "KGX-BL02",
+            "KGX-BL05"
+          ],
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IN2",
+          "scenarioIds": [
+            "KGX-ST03",
+            "KGX-IN04"
+          ],
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST3",
+          "scenarioIds": [
+            "KGX-DI04"
+          ],
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST4-CO2",
+          "scenarioIds": [
+            "KGX-DI03",
+            "KGX-EC04",
+            "KGX-CO01"
+          ],
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "FAIL",
+          "error": "TypeError: The \"sql\" argument must be a string.\n    at Object.run (file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:113:30)\n    at Object.batch (file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:123:51)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:596:5\n    at async test (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:165:7)\n    at async runCompleteChecks (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:567:3)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:132:17"
+        },
+        {
+          "id": "INT-CO3",
+          "scenarioIds": [
+            "KGX-CO02",
+            "KGX-CO04"
+          ],
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "FAIL",
+          "error": "TypeError: The \"sql\" argument must be a string.\n    at Object.run (file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:113:30)\n    at Object.batch (file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:123:51)\n    at Object.batch (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:136:26)\n    at file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:668:14\n    at test (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:165:13)\n    at runCompleteChecks (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:664:9)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:132:17"
+        },
+        {
+          "id": "INT-AU3",
+          "scenarioIds": [
+            "KGX-UT02",
+            "KGX-UT04",
+            "KGX-AU01",
+            "KGX-AU02",
+            "KGX-AU03",
+            "KGX-AU04",
+            "KGX-AU05",
+            "KGX-EN01",
+            "KGX-BL01",
+            "KGX-SC01",
+            "KGX-TM03"
+          ],
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-DI2",
+          "scenarioIds": [
+            "KGX-DI01",
+            "KGX-IN03"
+          ],
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "TRUST-BOUNDARY",
+          "scenarioIds": [
+            "KGX-SC04",
+            "KGX-BL03",
+            "KGX-EC04"
+          ],
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "FAIL",
+          "error": "Error: Expected 503/MISSING_ADMISSION_RESERVATION, got undefined/undefined (Expected 503/MISSING_ADMISSION_RESERVATION but succeeded)\n    at assert (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:152:52)\n    at expectDomainError (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:158:7)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:1023:5\n    at async test (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:165:7)\n    at async runCompleteChecks (file:///D:/VibeCode/KGX/sandbox-lab/readiness/complete-checks.mjs:1008:3)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/readiness-complete-test.mjs:132:17"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-Miniflare-D1",
+      "checks": [
+        {
+          "id": "INT-UT3",
+          "scenarioIds": [
+            "KGX-UT03",
+            "KGX-AU03",
+            "KGX-SC03"
+          ],
+          "name": "P12 public read/lead HTTP rate limiter ignores spoofed headers, hashes IP, enforces 429 & exempts idempotent replay",
+          "status": "FAIL",
+          "error": "Error: Expected 201 daily slot 7\n    at assert (script-0:5898:22)\n    at script-0:6005:9\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:5934:3)\n    at async Object.fetch (script-0:6709:26)"
+        },
+        {
+          "id": "INT-IE3",
+          "scenarioIds": [
+            "KGX-IE01",
+            "KGX-IE02",
+            "KGX-IE03",
+            "KGX-IE05",
+            "KGX-EN03",
+            "KGX-EN04"
+          ],
+          "name": "P05/P06 streaming multipart & header parser enforces bounds, extra parts, animations & corrupt files",
+          "status": "FAIL",
+          "error": "Error: Stream reader was not cancelled on 20MB+1 overflow\n    at assert (script-0:5898:22)\n    at script-0:6091:5\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:6023:3)\n    at async Object.fetch (script-0:6709:26)"
+        },
+        {
+          "id": "INT-IE4",
+          "scenarioIds": [
+            "KGX-IE03",
+            "KGX-EN03"
+          ],
+          "name": "P09 10s chunk idle and 60s total upload wall deadlines cancel stream without READY promotion",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-SC2",
+          "scenarioIds": [
+            "KGX-SC02",
+            "KGX-BL02",
+            "KGX-BL05"
+          ],
+          "name": "52MB reservation + backup multiplicity + >=30% R2/Images headroom fails closed cleanly",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-IN2",
+          "scenarioIds": [
+            "KGX-ST03",
+            "KGX-IN04"
+          ],
+          "name": "Worker R2/Images pipeline crashes after w480, resumes same keys/checksums, verifies 4 WebPs & settles exact bytes",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-ST3",
+          "scenarioIds": [
+            "KGX-DI04"
+          ],
+          "name": "Migration checksums, resumable keyset backfill and mixed-version cutover lock guard GC",
+          "status": "FAIL",
+          "error": "Error: Import work pin missing from backfill\n    at assert (script-0:5898:22)\n    at script-0:6267:5\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:6242:3)\n    at async Object.fetch (script-0:6709:26)"
+        },
+        {
+          "id": "INT-ST4-CO2",
+          "scenarioIds": [
+            "KGX-DI03",
+            "KGX-EC04",
+            "KGX-CO01"
+          ],
+          "name": "Signed ledger export, anti-rollback trust anchor, restore barrier, crash-resume & PII scrub pass",
+          "status": "FAIL",
+          "error": "Error: D1_ERROR: Failed to parse body as JSON, got: ZodError\n    at get error (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/zod.worker.js:469:19)\n    at ZodUnion.parse (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/zod.worker.js:529:18)\n    at D1DatabaseObject.queryExecute (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/d1/database.worker.js:188:35)\n    at async D1DatabaseObject.fetch (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/index.worker.js:378:36)\n    at async D1DatabaseObject.fetch (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/index.worker.js:541:14)\n    at D1DatabaseSessionAlwaysPrimary._send (cloudflare-internal:d1-api:188:19)\n    at async D1DatabaseSessionAlwaysPrimary._sendOrThrow (cloudflare-internal:d1-api:142:25)\n    at async cloudflare-internal:d1-api:97:27\n    at async script-0:6293:5\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:6271:3)\n    at async Object.fetch (script-0:6709:26)"
+        },
+        {
+          "id": "INT-CO3",
+          "scenarioIds": [
+            "KGX-CO02",
+            "KGX-CO04"
+          ],
+          "name": "Backup 14d physical expiry retains pins on UNKNOWN, 30d ledger purge respects backup sets & key retirement guards references",
+          "status": "FAIL",
+          "error": "Error: D1_ERROR: Failed to parse body as JSON, got: ZodError\n    at get error (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/zod.worker.js:469:19)\n    at ZodUnion.parse (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/zod.worker.js:529:18)\n    at D1DatabaseObject.queryExecute (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/d1/database.worker.js:188:35)\n    at async D1DatabaseObject.fetch (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/index.worker.js:378:36)\n    at async D1DatabaseObject.fetch (file:///D:/VibeCode/KGX/sandbox-lab/node_modules/miniflare/dist/src/workers/shared/index.worker.js:541:14)\n    at D1DatabaseSessionAlwaysPrimary._send (cloudflare-internal:d1-api:188:19)\n    at async D1DatabaseSessionAlwaysPrimary._sendOrThrow (cloudflare-internal:d1-api:142:25)\n    at async cloudflare-internal:d1-api:97:27\n    at async script-0:6369:5\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:6365:3)\n    at async Object.fetch (script-0:6709:26)"
+        },
+        {
+          "id": "INT-AU3",
+          "scenarioIds": [
+            "KGX-UT02",
+            "KGX-UT04",
+            "KGX-AU01",
+            "KGX-AU02",
+            "KGX-AU03",
+            "KGX-AU04",
+            "KGX-AU05",
+            "KGX-EN01",
+            "KGX-BL01",
+            "KGX-SC01",
+            "KGX-TM03"
+          ],
+          "name": "Production Access JWT + DB Session + CSRF/Origin + Media Gateway + Estimator fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "INT-DI2",
+          "scenarioIds": [
+            "KGX-DI01",
+            "KGX-IN03"
+          ],
+          "name": "Full 23-column CSV v1 creates atomic IMPORT pins blocking GC and SSRF remote fetcher blocks private hops & credentials",
+          "status": "PASS"
+        },
+        {
+          "id": "TRUST-BOUNDARY",
+          "scenarioIds": [
+            "KGX-SC04",
+            "KGX-BL03",
+            "KGX-EC04"
+          ],
+          "name": "Bounded orchestrator requires admission reservation proof (closes sendBudgetPlan risk) & prioritizes SLA",
+          "status": "FAIL",
+          "error": "Error: Expected 503/MISSING_ADMISSION_RESERVATION, got undefined/undefined (Expected 503/MISSING_ADMISSION_RESERVATION but succeeded)\n    at assert (script-0:5898:22)\n    at expectDomainError (script-0:5905:7)\n    at async script-0:6680:5\n    at async test (script-0:5911:7)\n    at async runCompleteChecks (script-0:6665:3)\n    at async Object.fetch (script-0:6709:26)"
+        }
+      ]
+    }
+  ]
+}

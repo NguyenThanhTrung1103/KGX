@@ -1,0 +1,30 @@
+{
+  "runId": "2026-11-15T15-40-06-706Z",
+  "stamp": "20261115-154006",
+  "status": "FAILED",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-154006-worker",
+    "dbName": "kgx-w3w4-20261115-154006-db",
+    "kvTitle": "kgx-w3w4-20261115-154006-anchor-kv"
+  },
+  "preflight": null,
+  "externalGates": {},
+  "provisioning": {},
+  "gates": [],
+  "telemetry": null,
+  "headroom": null,
+  "cleanup": {
+    "status": "VERIFIED",
+    "at": "2026-11-15T15:40:53.409Z",
+    "workerAbsent": true,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T15-40-06-706Z",
+  "error": "TimeoutError: The operation was aborted due to timeout\n    at new DOMException (node:internal/per_context/domexception:76:18)\n    at Timeout._onTimeout (node:internal/abort_controller:154:9)\n    at listOnTimeout (node:internal/timers:605:17)\n    at process.processTimers (node:internal/timers:541:7)"
+}

@@ -1,0 +1,8 @@
+{
+  "script": "auth-worker-regression.mjs",
+  "exitCode": 1,
+  "timedOut": false,
+  "stdout": "",
+  "stderr": "X [ERROR] Could not resolve \"worker.mjs\"\n\nD:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1752\r\n  let error = new Error(text);\r\n              ^\r\n\r\nError: Build failed with 1 error:\r\nerror: Could not resolve \"worker.mjs\"\r\n    at failureErrorWithLog (D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1752:15)\r\n    at D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1211:25\r\n    at D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1163:52\r\n    at buildResponseToResult (D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1209:7)\r\n    at D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:1236:16\r\n    at responseCallbacks.<computed> (D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:886:9)\r\n    at handleIncomingPacket (D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:941:12)\r\n    at Socket.readFromStdout (D:\\VibeCode\\KGX\\sandbox-lab\\node_modules\\esbuild\\lib\\main.js:864:7)\r\n    at Socket.emit (node:events:508:28)\r\n    at addChunk (node:internal/streams/readable:563:12) {\r\n  errors: [Getter/Setter],\r\n  warnings: [Getter/Setter]\r\n}\r\n\r\nNode.js v24.14.1\r\n",
+  "durationMs": 883
+}

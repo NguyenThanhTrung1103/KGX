@@ -1,0 +1,637 @@
+{
+  "runtime": "Workers-Miniflare-D1",
+  "environment": "in-process request dispatch, no public HTTP server; no cloud; no process log capture, no native image adapter, no external writer lock fixture",
+  "compatibilityDate": "2025-04-01",
+  "results": [
+    {
+      "id": "UT01",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Visitor truy cập quản trị",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.5239999999994325
+    },
+    {
+      "id": "UT02",
+      "dimension": "User Types",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Cùng người, hai nhu cầu",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.19949999999880674
+    },
+    {
+      "id": "UT03",
+      "dimension": "User Types",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Bot phân tán và rate limit",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.001299999999901047
+    },
+    {
+      "id": "UT04",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Phiên Admin bị thu hồi",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0010000000002037268
+    },
+    {
+      "id": "IE01",
+      "dimension": "Input Extremes",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "JSON hợp lệ sai kiểu",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.28809999999975844
+    },
+    {
+      "id": "IE02",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Unicode code-point boundary",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.17339999999967404
+    },
+    {
+      "id": "IE03",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "PILOT_DIAGNOSTIC",
+      "probeDispatched": true,
+      "title": "UTF-8 byte boundary",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.19239999999990687
+    },
+    {
+      "id": "IE04",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "UUID giả vượt regex",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.12030000000049768
+    },
+    {
+      "id": "TM01",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Retry storm cùng payload",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.09249999999883585
+    },
+    {
+      "id": "TM02",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Hai payload tranh một key",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.36299999999937427
+    },
+    {
+      "id": "TM03",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Import race cùng mã",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.15929999999934807
+    },
+    {
+      "id": "TM04",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Fencing token từng hợp lệ",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 97.30099999999948
+    },
+    {
+      "id": "SC01",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV501 records",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.1860999999989872
+    },
+    {
+      "id": "SC02",
+      "dimension": "Scale",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV không có data row",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.10670000000027358
+    },
+    {
+      "id": "SC03",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Burst100 đọc đồng thời",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 6.874300000001313
+    },
+    {
+      "id": "SC04",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Pagination và filter boundary",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0023999999993975507
+    },
+    {
+      "id": "ST01",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Crash state: RUNNING hết lease",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 49.188099999999395
+    },
+    {
+      "id": "ST02",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Retry budget đã cạn",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 51.82619999999952
+    },
+    {
+      "id": "ST03",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Job đã hoàn tất không replay",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 56.133600000001024
+    },
+    {
+      "id": "ST04",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Restart giữa import row commit",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.001699999998891144
+    },
+    {
+      "id": "EN01",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV UTF-8 BOM",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.2717000000011467
+    },
+    {
+      "id": "EN02",
+      "dimension": "Environment",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Invalid UTF-8 JSON",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.32560000000012224
+    },
+    {
+      "id": "EN03",
+      "dimension": "Environment",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Resource cap và peak process tree",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0015000000003055902
+    },
+    {
+      "id": "EN04",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Browser yếu/no-JS/cold start",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0010000000002037268
+    },
+    {
+      "id": "EC01",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "DB lỗi sau tạo lead/job",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.11779999999998836
+    },
+    {
+      "id": "EC02",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "SQLite writer lock quá timeout",
+      "status": "ENVIRONMENT_BLOCKED",
+      "evidence": {
+        "reason": "Local D1 does not expose external SQLite writer connection; not emulated as a PASS"
+      },
+      "durationMs": 0.013800000000628643
+    },
+    {
+      "id": "EC03",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Ảnh hỏng không poison service",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.15579999999863503
+    },
+    {
+      "id": "EC04",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Provider accept rồi timeout",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0017000000007101335
+    },
+    {
+      "id": "AU01",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Safe method không được mutation",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 43.56580000000031
+    },
+    {
+      "id": "AU02",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Thiếu Origin trên lab write",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.3055999999996857
+    },
+    {
+      "id": "AU03",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Origin lookalike",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.17820000000028813
+    },
+    {
+      "id": "AU04",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Media nháp/private nguồn",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0014999999984866008
+    },
+    {
+      "id": "DI01",
+      "dimension": "Data Integrity",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Canonical fingerprint cross-language",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.1471000000001368
+    },
+    {
+      "id": "DI02",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Snapshot immutable",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.16460000000006403
+    },
+    {
+      "id": "DI03",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Restore cùng count nhưng sai nội dung",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0015999999995983671
+    },
+    {
+      "id": "DI04",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Race gỡ public và Media refs",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0009000000009109499
+    },
+    {
+      "id": "IN01",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Response đúng OpenAPI",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.20579999999972642
+    },
+    {
+      "id": "IN02",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "CSV23 cột chuẩn",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0033999999996012775
+    },
+    {
+      "id": "IN03",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Remote image redirect SSRF",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0007999999997991836
+    },
+    {
+      "id": "IN04",
+      "dimension": "Integration",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Module-change drill",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0010999999994965037
+    },
+    {
+      "id": "DP01",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "PII canary trong response/logs",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.22890000000006694
+    },
+    {
+      "id": "DP02",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Error không lộ SQL/stack/credential",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.13739999999961583
+    },
+    {
+      "id": "DP03",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Retention/delete và backup",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0008999999990919605
+    },
+    {
+      "id": "DP04",
+      "dimension": "Data Protection",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Estimate proof và logs",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0007999999997991836
+    },
+    {
+      "id": "BL01",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Estimator OFF mặc định",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0006999999986874172
+    },
+    {
+      "id": "BL02",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Save-approve-enable conflict",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0005000000001018634
+    },
+    {
+      "id": "BL03",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Proof còn hạn khi đổi giá",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0005999999993946403
+    },
+    {
+      "id": "BL04",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Import không tự xuất bản",
+      "status": "FAIL",
+      "evidence": {
+        "message": "Failed to parse URL from [object Request]"
+      },
+      "durationMs": 0.09389999999984866
+    }
+  ],
+  "summary": {
+    "FAIL": 29,
+    "NOT_IMPLEMENTED": 13,
+    "NOT_TESTED": 5,
+    "ENVIRONMENT_BLOCKED": 1
+  }
+}

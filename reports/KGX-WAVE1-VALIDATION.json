@@ -1,0 +1,30 @@
+{
+  "timestamp": "2026-11-15T11:29:10.244Z",
+  "receipt": "reports/raw/wave1-2026-11-15T11-27-35-875Z/receipt.json",
+  "sourceChangesAfterRun": [],
+  "protectedFiles": 53,
+  "protectedChanges": [],
+  "missingLinks": [],
+  "runtimes": [
+    {
+      "runtime": "Node-inprocess-SQLite",
+      "PASS": 33,
+      "FAIL": 0,
+      "BLOCKED_PENDING_OWNER": 48,
+      "requiredW1Cases": 36,
+      "casesWithoutAssertion": 0,
+      "foreignKeyViolations": 0
+    },
+    {
+      "runtime": "Workers-Miniflare-D1",
+      "PASS": 33,
+      "FAIL": 0,
+      "BLOCKED_PENDING_OWNER": 48,
+      "requiredW1Cases": 36,
+      "casesWithoutAssertion": 0,
+      "foreignKeyViolations": 0
+    }
+  ],
+  "production": "NO-GO",
+  "profile": "PROPOSED_PROFILE"
+}

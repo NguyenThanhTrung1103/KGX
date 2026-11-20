@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "browser": "msedge.exe",
+  "checks": [
+    "Ten atlas tabs",
+    "Tab 1 visible with correct node count",
+    "Tab 2 visible with correct node count",
+    "Tab 3 visible with correct node count",
+    "Tab 4 visible with correct node count",
+    "Tab 5 visible with correct node count",
+    "Tab 6 visible with correct node count",
+    "Tab 7 visible with correct node count",
+    "Tab 8 visible with correct node count",
+    "Tab 9 visible with correct node count",
+    "Tab 10 visible with correct node count",
+    "GC deep link #10 works",
+    "No known broken encoding or undefined labels",
+    "Overview starts with all nodes visible",
+    "Search highlights matching nodes",
+    "Node click focuses application",
+    "Keyboard tab navigation",
+    "No JavaScript errors / no HTTP page requests"
+  ],
+  "errors": [],
+  "remoteRequests": [],
+  "note": "New temporary headless profile; no personal browser profile or app process used"
+}

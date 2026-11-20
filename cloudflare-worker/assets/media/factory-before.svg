@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 910" width="1400" height="910">
+  <rect width="1400" height="910" fill="#DFD9CC"/>
+  <g stroke="rgba(23,23,21,0.14)" stroke-width="1">
+    <line x1="120" y1="0" x2="120" y2="910"/>
+    <line x1="1280" y1="0" x2="1280" y2="910"/>
+    <line x1="0" y1="110" x2="1400" y2="110"/>
+    <line x1="0" y1="740" x2="1400" y2="740"/>
+  </g>
+  
+      <rect x="210" y="180" width="980" height="480" fill="none" stroke="#565249" stroke-width="2"/>
+      <line x1="210" y1="340" x2="1190" y2="340" stroke="rgba(23,23,21,0.14)" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <line x1="540" y1="180" x2="540" y2="660" stroke="rgba(23,23,21,0.14)" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <line x1="870" y1="180" x2="870" y2="660" stroke="rgba(23,23,21,0.14)" stroke-width="1.5" stroke-dasharray="8 6"/>
+      <rect x="280" y="240" width="420" height="260" fill="none" stroke="#171715" stroke-width="2"/>
+      <rect x="740" y="280" width="380" height="320" fill="#565249" opacity="0.18" stroke="#565249" stroke-width="1.5"/>
+  <text x="140" y="795" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#565249">HIỆN TRẠNG PHẦN THÔ</text>
+  <text x="140" y="838" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="34" font-weight="500" fill="#171715">Khảo sát Hiện trường Trước Hoàn thiện</text>
+  <text x="1260" y="838" text-anchor="end" font-family="'Be Vietnam Pro', system-ui, sans-serif" font-size="16" font-weight="500" letter-spacing="2" fill="#565249">KGX ARCHIVE</text>
+</svg>

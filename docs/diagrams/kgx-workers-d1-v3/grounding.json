@@ -1,0 +1,602 @@
+{
+  "decision": "docs/decisions/2026-11-15-readiness-p01-p12-approved.md",
+  "tddDecision": "docs/decisions/2026-11-15-tdd-auth-providers-slo.md",
+  "architecture": "docs/KGX-ARCHITECTURE.md",
+  "nodes": [
+    {
+      "diagram": "01-system-topology",
+      "id": "visitor",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "claim": "Doc cong trinh PUBLISHED, khong bao gio truy cap truc tiep D1/R2."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "admin-ui",
+      "status": "P",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Quan tri CMS/Media/CSV/Leads qua Cloudflare Access + IdP MFA."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "edge",
+      "status": "L",
+      "source": "sandbox-lab/readiness/rate-limiter.mjs",
+      "claim": "Bo qua X-Forwarded-For/X-Real-IP gia mao; chuan hoa IPv6 /64."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "hono-core",
+      "status": "L",
+      "source": "sandbox-lab/core.mjs",
+      "claim": "Pure Web-API router, security headers (no-store, CSP none), DomainError Retry-After."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "rate-limit",
+      "status": "L",
+      "source": "sandbox-lab/readiness/rate-limiter.mjs",
+      "claim": "Atomic rate_limit_windows: 10/10s + 60/1m read, 3/10m + 10/day lead."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "auth-comp",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "RS256 JWKS + sub allowlist (403) + HttpOnly session + Origin/CSRF + fail-closed config."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "media-gw",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Chi serve w480..w2400 khi ref PUBLISHED/homepage active; SOURCE luon 404; no-store."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "domain-svc",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "Transaction assertions plan(), lead/job atomic, sendBudgetPlan requireAdmissionProof."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "media-pipe",
+      "status": "L",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Streaming 20MB cancel, static PNG/JPEG/WebP <=40MP, 52MB + 4 transforms admission."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "csv-ssrf",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "23-col CSV v1 atomic IMPORT pins + HTTPS allowlist <=3 hops, chong DNS rebind."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "orch",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Reclaim expired RUNNING, uu tien SLA <=7d -> Email (proof) -> Images -> GC cutover."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "ledger-rec",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Canonical 4-key <=1024B, HMAC-SHA256, external Trust Anchor, 14d/30d gates."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "backfill",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "Tamper check M-001..M-003, keyset media backfill truoc khi pin import va mo GC."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "d1-db",
+      "status": "L",
+      "source": "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql",
+      "claim": "Canonical schema + readiness triggers/assertions, Miniflare D1 & Node SQLite verified."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "r2-store",
+      "status": "G",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Memory/local store verified [L]; R2 binding cloud that can do kiem chung o W3 [G]."
+    },
+    {
+      "diagram": "01-system-topology",
+      "id": "ext-apis",
+      "status": "G",
+      "source": "reports/KGX-GO-NOGO.md",
+      "claim": "External providers ngoai DB transaction; live conformance & 10ms CPU dang cho W3/W4."
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "browser",
+      "status": "L",
+      "source": "sandbox-lab/readiness/complete-checks.mjs",
+      "claim": "Admin Browser (client)"
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "hostguard",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Host / Origin & Config (gateway)"
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "access",
+      "status": "L",
+      "source": "sandbox-lab/readiness/access-verifier.mjs",
+      "claim": "Access Verifier (JWKS) (service)"
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "guards",
+      "status": "L",
+      "source": "sandbox-lab/readiness/guards.mjs",
+      "claim": "Subject Allowlist (service)"
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "session",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Session & CSRF Routes (service)"
+    },
+    {
+      "diagram": "02-admin-auth-session-csrf",
+      "id": "db",
+      "status": "L",
+      "source": "docs/contracts/schema.sqlite.sql",
+      "claim": "D1 / SQLite (admin/sessions) (database)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "visitor",
+      "status": "L",
+      "source": "sandbox-lab/readiness/complete-checks.mjs",
+      "claim": "Public Client (client)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "ipguard",
+      "status": "L",
+      "source": "sandbox-lab/readiness/rate-limiter.mjs",
+      "claim": "Trusted IP Extractor (gateway)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "limiter",
+      "status": "L",
+      "source": "sandbox-lab/readiness/rate-limiter.mjs",
+      "claim": "HMAC Rate Limiter (service)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "runtime",
+      "status": "L",
+      "source": "sandbox-lab/readiness/integration.mjs",
+      "claim": "Readiness Runtime (service)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "svc",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "ReadinessService (service)"
+    },
+    {
+      "diagram": "03-public-edge-rate-limit-lead-admission",
+      "id": "db",
+      "status": "L",
+      "source": "sandbox-lab/readiness/migrations/M-next-readiness-001.sql",
+      "claim": "D1 / SQLite Tables (database)"
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "upload",
+      "status": "L",
+      "source": "sandbox-lab/readiness/multipart.mjs",
+      "claim": "parseStreamingMultipartUpload doc ReadableStream tung chunk."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "bounds",
+      "status": "L",
+      "source": "sandbox-lab/readiness/multipart.mjs",
+      "claim": "20MB file / 20.06MB env / 16KB hdr / 255B name / 10s idle / 60s wall -> reader.cancel()."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "abort",
+      "status": "L",
+      "source": "sandbox-lab/readiness/multipart.mjs",
+      "claim": "Huy stream ngay khi vuot gioi han hoac timeout, khong buffer tron file."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "header",
+      "status": "L",
+      "source": "sandbox-lab/readiness/multipart.mjs",
+      "claim": "Tu choi GIF, APNG acTL, animated WebP ANIM/ANMF, file cut (415) & >16384px/40MP (413)."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "reserve",
+      "status": "L",
+      "source": "sandbox-lab/readiness/storage-admission.mjs",
+      "claim": "Dat cho 52MB STORAGE + 4 TRANSFORMS; tinh backup factor <= 7GB & <= 3500."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "put-unk",
+      "status": "L",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Ghi PUT_UNKNOWN truoc R2 put; doi soat SHA-256 + byteSize thanh VERIFIED."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "job",
+      "status": "L",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Luu background_jobs + journal UPLOADING sau khi source verified."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "variants",
+      "status": "L",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Chay tuan tu, resume dung object key/checksum khong transform lai profile da VERIFIED; IMAGES auto_retry_until=NULL."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "settle",
+      "status": "L",
+      "source": "sandbox-lab/readiness/storage-admission.mjs",
+      "claim": "Quyet toan dung so bytes thuc te (source + 4 WebP), giai phong pin va chuyen READY."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "gateway",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Chi serve w480..w2400 cho asset gắn project PUBLISHED hoac homepage_media_refs; SOURCE luon 404."
+    },
+    {
+      "diagram": "04-streaming-media-r2-images-pipeline",
+      "id": "serve",
+      "status": "L",
+      "source": "sandbox-lab/readiness/admin-composition.mjs",
+      "claim": "Tra anh private kem nosniff & no-store; unpublish lap tuc chan request moi (404)."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "upload-csv",
+      "status": "L",
+      "source": "docs/contracts/projects-import-v1.csv",
+      "claim": "Parse du 23 cot chuan projects-import-v1.csv, <=5MiB, <=500 dong (>500 -> 413 CSV_ROW_LIMIT)."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "ssrf-url",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "Chi cho phep https:, host trong allowedHosts, redact user:pass trong loi/log."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "dns-hop",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "20s deadline; resolveHostIps chan 127.0.0.1, 10.x, 169.254.169.254, ::1 o moi hop."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "reject-ssrf",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "Fail closed khong ro ri credential khi host/IP/redirect khong hop le."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "validated",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "Tao asset_work_pins(owner_type=IMPORT) ngay trong batch VALIDATED cho moi media:<uuid>."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "gc-blocked",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "Khong cho phep GC xoa asset dang nam trong batch import cho confirm."
+    },
+    {
+      "diagram": "05-csv-v1-url-import-work-pins",
+      "id": "confirm",
+      "status": "L",
+      "source": "sandbox-lab/readiness/csv-import.mjs",
+      "claim": "Tao projects status=DRAFT (khong ghi de project cu) va giai phong pin theo tung dong."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "tick",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Validation bounds (422 neu pageSize>10 hoac externalUnits>1 theo P08), khoi chay cron bounded."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "barriers",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "Fail closed (503/409) neu restore_barriers dang ACTIVE/FAILED hoac handlerVersion cu."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "reclaim",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Chi quet RUNNING lease_until<=now -> RETRY_WAIT/FAILED; tuyet doi khong cuop job PENDING."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "p1-del",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Xuat pending ledger_exports va hardDelete lead LEDGERED; cap nhat maintenance_checkpoints."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "p2-mail",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Lay toi da 1 intent PREPARED/UNKNOWN khi remainingExternal > 0."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "adm-check",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "sendBudgetPlan kiem quota_reservations; intent fixture khong co proof bi tu choi ngay!"
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "deny-bare",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "Dong rui ro sendBudgetPlan legacy fallback; 0 cuoc goi provider ngoai."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "send-ok",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "Fenced finishSend voi lease_token & quyet toan quota_windows."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "p3-img",
+      "status": "L",
+      "source": "sandbox-lab/readiness/media-pipeline.mjs",
+      "claim": "Chay processMediaGenerationJob khi con externalUnits."
+    },
+    {
+      "diagram": "06-bounded-scheduler-orchestrator",
+      "id": "p4-gc",
+      "status": "L",
+      "source": "sandbox-lab/readiness/orchestrator.mjs",
+      "claim": "Chi chay khi cutover_gates(GC_CUTOVER).state == READY; bo qua pin/backup."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "tombstone",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "An lead ngay, dat hard_delete_due_at=7d, chan email; tao record_document."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "schema4",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Ep schema 4 keys (schemaVersion,eventId,leadId,requestedAt) <=1024B; trigger DB chan PII."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "hmac-exp",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Ghi R2/store + SHA-256 readback + recovery_catalog_checkpoints (append-only trigger)."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "anchor",
+      "status": "P",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "CAS epoch checkpoint ben ngoai D1 chong rollback snapshot backup."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "harddel",
+      "status": "L",
+      "source": "sandbox-lab/readiness/service.mjs",
+      "claim": "Xoa leads, snapshots & payload_document chua PII <=7 ngay."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "backup14",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Pin asset 14 ngay; giu pin neu store.head timeout/UNKNOWN truoc khi xoa."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "barrier",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Block public/admin -> check anchor epoch -> fail closed LEDGER_INCOMPLETE neu thieu event."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "replay",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Replay deletion len DB restore, xoa PII canary, thu hoi all sessions, nap quotaFeed doc lap."
+    },
+    {
+      "diagram": "07-deletion-ledger-anchor-restore-barrier",
+      "id": "purge30",
+      "status": "L",
+      "source": "sandbox-lab/readiness/ledger-recovery.mjs",
+      "claim": "Chi purge ledger >=30d sau khi pre-deletion backup DELETED; chi retire key khi 0 chu ky tham chieu."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "canon-sql",
+      "status": "L",
+      "source": "docs/contracts/schema.sqlite.sql",
+      "claim": "leads, projects, project_media, media_assets, sessions, rate_limit_windows, transaction_assertions."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "splitter",
+      "status": "L",
+      "source": "sandbox-lab/readiness/sql-splitter.mjs",
+      "claim": "Pure Web-API SQLite statement parser giu nguyen trigger BEGIN...END cho Miniflare D1."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "m001",
+      "status": "L",
+      "source": "sandbox-lab/readiness/migrations/M-next-readiness-001.sql",
+      "claim": "asset_generations, asset_objects (immutable trigger), pins, quotas, provider_intents, ledger_exports."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "m002",
+      "status": "L",
+      "source": "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql",
+      "claim": "Khoa APPROVED_DESIGN_PROFILE (production_enabled=0) theo TD-05 & P01..P12."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "m003",
+      "status": "L",
+      "source": "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql",
+      "claim": "readiness_migration_checksums, cutover_gates, key_versions, signatures, recovery_checkpoints (append-only), restore_barriers, backup_objects."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "chk-ver",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "Tinh SHA-256 SQL; chan ngay 503 MIGRATION_CHECKSUM_MISMATCH neu file bi sua."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "rt-gate",
+      "status": "L",
+      "source": "sandbox-lab/readiness/integration.mjs",
+      "claim": "Runtime yeu cau du 3 migration markers truoc khi mo production/orchestrator."
+    },
+    {
+      "diagram": "08-d1-sqlite-schema-migrations-m001-m003",
+      "id": "d1-exec",
+      "status": "L",
+      "source": "sandbox-lab/readiness-complete-test.mjs",
+      "claim": "Ca hai runtime deu ap dung va kiem chung thanh cong chuoi schema + M-001..M-003."
+    },
+    {
+      "diagram": "09-populated-db-backfill-cutover-gate",
+      "id": "locked",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "GC bi chan 503 GC_CUTOVER_LOCKED; handlerVersion < min_ver bi chan 409 MIXED_VERSION_FORBIDDEN."
+    },
+    {
+      "diagram": "09-populated-db-backfill-cutover-gate",
+      "id": "media-bf",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "runPopulatedDbBackfillPage quet media_assets theo cursor id > lastMediaId -> tao asset_generations & objects."
+    },
+    {
+      "diagram": "09-populated-db-backfill-cutover-gate",
+      "id": "import-bf",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "Chi chay khi remainingMedia == 0! Quet import_rows tao IMPORT asset_work_pins chong skip theo thu tu UUID."
+    },
+    {
+      "diagram": "09-populated-db-backfill-cutover-gate",
+      "id": "ready",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "remainingMedia == 0 & importRows < pageSize -> verified_at set; cho phep Orchestrator chay GC v2."
+    },
+    {
+      "diagram": "09-populated-db-backfill-cutover-gate",
+      "id": "mixed-err",
+      "status": "L",
+      "source": "sandbox-lab/readiness/backfill.mjs",
+      "claim": "Legacy handler v1 bi cam ghi/GC khi cutover gate yeu cau min_handler_version=2."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "w1",
+      "status": "L",
+      "source": "sandbox-lab/post-integration-audit-run.mjs",
+      "claim": "entrypoint, wave1 (Node+Bun+Workers), policy, scenario, auth & auth-worker regressions PASS."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "w2",
+      "status": "L",
+      "source": "sandbox-lab/w3-w4-adapter-scenario-test.mjs",
+      "claim": "readiness-complete-test (22/22) + w3-w4-adapter-scenario-test (11/11), 9/9 suites PASS, NOT_IMPLEMENTED=0."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "reconcile",
+      "status": "L",
+      "source": "sandbox-lab/readiness/complete-checks.mjs",
+      "claim": "Tat ca 11 item NOT_IMPLEMENTED chuyen sang PASS_LOCAL; giu trung thuc 4 BLOCKED_ENVIRONMENT + 1 PARTIAL."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "w3-cpu",
+      "status": "G",
+      "source": "sandbox-lab/w3-w4-staging-gate.mjs",
+      "claim": "GATE-1..7 PASS (cleanup VERIFIED); warm burst 0.756ms, mixed/full-session P99 23.492-48.132ms (>10ms Free -> KGX-EN02 open)."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "w3-bindings",
+      "status": "G",
+      "source": "sandbox-lab/readiness/cloud-adapters.mjs",
+      "claim": "BLOCKED_EXTERNAL_PREREQUISITE: R2 (403/10042), Images (403), Access (appsCount=0), Resend (MISSING_ENV_SECRET)."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "w4-dr",
+      "status": "G",
+      "source": "reports/KGX-GO-NOGO.md",
+      "claim": "Live D1+KV restore drill PASS (GATE-5); full D1+R2 14d DR & Paid Workers load test cho Owner bat external bindings."
+    },
+    {
+      "diagram": "10-release-waves-w1-w4-verification-gate",
+      "id": "nogo",
+      "status": "G",
+      "source": "sandbox-lab/readiness/profile.mjs",
+      "claim": "productionEnabled=false; khong tu dong GO neu thieu bang chung cloud W3/W4 va duyet cua Owner."
+    }
+  ]
+}

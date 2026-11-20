@@ -1,0 +1,21 @@
+{
+  "runId": "2026-11-15T12-04-06-104Z",
+  "sourceHash": "103e9370849576a7da6617e5e472017a7419b7e5623ea73f0b3d7c6961db6b85",
+  "results": [
+    {
+      "script": "auth-regression.mjs",
+      "exitCode": 0,
+      "stdout": "PASS missing config\nPASS empty config\nPASS invalid config\nPASS whitespace config\nPASS missing header\nPASS wrong header\nPASS correct header\n",
+      "stderr": "",
+      "pass": 7
+    },
+    {
+      "script": "auth-worker-regression.mjs",
+      "exitCode": 0,
+      "stdout": "PASS Workers missing config\nPASS Workers empty config\nPASS Workers whitespace config\nPASS Workers missing header\nPASS Workers wrong header\nPASS Workers correct header\n",
+      "stderr": "",
+      "pass": 6
+    }
+  ],
+  "production": "NO-GO"
+}

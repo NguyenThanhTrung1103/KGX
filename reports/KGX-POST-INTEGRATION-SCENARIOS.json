@@ -1,0 +1,1200 @@
+{
+  "timestamp": "2026-11-15T12:17:24.972Z",
+  "baseline": "TDD2.2 FINAL / Owner approved P01-P12 / productionNO-GO",
+  "summary": {
+    "mode": "one-shot",
+    "dimensions": 12,
+    "perDimension": 4,
+    "total": 48,
+    "status": {
+      "COVERED_LOCAL": 24,
+      "RELEASE_GAP": 15,
+      "NEEDS_ADDITIONAL_TEST": 7,
+      "OUT_OF_MVP": 2
+    },
+    "severity": {
+      "Critical": 21,
+      "High": 26,
+      "Medium": 1
+    },
+    "novelty": {
+      "Repeat": 10,
+      "New": 16,
+      "Variant": 20,
+      "OutOfScope": 2
+    },
+    "production": "NO-GO",
+    "newExecutionsFromScenarioGeneration": 0
+  },
+  "inputs": [
+    {
+      "path": "docs/TDD.md",
+      "sha256": "8c9ac56b5de6cd6c5525b94fecb3a00b7a6413876ebd92f7c35031b469eb482d"
+    },
+    {
+      "path": "docs/history/TDD-v2.1-FINAL.md",
+      "sha256": "ac012238ed3a0150159f56a3368280b98de385a2b9247659729e76868c4409a9"
+    },
+    {
+      "path": "docs/diagrams/kgx-workers-d1-v2/build-manifest.json",
+      "sha256": "10d7583f839eb3515ab3e87de5485a3468714ed6f4064031ebc85250611ac753"
+    },
+    {
+      "path": "docs/decisions/2026-11-15-readiness-p01-p12-approved.md",
+      "sha256": "37b567c7eda6af6124ad12f00a815ca3a537fbfc047d40d380ef81accf754e1c"
+    },
+    {
+      "path": "reports/KGX-TDD-SCENARIO-CASES.json",
+      "sha256": "8937b20efe5ff55b5aeb9fe40d9906b4eb4921b31af4a736db3f7284f521016c"
+    },
+    {
+      "path": "sandbox-lab/core.mjs",
+      "sha256": "103e9370849576a7da6617e5e472017a7419b7e5623ea73f0b3d7c6961db6b85"
+    },
+    {
+      "path": "sandbox-lab/worker.mjs",
+      "sha256": "72238236b3e6277e260162dcb1f837f65d631e5af7f59903969be29bd1d3a76a"
+    },
+    {
+      "path": "sandbox-lab/server.mjs",
+      "sha256": "1ba9b0948dec56693550fc1d072325930986b47cc5c998c29545f696c06b3b4a"
+    },
+    {
+      "path": "sandbox-lab/readiness/service.mjs",
+      "sha256": "2e35992cf340fd9ae3b98aabd74db88382f16633a4df3c8a9a6efbc4bbaaf96c"
+    },
+    {
+      "path": "sandbox-lab/readiness/integration.mjs",
+      "sha256": "dba279826df50ac1b7853b0ffe4b4a89d8b693da2f9404c11f41da0d81b4535a"
+    },
+    {
+      "path": "sandbox-lab/readiness/access-verifier.mjs",
+      "sha256": "d40d6d06edebcf49f05e3eb6eef3c173b3748f8978f928d83acaaf74e93d20bc"
+    },
+    {
+      "path": "sandbox-lab/readiness/profile.mjs",
+      "sha256": "f7c485ee83e75b8b5dd5ce341cd9938d620995681d17a129197e79a8ac25c635"
+    }
+  ],
+  "cases": [
+    {
+      "id": "INT-UT1",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "COVERED_LOCAL",
+      "trigger": "Guest hoặc key sai gọi readiness Admin",
+      "expected": "Không được truy cập dù profile đã được duyệt; 401, không mutation.",
+      "relatedBaseline": "KGX-UT01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "legacy-off",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "lab guest and wrong-key fail closed",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-UT2",
+      "dimension": "User Types",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Owner duyệt P01–P12, operator đọc status",
+      "expected": "APPROVED_DESIGN_PROFILE vẫn productionNO-GO, không tự bật provider.",
+      "relatedBaseline": "KGX-BL05",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "real entrypoint exposes approved-design status only",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-UT3",
+      "dimension": "User Types",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Bot đổi IP hoặc nhiều khách sau NAT gửi public lead",
+      "expected": "P12 cần trusted-IP và distributed limiter trong đường HTTP; primitive atomic counter PASS chưa chứng minh composition này.",
+      "relatedBaseline": "KGX-UT03",
+      "evidence": []
+    },
+    {
+      "id": "INT-UT4",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Lab Admin cố tự attest ledger/hard-delete/send qua HTTP",
+      "expected": "Không có endpoint đặc quyền; key lab không phải bằng chứng independent anchor.",
+      "relatedBaseline": "KGX-CO03",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "no HTTP endpoint can attest ledger or directly send providers",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-IE1",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "Raw lab image stream có20.000.001 bytes khi readiness on",
+      "expected": "413PAYLOAD_TOO_LARGE; actual byte cap khác legacy20MiB off. Không chứng minh multipart parser.",
+      "relatedBaseline": "KGX-IE01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "enabled image route enforces decimal20MB actual byte cap",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-IE2",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "Ảnh hợp lệ16385x1 hoặc7000x6000 trên adapter Node/Bun",
+      "expected": "413IMAGE_PIXEL_LIMIT; không làm worker image-adapter-unavailable thành providerPASS.",
+      "relatedBaseline": "KGX-IE02",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "Node-compatible image adapter maps over40MP to413",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "Node-compatible image adapter maps over40MP to413",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-IE3",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Multipart vượt overhead/headers/filename/extra part theo P05",
+      "expected": "Profile đã duyệt nhưng chưa có production multipart ingestion parser kiểm toàn bộ P05; cần đúng status và stream cancellation.",
+      "relatedBaseline": "KGX-IE03",
+      "evidence": []
+    },
+    {
+      "id": "INT-IE4",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "novelty": "New",
+      "status": "RELEASE_GAP",
+      "trigger": "Body ảnh nhỏ drip-feed mãi, không vượt byte cap",
+      "expected": "Cần idle10s/upload60s trên actual upload stream; countImageStream chỉ có byte bound, chưa chứng minh deadline upload.",
+      "relatedBaseline": "KGX-IE03",
+      "evidence": []
+    },
+    {
+      "id": "INT-TM1",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "Hai payload khác nhau tranh cùng idempotency key",
+      "expected": "Một201 và một409; không che conflict thành503CAPACITY_EXHAUSTED.",
+      "relatedBaseline": "KGX-TM05",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent different payloads for one key yield201 and409 not503",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-TM2",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "COVERED_LOCAL",
+      "trigger": "Hai request đồng thời cùng key và payload",
+      "expected": "Cả hai replay một receipt, một Lead/outbox; không tiêu reservation hai lần.",
+      "relatedBaseline": "KGX-TM05",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "concurrent identical payloads replay one committed receipt",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-TM3",
+      "dimension": "Timing",
+      "severity": "High",
+      "novelty": "New",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Quota snapshot hết hạn hoặc bị sửa sau precheck nhưng trước batch",
+      "expected": "Inject barrier sau precheck; assert atomic freshAfter/notFuture/maxLimit bảo vệ commit, không chỉ test stale trước request.",
+      "relatedBaseline": "KGX-BL05",
+      "evidence": []
+    },
+    {
+      "id": "INT-TM4",
+      "dimension": "Timing",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "Sáu requests cold cùng JWKS key trong một isolate",
+      "expected": "Coalesce một refresh, không nhân upstream calls; private cache riêng verifier.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "JWKS cold concurrent requests coalesce one refresh",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-SC1",
+      "dimension": "Scale",
+      "severity": "High",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "70leads/ngày kéo dài31ngày và retry/manual sends",
+      "expected": "2.170 vượt planning2.100; phải đo calendar rollover và retry accounting, không lấy constants hoặc tiny quota fixture thay capacity proof.",
+      "relatedBaseline": "KGX-BL03",
+      "evidence": []
+    },
+    {
+      "id": "INT-SC2",
+      "dimension": "Scale",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Unique assets tăng nhiều tháng, orphan7d và backup14d cùng account",
+      "expected": "Account-wide bytes/GB-month/ops, backup multiplicity và52MB reservation cần integration/measurement; objectFootprint local không đủ.",
+      "relatedBaseline": "KGX-SC02",
+      "evidence": []
+    },
+    {
+      "id": "INT-SC3",
+      "dimension": "Scale",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "JWKS thực nhận65.537 bytes dù headers khai nhỏ",
+      "expected": "Từ chối body quá64KiB, không allocate theo Content-Length.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "actual JWKS body over64KiB rejected",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-SC4",
+      "dimension": "Scale",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "JWKS có9keys hoặc duplicatekid",
+      "expected": "Từ chối trước sử dụng keyset; key rotation không mở rộng resource vô hạn.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "more than eight keys rejected",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-ST1",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "READINESS_ENABLED=false, database chỉ có canonical tables",
+      "expected": "Routes mới absent; legacy lead, health và reads vẫn hoạt động.",
+      "relatedBaseline": "KGX-DI04",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "legacy-off",
+          "name": "legacy lead works without new tables",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-ST2",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Flag bật nhưng migration chưa apply",
+      "expected": "503 trước commit, zero new lead; không tự destructive migrate hoặc seed.",
+      "relatedBaseline": "KGX-DI04",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "flag on without migration rejects status and writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-ST3",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "DB có media/import cũ không có generation/pin manifest, app versions hỗn hợp",
+      "expected": "Fail closed; cần resumable backfill, checksum registry và cutover compatibility. M001 fresh schema PASS không thay upgrade proof.",
+      "relatedBaseline": "KGX-DI04",
+      "evidence": []
+    },
+    {
+      "id": "INT-ST4",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Đổi thiết kế ledger từPROPOSED sangAPPROVED rồi restore DB cũ",
+      "expected": "Approval không tạo ledger/trust anchor hiện hành; restore barrier phải dựa dữ liệu independent storage thật.",
+      "relatedBaseline": "KGX-DI03",
+      "evidence": []
+    },
+    {
+      "id": "INT-EN1",
+      "dimension": "Environment",
+      "severity": "Critical",
+      "novelty": "New",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Một isolate nhận bindings/key/DB/flag khác sau config rotation",
+      "expected": "Test reuse environment/config boundaries; WeakMap keyed env không phải proof chống cross-environment state leak nếu chưa inject rotation.",
+      "relatedBaseline": "KGX-UT04",
+      "evidence": []
+    },
+    {
+      "id": "INT-EN2",
+      "dimension": "Environment",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Cùng readiness changes chạy Node, Bun và Worker với flag on/off",
+      "expected": "Actual entrypoints phải pass, không chỉ import service trong Node rồi gọi D1.",
+      "relatedBaseline": "KGX-EN01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "legacy-off",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "legacy-off",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-missing-profile-migration",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "health and public projects unchanged",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-EN3",
+      "dimension": "Environment",
+      "severity": "High",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "Cold JWT/import/image/GC cùng tải trên actualFree runtime",
+      "expected": "Đo WorkerCPU10ms và memory128MB tách service/wall; localMiniflare không chứng nhận FreeCPU hoặc p95gates.",
+      "relatedBaseline": "KGX-EN02",
+      "evidence": []
+    },
+    {
+      "id": "INT-EN4",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "novelty": "New",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Operator đọc atlas snapshot v2.1 trong khi current TDD v2.2",
+      "expected": "Docs phải nêu snapshot và history; không dùng manifest hash cũ để chứng nhận code mới. Automated tracking check cần giữ mapping này.",
+      "relatedBaseline": "KGX-DI04",
+      "evidence": []
+    },
+    {
+      "id": "INT-EC1",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Quota missing/stale/future hoặc account feed không tin cậy",
+      "expected": "503 và không commit; không khởi tạo quota rỗng sau restore để tiếp tục ghi.",
+      "relatedBaseline": "KGX-BL05",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "stale or future quota telemetry fails closed",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-EC2",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "novelty": "New",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Scheduler có ports-shaped object nhưng orchestrator hoặc verification thiếu",
+      "expected": "Phải từ chối trước claim; test scheduled export cùng DB diff, không chỉ đọc gate source.",
+      "relatedBaseline": "KGX-SC04",
+      "evidence": []
+    },
+    {
+      "id": "INT-EC3",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Readiness on nhưng gọi legacy /lab/jobs/claim hoặc complete",
+      "expected": "409 để không bypass intent/fencing/outbox; readiness off vẫn legacy regressionPASS.",
+      "relatedBaseline": "KGX-ST04",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "readiness mode blocks legacy job mutation bypass",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-EC4",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Fault DB/edge tạo404/413/422/500/503 trên readiness và Access ingress",
+      "expected": "Kiểm đủ error envelopes/headers/noPII cả app và edge-generated errors; existing422/header checks chưa đủ toàn bộ matrix.",
+      "relatedBaseline": "KGX-AU04",
+      "evidence": []
+    },
+    {
+      "id": "INT-AU1",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "JWT có signed header jku trỏ attacker",
+      "expected": "Không loader nào gọi URL từ token; chỉ configuredissuer/certs.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "token supplied jku never drives a fetch",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-AU2",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "Logout app xong nhưng browser vẫn giữ Access/IdP session",
+      "expected": "Local session revoke không chứng minh cookie clear/top-level Access logout/no auto-bootstrap thật; cần browser+IdP staging.",
+      "relatedBaseline": "KGX-AU02",
+      "evidence": []
+    },
+    {
+      "id": "INT-AU3",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Operator nghĩ lab readiness endpoints đã là production AdminAuth",
+      "expected": "Lab key không thay Access/JWT/session/CSRF. Không deploy lab ingress thành Admin production.",
+      "relatedBaseline": "KGX-AU03",
+      "evidence": []
+    },
+    {
+      "id": "INT-AU4",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "JWKS TTL hết và refresh thất bại",
+      "expected": "Không dùng stale keyset vô thời hạn; failclosed.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "expired cache not reused after refresh failure",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-DI1",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "COVERED_LOCAL",
+      "trigger": "Retry client cũ sau Lead hard-delete",
+      "expected": "Opaque receipt tombstone chặn tái tạo PII; không cần giữ request fingerprint/customer data.",
+      "relatedBaseline": "KGX-CO03",
+      "evidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "mode": null,
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "mode": null,
+          "name": "hard-delete requires ledgered phase; dependent PII removed",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-DI2",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Full import/upload adapter tạo refs nhưng quên work pins",
+      "expected": "Legacy narrow importer không chứng minh pin adoption của full import; schema trigger chỉ giúp khi ownership được tạo đúng.",
+      "relatedBaseline": "KGX-DI01",
+      "evidence": []
+    },
+    {
+      "id": "INT-DI3",
+      "dimension": "Data Integrity",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Ledger record đúng field names nhưng có padding vượt1KiB",
+      "expected": "M002 chặn theo UTF8bytes và opaqueUUID bounds; fail migration cho dữ liệu cũ không hợp lệ, không xóa để làmPASS.",
+      "relatedBaseline": "KGX-CO01",
+      "evidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "mode": null,
+          "name": "approved ledger byte cap rejects padding beyond1KiB",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "mode": null,
+          "name": "approved ledger byte cap rejects padding beyond1KiB",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-DI4",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "COVERED_LOCAL",
+      "trigger": "Manual/reclaim cố đổi firstAttempt hoặc gửi lúc23h",
+      "expected": "Clock fields bất biến và đến cutoffMANUAL_REVIEW; không extend provider dedupe.",
+      "relatedBaseline": "KGX-IN01",
+      "evidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "mode": null,
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "mode": null,
+          "name": "outbox is atomic; stable Resend key; immutable23h clock",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-IN1",
+      "dimension": "Integration",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "Resend nhận email rồi timeout trước checkpoint",
+      "expected": "Fault adapter chỉ prove callerUNKNOWN; provider replay/delivery/reference thực cần approved staging proof, không exactly-once claim.",
+      "relatedBaseline": "KGX-IN02",
+      "evidence": []
+    },
+    {
+      "id": "INT-IN2",
+      "dimension": "Integration",
+      "severity": "High",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "Worker readiness on nhưng Images/R2 pipeline chưa gắn adapter verified",
+      "expected": "Worker image vẫn unavailable và schedulerfailclosed; NodeSharp tests không lấp gate managed Images/private R2.",
+      "relatedBaseline": "KGX-IN04",
+      "evidence": []
+    },
+    {
+      "id": "INT-IN3",
+      "dimension": "Integration",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "JWKS headers đã nhận nhưng body stream treo",
+      "expected": "2s deadline phủ cả readbody và cancel; không chỉ timeout fetchheaders.",
+      "relatedBaseline": "KGX-AU01",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "JWKS body stall also bounded by2s and cancelled",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-IN4",
+      "dimension": "Integration",
+      "severity": "High",
+      "novelty": "OutOfScope",
+      "status": "OUT_OF_MVP",
+      "trigger": "Muốn cắm payment/CRM/webhook replay khi thấy port seam",
+      "expected": "Ngoài MVP; cần domain/contracts/inbox/signature/reconciliation riêng, không autoenable bởi Papproval.",
+      "relatedBaseline": "KGX-IN05",
+      "evidence": []
+    },
+    {
+      "id": "INT-CO1",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "COVERED_LOCAL",
+      "trigger": "Ledger record thêmname/email/phone/message/rawRequest",
+      "expected": "Schema allowlist reject; tests typed projection không chứa PII columns; opaque IDs vẫn phải kiểm access/retention.",
+      "relatedBaseline": "KGX-CO01",
+      "evidence": [
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Node-inprocess-SQLite",
+          "mode": null,
+          "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/wave1-2026-11-15T12-14-30-513Z/receipt.json",
+          "runtime": "Workers-Miniflare-D1",
+          "mode": null,
+          "name": "ledger schema rejects extra PII fields; typed projection has no PII columns",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-CO2",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "novelty": "Repeat",
+      "status": "RELEASE_GAP",
+      "trigger": "Restore snapshot cũ cùng checkpoint/ledger bị rollback hoặc mất suffix",
+      "expected": "Cần independent latest trusted anchor và completeness; không mở UI/dispatcher nếu không xác minh được.",
+      "relatedBaseline": "KGX-CO04",
+      "evidence": []
+    },
+    {
+      "id": "INT-CO3",
+      "dimension": "Compliance",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "RELEASE_GAP",
+      "trigger": "Ledger minimum30d đã duyệt nhưng backup pins/expiry failed",
+      "expected": "Không purge ledger trước tất cả relevant restore-sets; expiry physical deletes/key rotation cần persistence/orchestration proof.",
+      "relatedBaseline": "KGX-CO04",
+      "evidence": []
+    },
+    {
+      "id": "INT-CO4",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "novelty": "Variant",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Deletion thắng sau sendintent nhưng provider đang in-flight",
+      "expected": "Không thể unsend; cần barrier trước/sau invocation và accepted outcome, suppress mọi retry mới và nêu giới hạn rõ.",
+      "relatedBaseline": "KGX-CO03",
+      "evidence": []
+    },
+    {
+      "id": "INT-BL1",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "P01–P12 hết approval blockers, dashboard operator tưởng cóGO",
+      "expected": "Status vẫnNO-GO và productionEnabledfalse, không tự billing/paid enablement.",
+      "relatedBaseline": "KGX-BL05",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Node-WebCrypto",
+          "mode": null,
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-policy-2026-11-15T11-53-45-558Z/receipt.json",
+          "runtime": "Workers-WebCrypto-Miniflare",
+          "mode": null,
+          "name": "approved design does not enable production",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-BL2",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "novelty": "New",
+      "status": "COVERED_LOCAL",
+      "trigger": "Backlog PREPARED quá15min nhưng emailquota còn trống",
+      "expected": "503newadmission, no orphanwrites; không queue vô hạn chỉ để giữFreebudget.",
+      "relatedBaseline": "KGX-BL03",
+      "evidence": [
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Node-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Bun-server-entrypoint",
+          "mode": "enabled-ready",
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        },
+        {
+          "path": "reports/raw/readiness-entrypoint-2026-11-15T12-14-30-765Z/receipt.json",
+          "runtime": "Workers-fetch-entrypoint",
+          "mode": "enabled-ready",
+          "name": "expired first-dispatch backlog stops new admission without orphan writes",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "id": "INT-BL3",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "novelty": "Variant",
+      "status": "NEEDS_ADDITIONAL_TEST",
+      "trigger": "Accepted lead chờ qua UTCday/month trước provider call/retry",
+      "expected": "Rebookactualsendwindow và conservative retry reservations chưa được chứng nhận; không dùng slot hômqua hay ngân sáchone-slot để hứa5attempts.",
+      "relatedBaseline": "KGX-BL03",
+      "evidence": []
+    },
+    {
+      "id": "INT-BL4",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "novelty": "OutOfScope",
+      "status": "OUT_OF_MVP",
+      "trigger": "Nâng multi-tenant/RBAC hoặc đổi database để hết gate",
+      "expected": "Không mở rộng MVP/đổi stack/nớiSLO; cần quyết định riêng và migration design.",
+      "relatedBaseline": "KGX-UT05",
+      "evidence": []
+    }
+  ]
+}

@@ -1,0 +1,710 @@
+{
+  "runtime": "Node-inprocess-SQLite",
+  "environment": "in-process request dispatch, no public HTTP server; no cloud; no process log capture, no native image adapter, no external writer lock fixture",
+  "compatibilityDate": null,
+  "results": [
+    {
+      "id": "UT01",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Visitor truy cập quản trị",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 33.910699999999906
+    },
+    {
+      "id": "UT02",
+      "dimension": "User Types",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Cùng người, hai nhu cầu",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 28.896999999999935
+    },
+    {
+      "id": "UT03",
+      "dimension": "User Types",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Bot phân tán và rate limit",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.01790000000028158
+    },
+    {
+      "id": "UT04",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Phiên Admin bị thu hồi",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0079000000000633
+    },
+    {
+      "id": "IE01",
+      "dimension": "Input Extremes",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "JSON hợp lệ sai kiểu",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 6.636600000000271
+    },
+    {
+      "id": "IE02",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Unicode code-point boundary",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 5.457599999999729
+    },
+    {
+      "id": "IE03",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "PILOT_DIAGNOSTIC",
+      "probeDispatched": true,
+      "title": "UTF-8 byte boundary",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 2.810699999999997
+    },
+    {
+      "id": "IE04",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "UUID giả vượt regex",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 0.9574000000002343
+    },
+    {
+      "id": "TM01",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Retry storm cùng payload",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 49.62350000000015
+    },
+    {
+      "id": "TM02",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Hai payload tranh một key",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 46.897799999999734
+    },
+    {
+      "id": "TM03",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Import race cùng mã",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 10.140100000000075
+    },
+    {
+      "id": "TM04",
+      "dimension": "Timing",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Fencing token từng hợp lệ",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 3.5060999999996056
+    },
+    {
+      "id": "SC01",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV501 records",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 6.005500000000211
+    },
+    {
+      "id": "SC02",
+      "dimension": "Scale",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV không có data row",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 3.308899999999994
+    },
+    {
+      "id": "SC03",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Burst100 đọc đồng thời",
+      "status": "PASS",
+      "evidence": {
+        "requests": 100,
+        "elapsedMs": 29.263299999999617,
+        "statusCounts": {
+          "200": 100
+        }
+      },
+      "durationMs": 29.7809000000002
+    },
+    {
+      "id": "SC04",
+      "dimension": "Scale",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Pagination và filter boundary",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.011899999999968713
+    },
+    {
+      "id": "ST01",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Crash state: RUNNING hết lease",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 3.971400000000358
+    },
+    {
+      "id": "ST02",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Retry budget đã cạn",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 2.238900000000285
+    },
+    {
+      "id": "ST03",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Job đã hoàn tất không replay",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 2.7752000000000407
+    },
+    {
+      "id": "ST04",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Restart giữa import row commit",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.03600000000005821
+    },
+    {
+      "id": "EN01",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "CSV UTF-8 BOM",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 1.5997999999999593
+    },
+    {
+      "id": "EN02",
+      "dimension": "Environment",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Invalid UTF-8 JSON",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 1.8161000000000058
+    },
+    {
+      "id": "EN03",
+      "dimension": "Environment",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Resource cap và peak process tree",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.007999999999810825
+    },
+    {
+      "id": "EN04",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Browser yếu/no-JS/cold start",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.002800000000206637
+    },
+    {
+      "id": "EC01",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "DB lỗi sau tạo lead/job",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 5.417699999999968
+    },
+    {
+      "id": "EC02",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "SQLite writer lock quá timeout",
+      "status": "ENVIRONMENT_BLOCKED",
+      "evidence": {
+        "reason": "Local D1 does not expose external SQLite writer connection; not emulated as a PASS"
+      },
+      "durationMs": 0.48230000000012296
+    },
+    {
+      "id": "EC03",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Ảnh hỏng không poison service",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Image processor unavailable",
+        "publicStatus": 200
+      },
+      "durationMs": 1.6211000000002969
+    },
+    {
+      "id": "EC04",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Provider accept rồi timeout",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0022999999996500264
+    },
+    {
+      "id": "AU01",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Safe method không được mutation",
+      "status": "PASS",
+      "evidence": {
+        "observations": [
+          {
+            "method": "GET",
+            "status": 404,
+            "state": "PENDING"
+          },
+          {
+            "method": "HEAD",
+            "status": 403,
+            "state": "PENDING"
+          },
+          {
+            "method": "OPTIONS",
+            "status": 403,
+            "state": "PENDING"
+          }
+        ]
+      },
+      "durationMs": 4.252600000000257
+    },
+    {
+      "id": "AU02",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Thiếu Origin trên lab write",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 0.6401999999998225
+    },
+    {
+      "id": "AU03",
+      "dimension": "Authorization",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Origin lookalike",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 1.0299999999997453
+    },
+    {
+      "id": "AU04",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Media nháp/private nguồn",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.002199999999902502
+    },
+    {
+      "id": "DI01",
+      "dimension": "Data Integrity",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Canonical fingerprint cross-language",
+      "status": "PASS",
+      "evidence": {
+        "fingerprintMatches": true
+      },
+      "durationMs": 2.4591999999997824
+    },
+    {
+      "id": "DI02",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Snapshot immutable",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 6.180100000000039
+    },
+    {
+      "id": "DI03",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Restore cùng count nhưng sai nội dung",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0027000000000043656
+    },
+    {
+      "id": "DI04",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Race gỡ public và Media refs",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.001299999999901047
+    },
+    {
+      "id": "IN01",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Response đúng OpenAPI",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Pilot response is not full production PublicProject contract",
+        "validationErrors": [
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'projectCode'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'category'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'location'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'areaM2'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'completionYear'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'conditionLabel'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'summary'"
+          },
+          {
+            "path": "",
+            "keyword": "required",
+            "message": "must have required property 'body'"
+          }
+        ]
+      },
+      "durationMs": 7.307099999999991
+    },
+    {
+      "id": "IN02",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "CSV23 cột chuẩn",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.002599999999802094
+    },
+    {
+      "id": "IN03",
+      "dimension": "Integration",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Remote image redirect SSRF",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.001099999999951251
+    },
+    {
+      "id": "IN04",
+      "dimension": "Integration",
+      "severity": "Medium",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Module-change drill",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.001299999999901047
+    },
+    {
+      "id": "DP01",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "PII canary trong response/logs",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Worker logs not captured completely; receipt was checked, log assertion unavailable"
+      },
+      "durationMs": 2.032600000000002
+    },
+    {
+      "id": "DP02",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Error không lộ SQL/stack/credential",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 2.6070999999997184
+    },
+    {
+      "id": "DP03",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Retention/delete và backup",
+      "status": "NOT_TESTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0019999999999527063
+    },
+    {
+      "id": "DP04",
+      "dimension": "Data Protection",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Estimate proof và logs",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0015999999995983671
+    },
+    {
+      "id": "BL01",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Estimator OFF mặc định",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0013000000003557943
+    },
+    {
+      "id": "BL02",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Save-approve-enable conflict",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0012000000001535227
+    },
+    {
+      "id": "BL03",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "gate": "INVARIANT",
+      "probeDispatched": false,
+      "title": "Proof còn hạn khi đổi giá",
+      "status": "NOT_IMPLEMENTED",
+      "evidence": {
+        "reason": "Requires complete feature/provider/resource/deployment fixture; never counted as pass"
+      },
+      "durationMs": 0.0010000000002037268
+    },
+    {
+      "id": "BL04",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "gate": "INVARIANT",
+      "probeDispatched": true,
+      "title": "Import không tự xuất bản",
+      "status": "PASS",
+      "evidence": {
+        "oracleSatisfied": true
+      },
+      "durationMs": 2.387000000000171
+    }
+  ],
+  "summary": {
+    "PASS": 26,
+    "NOT_IMPLEMENTED": 15,
+    "NOT_TESTED": 6,
+    "ENVIRONMENT_BLOCKED": 1
+  },
+  "additional": [
+    {
+      "name": "retry budget exhausted reaches FAILED",
+      "status": "PASS"
+    },
+    {
+      "name": "correct token cannot complete expired lease",
+      "status": "PASS"
+    }
+  ]
+}

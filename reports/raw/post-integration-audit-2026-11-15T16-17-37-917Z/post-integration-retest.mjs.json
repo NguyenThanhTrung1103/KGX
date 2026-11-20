@@ -1,0 +1,8 @@
+{
+  "script": "post-integration-retest.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"runId\":\"2026-11-15T16-18-34-058Z\",\"summary\":{\"PASS\":28,\"FAIL\":0,\"HARNESS_ERROR\":0},\"failures\":[],\"harness\":[]}\n",
+  "stderr": "",
+  "durationMs": 11953
+}

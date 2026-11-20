@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-11-15T08:10:53.113Z",
+  "uniqueScenarios": 60,
+  "dimensions": 12,
+  "scenariosPerDimension": 5,
+  "missingLinks": [],
+  "baselineHashes": "UNCHANGED",
+  "historicalAdversarial": {
+    "PASS": 112,
+    "NOT_IMPLEMENTED": 58,
+    "NOT_TESTED": 21,
+    "ENVIRONMENT_BLOCKED": 1
+  },
+  "coveredClaims": "10 scenarios matched to historical PASS probes across 4 candidates",
+  "newApplicationExecutions": 0,
+  "classification": {
+    "COVERED_SLICE": 10,
+    "RELEASE_REQUIRED": 46,
+    "OUT_OF_MVP": 4
+  },
+  "production": "NO-GO"
+}

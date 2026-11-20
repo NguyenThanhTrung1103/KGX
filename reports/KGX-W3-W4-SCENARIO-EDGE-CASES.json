@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-11-15T16:15:07.539Z",
+  "mode": "saturation",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "dimensionsCount": 12,
+  "saturationIterations": [
+    {
+      "iteration": 1,
+      "scope": "DIM-01..06 (Node + Miniflare adapter edge cases)",
+      "newCases": 9,
+      "cumulativeCases": 9,
+      "status": "DISCOVERY"
+    },
+    {
+      "iteration": 2,
+      "scope": "DIM-07..08 (Cloud adapters, fail-closed boot, multipart/rate-limiter CPU)",
+      "newCases": 3,
+      "cumulativeCases": 12,
+      "status": "DISCOVERY"
+    },
+    {
+      "iteration": 3,
+      "scope": "DIM-09..12 (Live Cloudflare Edge GATE-1..7 & external prerequisite probes)",
+      "newCases": 0,
+      "cumulativeCases": 12,
+      "status": "SATURATION_CHECK_1"
+    },
+    {
+      "iteration": 4,
+      "scope": "Full 12-dimension re-sweep after rate-limiter single-batch + GATE-7 fix",
+      "newCases": 0,
+      "cumulativeCases": 12,
+      "status": "SATURATED_CONSECUTIVE_ZERO_2"
+    }
+  ],
+  "consecutiveZeroNewIterations": 2,
+  "saturated": true,
+  "compositeScore": 91.67,
+  "sources": {
+    "localScenarioRunId": "2026-11-15T16-10-33-827Z",
+    "localScenarioSummary": {
+      "PASS": 11,
+      "FAIL": 0
+    },
+    "cloudflareLatestRunId": "2026-11-15T16-10-58-152Z",
+    "cloudflareLatestStatus": "PASS_STAGING_GATES",
+    "cloudflarePriorCpuRunId": "2026-11-15T16-04-57-011Z"
+  },
+  "dimensions": [
+    {
+      "id": "DIM-01",
+      "name": "Storage & GC Lifecycle",
+      "scenarios": [
+        "SCEN-01",
+        "SCEN-02",
+        "SCEN-04"
+      ],
+      "findings": 3
+    },
+    {
+      "id": "DIM-02",
+      "name": "Email & Outbound Integrations",
+      "scenarios": [
+        "SCEN-03"
+      ],
+      "findings": 1
+    },
+    {
+      "id": "DIM-03",
+      "name": "SSRF & Egress Validation",
+      "scenarios": [
+        "SCEN-05"
+      ],
+      "findings": 1
+    },
+    {
+      "id": "DIM-04",
+      "name": "Rate Limiting & IP Canonicalization",
+      "scenarios": [
+        "SCEN-06",
+        "GATE-3"
+      ],
+      "findings": 2
+    },
+    {
+      "id": "DIM-05",
+      "name": "Public Media & Lead State Guards",
+      "scenarios": [
+        "SCEN-07",
+        "SCEN-08"
+      ],
+      "findings": 2
+    },
+    {
+      "id": "DIM-06",
+      "name": "Streaming Multipart & Parser Security",
+      "scenarios": [
+        "SCEN-09",
+        "GATE-4"
+      ],
+      "findings": 2
+    },
+    {
+      "id": "DIM-07",
+      "name": "Cloud Adapter Contracts & Fail-Closed Boot",
+      "scenarios": [
+        "SCEN-10",
+        "GATE-7"
+      ],
+      "findings": 2
+    },
+    {
+      "id": "DIM-08",
+      "name": "Workers Free CPU & Cold/Warm Latency",
+      "scenarios": [
+        "SCEN-11",
+        "KGX-EN02",
+        "GATE-6"
+      ],
+      "findings": 2
+    },
+    {
+      "id": "DIM-09",
+      "name": "Edge Auth RS256 / CSRF / Logout",
+      "scenarios": [
+        "GATE-2",
+        "INT-AU2"
+      ],
+      "findings": 1
+    },
+    {
+      "id": "DIM-10",
+      "name": "Edge Error Envelopes & Security Headers",
+      "scenarios": [
+        "GATE-1",
+        "INT-EC4"
+      ],
+      "findings": 1
+    },
+    {
+      "id": "DIM-11",
+      "name": "D1 + KV Ledger & Restore Drill",
+      "scenarios": [
+        "GATE-5"
+      ],
+      "findings": 1
+    },
+    {
+      "id": "DIM-12",
+      "name": "External Bindings & Quota Headroom",
+      "scenarios": [
+        "INT-SC1",
+        "INT-EN3",
+        "INT-IN1"
+      ],
+      "findings": 1
+    }
+  ],
+  "cases": [
+    {
+      "id": "SCEN-01",
+      "dimension": "DIM-01",
+      "title": "gcObject handles { present: false } and completes finalize() to DELETED",
+      "status": "PASS_LOCAL",
+      "fixFile": "sandbox-lab/readiness/service.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified in Node-real-SQLite suite."
+    },
+    {
+      "id": "SCEN-02",
+      "dimension": "DIM-01",
+      "title": "GC_SWEEP respects externalUnits=1 cap without livelocking when draining objects across ticks",
+      "status": "PASS_LOCAL",
+      "fixFile": "sandbox-lab/readiness/orchestrator.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified across bounded ticks in Node-real-SQLite."
+    },
+    {
+      "id": "SCEN-03",
+      "dimension": "DIM-02",
+      "title": "Resend adapter classifies 200 CONFIRMED, 422 PERMANENT_FAILURE (no retry), 429 retryAfter & 503 UNKNOWN",
+      "status": "PASS_LOCAL_EXTERNAL_BLOCKED",
+      "fixFile": "sandbox-lab/readiness/cloud-adapters.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json"
+      ],
+      "notes": "Adapter contract passes locally; live Resend API blocked by MISSING_ENV_SECRET: RESEND_API_KEY."
+    },
+    {
+      "id": "SCEN-04",
+      "dimension": "DIM-01",
+      "title": "Admin HTTP PUT homepage clears MARKED GC",
+      "status": "PASS_LOCAL_AND_MINIFLARE",
+      "fixFile": "sandbox-lab/readiness/admin-composition.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified in Node-real-SQLite and Workers-Miniflare-D1-R2-KV."
+    },
+    {
+      "id": "SCEN-05",
+      "dimension": "DIM-03",
+      "title": "SSRF guard blocks expanded IPv6 loopback, ::ffff AWS metadata, NAT64, multicast & trailing dot",
+      "status": "PASS_LOCAL",
+      "fixFile": "sandbox-lab/readiness/csv-import.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified in Node-real-SQLite."
+    },
+    {
+      "id": "SCEN-06",
+      "dimension": "DIM-04",
+      "title": "Rate limiter unifies ::ffff:203.0.113.5, ::ffff:cb00:7105 & 203.0.113.5, blocks 0.0.0.0/:: & batches cleanup",
+      "status": "PASS_LOCAL_AND_LIVE_EDGE",
+      "fixFile": "sandbox-lab/readiness/rate-limiter.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json"
+      ],
+      "notes": "Merged DELETE rate_limit_windows LIMIT 10 into single db.batch; verified in GATE-3-EDGE-RATELIMIT-LEADS."
+    },
+    {
+      "id": "SCEN-07",
+      "dimension": "DIM-05",
+      "title": "mediaPublic serves homepage ref cleanly when R2/media binding is present",
+      "status": "PASS_LOCAL_AND_MINIFLARE",
+      "fixFile": "sandbox-lab/readiness/admin-composition.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified locally and in Miniflare; live R2 blocked on Dashboard enablement (10042)."
+    },
+    {
+      "id": "SCEN-08",
+      "dimension": "DIM-05",
+      "title": "Lead PATCH/DELETE guards enforce transition and auth invariants",
+      "status": "PASS_LOCAL",
+      "fixFile": "sandbox-lab/readiness/admin-composition.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json"
+      ],
+      "notes": "Verified in Node-real-SQLite."
+    },
+    {
+      "id": "SCEN-09",
+      "dimension": "DIM-06",
+      "title": "Multipart rejects non-CRLF preamble smuggling, duplicate Content-Disposition, APNG 415, >40MP 413 & uses native indexOfBytes",
+      "status": "PASS_LOCAL_AND_LIVE_EDGE",
+      "fixFile": "sandbox-lab/readiness/multipart.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json"
+      ],
+      "notes": "Native haystack.indexOf verified in GATE-4-EDGE-MULTIPART-MEMORY (262225 bytes valid PNG streamed cleanly on Edge)."
+    },
+    {
+      "id": "SCEN-10",
+      "dimension": "DIM-07",
+      "title": "Cloud adapters (R2 immutable ledger, KV trust anchor, Workers IMAGES) + worker.mjs KGX-EN01 fail-closed",
+      "status": "PASS_LOCAL_AND_LIVE_EDGE",
+      "fixFile": "sandbox-lab/worker.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-scenario-2026-11-15T16-10-33-827Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json"
+      ],
+      "notes": "Live Edge GATE-7-EDGE-KGX-EN01-FAILCLOSED returned 503 UNSAFE_AUTH_COMPOSITION with no-store headers."
+    },
+    {
+      "id": "SCEN-11",
+      "dimension": "DIM-08",
+      "title": "Live Cloudflare Free-tier staging gates GATE-1..7 + D1/KV restore drill + 100% cleanup",
+      "status": "PASS_STAGING_WITH_EN02_FINDING",
+      "fixFile": "sandbox-lab/w3-w4-staging-gate.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-04-57-011Z/receipt.json"
+      ],
+      "notes": "Run 2026-11-15T16-10-58-152Z: GATE-1..7 PASS, cleanup VERIFIED, headroom requests=0.9156, rowsRead=0.9868, rowsWritten=0.5919."
+    },
+    {
+      "id": "KGX-EN02",
+      "dimension": "DIM-08",
+      "title": "Cloudflare Workers Free CPU <= 10ms P99 budget under mixed/cold-isolate/RS256/multipart load",
+      "status": "BLOCKED_W3_W4_CLOUD_RUNTIME",
+      "fixFile": "sandbox-lab/readiness/rate-limiter.mjs",
+      "evidence": [
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-10-58-152Z/receipt.json",
+        "reports/raw/w3-w4-cloudflare-2026-11-15T16-04-57-011Z/receipt.json"
+      ],
+      "notes": "Warm public burst hit p50=0.663ms/p99=0.756ms (n=2) in 2026-11-15T16-10-58-152Z, but fullSessionCpuTimeMs p95=30.057ms, p99=48.132ms (and prior burst n=19 hit p99=23.492ms). Production remains NO-GO until Paid Workers + full-cloud load test."
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "10 · Release Waves W1–W4 & Production NO-GO Boundary",
+    "subtitle": "W1 & W2 local 9/9 PASS; Free-tier Staging GATE-1..7 PASS (cleanup VERIFIED); giu Production NO-GO vi external bindings & KGX-EN02",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "lanes": [
+    {
+      "id": "w1w2",
+      "label": "W1 & W2 Local Multi-Runtime (DONE)",
+      "role": "worker"
+    },
+    {
+      "id": "w3",
+      "label": "W3 Cloud Staging & Bindings (BLOCKED_ENV)",
+      "role": "orchestrator"
+    },
+    {
+      "id": "w4",
+      "label": "W4 Disaster Drill & Owner Sign-Off (NO-GO)",
+      "role": "approver"
+    }
+  ],
+  "steps": [
+    {
+      "id": "w1",
+      "label": "[L] W1: Deterministic Core & Policy Suites",
+      "lane": "w1w2",
+      "kind": "start",
+      "description": "entrypoint, wave1 (Node+Bun+Workers), policy, scenario, auth & auth-worker regressions PASS.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "[L] W2: Readiness + SCEN-01..11 (9/9 Suites)",
+      "lane": "w1w2",
+      "kind": "action",
+      "description": "readiness-complete-test (22/22) + w3-w4-adapter-scenario-test (11/11), 9/9 suites PASS, NOT_IMPLEMENTED=0.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "reconcile",
+      "label": "[L] 48-Case Audit & 46-Oracle Reconciled",
+      "lane": "w1w2",
+      "kind": "action",
+      "description": "Tat ca 11 item NOT_IMPLEMENTED chuyen sang PASS_LOCAL; giu trung thuc 4 BLOCKED_ENVIRONMENT + 1 PARTIAL.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "w3-cpu",
+      "label": "[G] W3/W4 Free Staging GATE-1..7 + EN02",
+      "lane": "w3",
+      "kind": "decision",
+      "description": "GATE-1..7 PASS (cleanup VERIFIED); warm burst 0.756ms, mixed/full-session P99 23.492-48.132ms (>10ms Free -> KGX-EN02 open).",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "w3-bindings",
+      "label": "[G] W3: Live Access, R2, Images & Resend",
+      "lane": "w3",
+      "kind": "subprocess",
+      "description": "BLOCKED_EXTERNAL_PREREQUISITE: R2 (403/10042), Images (403), Access (appsCount=0), Resend (MISSING_ENV_SECRET).",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "w4-dr",
+      "label": "[G] W4: D1+KV Staging Drill & R2 DR Pending",
+      "lane": "w4",
+      "kind": "decision",
+      "description": "Live D1+KV restore drill PASS (GATE-5); full D1+R2 14d DR & Paid Workers load test cho Owner bat external bindings.",
+      "tags": [
+        "G"
+      ]
+    },
+    {
+      "id": "nogo",
+      "label": "[G] Current Verdict: PRODUCTION NO-GO",
+      "lane": "w4",
+      "kind": "terminal-failure",
+      "description": "productionEnabled=false; khong tu dong GO neu thieu bang chung cloud W3/W4 va duyet cua Owner.",
+      "tags": [
+        "G"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "from": "w1",
+      "to": "w2",
+      "label": "7/7 -> 8/8 suites",
+      "kind": "normal"
+    },
+    {
+      "from": "w2",
+      "to": "reconcile",
+      "label": "0 unimplemented items",
+      "kind": "branch-true"
+    },
+    {
+      "from": "reconcile",
+      "to": "w3-cpu",
+      "label": "pending cloud deploy",
+      "kind": "normal"
+    },
+    {
+      "from": "w3-cpu",
+      "to": "w3-bindings",
+      "label": "CPU <=10ms & latency OK",
+      "kind": "branch-true"
+    },
+    {
+      "from": "w3-bindings",
+      "to": "w4-dr",
+      "label": "adapters verified",
+      "kind": "branch-true"
+    },
+    {
+      "from": "reconcile",
+      "to": "nogo",
+      "label": "missing cloud creds/env",
+      "kind": "exception"
+    },
+    {
+      "from": "w3-cpu",
+      "to": "nogo",
+      "label": "W3 blocked / fail",
+      "kind": "branch-false"
+    },
+    {
+      "from": "w4-dr",
+      "to": "nogo",
+      "label": "pending owner approval",
+      "kind": "branch-false"
+    }
+  ]
+}

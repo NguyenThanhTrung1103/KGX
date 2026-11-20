@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "05 · Media ingestion & delivery",
+    "subtitle": "Toàn bộ R2/Images flow là target design, chưa chứng nhận production",
+    "description": "Nguồn: report261114-2337, SDD, DDD, TDD và lab. L=đã kiểm chứng local; P=đề xuất production; G=gate chưa xác minh. Không có production certification.",
+    "locale": "vi",
+    "visual_preset": "editorial",
+    "theme": "light",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "overview",
+        "title": "Tổng quan",
+        "narrative": "Hiện toàn bộ topology; nhãn L/P/G phân biệt local evidence và target design.",
+        "focus_nodes": []
+      },
+      {
+        "id": "ingest",
+        "title": "Ingest",
+        "narrative": "Nguồn private, validate trước, WebP variants tồn tại mới READY. Không hotlink URL CSV.",
+        "focus_nodes": [
+          "upload",
+          "validate-file",
+          "private-source",
+          "resize",
+          "variants",
+          "ready"
+        ]
+      },
+      {
+        "id": "deliver",
+        "title": "Serve safely",
+        "narrative": "Ảnh nháp chỉ preview Admin. Public request phải kiểm tham chiếu public trước đọc cache/R2.",
+        "focus_nodes": [
+          "request-img",
+          "check-public",
+          "deny",
+          "serve"
+        ]
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "admin",
+      "label": "Admin / browser",
+      "role": "user"
+    },
+    {
+      "id": "pipeline",
+      "label": "Worker + R2 + Images",
+      "role": "worker"
+    },
+    {
+      "id": "delivery",
+      "label": "Public media gateway",
+      "role": "system"
+    }
+  ],
+  "steps": [
+    {
+      "id": "upload",
+      "label": "[P] Upload / CSV URL",
+      "lane": "admin",
+      "kind": "start",
+      "description": "Upload có session/CSRF; remote URLs cần SSRF policy. | Nguồn: docs/SDD.md B.6"
+    },
+    {
+      "id": "validate-file",
+      "label": "[P] Byte / type / pixel check",
+      "lane": "pipeline",
+      "kind": "decision",
+      "description": "Input20MiB/40MP static JPEG/PNG/WebP; image processing Worker chưa kiểm. | Nguồn: docs/SDD.md B.6.1"
+    },
+    {
+      "id": "invalid",
+      "label": "[P] Reject / mark FAILED",
+      "lane": "pipeline",
+      "kind": "terminal-failure",
+      "description": "Không READY, không public original làm fallback. | Nguồn: docs/SDD.md E.3"
+    },
+    {
+      "id": "private-source",
+      "label": "[P] Lưu source riêng tư",
+      "lane": "pipeline",
+      "kind": "action",
+      "description": "R2 private object, không URL origin public. | Nguồn: docs/SDD.md B.6.2"
+    },
+    {
+      "id": "resize",
+      "label": "[P] Orient / strip / WebP",
+      "lane": "pipeline",
+      "kind": "action",
+      "description": "Images binding; strip GPS, giữ alpha, no upscale. | Nguồn: docs/SDD.md B.6.3"
+    },
+    {
+      "id": "variants",
+      "label": "[P] Lưu variants / checksums",
+      "lane": "pipeline",
+      "kind": "action",
+      "description": "Profiles480/960/1600/2400; actual width không vượt nguồn. | Nguồn: docs/TDD.md B.7"
+    },
+    {
+      "id": "ready",
+      "label": "[P] Metadata → READY",
+      "lane": "pipeline",
+      "kind": "terminal-success",
+      "description": "Commit metadata sau khi variants bắt buộc tồn tại; DB/storage không cùng transaction. | Nguồn: docs/SDD.md E.3"
+    },
+    {
+      "id": "request-img",
+      "label": "[P] GET media variant",
+      "lane": "admin",
+      "kind": "start",
+      "description": "Browser chỉ dùng media ID/profile, không object keys. | Nguồn: docs/SDD.md B.6.2"
+    },
+    {
+      "id": "check-public",
+      "label": "[P] READY + public ref?",
+      "lane": "delivery",
+      "kind": "decision",
+      "description": "Query D1 refs. Draft-only trả404; shared asset public nếu còn ref public. | Nguồn: docs/SDD.md B.6.2"
+    },
+    {
+      "id": "deny",
+      "label": "[P] 404 · public denied",
+      "lane": "delivery",
+      "kind": "terminal-failure",
+      "description": "Preview riêng bắt buộc Admin session; không chuyển public request sang preview. | Nguồn: docs/SDD.md B.6.2"
+    },
+    {
+      "id": "serve",
+      "label": "[P] Read R2 → serve WebP",
+      "lane": "delivery",
+      "kind": "terminal-success",
+      "description": "Kiểm quyền trước cache/object read. MVP response no-store; không bypass auth bằng CDN. | Nguồn: docs/SDD.md B.6.2"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "upload",
+      "to": "validate-file",
+      "label": "Authenticated input"
+    },
+    {
+      "from": "validate-file",
+      "to": "invalid",
+      "label": "Sai file / quá giới hạn",
+      "kind": "branch-false"
+    },
+    {
+      "from": "validate-file",
+      "to": "private-source",
+      "label": "Hợp lệ",
+      "kind": "branch-true"
+    },
+    {
+      "from": "private-source",
+      "to": "resize",
+      "label": "Private source bytes"
+    },
+    {
+      "from": "resize",
+      "to": "variants",
+      "label": "WebP buffers"
+    },
+    {
+      "from": "resize",
+      "to": "invalid",
+      "label": "Processor lỗi",
+      "kind": "exception"
+    },
+    {
+      "from": "variants",
+      "to": "ready",
+      "label": "Variants đã tồn tại"
+    },
+    {
+      "from": "request-img",
+      "to": "check-public",
+      "label": "Mỗi public request"
+    },
+    {
+      "from": "ready",
+      "to": "check-public",
+      "label": "Điều kiện READY; chưa tự public"
+    },
+    {
+      "from": "check-public",
+      "to": "deny",
+      "label": "Không có public ref",
+      "kind": "branch-false"
+    },
+    {
+      "from": "check-public",
+      "to": "serve",
+      "label": "Có ref công khai",
+      "kind": "branch-true"
+    }
+  ]
+}

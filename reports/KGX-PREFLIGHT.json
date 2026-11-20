@@ -1,0 +1,96 @@
+{
+  "timestamp": "2026-11-15T04:11:11.811Z",
+  "authenticated": true,
+  "accountCount": 1,
+  "accountIdentifier": "[withheld]",
+  "permissions": [
+    "user:read",
+    "offline_access",
+    "account:read",
+    "workers:write",
+    "workers_kv:write",
+    "workers_routes:write",
+    "workers_scripts:write",
+    "workers_tail:read",
+    "d1:write",
+    "pages:write",
+    "zone:read",
+    "ssl_certs:write",
+    "ai:write",
+    "ai-search:write",
+    "ai-search:run",
+    "queues:write",
+    "pipelines:write",
+    "secrets_store:write",
+    "artifacts:write",
+    "flagship:write",
+    "containers:write",
+    "cloudchamber:write",
+    "connectivity:admin",
+    "email_routing:write",
+    "email_sending:write",
+    "browser:write"
+  ],
+  "wrangler": "4.85.0",
+  "workers": {
+    "httpStatus": 200,
+    "names": [
+      "kgx-architecture-studio",
+      "notebooklm-knowledge-mcp",
+      "oops-la-bookstore",
+      "trungnt1103-mcp-chatgpt",
+      "youtube-vi-transcript-nt1103"
+    ],
+    "errors": []
+  },
+  "d1": {
+    "httpStatus": 200,
+    "databases": [
+      {
+        "name": "kgx-atelier-db",
+        "uuid": "e88fc3e1-ea6a-496b-8bc0-d3ca9488826e",
+        "bytes": 245760
+      },
+      {
+        "name": "oopsla-db",
+        "uuid": "3c078acc-b184-480b-81c4-58bc7b1c73c5",
+        "bytes": 65536
+      }
+    ],
+    "errors": []
+  },
+  "billing": {
+    "httpStatus": 403,
+    "subscriptions": [],
+    "errors": [
+      {
+        "code": 10000,
+        "message": "Authentication error"
+      }
+    ]
+  },
+  "usage": {
+    "d1": {
+      "httpStatus": 200,
+      "status": "AVAILABLE",
+      "totals": {
+        "rowsRead": 76,
+        "rowsWritten": 110
+      }
+    },
+    "workers": {
+      "httpStatus": 200,
+      "status": "AVAILABLE",
+      "totals": {
+        "errors": 0,
+        "requests": 18
+      }
+    }
+  },
+  "proposal": {
+    "worker": "kgx-perf-20261115-r0-worker",
+    "database": "kgx-perf-20261115-r0-db",
+    "collision": false
+  },
+  "creationPermission": "Scopes inspected only; resource creation not attempted before approval"
+}

@@ -1,0 +1,110 @@
+{
+  "runId": "2026-11-15T15-33-37-323Z",
+  "stamp": "20261115-153337",
+  "status": "FAILED",
+  "production": "NO-GO",
+  "readinessProfileProductionEnabled": false,
+  "scope": "Ephemeral Cloudflare Free-tier W3/W4 staging gate (Workers + D1 + KV + GraphQL Analytics + backup/restore drill); external paid/dashboard-only prerequisites reported authentically",
+  "naming": {
+    "workerName": "kgx-w3w4-20261115-153337-worker",
+    "dbName": "kgx-w3w4-20261115-153337-db",
+    "kvTitle": "kgx-w3w4-20261115-153337-anchor-kv"
+  },
+  "preflight": {
+    "existingWorkerCount": 5,
+    "existingDbCount": 2,
+    "existingKvCount": 0,
+    "protectedVerified": true
+  },
+  "externalGates": {
+    "workers": {
+      "status": "SUPPORTED",
+      "liveWorkerCount": 5
+    },
+    "d1": {
+      "status": "SUPPORTED",
+      "liveDbCount": 2
+    },
+    "kv": {
+      "status": "SUPPORTED",
+      "liveKvCount": 0
+    },
+    "graphqlAnalytics": {
+      "status": "SUPPORTED",
+      "baselineUsage": {
+        "requests": 7880,
+        "errors": 0,
+        "cpuTimeUs": 10857991,
+        "rowsRead": 58629,
+        "rowsWritten": 33803
+      }
+    },
+    "r2": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10042,
+          "message": "Please enable R2 through the Cloudflare Dashboard."
+        }
+      ]
+    },
+    "images": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/images/subresources/v1/subresources/stats/methods/get"
+        }
+      ]
+    },
+    "cloudflareAccessLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "appsHttpStatus": 200,
+      "appsCount": 0,
+      "orgHttpStatus": 403,
+      "orgErrors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/zero_trust/subresources/organizations/methods/list"
+        }
+      ]
+    },
+    "billingProfile": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "httpStatus": 403,
+      "errors": [
+        {
+          "code": 10000,
+          "message": "Authentication error",
+          "documentation_url": "https://developers.cloudflare.com/api/resources/billing/subresources/profiles/methods/get"
+        }
+      ]
+    },
+    "resendLive": {
+      "status": "BLOCKED_EXTERNAL_PREREQUISITE",
+      "reason": "MISSING_ENV_SECRET: RESEND_API_KEY not configured"
+    }
+  },
+  "provisioning": {
+    "dbCreated": true,
+    "kvCreated": true
+  },
+  "gates": [],
+  "telemetry": null,
+  "headroom": null,
+  "cleanup": {
+    "status": "VERIFIED",
+    "at": "2026-11-15T15:34:43.365Z",
+    "workerAbsent": true,
+    "databaseAbsent": true,
+    "kvAbsent": true,
+    "protectedWorkersPreserved": true,
+    "protectedDatabasesPreserved": true
+  },
+  "rawDirectory": "reports/raw/w3-w4-cloudflare-2026-11-15T15-33-37-323Z",
+  "error": "Error: wrangler deploy failed (exit 1): \n ⛅️ wrangler 4.85.0 (update available 4.162.0)\n──────────────────────────────────────────────\nTotal Upload: 275.00 KiB / gzip: 63.29 KiB\nYour Worker has access to the following bindings:\nBinding                                                                              Resource                  \nenv.RECOVERY_ANCHOR_KV (9b3643ddddd34efa93edc07cfc689783)                            KV Namespace              \nenv.DB (kgx-w3w4-20261115-153337-db)                                                 D1 Database               \nenv.ARCH (\"R0\")                                                                      Environment Variable      \nenv.READINESS_ENABLED (\"true\")                                                       Environment Variable      \nenv.PRODUCTION_COMPOSITION_ENABLED (\"true\")                                          Environment Variable      \nenv.ALLOW_STAGING_JWKS_OVERRIDE (\"true\")                                             Environment Variable      \nenv.ALLOW_KV_LEDGER_SUBSTITUTE (\"true\")                                              Environment Variable      \nenv.CONFORMANCE_VERIFIED (\"true\")                                                    Environment Variable      \nenv.ACCESS_ISSUER (\"https://access-staging.kgx.example.in...\")                       Environment Variable      \nenv.ACCESS_AUDIENCE (\"kgx-w3w4-staging-aud\")                                         Environment Variable      \nenv.ACCESS_ALLOWED_SUBJECTS (\"w3w4-staging-admin\")                                   Environment Variable      \nenv.ALLOWED_HOSTS (\"kgx-w3w4-20261115-153337-worker.trung...\")                       Environment Variable      \nenv.ACCESS_JWKS_JSON (\"{\"keys\":[{\"key_ops\":[\"verify\"],\"ext\":...\")                    Environment Variable      \nenv.PRODUCTION_MODE (\"false\")                                                        Environment Variable      \n\nUploaded kgx-w3w4-20261115-153337-worker (4.87 sec)\n\n\u001b[31mX \u001b[41;31m[\u001b[41;97mERROR\u001b[41;31m]\u001b[0m \u001b[1mA request to the Cloudflare API (/accounts/[REDACTED_ACCOUNT_ID]/workers/scripts/kgx-w3w4-20261115-153337-worker/subdomain) failed.\u001b[0m\n\n  This Worker does not exist on your account. [code: 10007]\n  \n  If you think this is a bug, please open an issue at: \u001b[4mhttps://github.com/cloudflare/workers-sdk/issues/new/choose\u001b[0m\n\n\n🪵  Logs were written to \"C:\\Users\\nguyen.thanh-trung9\\AppData\\Roaming\\xdg.config\\.wrangler\\logs\\wrangler-2026-11-15_15-34-31_753.log\"\n\n    at deployWorkerWithCpuCheck (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:337:11)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-staging-gate.mjs:601:25"
+}

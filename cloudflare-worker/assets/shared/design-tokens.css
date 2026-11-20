@@ -1,0 +1,211 @@
+/* ==========================================================================
+   AUTO-GENERATED FILE — DO NOT EDIT DIRECTLY
+   Source: design-system/tokens.json
+   Command: npm run tokens:build
+   ========================================================================== */
+
+:root {
+  /* Colors: brand */
+  --kgx-green: #236130;
+  --kgx-green-deep: #15391D;
+  --kgx-green-tint: rgba(35, 97, 48, 0.08);
+  --kgx-green-tint-strong: rgba(35, 97, 48, 0.22);
+  --kgx-green-border-soft: rgba(35, 97, 48, 0.35);
+  --kgx-grey-logo: #888B8D;
+
+  /* Colors: surface */
+  --kgx-paper: #F4F1EA;
+  --kgx-vellum: #FAF8F3;
+  --kgx-surface-elevated: #FAF8F3;
+  --kgx-white: #FFFFFF;
+  --kgx-limestone: #EAE5DA;
+  --kgx-limestone-deep: #DFD9CC;
+
+  /* Colors: text */
+  --kgx-ink: #171715;
+  --kgx-muted: #565249;
+  --kgx-muted-brand: #6B675E;
+
+  /* Colors: border */
+  --kgx-line: #D4CEC2;
+  --kgx-line-subtle: rgba(23, 23, 21, 0.11);
+  --kgx-line-strong: #171715;
+
+  /* Colors: dark */
+  --kgx-charcoal: #141815;
+  --kgx-dark-bg: #141815;
+  --kgx-dark-deep: #0F1210;
+  --kgx-dark-elevated: #1C211D;
+  --kgx-dark-ink: #F4F1EA;
+  --kgx-dark-muted: #B6B1A5;
+  --kgx-dark-muted-soft: #D5D0C5;
+  --kgx-dark-muted-alt: #ADA79B;
+  --kgx-dark-muted-dim: #8E8A80;
+  --kgx-dark-hairline-alt: #CFCAC0;
+  --kgx-dark-accent: #9CC0A4;
+  --kgx-dark-accent-tint: rgba(156, 192, 164, 0.08);
+  --kgx-dark-line: rgba(244, 241, 234, 0.14);
+  --kgx-dark-line-subtle: rgba(244, 241, 234, 0.05);
+  --kgx-dark-line-hover: rgba(244, 241, 234, 0.08);
+  --kgx-dark-grid-line: rgba(244, 241, 234, 0.03);
+  --kgx-dark-scrim: rgba(20, 24, 21, 0.9);
+  --kgx-dark-backdrop: rgba(20, 24, 21, 0.72);
+  --kgx-dark-border-soft: rgba(244, 241, 234, 0.35);
+
+  /* Colors: status */
+  --status-success: #236130;
+  --status-success-deep: #12351A;
+  --status-success-bg: #E7F0E9;
+  --status-info: #234F63;
+  --status-info-bg: #E6EEF2;
+  --status-warn: #875912;
+  --status-warn-bg: #F6EFE0;
+  --status-danger: #8E251F;
+  --status-danger-deep: #7F1D1D;
+  --status-danger-bg: #F9E9E8;
+
+  /* Colors: mineral */
+  --mineral-forest: #236130;
+  --mineral-pine: #35583D;
+  --mineral-slate: #26546B;
+  --mineral-ochre: #875912;
+  --mineral-terracotta: #964222;
+  --mineral-walnut: #5E493A;
+  --mineral-oxide: #8E251F;
+
+  /* Typography */
+  --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing (4px base grid) */
+  --kgx-space-1: 4px;
+  --kgx-space-2: 8px;
+  --kgx-space-3: 12px;
+  --kgx-space-4: 16px;
+  --kgx-space-5: 20px;
+  --kgx-space-6: 24px;
+  --kgx-space-8: 32px;
+  --kgx-space-10: 40px;
+  --kgx-space-11: 44px;
+  --kgx-space-12: 48px;
+  --kgx-space-16: 64px;
+  --kgx-space-24: 96px;
+
+  /* Layout & Geometry */
+  --container-max: 1420px;
+  --container-padding-x: 44px;
+  --header-height: 82px;
+  --section-padding-y: 96px;
+  --section-padding-y-mobile: 64px;
+  --radius-editorial: 0px;
+  --radius-admin: 0px;
+  --focus-ring: 2px solid var(--kgx-green);
+
+  /* Motion */
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
+}
+
+/* Optional Studio Dusk Theme (only when triggered via ?tweaks=1) */
+[data-theme="studio-dusk"] {
+  --kgx-paper: #151816;
+  --kgx-vellum: #1D211E;
+  --kgx-surface-elevated: #1D211E;
+  --kgx-limestone: #222723;
+  --kgx-ink: #F4F1EA;
+  --kgx-muted: #BEB9AD;
+  --kgx-line: #323833;
+  --kgx-line-subtle: rgba(244, 241, 234, 0.13);
+  --kgx-line-strong: #EAE5DA;
+  --kgx-green: #3A8A4B;
+  --kgx-green-deep: #2C6E3B;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: var(--kgx-green);
+  color: var(--kgx-white);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background-color: var(--kgx-paper);
+  color: var(--kgx-ink);
+  font-size: 15.5px;
+  line-height: 1.7;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.font-sans {
+  font-family: var(--font-sans);
+}
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Universal Accessible Keyboard Focus Ring (WCAG 2.4.7) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 20px;
+  z-index: 10000;
+  background: var(--kgx-green);
+  color: var(--kgx-white);
+  padding: 12px 20px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Reduced Motion Compliance (WCAG 2.3.3) */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

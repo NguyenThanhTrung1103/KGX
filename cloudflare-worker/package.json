@@ -1,0 +1,12 @@
+{
+  "name": "kgx-architecture-studio-worker",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync": "node sync-assets-and-seed.mjs",
+    "db:remote": "npx wrangler d1 execute kgx-atelier-db --remote --file=./schema.sql",
+    "deploy": "node sync-assets-and-seed.mjs && npx wrangler deploy",
+    "rollback": "npx wrangler rollback"
+  }
+}

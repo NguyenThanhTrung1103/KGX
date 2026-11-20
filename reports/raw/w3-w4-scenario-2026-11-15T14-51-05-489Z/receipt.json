@@ -1,0 +1,105 @@
+{
+  "runId": "2026-11-15T14-51-05-489Z",
+  "node": "v24.14.1",
+  "production": "NO-GO",
+  "scope": "Local multi-runtime W3/W4 cloud-adapter conformance & SCEN-01..10 edge-case suite (Node SQLite + Workers Miniflare D1/R2/KV)",
+  "sourceBefore": {
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/orchestrator.mjs": "35672146182ce996b9a90fb155d59ea66f104ea56c1f88131c891c88f9f82afe",
+    "sandbox-lab/readiness/csv-import.mjs": "2c766f4d3b459586b8411626a984aaf0f6ea3d4263a55a9e2036c8bcf1bd4b4f",
+    "sandbox-lab/readiness/rate-limiter.mjs": "f6386aabe04b33e99e6fff9eaaf2fcdccb2472dc5cc3766318d42caf11db3fe4",
+    "sandbox-lab/readiness/admin-composition.mjs": "63bf17cb093ada69433324e3c554916a07db97271c76c47fb72efc67652a30fc",
+    "sandbox-lab/readiness/multipart.mjs": "e9e2adac141712a4f8a25662bf85bc7c091b000e3e558638ef2491c0804529f3",
+    "sandbox-lab/readiness/cloud-adapters.mjs": "5c78a507af154e35c1eb9d82f516dea4ff60d842ef4b3139bc57eb459c7214e4",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/w3-w4-adapter-scenario-test.mjs": "8096040a60f53e94aea3f2fa72052847897f2e3e1414810522cf505b21ae139b"
+  },
+  "sourceAfter": {
+    "sandbox-lab/readiness/service.mjs": "1be5a17acb29e6fc1580df21c26409e5b45bc8511486e1c49df7c208da43c948",
+    "sandbox-lab/readiness/orchestrator.mjs": "35672146182ce996b9a90fb155d59ea66f104ea56c1f88131c891c88f9f82afe",
+    "sandbox-lab/readiness/csv-import.mjs": "2c766f4d3b459586b8411626a984aaf0f6ea3d4263a55a9e2036c8bcf1bd4b4f",
+    "sandbox-lab/readiness/rate-limiter.mjs": "f6386aabe04b33e99e6fff9eaaf2fcdccb2472dc5cc3766318d42caf11db3fe4",
+    "sandbox-lab/readiness/admin-composition.mjs": "63bf17cb093ada69433324e3c554916a07db97271c76c47fb72efc67652a30fc",
+    "sandbox-lab/readiness/multipart.mjs": "e9e2adac141712a4f8a25662bf85bc7c091b000e3e558638ef2491c0804529f3",
+    "sandbox-lab/readiness/cloud-adapters.mjs": "5c78a507af154e35c1eb9d82f516dea4ff60d842ef4b3139bc57eb459c7214e4",
+    "sandbox-lab/worker.mjs": "8bd9d8a7c87f7aee56dcf408a3dfd7f6711c34b78bee7dcaf4561ca45537f16e",
+    "sandbox-lab/w3-w4-adapter-scenario-test.mjs": "8096040a60f53e94aea3f2fa72052847897f2e3e1414810522cf505b21ae139b"
+  },
+  "unchanged": true,
+  "results": [
+    {
+      "runtime": "Node-real-SQLite",
+      "checks": [
+        {
+          "id": "SCEN-01",
+          "name": "gcObject handles { present: false } and completes finalize() to DELETED",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-02",
+          "name": "GC_SWEEP respects externalUnits=1 cap without livelocking when draining objects across ticks",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-03",
+          "name": "Resend adapter classifies 200 CONFIRMED, 422 PERMANENT_FAILURE (no retry), 429 retryAfter & 503 UNKNOWN",
+          "status": "FAIL",
+          "error": "Error: UNIQUE constraint failed: admin_users.identity_issuer, admin_users.identity_subject\n    at Object.batch (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:68:74)\n    at seedBaselineReady (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:223:12)\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:316:13\n    at check (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:246:13)\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:311:11"
+        },
+        {
+          "id": "SCEN-05",
+          "name": "SSRF guard blocks expanded IPv6 loopback, ::ffff AWS metadata, NAT64, multicast & trailing dot",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-06",
+          "name": "Rate limiter unifies ::ffff:203.0.113.5, ::ffff:cb00:7105 & 203.0.113.5 and blocks 0.0.0.0/::",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-09",
+          "name": "Multipart rejects non-CRLF preamble smuggling and duplicate Content-Disposition attributes",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'VALIDATION_FAILED'\n- 'MALFORMED_MULTIPART'\n\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:431:14\n    at async check (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:246:7)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:424:5"
+        },
+        {
+          "id": "SCEN-10",
+          "name": "Cloud adapters (R2 immutable ledger, KV trust anchor, Workers IMAGES) + worker.mjs KGX-EN01 fail-closed",
+          "status": "PASS"
+        },
+        {
+          "id": "SCEN-04-07-08",
+          "name": "Admin HTTP PUT homepage clears MARKED GC, mediaPublic serves homepage ref & lead PATCH/DELETE guards",
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "runtime": "Workers-Miniflare-D1-R2-KV",
+      "checks": [
+        {
+          "id": "WORKERS-R2-AUTH-SCEN04-07",
+          "name": "Miniflare Workers auth, R2Bucket /media/:id/w960 & homepage GC cancel pass",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n403 !== 200\n\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:701:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:615:7)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:699:5"
+        },
+        {
+          "id": "WORKERS-R2-KV-RESTORE-DRILL",
+          "name": "Miniflare Workers real R2 ledger + KV trust anchor + restore replay pass & rollback fails",
+          "status": "FAIL",
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n403 !== 202\n\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:754:14\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at async check (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:615:7)\n    at async file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:739:5"
+        },
+        {
+          "id": "WORKERS-SCHEDULED-FAILCLOSED-AND-SCEN06-09",
+          "name": "Workers scheduled fails closed without Resend secret + multipart/ratelimit edge cases pass",
+          "status": "FAIL",
+          "error": "TypeError: mf.dispatchScheduled is not a function\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:807:37\n    at waitForActual (node:assert:632:21)\n    at strict.rejects (node:assert:769:31)\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:807:20\n    at check (file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:615:13)\n    at file:///D:/VibeCode/KGX/sandbox-lab/w3-w4-adapter-scenario-test.mjs:806:11\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "PASS": 6,
+    "FAIL": 5
+  }
+}

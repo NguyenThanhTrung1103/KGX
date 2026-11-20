@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "08 · Schema & Additive Migrations (M-001..M-003)",
+    "subtitle": "M-001 va M-002 giu nguyen hash; M-003 bo sung 7 bang + append-only triggers kem kiem tra SHA-256",
+    "description": "KGX Workers/Hono + D1 post-readiness v2.2. [L] Local multi-runtime verified 9/9 suites (Node, Bun, Workers Miniflare D1/R2/KV); [S] Free-tier Cloud Staging GATE-1..7 PASS; [P] Production adapter target; [G] Open W3/W4 external & EN02 gate (Production NO-GO).",
+    "locale": "vi",
+    "visual_preset": "classic",
+    "theme": "light",
+    "animation": "none",
+    "views": []
+  },
+  "components": [
+    {
+      "id": "canon-sql",
+      "label": "[L] schema.sqlite.sql (Canonical MVP)",
+      "role": "database",
+      "layer": 0,
+      "description": "leads, projects, project_media, media_assets, sessions, rate_limit_windows, transaction_assertions.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "splitter",
+      "label": "[L] sql-splitter.mjs",
+      "role": "backend",
+      "layer": 0,
+      "description": "Pure Web-API SQLite statement parser giu nguyen trigger BEGIN...END cho Miniflare D1.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "m001",
+      "label": "[L] M-next-readiness-001.sql",
+      "role": "database",
+      "layer": 1,
+      "description": "asset_generations, asset_objects (immutable trigger), pins, quotas, provider_intents, ledger_exports.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "m002",
+      "label": "[L] M-next-readiness-002-approved-profile.sql",
+      "role": "database",
+      "layer": 2,
+      "description": "Khoa APPROVED_DESIGN_PROFILE (production_enabled=0) theo TD-05 & P01..P12.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "m003",
+      "label": "[L] M-next-readiness-003-full-readiness.sql",
+      "role": "database",
+      "layer": 3,
+      "description": "readiness_migration_checksums, cutover_gates, key_versions, signatures, recovery_checkpoints (append-only), restore_barriers, backup_objects.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "chk-ver",
+      "label": "[L] verifyAndRecordMigrations",
+      "role": "auth",
+      "layer": 4,
+      "description": "Tinh SHA-256 SQL; chan ngay 503 MIGRATION_CHECKSUM_MISMATCH neu file bi sua.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "rt-gate",
+      "label": "[L] assertReady / assertFullReady",
+      "role": "auth",
+      "layer": 4,
+      "description": "Runtime yeu cau du 3 migration markers truoc khi mo production/orchestrator.",
+      "tags": [
+        "L"
+      ]
+    },
+    {
+      "id": "d1-exec",
+      "label": "[L] Node SQLite / Workers Miniflare D1",
+      "role": "storage",
+      "layer": 5,
+      "description": "Ca hai runtime deu ap dung va kiem chung thanh cong chuoi schema + M-001..M-003.",
+      "tags": [
+        "L"
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "id": "migration-chain",
+      "label": "Immutable Additive Migration Chain (M-001 & M-002 frozen)",
+      "role": "trust-boundary",
+      "components": [
+        "canon-sql",
+        "m001",
+        "m002",
+        "m003"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "from": "canon-sql",
+      "to": "m001",
+      "label": "additive FK tables",
+      "kind": "sync"
+    },
+    {
+      "from": "m001",
+      "to": "m002",
+      "label": "profile seed",
+      "kind": "sync"
+    },
+    {
+      "from": "m002",
+      "to": "m003",
+      "label": "full readiness tables + triggers",
+      "kind": "sync"
+    },
+    {
+      "from": "splitter",
+      "to": "m003",
+      "label": "split BEGIN..END",
+      "kind": "sync"
+    },
+    {
+      "from": "m001",
+      "to": "chk-ver",
+      "label": "SHA-256 record",
+      "kind": "sync"
+    },
+    {
+      "from": "m003",
+      "to": "chk-ver",
+      "label": "SHA-256 verify",
+      "kind": "sync"
+    },
+    {
+      "from": "chk-ver",
+      "to": "rt-gate",
+      "label": "3 markers OK",
+      "kind": "sync"
+    },
+    {
+      "from": "rt-gate",
+      "to": "d1-exec",
+      "label": "parity Node & D1",
+      "kind": "sync"
+    }
+  ]
+}

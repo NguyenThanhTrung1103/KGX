@@ -1,0 +1,506 @@
+{
+  "version": "1.2",
+  "mode": "one-shot",
+  "sourceDocuments": [
+    "docs/TDD.md",
+    "docs/SANDBOX_REPORT.md"
+  ],
+  "dimensionsAnalyzed": [
+    "User Types",
+    "Input Extremes",
+    "Timing",
+    "Scale",
+    "State Transitions",
+    "Environment",
+    "Error Cascades",
+    "Authorization",
+    "Data Integrity",
+    "Integration",
+    "Data Protection",
+    "Business Logic"
+  ],
+  "dimensionsSkipped": [],
+  "scenarios": [
+    {
+      "id": "UT01",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "title": "Visitor truy cập quản trị",
+      "trigger": "Không có capability/session, GET /lab/counts và POST /lab/import.",
+      "expected": "401 và không thay DB.",
+      "trace": "FR-13 / TDD C.2",
+      "implementation": "UT01"
+    },
+    {
+      "id": "UT02",
+      "dimension": "User Types",
+      "severity": "High",
+      "title": "Cùng người, hai nhu cầu",
+      "trigger": "Hai key UUID khác nhau cùng số điện thoại.",
+      "expected": "Hai lead và hai jobs độc lập.",
+      "trace": "DR-I03 / TDD D.3",
+      "implementation": "UT02"
+    },
+    {
+      "id": "UT03",
+      "dimension": "User Types",
+      "severity": "High",
+      "title": "Bot phân tán và rate limit",
+      "trigger": "Burst hợp lệ từ nhiều identities rồi vượt bucket policy.",
+      "expected": "429 đúng bucket; không mất request đã commit.",
+      "trace": "NFR-04 / TDD B.4",
+      "implementation": null
+    },
+    {
+      "id": "UT04",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "title": "Phiên Admin bị thu hồi",
+      "trigger": "Login, revoke/logout rồi dùng lại cookie trên Inbox/preview.",
+      "expected": "401, không lộ dữ liệu nội bộ.",
+      "trace": "FR-13 / TDD H.1",
+      "implementation": null
+    },
+    {
+      "id": "IE01",
+      "dimension": "Input Extremes",
+      "severity": "Medium",
+      "title": "JSON hợp lệ sai kiểu",
+      "trigger": "Gửi null, [], 0 và JSON string vào form.",
+      "expected": "422 thống nhất, không nhầm parse error400.",
+      "trace": "TDD C.1-C.3",
+      "implementation": "IE01"
+    },
+    {
+      "id": "IE02",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "title": "Unicode code-point boundary",
+      "trigger": "Tên120 emoji rồi121 emoji, phone hợp lệ.",
+      "expected": "120 accepted;121 rejected theo JSON Schema maxLength.",
+      "trace": "TDD C.1 / OpenAPI LeadSubmit",
+      "implementation": "IE02"
+    },
+    {
+      "id": "IE03",
+      "gate": "PILOT_DIAGNOSTIC",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "title": "UTF-8 byte boundary",
+      "trigger": "JSON lớn hơn8192 bytes nhưng dưới8192 UTF-16 code units.",
+      "expected": "413 trước validation domain; đọc có giới hạn byte.",
+      "trace": "TDD B.4 / bounded input",
+      "implementation": "IE03"
+    },
+    {
+      "id": "IE04",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "title": "UUID giả vượt regex",
+      "trigger": "Idempotency-Key gồm36 dấu gạch ngang.",
+      "expected": "422; không tạo lead/job.",
+      "trace": "OpenAPI IdempotencyKey",
+      "implementation": "IE04"
+    },
+    {
+      "id": "TM01",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "title": "Retry storm cùng payload",
+      "trigger": "64 request đồng thời cùng UUID/payload.",
+      "expected": "Một lead/job, cùng receipt, không5xx.",
+      "trace": "DR-I02/04 / BM-05",
+      "implementation": "TM01"
+    },
+    {
+      "id": "TM02",
+      "dimension": "Timing",
+      "severity": "High",
+      "title": "Hai payload tranh một key",
+      "trigger": "64 request cùng key, hai tên khác, phát cùng barrier.",
+      "expected": "Một payload thắng, bên khác409; không503 do unique race.",
+      "trace": "TDD D.3 / DR-I02",
+      "implementation": "TM02"
+    },
+    {
+      "id": "TM03",
+      "dimension": "Timing",
+      "severity": "High",
+      "title": "Import race cùng mã",
+      "trigger": "Bốn request import cùng8 code/slug đồng thời.",
+      "expected": "Không overwrite/duplicate, outcomes201 hoặc409 rõ ràng.",
+      "trace": "DR-C01/04 / BM-08",
+      "implementation": "TM03"
+    },
+    {
+      "id": "TM04",
+      "dimension": "Timing",
+      "severity": "High",
+      "title": "Fencing token từng hợp lệ",
+      "trigger": "Seed token mới thay token cũ, owner cũ complete rồi owner mới complete.",
+      "expected": "Token cũ409, token mới200.",
+      "trace": "TDD B.6",
+      "implementation": "TM04"
+    },
+    {
+      "id": "SC01",
+      "dimension": "Scale",
+      "severity": "High",
+      "title": "CSV501 records",
+      "trigger": "Import501 rows hợp lệ.",
+      "expected": "413, zero newly created records.",
+      "trace": "TDD E.1 / FR-06",
+      "implementation": "SC01"
+    },
+    {
+      "id": "SC02",
+      "dimension": "Scale",
+      "severity": "Medium",
+      "title": "CSV không có data row",
+      "trigger": "Chỉ header, hoặc file rỗng.",
+      "expected": "422, không batch/bài giả.",
+      "trace": "TDD E.1",
+      "implementation": "SC02"
+    },
+    {
+      "id": "SC03",
+      "dimension": "Scale",
+      "severity": "High",
+      "title": "Burst100 đọc đồng thời",
+      "trigger": "100 request cùng lúc, list và detail public.",
+      "expected": "Không5xx/draft leakage; ghi latency, không giả SLA.",
+      "trace": "BM-01/06",
+      "implementation": "SC03"
+    },
+    {
+      "id": "SC04",
+      "dimension": "Scale",
+      "severity": "High",
+      "title": "Pagination và filter boundary",
+      "trigger": "Dataset10000 bài, limit1/100/101, cursor đổi filter.",
+      "expected": "Keyset đúng, không trùng/bỏ, reject cursor sai.",
+      "trace": "TDD C.1",
+      "implementation": null
+    },
+    {
+      "id": "ST01",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "title": "Crash state: RUNNING hết lease",
+      "trigger": "Seed RUNNING lease_until=0, attempts1; worker khác claim.",
+      "expected": "Reclaim cùng job/token mới; không kẹt RUNNING.",
+      "trace": "DR-N01 / TDD B.6",
+      "implementation": "ST01"
+    },
+    {
+      "id": "ST02",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "title": "Retry budget đã cạn",
+      "trigger": "Seed due PENDING job attempts5; claim.",
+      "expected": "Không chạy attempt6; trạng thái terminal/quan sát được.",
+      "trace": "TDD B.6",
+      "implementation": "ST02"
+    },
+    {
+      "id": "ST03",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "title": "Job đã hoàn tất không replay",
+      "trigger": "Seed SUCCEEDED job rồi claim và complete lại.",
+      "expected": "Không claim job completed; complete lại409.",
+      "trace": "TDD B.6 / at-least-once",
+      "implementation": "ST03"
+    },
+    {
+      "id": "ST04",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "title": "Restart giữa import row commit",
+      "trigger": "Kill runner sau Project insert/trước row success rồi resume.",
+      "expected": "Atomic rollback hoặc row success; không bài mồ côi/trùng.",
+      "trace": "DR-C04 / DV-18",
+      "implementation": null
+    },
+    {
+      "id": "EN01",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "title": "CSV UTF-8 BOM",
+      "trigger": "Narrow fixture CSV có BOM trước header.",
+      "expected": "Import một nháp, không lỗi header.",
+      "trace": "TDD E.1",
+      "implementation": "EN01"
+    },
+    {
+      "id": "EN02",
+      "dimension": "Environment",
+      "severity": "High",
+      "title": "Invalid UTF-8 JSON",
+      "trigger": "Byte0xFF bên trong JSON name.",
+      "expected": "400 malformed input; không silently thay bằng replacement char rồi lưu.",
+      "trace": "TDD C.1 UTF-8 / input integrity",
+      "implementation": "EN02"
+    },
+    {
+      "id": "EN03",
+      "dimension": "Environment",
+      "severity": "High",
+      "title": "Resource cap và peak process tree",
+      "trigger": "Cùng memory/CPU cap, gồm runner/image native process; đo idle/peakRSS.",
+      "expected": "Không OOM; so footprint cùng feature completeness.",
+      "trace": "TDD G.1/G.5",
+      "implementation": null
+    },
+    {
+      "id": "EN04",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "title": "Browser yếu/no-JS/cold start",
+      "trigger": "No-JS, mobile CPU thấp, screen reader, cold HTTPS request.",
+      "expected": "Đọc public/form/keyboard usable; đo riêng cold.",
+      "trace": "NFR-01/02 / BM-02",
+      "implementation": null
+    },
+    {
+      "id": "EC01",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "title": "DB lỗi sau tạo lead/job",
+      "trigger": "Inject CHECK failure sau hai INSERT.",
+      "expected": "503 và cả lead/job rollback.",
+      "trace": "DR-I04 / TDD E.3",
+      "implementation": "EC01"
+    },
+    {
+      "id": "EC02",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "title": "SQLite writer lock quá timeout",
+      "trigger": "Connection test giữ writer lock6.5s, gửi lead.",
+      "expected": "Bounded wait,201 sau recover hoặc503; không500/partial write.",
+      "trace": "TDD B.5/C.3",
+      "implementation": "EC02"
+    },
+    {
+      "id": "EC03",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "title": "Ảnh hỏng không poison service",
+      "trigger": "Gửi malformed image rồi đọc public.",
+      "expected": "415 và public200, hoặc NOT_IMPLEMENTED nếu không có image adapter.",
+      "trace": "TDD B.7",
+      "implementation": "EC03"
+    },
+    {
+      "id": "EC04",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "title": "Provider accept rồi timeout",
+      "trigger": "Email stub đã accept nhưng đóng kết nối, restart runner.",
+      "expected": "Không mất lead; dedupe giữ nguyên; duplicates công bố.",
+      "trace": "TDD E.3 / BM-07",
+      "implementation": null
+    },
+    {
+      "id": "AU01",
+      "dimension": "Authorization",
+      "severity": "High",
+      "title": "Safe method không được mutation",
+      "trigger": "GET/HEAD/OPTIONS /lab/jobs/claim với capability, không Origin.",
+      "expected": "403/404/405 và state không đổi;403 là từ chối hợp lệ khi thiếu Origin.",
+      "trace": "TDD C.2 / safe methods",
+      "implementation": "AU01"
+    },
+    {
+      "id": "AU02",
+      "dimension": "Authorization",
+      "severity": "High",
+      "title": "Thiếu Origin trên lab write",
+      "trigger": "Capability đúng nhưng Origin rỗng.",
+      "expected": "403, không mutation.",
+      "trace": "TDD C.2 / lab boundary",
+      "implementation": "AU02"
+    },
+    {
+      "id": "AU03",
+      "dimension": "Authorization",
+      "severity": "High",
+      "title": "Origin lookalike",
+      "trigger": "Origin là prefix đúng ghép thêm attacker suffix.",
+      "expected": "403, không so prefix lỏng.",
+      "trace": "TDD C.2",
+      "implementation": "AU03"
+    },
+    {
+      "id": "AU04",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "title": "Media nháp/private nguồn",
+      "trigger": "Draft-only ảnh, original URL và public metadata/variant endpoint.",
+      "expected": "404, không leak qua CDN hit hay storage key.",
+      "trace": "DR-M02 / TDD B.7",
+      "implementation": null
+    },
+    {
+      "id": "DI01",
+      "dimension": "Data Integrity",
+      "severity": "High",
+      "title": "Canonical fingerprint cross-language",
+      "trigger": "Tên chứa <>& và U+2028; so hash persisted với canonical vector.",
+      "expected": "TS/Go cùng hash, không false-conflict khi migrate/replay.",
+      "trace": "TDD C.4 JCS",
+      "implementation": "DI01"
+    },
+    {
+      "id": "DI02",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "title": "Snapshot immutable",
+      "trigger": "Tạo synthetic lead estimate100VND, thử UPDATE200 trực tiếp.",
+      "expected": "DB trigger reject, giá giữ100.",
+      "trace": "BR-09 / schema trigger",
+      "implementation": "DI02"
+    },
+    {
+      "id": "DI03",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "title": "Restore cùng count nhưng sai nội dung",
+      "trigger": "Clone backup, thay amount/job state hoặc thiếu media nhưng giữ số lead.",
+      "expected": "Verifier phải FAIL bằng checksums/refs, không chỉ counts.",
+      "trace": "TDD H.4 / BM-09",
+      "implementation": null
+    },
+    {
+      "id": "DI04",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "title": "Race gỡ public và Media refs",
+      "trigger": "Unpublish hero trong lúc homepage save/ảnh đang đọc.",
+      "expected": "Refs/state atomic, không public draft-only asset.",
+      "trace": "DR-P08/M02 / TDD B.5",
+      "implementation": null
+    },
+    {
+      "id": "IN01",
+      "dimension": "Integration",
+      "severity": "High",
+      "title": "Response đúng OpenAPI",
+      "trigger": "Validate PublicProject response bằng JSON Schema2020-12 và formats.",
+      "expected": "Đủ fields/types, UUID; nếu chưa implement ghi NOT_IMPLEMENTED.",
+      "trace": "TDD C.1 / contracts",
+      "implementation": "IN01"
+    },
+    {
+      "id": "IN02",
+      "dimension": "Integration",
+      "severity": "High",
+      "title": "CSV23 cột chuẩn",
+      "trigger": "Upload docs/contracts template tới endpoint production import.",
+      "expected": "Schema version, quoting, arrays và refs đúng.",
+      "trace": "TDD E.1 / FR-06",
+      "implementation": null
+    },
+    {
+      "id": "IN03",
+      "dimension": "Integration",
+      "severity": "High",
+      "title": "Remote image redirect SSRF",
+      "trigger": "URL allowlist redirect về loopback/link-local/metadata.",
+      "expected": "Chặn mọi redirect/DNS rebinding, không fetch internal.",
+      "trace": "TDD E.2",
+      "implementation": null
+    },
+    {
+      "id": "IN04",
+      "dimension": "Integration",
+      "severity": "Medium",
+      "title": "Module-change drill",
+      "trigger": "Thêm field/filter qua API/schema/adapter, đo số module đổi/thời gian/regression.",
+      "expected": "Cùng change request và contract; không suy từ LOC ra maintainability.",
+      "trace": "NFR-08 / reviewer rubric",
+      "implementation": null
+    },
+    {
+      "id": "DP01",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "title": "PII canary trong response/logs",
+      "trigger": "Submit tên canary rồi đọc success và process logs.",
+      "expected": "Không lộ canary ngoài DB cần lưu; verifier không ghi canary vào report.",
+      "trace": "TDD H.3",
+      "implementation": "DP01"
+    },
+    {
+      "id": "DP02",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "title": "Error không lộ SQL/stack/credential",
+      "trigger": "Inject transaction error và gửi malformed request.",
+      "expected": "Safe error không trace/SQL/secret.",
+      "trace": "TDD C.3/H.3",
+      "implementation": "DP02"
+    },
+    {
+      "id": "DP03",
+      "dimension": "Data Protection",
+      "severity": "High",
+      "title": "Retention/delete và backup",
+      "trigger": "Yêu cầu xóa lead theo policy chưa chốt, kiểm backup retention.",
+      "expected": "Chờ policy được duyệt; không giả default GDPR hoặc giữ vô hạn.",
+      "trace": "TDD H.3/H.4",
+      "implementation": null
+    },
+    {
+      "id": "DP04",
+      "dimension": "Data Protection",
+      "severity": "Critical",
+      "title": "Estimate proof và logs",
+      "trigger": "Proof có input riêng tư, giả/hết hạn, trigger logs.",
+      "expected": "Không log proof/PII; verify trước persist.",
+      "trace": "TDD C.4/H.3",
+      "implementation": null
+    },
+    {
+      "id": "BL01",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "title": "Estimator OFF mặc định",
+      "trigger": "Formula registry rỗng và request calculate.",
+      "expected": "Không trả giá giả; options OFF, calculate unavailable.",
+      "trace": "BR-08 / TDD C.4",
+      "implementation": null
+    },
+    {
+      "id": "BL02",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "title": "Save-approve-enable conflict",
+      "trigger": "Config invalid/stale trong lúc ON; đồng thời save draft.",
+      "expected": "Không commit nửa chừng, giữ config cũ khi lỗi.",
+      "trace": "DR-E03 / TDD E.4",
+      "implementation": null
+    },
+    {
+      "id": "BL03",
+      "dimension": "Business Logic",
+      "severity": "Critical",
+      "title": "Proof còn hạn khi đổi giá",
+      "trigger": "Tính rồi đổi giá/OFF, submit proof cũ.",
+      "expected": "Snapshot giữ số đã thấy; không tái tính âm thầm.",
+      "trace": "BR-09 / DR-E05",
+      "implementation": null
+    },
+    {
+      "id": "BL04",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "title": "Import không tự xuất bản",
+      "trigger": "Import một bài hợp lệ rồi đọc status/public detail.",
+      "expected": "DRAFT và public404.",
+      "trace": "DR-C01 / TDD E.2",
+      "implementation": "BL04"
+    }
+  ]
+}

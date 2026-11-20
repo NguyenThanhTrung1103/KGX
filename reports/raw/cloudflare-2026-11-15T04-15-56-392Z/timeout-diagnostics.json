@@ -1,0 +1,19 @@
+{
+  "network": {
+    "dnsLookupMs": 84.49829999999929,
+    "addressFamilies": [
+      4,
+      4
+    ],
+    "note": "DNS lookup after deployment; no physical generator city claimed"
+  },
+  "telemetry": {
+    "viewer": {
+      "accounts": [
+        {
+          "workersInvocationsAdaptive": []
+        }
+      ]
+    }
+  }
+}

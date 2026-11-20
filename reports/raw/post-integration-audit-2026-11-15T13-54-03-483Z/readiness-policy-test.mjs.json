@@ -1,0 +1,8 @@
+{
+  "script": "readiness-policy-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"runId\":\"2026-11-15T13-54-49-790Z\",\"PASS\":30,\"FAIL\":0,\"failures\":[]}\n",
+  "stderr": "",
+  "durationMs": 10429
+}

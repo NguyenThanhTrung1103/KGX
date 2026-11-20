@@ -1,0 +1,13 @@
+﻿name = "kgx-benchmark-20261115-worker"
+main = "worker.mjs"
+compatibility_date = "2026-11-15"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kgx-benchmark-20261115-db"
+database_id = "b8355d5c-e1a0-4fe1-80dc-b94f05acef5a"
+
+[vars]
+ARCH = "R0"
+

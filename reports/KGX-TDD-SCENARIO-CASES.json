@@ -1,0 +1,1113 @@
+{
+  "timestamp": "2026-11-15T08:09:56.314Z",
+  "scope": "Scenario/coverage design only, no new application tests or cloud execution",
+  "summary": {
+    "mode": "one-shot",
+    "dimensions": 12,
+    "skipped": [],
+    "total": 60,
+    "coverage": {
+      "COVERED_SLICE": 10,
+      "RELEASE_REQUIRED": 46,
+      "OUT_OF_MVP": 4
+    },
+    "severity": {
+      "Critical": 32,
+      "High": 26,
+      "Medium": 2
+    },
+    "newTestExecutions": 0,
+    "production": "NO-GO"
+  },
+  "baseline": [
+    {
+      "path": "docs/TDD.md",
+      "sha256": "ac012238ed3a0150159f56a3368280b98de385a2b9247659729e76868c4409a9"
+    },
+    {
+      "path": "docs/KGX-ARCHITECTURE.md",
+      "sha256": "0281bf2c53e031785d1aecd042217fdde50233a93f2ee6af81e8dd7015ba424d"
+    },
+    {
+      "path": "docs/diagrams/kgx-workers-d1-v2/build-manifest.json",
+      "sha256": "10d7583f839eb3515ab3e87de5485a3468714ed6f4064031ebc85250611ac753"
+    },
+    {
+      "path": "docs/contracts/openapi.json",
+      "sha256": "3051a11917fa4436264b39fb11e1f34ea5cfa004faac929d2073c6df6943a061"
+    },
+    {
+      "path": "docs/contracts/schema.sqlite.sql",
+      "sha256": "58285c77fc64c254487d3bb5a716b97c5a358dfadd27f3b3846d7aea6651e130"
+    },
+    {
+      "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+      "sha256": "501a4510fe69b29e9a688b27ada70aecb095c3beeeb15cf942c5ad2ea1bf54fc"
+    }
+  ],
+  "cases": [
+    {
+      "id": "KGX-UT01",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "Auth",
+      "precondition": "Lab app có key hợp lệ",
+      "trigger": "Guest thiếu/sai capability gọi lab Admin",
+      "expected": "401, không mutation; chỉ lab capability, không chứng minh Access/session production",
+      "existingProbes": [
+        "UT01"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "UT01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-UT02",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Auth",
+      "precondition": "Access staging; IdP test có MFA và allowlist một subject",
+      "trigger": "Đúng Admin / cùng domain nhưng subject khác / Admin bị disable",
+      "expected": "Chỉ actor allowlist+active được phép; không tự provisioning theo email/domain",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-UT03",
+      "dimension": "User Types",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Quota/Public abuse",
+      "precondition": "Public lead/read; nhiều IP hợp lệ và bot mô phỏng",
+      "trigger": "Bot đổi IP, forged forwarding headers, replay receipt và polling liên tục",
+      "expected": "Proxy-IP trust đúng; limiter bền vững/bounded; 429 an toàn; không cạn shared quota hoặc mất lead đã commit",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-UT04",
+      "dimension": "User Types",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Auth",
+      "precondition": "Admin hostname đã bảo vệ Access",
+      "trigger": "Gọi cùng Admin route qua workers.dev, preview, origin phụ, public alias",
+      "expected": "Không bypass; JWT thiếu/giả bị từ chối dù route ngoài Access; public reads vẫn hoạt động",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-UT05",
+      "dimension": "User Types",
+      "severity": "High",
+      "coverage": "OUT_OF_MVP",
+      "gate": "Scope",
+      "precondition": "MVP một Admin",
+      "trigger": "Đề nghị multi-tenant/multi-role RBAC",
+      "expected": "Ghi ngoài MVP; cần domain/schema/ADR và test mới, không tự mở role trong baseline",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IE01",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Media bounds",
+      "precondition": "Ảnh tĩnh hợp lệ có actual file bytes đã đo",
+      "trigger": "19.999.999 /20.000.000 /20.000.001 bytes; multipart overhead riêng",
+      "expected": "Hai giá trị đầu chỉ qua byte guard nếu các guard khác đạt; giá trị cuối bị reject trước transform, không để object public/READY",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IE02",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Media bounds",
+      "precondition": "JPEG/PNG/WebP thực, không chỉ header khai báo",
+      "trigger": "Pixel product 39.999.999 /40.000.000 /40.000.001; source rất dài/hẹp; EXIF orientation",
+      "expected": "<=40MP qua pixel guard nếu valid, >40MP reject; dimension overflow/aspect extremes bounded; không cấp phát theo untrusted header",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IE03",
+      "dimension": "Input Extremes",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Stream bounds",
+      "precondition": "Stream chunked không Content-Length hoặc khai nhỏ giả",
+      "trigger": "Chunk cuối vượt20M; slow stream; client abort giữa PUT; body chứa nhiều file",
+      "expected": "Count actual file bytes, cap envelope/file count/duration; abort bounded IO; non-READY; partial objects private có journal để GC",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IE04",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "coverage": "COVERED_SLICE",
+      "gate": "Input validation",
+      "precondition": "Lead endpoint sandbox",
+      "trigger": "Gửi JSON null/array/sai kiểu trường qua probe hiện có",
+      "expected": "Reject theo slice, không tạo lead/job; không suy đầy đủ production schema conformance",
+      "existingProbes": [
+        "IE01"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "IE01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-IE05",
+      "dimension": "Input Extremes",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Media security",
+      "precondition": "Corpus synthetic hợp lệ và malformed",
+      "trigger": "Fake MIME, truncated image, animated WebP/GIF disguise, decompression-heavy input",
+      "expected": "Server xác minh content, static-only/CPU/memory bounds; reject an toàn; request sau vẫn sống, không raw error/PII",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-TM01",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "GC race",
+      "precondition": "Asset hết grace, không ref; GC và Admin attach đồng bộ barrier",
+      "trigger": "Attach commit trước mark; mark trước attach; attach sau DELETING",
+      "expected": "Có một thứ tự hợp lệ: live ref thắng thì GC hủy/reset grace; DELETING thắng thì attach conflict; không ref tới object bị xóa",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-TM02",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "GC fencing",
+      "precondition": "Hai GC runner cùng candidate/generation",
+      "trigger": "Runner A hết lease, B claim; A delete/finalize muộn; attach/backup pin cùng lúc",
+      "expected": "Token cũ không finalize; exclusion DELETING ngăn resurrect; chỉ key immutable thuộc generation; active ref/pin không bị mất",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-TM03",
+      "dimension": "Timing",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Publishing privacy",
+      "precondition": "Hai tab Admin, shared media, public reader đang chạy",
+      "trigger": "Update image/unpublish race với publish và stale revision",
+      "expected": "Một atomic outcome; stale409; homepage refs nhất quán; read mới sau commit không lộ draft; request đã authorize trước commit được ghi giới hạn",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-TM04",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "Lease fencing",
+      "precondition": "Lab job được claim rồi re-claim theo fixture",
+      "trigger": "Owner cũ gửi completion với token từng hợp lệ",
+      "expected": "Completion bị409 và state không bị owner cũ thay; slice chưa chứng minh external provider fencing",
+      "existingProbes": [
+        "TM04"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "TM04",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-TM05",
+      "dimension": "Timing",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "Lead atomic/idempotency",
+      "precondition": "Hai client dùng cùng idempotency key",
+      "trigger": "Retry storm cùng payload và hai payload tranh key",
+      "expected": "Cùng payload replay cùng receipt, một lead/job; payload khác conflict, không partial writes",
+      "existingProbes": [
+        "TM01",
+        "TM02"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "TM01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        },
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "TM02",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-SC01",
+      "dimension": "Scale",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "R2 capacity",
+      "precondition": "Dataset ảnh được cấp phép; phân bố bytes/pixel low/median/high; 200 placements hiện hành",
+      "trigger": "Tăng unique images/project, shared refs, số project và source gần20M; tạo đủ4 profiles",
+      "expected": "Đo original+variant bytes, unique keys thay vì đếm placement; giữ<=200 placements, từ capacity xác định có cần cap unique images/project thấp hơn bằng quyết định owner",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-SC02",
+      "dimension": "Scale",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "R2/backup quota",
+      "precondition": "Live originals+variants, orphan grace7d, backup14d, shared-account usage",
+      "trigger": "Mô phỏng/đo storage tăng theo nhiều tháng, pin backup và GC backlog",
+      "expected": "Báo total footprint/GB-month/ClassA/B; envelope7GB upload/tháng không tự là7GB storage; >=30% headroom mọi quota hoặc gate FAIL, không số giả định thành measurement",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-SC03",
+      "dimension": "Scale",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "D1/read capacity",
+      "precondition": "Canonical published dataset, signed cursors; no-store",
+      "trigger": "50k–70k requests/day envelope, peak<300/min; bots và pagination max100",
+      "expected": "Đo rows/read/write cả sessions/ref checks/GC, indexes; <=3M/50k budgets; không cache để che latency; p95/rows theo endpoint và headroom account",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-SC04",
+      "dimension": "Scale",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Cron capacity",
+      "precondition": "Backlog jobs/GC/leads deletion tăng, checkpoint đã persist",
+      "trigger": "Giới hạn chunk rồi kill/restart; vừa reclaim vừa retention deadline",
+      "expected": "Mỗi tick bounded CPU10ms/rows/objects; tiếp tục không skip; deadline hard-delete7d ưu tiên; backlog age alert; không dựa Cron chạy30s Free",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-SC05",
+      "dimension": "Scale",
+      "severity": "High",
+      "coverage": "OUT_OF_MVP",
+      "gate": "Scope",
+      "precondition": "Modular monolith một write source",
+      "trigger": "Active-active đa region/microservices auto-sharding",
+      "expected": "Ngoài MVP, không test như capability hiện hành; D1 migration/consistency cần thiết kế riêng",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-ST01",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "Lease reclaim",
+      "precondition": "Fixture RUNNING và lease_until đã hết",
+      "trigger": "Claim lại qua lab job API",
+      "expected": "Token/lease mới được cấp; stale owner không có quyền; không phải proof scheduled production runner tự hoạt động",
+      "existingProbes": [
+        "ST01"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "ST01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-ST02",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "coverage": "COVERED_SLICE",
+      "gate": "Retry budget",
+      "precondition": "Fixture attempts đã cạn",
+      "trigger": "Reclaim expired RUNNING/due job theo existing probe",
+      "expected": "Không vượt attempts budget; state/result phù hợp probe; production email-window policy chưa được phủ",
+      "existingProbes": [
+        "ST02"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "ST02",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-ST03",
+      "dimension": "State Transitions",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Image recovery",
+      "precondition": "Original private;4 output keys có version/checksum",
+      "trigger": "Kill sau variant1/2/3, sau variant4 trước READY; retry source nhỏ tạo bytes giống nhau",
+      "expected": "Resume checkpoint; kiểm checksum/key/profile; đủ4 outputs rồi READY; không dangling READY hoặc nhân số object mỗi retry",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-ST04",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Provider intent/recovery",
+      "precondition": "Persist send intent+firstAttemptAt+key+payload hash",
+      "trigger": "Kill trước send, sau accepted, sau result trước complete; job lease expires",
+      "expected": "Ambiguous result reconcile stable key trong window; không suy chưa gửi vì không reference; stale owner không complete; ngoài window manual",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-ST05",
+      "dimension": "State Transitions",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "GC crash recovery",
+      "precondition": "Durable candidate đã mark/quarantine",
+      "trigger": "Kill trước/sau DELETE, trước finalize, mất checkpoint",
+      "expected": "Giữ tombstone, reconcile absent/present, retry exact keys; finalize FK-safe một lần, không attach lại deleting asset",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EN01",
+      "dimension": "Environment",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Auth local/staging",
+      "precondition": "Unit harness có fake verifier; production build và config riêng",
+      "trigger": "Đưa fake header/test key/env flag vào deployed build; local tests PASS nhưng Access staging fail",
+      "expected": "Không có deployed bypass; issuer/aud/key test không được prod tin; local stub không thay real MFA/logout gate",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EN02",
+      "dimension": "Environment",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "CPU telemetry",
+      "precondition": "Actual Free runtime, cached và uncached JWKS, Images managed service",
+      "trigger": "JWT verify + body validation + image orchestration trong HTTP và Cron",
+      "expected": "Đo WorkerCPU riêng service duration/wall; CPU10ms limit, headroom; telemetry thiếu=>NOT_AVAILABLE và gate chưa đạt, không lấy avg thấp chứng minh max an toàn",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EN03",
+      "dimension": "Environment",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Memory/stream",
+      "precondition": "Bounded concurrency; source20M/40MP và4 variants",
+      "trigger": "Upload/transform đồng thời với read/JWT; slow output R2",
+      "expected": "Không buffer cả original+4 outputs; memory128MB và backpressure bounded; peak không đo được phải ghi thiếu evidence; không giả source5MB chắc1102",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EN04",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Client preflight",
+      "precondition": "Admin browser yếu/no preflight; opt-in compression",
+      "trigger": "Client khai sai dimensions hoặc sửa original trước upload",
+      "expected": "Server revalidates mọi guard; original không âm thầm bị thay; hủy UX có thể tiếp tục/retry an toàn; không coi client validation là security",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EN05",
+      "dimension": "Environment",
+      "severity": "Medium",
+      "coverage": "COVERED_SLICE",
+      "gate": "CSV slice",
+      "precondition": "Three-column lab CSV fixture",
+      "trigger": "UTF-8 BOM rồi import",
+      "expected": "Fixture parse được; không suy full23-column/import SSRF đã phủ",
+      "existingProbes": [
+        "EN01"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "EN01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-EC01",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "D1 atomicity",
+      "precondition": "Lab injected transaction failure sau lead/job mutation",
+      "trigger": "Kích hoạt /lab/fail-lead",
+      "expected": "503 safe và lead/job counts không đổi; chỉ fixed slice rollback",
+      "existingProbes": [
+        "EC01"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "EC01",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-EC02",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Object/DB reconciliation",
+      "precondition": "R2 PUT đã commit, D1 timeout có thể đã commit",
+      "trigger": "Mất response rồi retry upload/metadata commit",
+      "expected": "Reconcile operationId/checksum; không duplicate metadata/object hoặc delete nhầm committed ref; private journal giữ tới grace",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EC03",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "R2 delete unknown",
+      "precondition": "GC owns exact immutable keys và current fence",
+      "trigger": "DELETE timeout/5xx; HEAD cũng tạm fail",
+      "expected": "Không suy absent khi HEAD lỗi; giữ tombstone và bounded retry; chỉ finalize khi absent xác nhận",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EC04",
+      "dimension": "Error Cascades",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Retention reliability",
+      "precondition": "D1 read/write quota bị chặn, deletion deadline gần hết",
+      "trigger": "GC/delete job không persist được trong một hay nhiều tick",
+      "expected": "Không báo xóa thành công; alert độc lập, checkpoint không mất; deadline risk chặnGO/incident; không bỏ qua yêu cầu xóa để giữ jobs",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-EC05",
+      "dimension": "Error Cascades",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Quota exhaustion",
+      "precondition": "Images/R2/Resend allowance gần ngưỡng; lead đã commit",
+      "trigger": "Provider429/quota failure, retries gây cascade",
+      "expected": "Backoff/jitter/budget tổng gồm SDK; không public original fallback; lead durable không mất; không tự bậtPaid hoặc provider khác",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-AU01",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Access/JWKS",
+      "precondition": "Access staging và allowed local Admin active",
+      "trigger": "JWT giả, wrong issuer/aud/subject, expired, unknown kid; refresh storm",
+      "expected": "Fail closed, bounded JWKS refresh; không tin email header; correct Access token vẫn cần app session/quyền",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-AU02",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Logout/recovery",
+      "precondition": "Access JWT và session app còn sống",
+      "trigger": "POST logout, back/refresh/open tab cũ, revisit logged-out page, disable Admin",
+      "expected": "Revoke app session+clear cookie+top-level Access logout; không autoPOST login; old session denied; IdP global logout riêng và recovery có runbook",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-AU03",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Public/Admin guards",
+      "precondition": "Authenticated Admin và anonymous lead visitor",
+      "trigger": "Mutation thiếu/sai CSRF/Origin; public lead mang fake Access header; optional Turnstile invalid",
+      "expected": "Admin mutation cầnJWT+session+CSRF; public không yêu cầu AdminJWT nhưng bounded abuse checks; Turnstile nếu bật phải serververify, không thay limiter",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-AU04",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Unpublish/read privacy",
+      "precondition": "Một published project dùng variant, no other public refs",
+      "trigger": "Cache priming rồi unpublish, reuse old media URL; errors404/401/403",
+      "expected": "Fresh reads denied/no-store; không CDN/KV/service-worker content hit bypass; bytes đã tải không thu hồi; shared published ref vẫn cho phép đúng",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-AU05",
+      "dimension": "Authorization",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Media origin isolation",
+      "precondition": "R2 private source/variant và fingerprint assets",
+      "trigger": "Truy cập trực tiếp R2/original, preview token hết hạn; static asset path thử traversal",
+      "expected": "Original không public; variants qua current-ref guard; content/media/error no-store; chỉ fingerprint static immutable",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-DI01",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "GC references",
+      "precondition": "Asset dùng bởi draft, homepage, import active, job hoặc backup pin",
+      "trigger": "Unpublish bài A/thay ảnh ở A, bài B còn dùng; chạy GC sau7d",
+      "expected": "Không xóa object còn bất kỳ live ownership/pin; mới thiếu mọi ref thì mark/grace; không coi PUBLISHED filter là all-reference query",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-DI02",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Update atomicity",
+      "precondition": "READY ảnh mới/old refs, expectedRevision; homepage placements",
+      "trigger": "D1 assertion fail ở giữa replace/publish/unpublish plan",
+      "expected": "All-or-nothing revision/placements/homepage; media nonREADY không attach để publish; old source không bị GC do partial commit",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-DI03",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Deletion-ledger restore",
+      "precondition": "Backup chứa lead đã yêu cầu xóa sau snapshot; ledger mới hơn snapshot, độc lập/được bảo vệ",
+      "trigger": "Restore DB+media rồi replay ledger2lần; crash giữa replay; runner định gửi email cũ",
+      "expected": "Deletion replay idempotent, FK-safe, resume; không mở traffic/notification trước hoàn tất; không dùng ledger cũ cùngsnapshot làm mất deletion events mới",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-DI04",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Schema/persistence",
+      "precondition": "Schema v2 chưa có đủ GC/ledger/typed intent/checkpoint",
+      "trigger": "Review/migrate rollout giữa app version cũ/mới, pending jobs/candidates",
+      "expected": "Versioned migrations/indexes/atomicplans/backfill; unsupported version fail readiness; rollback không resurrect refs/PII; không giả enum UNKNOWN đã tồn tại",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-DI05",
+      "dimension": "Data Integrity",
+      "severity": "Critical",
+      "coverage": "COVERED_SLICE",
+      "gate": "Snapshot integrity",
+      "precondition": "Synthetic lead_estimates fixture",
+      "trigger": "UPDATE amount qua DB probe",
+      "expected": "DB từ chối sửa snapshot; chỉ immutable fixture không phải real formula/HMAC proof",
+      "existingProbes": [
+        "DI02"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "DI02",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-IN01",
+      "dimension": "Integration",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Resend dedupe",
+      "precondition": "Stable key/payload/template, firstAttemptAt cố định",
+      "trigger": "Retry ở22h59/23h/24h+, đổi recipient/template cùng key",
+      "expected": "Auto-send dừng tại23h; samekey/payload khi eligible; conflict không đổi key mù; manual reconcile ngoài window, không claim exactly-once",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IN02",
+      "dimension": "Integration",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Provider outcome",
+      "precondition": "Resend stub fault schedule và real-provider controlled smoke được duyệt sau",
+      "trigger": "202/accepted, bounce, 429 Retry-After,401/403/422,5xx,timeout",
+      "expected": "Accepted khác delivered; transient boundedretry; permanent/cfg lỗi dừng+alert; Unknown không failover, noPII raw bodies",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IN03",
+      "dimension": "Integration",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Import SSRF",
+      "precondition": "URL ingest corpus DNS/redirect test controlled",
+      "trigger": "HTTPS redirect tới private IP, rebinding, credentials query, stream quá lớn",
+      "expected": "Allowlist/DNS/IPpolicy mọi hop và actualbytes bound; không log credential; không bypass20M/40MP qua import",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IN04",
+      "dimension": "Integration",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Images conformance",
+      "precondition": "Real binding staging+synthetic/representative images approved",
+      "trigger": "Source EXIF/GPS/alpha/orientation/smallimage;4 fixed profiles",
+      "expected": "WebP480/960/1600/2400 actualwidth min; quality80/no-upscale; stripGPS, alpha đúng; outputs đo/checksum; localSharp PASS không thay providerPASS",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-IN05",
+      "dimension": "Integration",
+      "severity": "Critical",
+      "coverage": "OUT_OF_MVP",
+      "gate": "Scope",
+      "precondition": "Future webhook/payment/CRM diagram",
+      "trigger": "Provider replay/outoforder, refund hoặc CRM export",
+      "expected": "Ngoài MVP, giữF; cần domain/signature/inbox/reconciliation design riêng, không dùng làm blocker MVP đã giới hạn",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-CO01",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Ledger minimization",
+      "precondition": "Proposed deletion_ledger schema/serialization/logging và synthetic canaryPII",
+      "trigger": "Ghi deletion request, dump table+backups+logs+error/event payload",
+      "expected": "Chỉ opaque LeadID hoặc định danh tối thiểu và metadata replay cần thiết; không tên/email/phone/message/raw request; schema allowlist reject unknownfields, canary không xuất hiện",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-CO02",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Ledger pseudonymization",
+      "precondition": "Nếu dùng hash làm key; original DB snapshot chứa IDs",
+      "trigger": "Thử dictionary/linkage, keyrotation, đối chiếu restore và tenant/domain namespace",
+      "expected": "Không hash email/phone thường rồi coi anonymous; ưu tiên opaque UUID; nếu hash cần keyed/domain-separated mapping tương thích restore, secret tách ledger; retention/access vẫn hạn chế",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-CO03",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Deletion deadlines",
+      "precondition": "Frozenclock; lead12mo, requestt0; queued/UNKNOWN notifications và snapshots",
+      "trigger": "Hide t0, tick ngày6/7/8, worker giữ payload cũ trong memory",
+      "expected": "Không PII quaUI/sends sau tombstone; liveDB payload/snapshot hard-delete<=7d; tối thiểu audit30d không giữ lại PII; fence worker cũ trước outbound dispatch",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-CO04",
+      "dimension": "Compliance",
+      "severity": "Critical",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Backup retention",
+      "precondition": "Daily backups14d, harddelete vào ngày7, ledger giữ xuyên cửa sổ restore",
+      "trigger": "Restore snapshot sát expiry; expiry pin; ledger expiry hoặc bị mất",
+      "expected": "Timeline có thể gần21d từrequest được công bố; deletionledger không expire trước mọi restore-set liên quan; expired backups/pins có bằng chứng xóa, không phục hồi lead đã xóa",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-CO05",
+      "dimension": "Compliance",
+      "severity": "High",
+      "coverage": "COVERED_SLICE",
+      "gate": "Safe error slice",
+      "precondition": "Lab injectedDB failure",
+      "trigger": "Đọc response lỗi503 từ probe",
+      "expected": "Không SQL/stack/credential theo existingregex; không chứng minh toàn bộ Worker/provider logs hay ledger đã redact",
+      "existingProbes": [
+        "DP02"
+      ],
+      "execution": "HISTORICAL_SLICE_EVIDENCE",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2",
+      "evidence": [
+        {
+          "path": "sandbox-lab/results/2026-11-15T03-43-27-007Z/results.json",
+          "probe": "DP02",
+          "candidates": [
+            {
+              "candidate": "A-node",
+              "status": "PASS"
+            },
+            {
+              "candidate": "B-workers-local",
+              "status": "PASS"
+            },
+            {
+              "candidate": "C-bun",
+              "status": "PASS"
+            },
+            {
+              "candidate": "D-go",
+              "status": "PASS"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "KGX-BL01",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Estimator OFF",
+      "precondition": "Registry công thức chưa được duyệt",
+      "trigger": "GET config/estimate, submit lead kèm fabricated amount/proof",
+      "expected": "OFF đúng contract, không dùng syntheticformula production; invalid proof/amount không write; full estimatorOFF NOT_IMPLEMENTED cũ không đổi thànhPASS",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-BL02",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Free capacity combined",
+      "precondition": "200placements nhưng uniqueassets/project khác nhau; transforms budget3500/tháng",
+      "trigger": "Thêm ảnh tới placementcap, duplicate/sharedsrc, reprocess/changeprofile; backup/GC concurrent",
+      "expected": "Budget cả uniqueR2 bytes+ops+transforms;4profile×875sources=3500 chỉ arithmetic ceiling, không thực đo; nếu không fit đề xuất cap/project/account và ownerduyệt, không tự hạ20M hay4profiles",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-BL03",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Email headroom",
+      "precondition": "Cap100/day và3000/month; tổngaccountusage đã biết",
+      "trigger": "70leads/day trong31d + retry/manual sends",
+      "expected": "2170>2100planningceiling70%; gateFAILnếu>=30%headroom không đạt; không discard lead hoặc postpone email vô hạn để giảPASS; đề nghị owner đổicapacity/budget",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-BL04",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "coverage": "OUT_OF_MVP",
+      "gate": "Scope",
+      "precondition": "MVP giữ Project DRAFT/unpublish",
+      "trigger": "Admin yêu cầu cascade hard-delete Project và toàn bộ shared media",
+      "expected": "Ngoài MVP; không thêm endpoint/cascade; xóaasset chỉ theoownership/GC đã duyệt",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    },
+    {
+      "id": "KGX-BL05",
+      "dimension": "Business Logic",
+      "severity": "High",
+      "coverage": "RELEASE_REQUIRED",
+      "gate": "Budget enforcement",
+      "precondition": "Productionbudget0; alert70%, delayed billing/quota telemetry",
+      "trigger": "Usage accountkhác tăng, retryoverrun, alerts trễ hoặc provider free limit thay đổi",
+      "expected": "Alertkhác hardcap; request/rows/transforms/storage dùng budgets tổng; dừng optionalingestion antoàn, không bỏ lead đãcommit; Paid cần phêduyệt; thiếu telemetry=>gate chưa đạt",
+      "existingProbes": [],
+      "execution": "NOT_EXECUTED",
+      "design": "docs/TDD.md E.6–E.10; docs/diagrams/kgx-workers-d1-v2"
+    }
+  ]
+}

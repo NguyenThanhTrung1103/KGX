@@ -1,0 +1,8 @@
+{
+  "script": "readiness-entrypoint-test.mjs",
+  "exitCode": 0,
+  "timedOut": false,
+  "stdout": "{\"runId\":\"2026-11-15T14-47-00-974Z\",\"summary\":{\"PASS\":82,\"FAIL\":0,\"HARNESS_ERROR\":0},\"failures\":[],\"harnessErrors\":[]}\n",
+  "stderr": "",
+  "durationMs": 26582
+}

@@ -1,0 +1,21 @@
+{
+  "viewer": {
+    "accounts": [
+      {
+        "w": [
+          {
+            "quantiles": {
+              "cpuTimeP95": 8370,
+              "wallTimeP95": 8749
+            },
+            "sum": {
+              "cpuTimeUs": 16624,
+              "requests": 16,
+              "wallTime": 21856
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
