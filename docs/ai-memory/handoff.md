@@ -71,3 +71,10 @@
 - `D:\VibeCode\KGX\docs\contracts\migrations\M-2.0.0-to-2.1.0-business-mvp.sql` & `sandbox-lab/readiness/migrations/M-next-readiness-001..003.sql` (`PROPOSED`)
 - `D:\VibeCode\KGX\scripts\verify-normative-sources.mjs`
 - `D:\VibeCode\KGX\docs\ai-memory\Journal.md`
+
+## Update 2026-11-20T15:10+07:00 — WP-01 implemented on LOCAL (Owner override: Claude Opus 5.5 codes)
+- **Owner override (15:00):** Owner explicitly instructed coding with Claude Opus 5.5 instead of Gemini 3.8 Flash. Recorded deviation from Model Routing FINAL v1.1; review of WP-01 by the same model is **SELF-REVIEW — NOT INDEPENDENT**. Independent review of WP-01 remains **PENDING**.
+- **WP-01 = IMPLEMENTED (local, component-level)**: `packages/core-ts` (P10 safe-code envelope, Principal, ports, allowlist PII-proof logger), `packages/web` (Hono 4.13.18 app, 39 OpenAPI ops + 5 SSR routes, precompiled Ajv standalone validators generated from unchanged `openapi.json`, principal-aware CSRF guard RT-03, fail-closed principal default), `scripts/check-ast-boundaries.mjs` (NFR-08).
+- **Evidence:** `npm run verify` exit 0 (tsc 0 errors, AST PASS, 37/37 tests, verify-normative PASS); `kgx-app` verify 11/11 + 6/6; 0 forbidden fonts; `docs/contracts/*` unchanged.
+- **Known deviations / follow-ups:** `NOT_IMPLEMENTED` (501) is a WP-01 scaffold code outside TDD §C.3 for handlers landing in later WPs; SERVICE_TOKEN outside the 8 import ops returns `401 AUTH_REQUIRED` (plan text mentions `403 ACCESS_FORBIDDEN`, which is not a TDD §C.3 code) — confirm in WP-03; JSON request body size cap not yet enforced (WP-03/WP-06).
+- **Next gate:** WP-00B (ephemeral Worker+D1, Free $0, 100% cleanup) needs separate Owner approval before creating Cloudflare resources; WP-00B+WP-00C must PASS before WP-02C/WP-03.

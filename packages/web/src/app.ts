@@ -1,0 +1,78 @@
+import { Hono, type Context, type Handler } from 'hono';
+import type { ContentfulStatusCode } from 'hono/utils/http-status';
+import {
+  AppError, ANONYMOUS, SAFE_ERROR_STATUS, createLogger, toErrorBody,
+  type Clock, type IdGenerator, type LogSink, type PrincipalResolver
+} from '../../core-ts/src/index.ts';
+import { OPERATIONS } from './generated/contract.ts';
+import { contractGuard } from './middleware/contract-guard.ts';
+import type { AppEnv } from './env.ts';
+
+// 5 public SSR routes (CR-BW). /dich-vu/:slug is forbidden. Rendering lands in WP-04.
+export const SSR_ROUTES = ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/:slug'] as const;
+
+export type OperationHandler = Handler<AppEnv>;
+
+export interface AppDeps {
+  logSink: LogSink;
+  clock?: Clock;
+  ids?: IdGenerator;
+  // Fail-closed default: everyone is ANONYMOUS until the WP-03 Access/session resolver is wired.
+  principalResolver?: PrincipalResolver;
+  handlers?: Partial<Record<string, OperationHandler>>;
+}
+
+const notImplemented: OperationHandler = () => {
+  throw new AppError('NOT_IMPLEMENTED');
+};
+
+function errorResponse(c: Context<AppEnv>, err: unknown): Response {
+  const body = toErrorBody(err, c.get('requestId'));
+  c.set('errorCode', body.error.code);
+  return c.json(body, SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode);
+}
+
+export function createApp(deps: AppDeps): Hono<AppEnv> {
+  const clock = deps.clock ?? { now: () => Date.now() };
+  const ids = deps.ids ?? { uuid: () => crypto.randomUUID() };
+  const resolver = deps.principalResolver ?? { resolve: async () => ANONYMOUS };
+  const logger = createLogger(deps.logSink, clock);
+  const app = new Hono<AppEnv>();
+
+  app.use('*', async (c, next) => {
+    const started = clock.now();
+    c.set('requestId', ids.uuid());
+    c.set('logger', logger);
+    c.set('principal', ANONYMOUS);
+    c.set('principal', await resolver.resolve(c.req.raw));
+    await next();
+    c.header('Cache-Control', 'no-store');
+    const status = c.res.status;
+    const code = c.get('errorCode');
+    logger.log({
+      severity: status >= 500 ? 'ERROR' : status >= 400 ? 'WARN' : 'INFO',
+      module: 'http',
+      action: c.get('operation')?.operationId.toLowerCase() ?? 'unmatched',
+      requestId: c.get('requestId'),
+      durationMs: clock.now() - started,
+      ...(code ? { code } : {})
+    });
+  });
+
+  app.onError((err, c) => errorResponse(c, err));
+  app.notFound(c => errorResponse(c, new AppError('NOT_FOUND')));
+
+  // Static segments before parameterised ones so e.g. /imports/template is not shadowed by /imports/:id.
+  const ordered = [...OPERATIONS].sort((a, b) => (a.honoPath.match(/:/g)?.length ?? 0) - (b.honoPath.match(/:/g)?.length ?? 0));
+  for (const op of ordered) {
+    const handler = deps.handlers?.[op.operationId] ?? notImplemented;
+    app.on(op.method, op.honoPath, async (c, next) => {
+      c.set('operation', op);
+      await next();
+    }, contractGuard(op), handler);
+  }
+
+  for (const route of SSR_ROUTES) app.get(route, notImplemented);
+
+  return app;
+}
