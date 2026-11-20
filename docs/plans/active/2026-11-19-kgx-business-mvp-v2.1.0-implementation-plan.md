@@ -13,6 +13,15 @@
 
 ### Owner Decision Record — Pre-Cook Gate (`2026-11-20`)
 
+**SEQ-LOCAL-01 — đề xuất để Owner ký riêng | PENDING.** Dòng “Điểm dừng cứng” bên dưới khóa cả việc bắt đầu WP-02C và WP-03. Tiền lệ miễn thứ tự cho WP-01 chỉ bao phủ WP-01. Owner có thể duyệt lịch phát triển local sau đây bằng một quyết định. Phạm vi kết thúc khi chuyển sang môi trường dùng chung, staging hoặc production.
+
+- **Development.** Sau chữ ký, cho phép phát triển WP-02C trên D1 Miniflare dùng một lần, rồi WP-03 theo baseline P12 hiện hành. WP-04 theo sau WP-03, WP-05 sau WP-04, WP-06 sau WP-05. WP-07 có thể chạy khi phần WP-02 và WP-03 cần thiết đã được kiểm thử local. Cho phép dùng bản sao SQL PROPOSED chỉ trong fixture local. WP-08 vẫn cần quyết định riêng RT-01 tại WP-02B. WP-09 chỉ tích hợp các thành phần đã hoàn thành theo dependency, các luồng phụ thuộc WP-08 tiếp tục chờ. Áp dụng Model Routing hiện hành.
+- **Điểm bắt đầu sau chữ ký.** Xác minh runner WP-02C trên DB local rỗng và có dữ liệu, gồm checksum, atomicity và rollback. Sau đó viết test RED cho operation auth đầu tiên của WP-03 theo OpenAPI. Fixture JWKS local phải đi qua cùng bước xác minh chữ ký và claims của ứng dụng. Mỗi handler cần test qua entrypoint, với persistence và quyền truy cập đúng contract.
+- **Acceptance.** Chữ ký chỉ mở lịch code/test local. Mỗi WP ghi IMPLEMENTED, TESTED, REVIEW_PENDING cho đến review độc lập và đủ tiêu chí. DEL-03 vẫn cần review bảy điểm và chữ ký Owner trước promotion. CR-01, HIGH-3, ISSUE-02/03 và các quyết định bảo mật riêng tiếp tục theo baseline.
+- **Staging và Production.** DEL-00 vẫn cần bằng chứng Free runtime, staging vẫn cần offline workerd và phê duyệt tương ứng. Mọi thay đổi cloud, DB thật, chi phí và triển khai nằm ngoài phạm vi. Production vẫn NO-GO.
+
+**Nội dung ký đề xuất:** “Tôi duyệt SEQ-LOCAL-01 theo đúng phạm vi trong Implementation Plan, chỉ cho phát triển và kiểm thử local.”
+
 **Current execution override (Owner Batch Cook directive, 2026-11-20):** continue approved local slices A→E after passing checks; preserve existing dirty files; no repeated permission request between authorized slices. M1 direction C is research only, not deployment approval. No normative contract edits, real Cloudflare resource changes, cost, migration promotion or automatic gate acceptance. Older quota snapshots below are historical; current review quota/provenance must be verified separately. Current execution receipts and next step: `docs/ai-memory/handoff.md` and `reports/batch-cook-progress.md`.
 
 1. **Model & Quota (`1A` — `BLOCKED / PAUSED`):** Không dùng Gemini khi quota chỉ còn `1%` để triển khai `High-Risk`; tạm dừng mọi hoạt động coding và review yêu cầu `Claude Opus 5.5` hoặc reviewer độc lập (`Opus 5.5 = 0%`, reset `2026-11-25T07:15:20Z`; `Gemini = 1%`, reset `2026-11-25T00:00:05Z`). Khi quota phục hồi, tiếp tục đúng Model Routing `FINAL v1.1`; cấm tự đổi model, hạ chuẩn review, bỏ qua cổng Level-3, hoặc tự đánh dấu `PASS` cho `DEL-03` / `DOD-L5-01` khi chưa đủ bằng chứng và phê duyệt hợp lệ.

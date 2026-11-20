@@ -66,3 +66,6 @@ Promote migrations / write `docs/contracts/migrations/*` or a real manifest; edi
 - HEAD reference: AI Memory commit containing this file; obtain actual hash with git log -1.
 - Working tree: three intake changes and prior log preserved; generated batch logs remain local/untracked. Preservation hashes: reports/batch-cook-preservation.json. Never stage intake files.
 - Allowed: next independent local slice with clear contract, tests, evidence and memory. Forbidden: normative edits, cloud resource/config changes, costs, migration promotion, WP-02C/WP-03 unlock, self-signing independent review or release.
+
+## Latest execution decision - 2026-11-20T23:28:37.3101304+07:00
+SEQ-LOCAL-01 in the active Implementation Plan awaits a separate Owner signature. This supersedes the prior resume order for local development only upon signature. First verify WP-02C local persistence, then start WP-03 RED tests. WP-08 still requires RT-01. Latest application b718338, evidence afe3ea0, pre-turn HEAD 6ed8906. Current HEAD is the commit containing this entry. Prior dirty files preserved. Release still missing 44 handlers. Independent reviews PENDING. Cloud actions, promotion and deployments remain gated.
