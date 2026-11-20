@@ -1,0 +1,98 @@
+{
+  "workPackage": "WP-00A",
+  "label": "READ-ONLY CAPABILITY PROBE (REAL CLOUD, NO WRITES)",
+  "generatedAt": "2026-11-20T07:36:08.390Z",
+  "accountFingerprint": "ab1f172bb5ca",
+  "readOnly": {
+    "restMethods": [
+      "GET"
+    ],
+    "graphql": "query-only",
+    "resourcesCreated": 0,
+    "configChanged": 0
+  },
+  "criteria": {
+    "C-07": {
+      "status": "PASS",
+      "usage": {
+        "workerRequests": 0,
+        "d1RowsRead": 0,
+        "d1RowsWritten": 0
+      },
+      "l2": {
+        "workerRequests": 70000,
+        "d1RowsRead": 3500000,
+        "d1RowsWritten": 50000
+      },
+      "reason": "current daily usage within L2 (70% L1)"
+    },
+    "C-09": {
+      "status": "PASS",
+      "freeSlots": 5,
+      "reason": "0 existing cron trigger(s); 5 free of 5; need 4",
+      "cronByScript": []
+    }
+  },
+  "bindings": {
+    "workers": {
+      "name": "workers",
+      "state": "AVAILABLE",
+      "reason": "HTTP 200 success",
+      "count": 5
+    },
+    "d1": {
+      "name": "d1",
+      "state": "AVAILABLE",
+      "reason": "HTTP 200 success",
+      "count": 2
+    },
+    "r2": {
+      "name": "r2",
+      "state": "BLOCKED",
+      "reason": "HTTP 403 codes=10042"
+    },
+    "images": {
+      "name": "images",
+      "state": "BLOCKED",
+      "reason": "HTTP 403 codes=10000"
+    },
+    "access": {
+      "name": "access",
+      "state": "AVAILABLE",
+      "reason": "HTTP 200 success",
+      "count": 0
+    },
+    "zones": {
+      "name": "zones",
+      "state": "AVAILABLE",
+      "reason": "HTTP 200 success",
+      "count": 2
+    },
+    "workersSubdomain": {
+      "name": "workersSubdomain",
+      "state": "AVAILABLE",
+      "reason": "HTTP 200 success"
+    },
+    "billingSubscriptions": {
+      "name": "billingSubscriptions",
+      "state": "BLOCKED",
+      "reason": "HTTP 403 codes=10000"
+    }
+  },
+  "accountCapabilityBlockers": [
+    "r2: HTTP 403 codes=10042",
+    "images: HTTP 403 codes=10000",
+    "billingSubscriptions: HTTP 403 codes=10000"
+  ],
+  "notMeasuredHere": [
+    "C-01",
+    "C-02",
+    "C-03",
+    "C-04",
+    "C-05",
+    "C-06",
+    "C-08"
+  ],
+  "nextGate": "WP-00B requires explicit Owner approval to create ephemeral Worker/D1 (Free, $0) with 100% cleanup",
+  "productionEnabled": false
+}
