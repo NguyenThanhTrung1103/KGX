@@ -1,7 +1,7 @@
 import { Hono, type Context, type Handler } from 'hono';
 import type { ContentfulStatusCode } from 'hono/utils/http-status';
 import {
-  AppError, ANONYMOUS, SAFE_ERROR_STATUS, createLogger, toErrorBody,
+  AppError, ANONYMOUS, InfrastructureError, SAFE_ERROR_STATUS, createLogger, toErrorBody,
   type Clock, type IdGenerator, type LogSink, type PrincipalResolver
 } from '../../core-ts/src/index.ts';
 import { OPERATIONS } from './generated/contract.ts';
@@ -34,7 +34,8 @@ export function unimplementedRoutes(deps: AppDeps): string[] {
 
 function errorResponse(c: Context<AppEnv>, err: unknown): Response {
   const body = toErrorBody(err, c.get('requestId'));
-  c.set('errorCode', body.error.code);
+  // Logs get the safe diagnostic code for infrastructure failures; the client only ever sees the P10 envelope.
+  c.set('errorCode', err instanceof InfrastructureError ? err.diagnosticCode : body.error.code);
   return c.json(body, SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode);
 }
 

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import type { Principal } from '../../core-ts/src/index.ts';
+import { AppError, InfrastructureError } from '../../core-ts/src/index.ts';
 import { createApp } from '../src/app.ts';
 
 // Test-only principal resolver (lives in test/, never imported by src/ — real Access/session resolver is WP-03).
@@ -15,7 +16,9 @@ const app = createApp({
   logSink: { write: (l: string) => logs.push(l) },
   principalResolver: { resolve: async (req: Request) => P[req.headers.get('x-test-principal') ?? 'anon'] ?? P.anon! },
   handlers: {
-    listPublicProjects: () => { throw new Error("SELECT * FROM leads WHERE phone='0912345678'"); }
+    listPublicProjects: () => { throw new Error("SELECT * FROM leads WHERE phone='0912345678'"); },
+    categories: () => { throw new InfrastructureError('DB_FOREIGN_KEY', { cause: new Error('D1_ERROR: FOREIGN KEY constraint failed: INSERT INTO audit_entries -- 0912345678') }); },
+    homepage: () => { throw new AppError('DATABASE_BUSY'); }
   }
 });
 
@@ -164,4 +167,19 @@ test('D-3: lying Content-Length smaller than actual body is still enforced by by
   const res = await app.fetch(req);
   assert.ok([400, 413].includes(res.status), `got ${res.status}`);
   assert.notEqual(res.status, 501);
+});
+
+test('DB infrastructure error => 500 INTERNAL_ERROR to client, only diagnostic code DB_FOREIGN_KEY in logs (no SQL/table/PII)', async () => {
+  logs.length = 0;
+  const r = await call('GET', '/api/v1/public/categories');
+  assert.equal(r.status, 500);
+  assert.equal(r.body.error.code, 'INTERNAL_ERROR');
+  for (const t of [r.text, logs.join('\n')]) assert.doesNotMatch(t, /INSERT|audit_entries|FOREIGN KEY constraint|0912345678|D1_ERROR/);
+  assert.ok(logs.some(l => JSON.parse(l).code === 'DB_FOREIGN_KEY'));
+});
+
+test('transient DB pressure => 503 DATABASE_BUSY (contract code)', async () => {
+  const r = await call('GET', '/api/v1/public/homepage');
+  assert.equal(r.status, 503);
+  assert.equal(r.body.error.code, 'DATABASE_BUSY');
 });

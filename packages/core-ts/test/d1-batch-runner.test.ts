@@ -4,7 +4,7 @@ import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { Miniflare } from 'miniflare';
-import { AppError } from '../src/index.ts';
+import { AppError, InfrastructureError } from '../src/index.ts';
 import { runAtomic, revisionMatches } from '../src/adapters/d1/batch-runner.ts';
 import type { SqlDatabase } from '../src/ports/index.ts';
 
@@ -80,7 +80,7 @@ test('non-assertion DB failure (FK) rolls back the whole batch and is not disgui
         d.prepare("INSERT INTO project_media VALUES('pm','p1','missing-media','GALLERY',0,'a')")
       ]
     }),
-    (e: unknown) => !(e instanceof AppError) && /FOREIGN KEY/.test(String((e as Error).message))
+    (e: unknown) => e instanceof InfrastructureError && e.diagnosticCode === 'DB_FOREIGN_KEY' && !/project_media|INSERT/.test(e.message)
   );
   assert.deepEqual(await title(d), { title: 'T', revision: 0 });
 });

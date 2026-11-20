@@ -49,6 +49,18 @@ const MESSAGE_BY_STATUS: Record<number, string> = {
 
 const MAX_FIELD_ERRORS = 100;
 
+// Non-business infrastructure failure (e.g. unexpected DB constraint/syntax error). Client sees only
+// INTERNAL_ERROR; `diagnosticCode` (UPPER_SNAKE, no SQL/table/PII) is the only detail that may be logged;
+// the original error is kept as `cause` for local debugging and is never serialized.
+export class InfrastructureError extends Error {
+  readonly diagnosticCode: string;
+  constructor(diagnosticCode: string, options?: { cause?: unknown }) {
+    super(diagnosticCode, options);
+    this.name = 'InfrastructureError';
+    this.diagnosticCode = /^[A-Z][A-Z0-9_]{0,63}$/.test(diagnosticCode) ? diagnosticCode : 'DB_UNKNOWN';
+  }
+}
+
 export class AppError extends Error {
   readonly code: SafeErrorCode;
   readonly status: number;
