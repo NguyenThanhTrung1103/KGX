@@ -137,3 +137,10 @@
 - Work/changed files/tests/security/acceptance: WP-00/CR-01 analysis: four regressions and local feasibility report; insert2/update1/attempt-before-reject1 rows on local D1 only. 70k content attempts still exceed 50k write cap, no fully compliant solution demonstrated; retained exactness, no quota waiver or normative change. verify exit 0 139/139; release exit 1 44. Changed files: rate-limit-envelope.test.mjs, feasibility report, CR r2 pointer, progress report. Review pending.
 - Evidence/code commit: f5afb31ef7dfa84957ea1618123c28670f6dcb10; separate AI Memory commit follows (no self-hash loop).
 - DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
+
+## 2026-11-20T15:52:17.778Z ? Controlled batch D1
+- Coding model: OpenAI Codex (exact provider identity unexposed); reviewer: none, INDEPENDENT REVIEW PENDING.
+- Owner: controlled local Batch A?E authorized; no normative/cloud/cost/gate promotion.
+- Work/changed files/tests/security/acceptance: WP-01 error handling: reproduced resolver exception 500 without no-store/log; fixed middleware finalization without auth algorithm or handler changes. Two RED tests now GREEN, 20 contract/resolver targeted PASS; full verify exit 0 141/141, release exit 1 44. Changed app.ts and resolver-error.test.ts. Additional unknown-property echo reproduced for next D2 slice, uncommitted regression currently RED; source acceptance REVIEW_PENDING.
+- Evidence/code commit: 61631f832cf7ce58df2d40ca0b297cdf4e25a33c; separate AI Memory commit follows (no self-hash loop).
+- DEL-00 NO-GO; DEL-03 PENDING; CR-01 BLOCKED; M-001a PROPOSED; WP-01 IMPLEMENTED/TESTED/REVIEW_PENDING, NOT ACCEPTED; official WP-02C/WP-03 BLOCKED; DOD-L5-01..04 not started; HIGH-3/ISSUE-02/03 open.
