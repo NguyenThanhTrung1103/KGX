@@ -45,3 +45,12 @@ If M2 is rejected or unavailable: D-06c (merge windows → 2 rows/request) — o
 
 ## Acceptance (after approval)
 WP-03 unit/integration tests (binding stub + D1 lead buckets); WP-10 Staging 2A `429` negative tests; C-03 re-measured on staging ≤ 35.000 rows/day at envelope.
+
+## Status update — 2026-11-20T19:40+07:00 (Owner decision 16:36)
+- **Direction APPROVED (conditional):** M2 for R1 public-read routes only; **R1 fail-closed `503 DEPENDENCY_TIMEOUT`** when the binding errors (code exists in TDD §C.3); R2 lead **fail-closed** with D1 durable limits; R3 admin/service token unchanged (no fail-open); R4 media unchanged.
+- **Still CONDITIONAL / BLOCKED — normative TDD text NOT changed yet**, because these Owner conditions need real Cloudflare evidence that is not approved to run now (no new Cloudflare resources):
+  1. Binding behaviour on Workers Free (10 s / 60 s periods per route) — NOT_TESTED.
+  2. Cross-colo consistency — NOT_TESTED (documented as approximate per Cloudflare docs).
+  3. Availability impact of R1 fail-closed — analysis only (binding outage ⇒ public pages 503); needs Owner acceptance after measurement.
+- Worst-case D1 writes: see table above (lead abuse 40.000/day > L3 alert 35.000, < cap 50.000) — residual risk.
+- Implementation target: WP-03 (blocked by DEL-00). TDD §E.9/§E.11 update will be proposed with the measurement evidence.

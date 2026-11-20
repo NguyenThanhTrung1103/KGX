@@ -253,7 +253,7 @@ Input rich text v1 gồm paragraph/heading2/heading3/list-item với text escape
 | 503 | DATABASE_BUSY, STORAGE_UNAVAILABLE, DEPENDENCY_TIMEOUT | Retry giới hạn, requestId; không báo success giả |
 | 500 | INTERNAL_ERROR | Message an toàn, không SQL/stack/secrets |
 
-Import row errors còn có REMOTE_SOURCE_TIMEOUT, REMOTE_SOURCE_TOO_LARGE, REMOTE_IMAGE_INVALID, IMPORT_ROW_CONFLICT; các lỗi này trong report, không tự đổi HTTP response đọc report thành 500. Job errors EMAIL_PROVIDER_TEMPORARY/PERMANENT, LEASE_LOST, IMAGE_PROCESSING_FAILED, NOTIFICATION_SUPPRESSED (security suppression, không phải lỗi gửi, §E.3a) lưu safe code, không raw provider body chứa PII.
+Import row errors còn có REMOTE_SOURCE_TIMEOUT, REMOTE_SOURCE_TOO_LARGE, REMOTE_IMAGE_INVALID, IMPORT_ROW_CONFLICT; các lỗi này trong report, không tự đổi HTTP response đọc report thành 500. Job errors EMAIL_PROVIDER_TEMPORARY/PERMANENT, LEASE_LOST, IMAGE_PROCESSING_FAILED, NOTIFICATION_SUPPRESSED (security suppression, không phải lỗi gửi, §E.3a) lưu safe code, không raw provider body chứa PII. Theo CR-2026-11-20-02 (Owner duyệt có điều kiện 20/11/2026), `background_jobs.last_error` của CONTACT_EMAIL còn có các safe code: EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW (kết quả provider mơ hồ, không retry), PROVIDER_REJECTED_400, PROVIDER_REJECTED_401, PROVIDER_REJECTED_403, PROVIDER_REJECTED_404, PROVIDER_REJECTED_422 (từ chối tường minh, retry được), NOTIFICATION_NOT_STARTED (chưa từng gọi provider, retry được) và LEAD_DELETED_SUPPRESSED (lead đã xóa/hết hạn, không retry); chỉ module provenance duy nhất (HIGH-3) được ghi; không phải HTTP response code.
 
 Mỗi operation có default Problem response trong OpenAPI; bảng này quy định status cụ thể. fieldErrors.path dùng JSON Pointer, CSV có thêm row/column trong ImportRow errors. Không dịch code theo ngôn ngữ; UI message tiếng Việt.
 
@@ -921,14 +921,14 @@ BEGIN SELECT RAISE(ABORT,'ATTEMPT_OUTCOME_NOT_CARRIED'); END;
 CREATE TRIGGER attempt_purge_requires_carried_rejection BEFORE DELETE ON provider_attempts
 WHEN OLD.outcome='PERMANENT' AND NOT EXISTS(
   SELECT 1 FROM provider_intents p JOIN background_jobs j ON j.id=p.job_id
-  WHERE p.intent_id=OLD.intent_id AND (j.last_error LIKE 'PROVIDER_REJECTED_4%' OR j.last_error='EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW'))
+  WHERE p.intent_id=OLD.intent_id AND (j.last_error IN ('PROVIDER_REJECTED_400','PROVIDER_REJECTED_401','PROVIDER_REJECTED_403','PROVIDER_REJECTED_404','PROVIDER_REJECTED_422') OR j.last_error='EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW'))
 BEGIN SELECT RAISE(ABORT,'ATTEMPT_OUTCOME_NOT_CARRIED'); END;
 -- G3: a RESEND intent may be deleted only when no attempt rows remain (children purged under G1/G2 first)
 --     and, if it was ever started, the job carries an outcome class.
 CREATE TRIGGER intent_purge_requires_carried_outcome BEFORE DELETE ON provider_intents
 WHEN OLD.provider='RESEND' AND OLD.first_attempt_at IS NOT NULL AND NOT EXISTS(
   SELECT 1 FROM background_jobs j WHERE j.id=OLD.job_id AND (
-    j.state='SUCCEEDED' OR j.last_error='EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW' OR j.last_error LIKE 'PROVIDER_REJECTED_4%'))
+    j.state='SUCCEEDED' OR j.last_error='EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW' OR j.last_error IN ('PROVIDER_REJECTED_400','PROVIDER_REJECTED_401','PROVIDER_REJECTED_403','PROVIDER_REJECTED_404','PROVIDER_REJECTED_422')))
 BEGIN SELECT RAISE(ABORT,'INTENT_OUTCOME_NOT_CARRIED'); END;
 -- G4: the ambiguous class is sticky on the job (no later write may launder it).
 CREATE TRIGGER job_ambiguity_sticky BEFORE UPDATE OF last_error ON background_jobs
@@ -947,11 +947,11 @@ SELECT CASE WHEN j.job_type='CONTACT_EMAIL' AND j.state='FAILED'
   AND ( EXISTS(SELECT 1 FROM provider_attempts a JOIN provider_intents p ON p.intent_id=a.intent_id WHERE p.job_id=j.id)
         OR (EXISTS(SELECT 1 FROM provider_intents p WHERE p.job_id=j.id)
             AND NOT EXISTS(SELECT 1 FROM provider_intents p WHERE p.job_id=j.id AND p.first_attempt_at IS NOT NULL))
-        OR j.last_error LIKE 'PROVIDER_REJECTED_4%' OR j.last_error='NOTIFICATION_NOT_STARTED' )
+        OR j.last_error IN ('PROVIDER_REJECTED_400','PROVIDER_REJECTED_401','PROVIDER_REJECTED_403','PROVIDER_REJECTED_404','PROVIDER_REJECTED_422') OR j.last_error='NOTIFICATION_NOT_STARTED' )
   THEN 1 ELSE 0 END AS eligible FROM background_jobs j WHERE j.id=?
 ```
 
-**Mã an toàn mới cần duyệt** (chưa có trong §C.3): `EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW`, `NOTIFICATION_NOT_STARTED`. `PROVIDER_REJECTED_<4xx>` là safe code do adapter sandbox phát ra, cũng chưa có trong §C.3.
+**Safe code đã đưa vào §C.3** (CR-2026-11-20-02, Owner duyệt có điều kiện 20/11/2026): `EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW`, `NOTIFICATION_NOT_STARTED`, `LEAD_DELETED_SUPPRESSED` và đúng 5 mã `PROVIDER_REJECTED_400/401/403/404/422` (danh sách tường minh thay `LIKE`; 408/409/429 là mơ hồ, không thuộc lớp từ chối tường minh).
 
 **Kết quả máy (`VERIFIED ON COPY` — trạng thái ISSUE-02: `OPEN — PROPOSED FIX VERIFIED ON COPY`, chưa duyệt vào migration chuẩn):** 18/18 ca đúng kỳ vọng. 8/8 guard đúng: chặn purge attempt STARTED/PERMANENT khi chưa mang outcome, chặn “tẩy” `last_error` mơ hồ, không chặn intent IMAGES, bất biến cũ `INTENT_IMMUTABLE` vẫn giữ. Giới hạn:
 - R-03..R-08 cùng ánh xạ về một trạng thái; ma trận kiểm **predicate và guard**, không chứng minh hành vi mạng thật (`RUNTIME UNVERIFIED` với Resend).

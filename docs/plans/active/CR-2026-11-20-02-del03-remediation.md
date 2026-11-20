@@ -33,3 +33,12 @@ Places that must reference the same list after approval: TDD §C.3, TDD §M (G1�
 2. Approve the H-2 code table into TDD §C.3.
 3. Approve the M-1 text change in TDD §M.
 After approval: apply the text changes, re-run `verify-normative-sources.mjs` (TDD hash is not pinned; SoW/DoD citations must stay valid), then promote with `manifest.sha256` at WP-02B.
+
+## Status update — 2026-11-20T19:40+07:00 (after Owner conditional approval 16:36)
+| Item | Status | Evidence |
+| :--- | :--- | :--- |
+| **H-2** safe codes → TDD §C.3 | **APPROVED & APPLIED** (in-place edit of TDD line 256; no line shift; TDD stays v2.4 because SoW/DoD cite `TDD.md@2.4:<line>` up to line 805) | `scripts/wp02a/cr02-normative-consistency.test.mjs` (H-2 test), `verify-normative-sources.mjs` PASS (622 citations) |
+| **M-1** explicit 5-code list → TDD §M | **APPROVED & APPLIED** (lines 924, 931, 950 + line 954 note) | consistency tests: no `LIKE` left; every list in TDD §M = M-001 list; the normative retry predicate executed verbatim rejects 408/409/429 and accepts the 5 codes |
+| **H-1** M-001a with M-001 in one atomic unit | **DESIGN APPROVED — promotion PENDING DEL-03** | D1-local tests (`d1-local-remediation`, `migration-runner`): fresh + populated DB, rollback, re-run, snapshot/restore. M-001a was authored by Claude Opus 5.5 in this session → its review so far is **self-review**; DEL-03 needs an independent reviewer for M-001a before promotion |
+- Conflict check: the new codes appear only in TDD (§C.2 row, §C.3, §M) and the non-normative `DOCKER-WORKERD-SECURITY-TEST-LOGIC.md`; SDD/DDD/SoW/DoD/OpenAPI/schema do not reference them → no cross-document conflict found.
+- **CR-02 overall: PARTIALLY APPROVED** (H-2, M-1 complete; H-1 awaiting DEL-03 independent review of M-001a).
