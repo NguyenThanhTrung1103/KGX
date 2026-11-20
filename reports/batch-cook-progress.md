@@ -6,7 +6,7 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 | --- | --- | --- |
 | A | Preserve initial dirty bytes, inspect bounded evidence for secrets/overclaims, repair proven tooling false-success, sync stale plan status | IMPLEMENTED/TESTED; 135/135, verify exit 0; release exit 1, 44 handlers |
 | B | Pin both review packets, enumerate seven DEL-03 criteria, inspect actual availability interface; never fabricate quota | PREPARATION TESTED; 135/135, verify exit 0; independent review BLOCKED/PENDING |
-| C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | PENDING |
+| C | Local counterexamples and D1 arithmetic against unchanged P12; explicit feasibility result, no policy rollout | ANALYSIS TESTED; 139/139, verify exit 0; C-03/CR-01 remain BLOCKED |
 | D | Reproduce/fix only a proven WP-01 error-handling defect and regression-test contract behavior | PENDING investigation |
 | E | Local-only fixtures/integration harness and staging checklist; blocked scenarios explicit, no false PASS | PENDING |
 
@@ -25,3 +25,10 @@ Owner-authorized sequence A→E; High-Risk boundary is security design; tooling 
 - Corrected overclaim in DEL-03 evidence pack: old review was performed, but independence provenance is UNVERIFIED; not DONE independent review.
 - Fresh `agy models` exit 0; `agy help models` exit 0, model-list interface only. No supported provider quota read mechanism exposed; actual quota UNVERIFIED. No credential scraping, undocumented API, external reviewer invocation or fabricated exhaustion. Independent review remains PENDING; separate qualified model/human turn required.
 - Full verify exit 0, 135/135; release exit 1, 44 handlers. Blockers: WP-01 review; migration author/reviewer provenance; M-001a independent seven-point review; real D1/index amplification evidence; RT-01A handler proof later; Owner written sign-off. No auto-acceptance.
+
+## C — local rate-limit validation
+
+- Four analysis regressions (not a runtime limiter) cover long-window semantics, shared media/content collision, 70k quota envelope and actual local D1 row costs. Full verify 139/139 exit 0; release exit 1 with 44 handlers.
+- Local Miniflare canonical rate table: new insert 2 rows written; repeated update 1; attempt preceding rejection also 1. No live D1 measurement/authorization inferred.
+- Contract-preserving M1+D1 candidate retains both exact content windows and exact lead windows, but fails current 70k envelope (140k–280k counter writes before business work). No fully compliant solution demonstrated. Do not invent an accepted policy for implementation/tests; tests guard current requirements and reject unjustified equivalence.
+- Existing dirty draft policy untouched. No WAF config, normative source, D-06c schema or production limiter changed. Feasibility details: `batch-C-rate-limit-feasibility.md`.
