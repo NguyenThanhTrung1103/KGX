@@ -36,3 +36,6 @@ id_ed25519*
 *.db-wal
 *.db-journal
 
+
+# WP-00B spike scratch (wrangler config with ephemeral ids, bundles)
+reports/.spike-tmp/

@@ -49,3 +49,49 @@ export function evaluateC07(usage) {
     reason: over.length ? `over L2: ${over.join(',')}` : 'current daily usage within L2 (70% L1)'
   };
 }
+
+// ---------------- WP-00B (ephemeral spike) helpers ----------------
+
+// Only resources created by this run may ever be touched by create/delete.
+export const SPIKE_NAME = /^kgx-spike-\d{8,14}$/;
+export function assertSpikeName(name) {
+  if (typeof name !== 'string' || !SPIKE_NAME.test(name)) throw new Error(`spike guard: refusing to touch non-spike resource '${name}'`);
+  return name;
+}
+
+// Free-plan gate: resources may be created only with Owner evidence that the account is on Workers Free.
+export function freePlanGate({ evidencePath, evidenceExists }) {
+  if (!evidencePath) return { ok: false, reason: 'no Free-plan evidence provided (billing API 403 for this token)' };
+  if (!evidenceExists) return { ok: false, reason: `Free-plan evidence file not found: ${evidencePath}` };
+  return { ok: true, reason: `Owner evidence: ${evidencePath}` };
+}
+
+export const CPU_LIMIT_US = 10000; // Workers Free 10 ms CPU (C-01 / C-06)
+
+export function evaluateCpu(quantiles, minSamples) {
+  if (!quantiles || !Number.isFinite(quantiles.cpuTimeP99) || !Number.isFinite(quantiles.requests)) {
+    return { status: 'NOT_TESTED', reason: 'no cpuTime telemetry returned' };
+  }
+  if (quantiles.requests < minSamples) return { status: 'NOT_TESTED', reason: `only ${quantiles.requests}/${minSamples} samples in analytics`, quantiles };
+  return {
+    status: quantiles.cpuTimeP99 <= CPU_LIMIT_US ? 'PASS' : 'FAIL',
+    reason: `p99 cpuTime ${quantiles.cpuTimeP99}us vs limit ${CPU_LIMIT_US}us`,
+    quantiles
+  };
+}
+
+// C-03: projected daily rate_limit_windows writes from measured rows_written per admission.
+export const C03_ALERT = 35000;
+export const C03_CAP = 50000;
+export function evaluateC03(rowsWrittenPerAdmission, admissionsPerDay) {
+  if (!Number.isFinite(rowsWrittenPerAdmission) || !Number.isFinite(admissionsPerDay)) return { status: 'NOT_TESTED', reason: 'no meta.rows_written measured' };
+  const projected = rowsWrittenPerAdmission * admissionsPerDay;
+  return {
+    status: projected <= C03_CAP ? 'PASS' : 'FAIL',
+    alert: projected > C03_ALERT,
+    rowsWrittenPerAdmission,
+    admissionsPerDay,
+    projectedRowsWrittenPerDay: projected,
+    reason: `${rowsWrittenPerAdmission} rows/admission x ${admissionsPerDay}/day = ${projected} (alert ${C03_ALERT}, cap ${C03_CAP})`
+  };
+}
