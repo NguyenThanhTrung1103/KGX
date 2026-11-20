@@ -76,7 +76,7 @@ async function main() {
       try {
         const r = await fetch(`${base}${p}?k=${key}`, { headers: withToken ? { authorization: `Bearer ${token}` } : {}, signal: AbortSignal.timeout(15000) });
         const j = await r.json().catch(() => ({}));
-        return { status: r.status, colo: j.colo ?? null, t: Date.now() };
+        return { status: r.status, success: j.success ?? null, colo: j.colo ?? null, isolate: j.isolate ?? null, isolateCall: j.isolateCall ?? null, ray: r.headers.get('cf-ray'), t: Date.now() };
       } catch (e) { return { status: 0, error: String(e?.cause?.code || e?.message), t: Date.now() }; }
     };
     // readiness (separate key so measurement keys start fresh)
@@ -89,7 +89,7 @@ async function main() {
     if (!receipt.readiness.ready) throw new Error('spike worker not reachable');
     const run = rid => crypto.randomBytes(6).toString('hex') + rid;
     const burst = async (p, key, n) => { const out = []; for (let i = 0; i < n; i++) out.push(await call(p, key)); return out; };
-    const summarize = rs => ({ n: rs.length, ok: rs.filter(r => r.status === 200).length, limited: rs.filter(r => r.status === 429).length, other: rs.filter(r => ![200, 429].includes(r.status)).map(r => r.status), colos: [...new Set(rs.map(r => r.colo).filter(Boolean))], spanMs: rs.at(-1).t - rs[0].t });
+    const summarize = rs => ({ n: rs.length, ok: rs.filter(r => r.status === 200).length, limited: rs.filter(r => r.status === 429).length, other: rs.filter(r => ![200, 429].includes(r.status)).map(r => r.status), colos: [...new Set(rs.map(r => r.colo).filter(Boolean))], isolates: [...new Set(rs.map(r => r.isolate).filter(Boolean))].length, perRequest: rs.map(r => ({ status: r.status, success: r.success, isolate: r.isolate?.slice(0, 8) ?? null, isolateCall: r.isolateCall, t: r.t })), spanMs: rs.at(-1).t - rs[0].t });
     const k10 = run('a');
     const b10 = await burst('/rl10', k10, 12);
     await sleep(11000);
