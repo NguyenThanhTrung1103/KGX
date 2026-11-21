@@ -6,12 +6,14 @@ import {
   createAdminProjectsService,
   createAuthService,
   createD1RateLimiter,
+  createBackupSnapshot,
   createImportService,
   createLeadService,
   createMediaService,
   createPrincipalResolver,
   createPublicReadService,
   createSessionCsrfOriginGuard,
+  runT3RetentionGc,
   type AuthConfig,
   type ServiceTokenCredential
 } from '../../core-ts/src/index.ts';
@@ -267,5 +269,14 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
 export default {
   fetch(request: Request, env?: WorkerBindings, ctx?: unknown) {
     return createRuntimeApp(env).fetch(request, env, ctx as never);
+  },
+  async scheduled(event: { cron?: string }, env?: WorkerBindings) {
+    if (!env?.DB) return;
+    const clock = { now: () => Date.now() };
+    if (event.cron === '15 2 * * *') {
+      await runT3RetentionGc({ db: env.DB, ...(env.MEDIA_BUCKET ? { bucket: env.MEDIA_BUCKET } : {}), clock });
+    } else if (event.cron === '30 3 * * *' && env.MEDIA_BUCKET) {
+      await createBackupSnapshot({ db: env.DB, bucket: env.MEDIA_BUCKET, clock });
+    }
   }
 };

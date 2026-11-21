@@ -7,6 +7,21 @@ import {
   type AdminHomepageService
 } from './application/admin-homepage.ts';
 import {
+  processOpsInboxCommand as processOpsInboxCommandCore,
+  canonicalCommandMessage,
+  verifyEd25519Command,
+  type OpsInboxDeps,
+  type SignedDeletionCommand
+} from './application/ops-inbox-deletion.ts';
+import {
+  ALLOWED_TASK_KINDS,
+  createBackupSnapshot,
+  restoreFromBackup,
+  runT1Dispatcher,
+  runT3RetentionGc,
+  type ResendPort
+} from './application/cron-tasks.ts';
+import {
   createLeadService as createLeadServiceCore,
   type LeadService,
   type LeadServiceDeps
@@ -131,6 +146,19 @@ export {
 export type { ContactEmailLastErrorCode } from './application/contact-email-last-error.ts';
 export { LEAD_RETENTION_MS, normalizeVnPhone } from './application/lead-service.ts';
 export type { LeadDto, LeadReceiptDto, LeadService, LeadServiceDeps, LeadSubmitInput } from './application/lead-service.ts';
+
+export { canonicalCommandMessage, verifyEd25519Command } from './application/ops-inbox-deletion.ts';
+export type { OpsInboxDeps, SignedDeletionCommand } from './application/ops-inbox-deletion.ts';
+export { ALLOWED_TASK_KINDS, createBackupSnapshot, restoreFromBackup, runT1Dispatcher, runT3RetentionGc } from './application/cron-tasks.ts';
+export type { ResendPort } from './application/cron-tasks.ts';
+
+export function processOpsInboxCommand(
+  deps: Omit<OpsInboxDeps, 'runAtomic' | 'buildAuditInsert'>,
+  cmd: SignedDeletionCommand,
+  requestId: string
+) {
+  return processOpsInboxCommandCore({ ...deps, runAtomic, buildAuditInsert: auditInsert }, cmd, requestId);
+}
 
 export function createLeadService(
   deps: Omit<LeadServiceDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>

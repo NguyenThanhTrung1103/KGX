@@ -83,10 +83,16 @@ test('PII / token canaries cannot enter safe_change_summary (structural allowlis
   assert.doesNotThrow(() => validateAuditEntry({ ...base, summary: { fromStatus: 'NEW', toStatus: 'PROCESSED', fields: ['status'] } }));
 });
 
-test('append-only by code: no UPDATE/DELETE of audit_entries anywhere in packages/*/src', () => {
+test('append-only by code: no UPDATE of audit_entries anywhere; DELETE only in T3 365d retention purge', () => {
   const files: string[] = [];
   const walk = (dir: URL) => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const u = new URL(e.name + (e.isDirectory() ? '/' : ''), dir); e.isDirectory() ? walk(u) : files.push(u.pathname); } };
   walk(new URL('../../', import.meta.url));
-  const offenders = files.filter(f => /\/src\/.*\.ts$/.test(f) && /(UPDATE|DELETE\s+FROM)\s+audit_entries/i.test(fs.readFileSync(new URL(`file://${f}`), 'utf8')));
+  const offenders = files.filter(f => {
+    if (!/\/src\/.*\.ts$/.test(f)) return false;
+    const text = fs.readFileSync(new URL(`file://${f}`), 'utf8');
+    if (/UPDATE\s+audit_entries/i.test(text)) return true;
+    if (/DELETE\s+FROM\s+audit_entries/i.test(text)) return !f.endsWith('/application/cron-tasks.ts');
+    return false;
+  });
   assert.deepEqual(offenders, []);
 });
