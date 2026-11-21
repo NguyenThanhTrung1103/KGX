@@ -1,7 +1,8 @@
 # AI Memory Handoff — KGX Architecture Studio (`docs/contracts/ai-memory/handoff.md`)
 
-> **Date:** 2026-11-21T14:43:00+07:00
-> **Scope:** KGX Business MVP v2.1.0 — **Private LAN UAT (`192.168.99.75`) Verified (`CODE COMPLETE`, `LOCAL VERIFIED`, `CONTAINER VERIFIED`, `BROWSER E2E VERIFIED`, `UAT READY = YES`)**
+> **Date:** 2026-11-21T15:31:00+07:00
+> **Branch / HEAD:** `fix/uat-security-hardening` (`69d4438` + this AI Memory commit)
+> **Scope:** KGX Business MVP v2.1.0 — **Security Gap Closure Complete (`188/188` PASS, Trivy OS Scan Done, Admin CSP Nonce, Hardened UAT `7d3c65e2...`)**
 > **Release Verdict:** **`Production = NO-GO`** (`readinessProfile.productionEnabled === false`)
 
 ---
@@ -10,9 +11,7 @@
 
 | Gate / Environment | Status | Evidence |
 | --- | --- | --- |
-| **CODE COMPLETE** | **`YES`** | `39/39` OpenAPI ops, `5/5` Public SSR, Admin Atelier UI, CF Images + Resend adapters, `T1–T4` Cron, `PROCESS_IMAGE`/`PROCESS_IMPORT_ROW` |
-| **LOCAL VERIFIED** | **`YES`** | `187/187` tests PASS, `tsc` 0 errors, AST 41/41, `HIGH-3` 43/43, `check:bundle` (`114360 B` gzip), `check:release` (`0` unimplemented), `verify-local-workerd-runtime.mjs` PASS, `g8s` PASS |
-| **CONTAINER VERIFIED** | **`YES`** | Private LAN Docker UAT (`192.168.99.75`, `/opt/kgx-uat`, project `kgx-uat`, image `sha256:e91528fd79c6d2796ea84b5f538342a0045af9085d9ba0133b4f32f1b5d131f3`): `mock-servers` + `kgx-workerd` (`workerd` Linux) healthy, `security-runner` PASS (`exit 0`), full Linux `npm test` PASS (`exit 0`, 1 Chromium test skipped in slim container) |
-| **BROWSER E2E VERIFIED** | **`YES`** | Real Headless Chromium (`chromium-1254`) via CDP against live HTTP + Miniflare D1 (`real-browser-e2e.test.ts` PASS) |
-| **UAT READY** | **`YES`** | Isolated `kgx-uat` verified without touching `kdp3d` / `exam-platform` |
-| **CLOUD STAGING / PROD** | **`NO` / `NO-GO`** | Blocked on `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, separate-turn Opus independent review, and Owner cloud credentials |
+| **CODE COMPLETE** | **`YES`** | `39/39` OpenAPI ops, `5/5` Public SSR, Admin Atelier UI (nonce CSP + XSS-safe DOM), CF Images + Resend, `T1–T4` Cron |
+| **LOCAL VERIFIED** | **`YES`** | `188/188` tests PASS (`0` fail, `0` skip), Real Chromium E2E PASS, `security-gap-closure.test.ts` PASS, `verify-local-workerd-runtime.mjs` PASS, `wrangler deploy --dry-run` PASS (`111.82 KiB` gzip) |
+| **CONTAINER VERIFIED** | **`YES`** | `kgx-uat` (`sha256:7d3c65e20f17e0d61419184426067ed4110b3aa58f4d97fc47eb11eb904fe23f`): `USER node`, `cap_drop: ALL`, `NoNewPrivs=1`, `read_only`, `internal: true`, `18/18` pentest probes PASS, Trivy 0.76.2 OS CVE scan completed |
+| **CLOUD STAGING / PROD** | **`NO` / `NO-GO`** | Blocked on `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, separate-turn Opus independent review |

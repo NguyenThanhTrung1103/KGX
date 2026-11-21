@@ -302,3 +302,11 @@ Acceptance: WP-02C paused under serious security finding. M-001 and M-002 record
   - `npm test` inside Linux `kgx-workerd` container (with `docs/`, `sandbox-lab/`, `reports/` mounted `:ro`) **PASS (`exit 0`)**.
   - Existing server workloads (`kdp3d_*`, `exam-platform`) remained untouched and healthy; `kgx-uat` stack torn down cleanly via `docker compose -p kgx-uat down`.
 - **Governance:** Cloud Staging & **`Production = NO-GO`** unchanged pending `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, and separate-turn Opus independent review.
+
+
+## 2026-11-21T15:31:00+07:00 — Final Security Gap Closure & Pre-Staging Review (`fix/uat-security-hardening`)
+- **Remediation Commits:** `22a3b62` (Docker P1/P2 hardening + `Referrer-Policy` + `Permissions-Policy`), `69d4438` (Admin CSP per-request `nonce` removing `script-src 'unsafe-inline'`, plus `packages/web/test/security-gap-closure.test.ts`).
+- **Task 1 (Trivy 0.76.2 OS Scan):** `1` CRITICAL (`CVE-2023-45853` `zlib1g`, `minizip` — `NOT AFFECTED`), `37` HIGH (`fixed=NONE` in Debian 12 base, mitigated by `USER node` + `cap_drop: ALL` + `read_only` + `internal: true`).
+- **Task 2 (`miniflare@4.20260730.0`):** Already latest; `sharp@0.35.2` & `undici@7.28.0` are `devDependencies` only (0 presence in production Worker bundle) -> Risk Acceptance Proposal recorded.
+- **Task 3 & Red-Team:** Verified 5x concurrent `Idempotency-Key` + replay = `+1` D1 row & `1` `receiptCode`; CORS strict same-origin; `SERVICE_TOKEN` `401` boundary; SVG-as-PNG `422`; CSV formula `422`; decimal/hex/IPv6/metadata SSRF blocked.
+- **Verification:** `188/188` PASS (`exit 0`), Real Chromium E2E PASS with nonce CSP, `wrangler deploy --dry-run` PASS (`815.65 KiB / gzip 111.82 KiB`), UAT `security-runner` PASS on `sha256:7d3c65e20f17e0d61419184426067ed4110b3aa58f4d97fc47eb11eb904fe23f`.
