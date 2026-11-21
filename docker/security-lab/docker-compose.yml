@@ -1,0 +1,40 @@
+# KGX Offline Docker workerd Security & Pentest Lab (docs/DOCKER-WORKERD-SECURITY-TEST-LOGIC.md)
+# Network is strictly isolated (`internal: true`) with zero internet egress.
+networks:
+  kgx-lab-net:
+    driver: bridge
+    internal: true
+
+services:
+  mock-servers:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ../..:/app:ro
+    command: ["node", "docker/security-lab/mock-servers.mjs"]
+    networks:
+      - kgx-lab-net
+
+  kgx-workerd:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ../..:/app
+    command: ["npx", "wrangler", "dev", "--local", "--ip", "0.0.0.0", "--port", "8787", "-c", "wrangler.staging.example.toml"]
+    environment:
+      ACCESS_JWKS_URL: "http://mock-servers:9001/.well-known/jwks.json"
+    depends_on:
+      - mock-servers
+    networks:
+      - kgx-lab-net
+
+  security-runner:
+    image: node:24-alpine
+    working_dir: /app
+    volumes:
+      - ../..:/app:ro
+    command: ["node", "docker/security-lab/run-security-lab.mjs", "http://kgx-workerd:8787"]
+    depends_on:
+      - kgx-workerd
+    networks:
+      - kgx-lab-net
