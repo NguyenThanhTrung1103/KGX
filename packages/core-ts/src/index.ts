@@ -1,6 +1,8 @@
 // Public API of @kgx/core-ts. packages/web may import ONLY this entry (NFR-08 gate).
 import { auditInsert } from './adapters/d1/audit-writer.ts';
 import { revisionMatches, runAtomic } from './adapters/d1/batch-runner.ts';
+import { createCloudflareImagesAdapter, type CfImagesBinding } from './adapters/cf/cf-images.ts';
+import { createResendEmailAdapter, type ResendAdapterConfig } from './adapters/cf/resend-adapter.ts';
 import {
   createAdminHomepageService as createAdminHomepageServiceCore,
   type AdminHomepageDeps,
@@ -17,10 +19,14 @@ import {
   ALLOWED_TASK_KINDS,
   createBackupSnapshot,
   restoreFromBackup,
+  runProcessImageJobs,
+  runProcessImportRowJobs,
   runT1Dispatcher,
+  runT2OpsInboxCron as runT2OpsInboxCronCore,
   runT3RetentionGc,
   type ResendPort
 } from './application/cron-tasks.ts';
+import type { Clock, IdGenerator, R2BucketPort, SqlDatabase } from './ports/index.ts';
 import {
   createLeadService as createLeadServiceCore,
   type LeadService,
@@ -149,8 +155,30 @@ export type { LeadDto, LeadReceiptDto, LeadService, LeadServiceDeps, LeadSubmitI
 
 export { canonicalCommandMessage, verifyEd25519Command } from './application/ops-inbox-deletion.ts';
 export type { OpsInboxDeps, SignedDeletionCommand } from './application/ops-inbox-deletion.ts';
-export { ALLOWED_TASK_KINDS, createBackupSnapshot, restoreFromBackup, runT1Dispatcher, runT3RetentionGc } from './application/cron-tasks.ts';
+export { createCloudflareImagesAdapter } from './adapters/cf/cf-images.ts';
+export type { CfImagesBinding } from './adapters/cf/cf-images.ts';
+export { createResendEmailAdapter } from './adapters/cf/resend-adapter.ts';
+export type { ResendAdapterConfig } from './adapters/cf/resend-adapter.ts';
+export {
+  ALLOWED_TASK_KINDS,
+  createBackupSnapshot,
+  restoreFromBackup,
+  runProcessImageJobs,
+  runProcessImportRowJobs,
+  runT1Dispatcher,
+  runT3RetentionGc
+} from './application/cron-tasks.ts';
 export type { ResendPort } from './application/cron-tasks.ts';
+
+export function runT2OpsInboxCron(deps: {
+  db: SqlDatabase;
+  opsBucket: R2BucketPort;
+  ownerPublicKeySpkiB64u: string;
+  clock: Clock;
+  ids: IdGenerator;
+}) {
+  return runT2OpsInboxCronCore({ ...deps, runAtomic, buildAuditInsert: auditInsert });
+}
 
 export function processOpsInboxCommand(
   deps: Omit<OpsInboxDeps, 'runAtomic' | 'buildAuditInsert'>,

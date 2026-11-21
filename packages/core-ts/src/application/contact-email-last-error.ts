@@ -97,3 +97,20 @@ export function updateContactEmailLastErrorStmt(
     "UPDATE background_jobs SET state=?, last_error=?, completed_at=?, lease_until=NULL, lease_token=NULL WHERE id=? AND job_type='CONTACT_EMAIL'"
   ).bind(params.state, params.lastError, params.completedAt ?? null, params.jobId);
 }
+
+export function updateMediaOrImportJobStateStmt(
+  db: SqlDatabase,
+  params: {
+    jobId: string;
+    jobType: 'PROCESS_IMAGE' | 'PROCESS_IMPORT_ROW';
+    state: 'FAILED' | 'RETRY_WAIT';
+    attempts: number;
+    nextAttemptAt: number;
+    lastError: string;
+    completedAt: number | null;
+  }
+): SqlStatement {
+  return db.prepare(
+    "UPDATE background_jobs SET state=?, attempts=?, next_attempt_at=?, last_error=?, completed_at=?, lease_until=NULL, lease_token=NULL WHERE id=? AND job_type=?"
+  ).bind(params.state, params.attempts, params.nextAttemptAt, params.lastError, params.completedAt, params.jobId, params.jobType);
+}

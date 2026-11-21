@@ -1,5 +1,5 @@
 # KGX Offline Docker workerd Security & Pentest Lab (docs/DOCKER-WORKERD-SECURITY-TEST-LOGIC.md)
-# Network is strictly isolated (`internal: true`) with zero internet egress.
+# Network is strictly isolated (`internal: true`) with zero internet egress or production credentials.
 networks:
   kgx-lab-net:
     driver: bridge
@@ -20,9 +20,7 @@ services:
     working_dir: /app
     volumes:
       - ../..:/app
-    command: ["npx", "wrangler", "dev", "--local", "--ip", "0.0.0.0", "--port", "8787", "-c", "wrangler.staging.example.toml"]
-    environment:
-      ACCESS_JWKS_URL: "http://mock-servers:9001/.well-known/jwks.json"
+    command: ["npx", "wrangler", "dev", "--local", "--ip", "0.0.0.0", "--port", "8787", "-c", "docker/security-lab/wrangler.lab.toml"]
     depends_on:
       - mock-servers
     networks:

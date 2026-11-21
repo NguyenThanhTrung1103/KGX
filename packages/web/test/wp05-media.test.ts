@@ -212,7 +212,7 @@ test('WP-05: upload -> process 4 WebP -> PublicReferencePolicy (404 unreferenced
   await db.batch([
     db.prepare("INSERT INTO project_categories(id,code,label,sort_order) VALUES ('c1','biet-thu','Biệt thự',1)"),
     db.prepare("INSERT INTO projects(id,project_code,slug,title,category_id,summary,body_document,status,published_at,revision,created_at,updated_at) VALUES ('p1','KGX-1','p1','P1','c1','Sum','[]','PUBLISHED',1000,0,1000,1000)"),
-    db.prepare("INSERT INTO asset_generations(asset_id,generation,lifecycle,revision) VALUES (?,'g1','ACTIVE',0)").bind(asset.id),
+    db.prepare("INSERT OR IGNORE INTO asset_generations(asset_id,generation,lifecycle,revision) VALUES (?,'g1','ACTIVE',0)").bind(asset.id),
     db.prepare("INSERT INTO project_media(id,project_id,media_id,usage,sort_order,contextual_alt) VALUES ('pm1','p1',?,'COVER',0,'Alt')").bind(asset.id)
   ]);
 

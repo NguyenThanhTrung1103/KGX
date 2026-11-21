@@ -1,0 +1,25 @@
+# Ephemeral Offline Config for Docker workerd Security Lab (ZERO production credentials)
+name = "kgx-security-lab"
+main = "packages/web/src/worker.ts"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kgx-lab-db"
+database_id = "00000000-0000-0000-0000-000000000001"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "kgx-lab-media"
+
+[vars]
+ACCESS_ISSUER = "http://mock-servers:9001"
+ACCESS_AUDIENCE = "kgx-lab-aud"
+ACCESS_JWKS_URL = "http://mock-servers:9001/.well-known/jwks.json"
+TRUSTED_ORIGIN = "http://kgx-workerd:8787"
+CSRF_SECRET = "ephemeral-lab-csrf-secret-32-bytes-ok"
+CURSOR_SECRET = "ephemeral-lab-cursor-secret-32-bytes"
+RATE_LIMIT_SECRET = "ephemeral-lab-rl-secret-32-bytes-ok"
+ADMIN_SUBJECT_ALLOWLIST = "lab-admin-1"

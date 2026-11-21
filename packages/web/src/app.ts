@@ -24,6 +24,7 @@ export interface AppDeps {
   handlers?: Partial<Record<string, OperationHandler>>;
   ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
   seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler };
+  adminUiHandlers?: { adminRoot?: OperationHandler; adminLogin?: OperationHandler };
 }
 
 const notImplemented: OperationHandler = () => {
@@ -111,6 +112,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   for (const route of SSR_ROUTES) app.get(route, deps.ssrHandlers?.[route] ?? notImplemented);
   if (deps.seoHandlers?.robots) app.get('/robots.txt', deps.seoHandlers.robots);
   if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
+  if (deps.adminUiHandlers?.adminLogin) app.get('/admin/login', deps.adminUiHandlers.adminLogin);
+  if (deps.adminUiHandlers?.adminRoot) app.get('/admin', deps.adminUiHandlers.adminRoot);
 
   return app;
 }

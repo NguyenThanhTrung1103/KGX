@@ -443,19 +443,38 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
         );
 
         const mediaInserts: SqlStatement[] = [];
-        const addMediaIfLocal = (ref: string | null, usage: 'COVER' | 'GALLERY' | 'BEFORE' | 'AFTER', sortOrder: number, alt: string | null) => {
+        const remoteRefs: { url: string; usage: 'COVER' | 'GALLERY' | 'BEFORE' | 'AFTER'; sortOrder: number; alt: string }[] = [];
+        const addMediaRef = (ref: string | null, usage: 'COVER' | 'GALLERY' | 'BEFORE' | 'AFTER', sortOrder: number, alt: string | null) => {
           if (!ref) return;
           const m = UUID_REF.exec(ref);
-          if (!m) return;
-          mediaInserts.push(
-            db.prepare('INSERT INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)')
-              .bind(ids.uuid(), projId, m[1]!, usage, sortOrder, alt ?? doc.title)
-          );
+          if (m) {
+            mediaInserts.push(
+              db.prepare('INSERT INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)')
+                .bind(ids.uuid(), projId, m[1]!, usage, sortOrder, alt ?? doc.title)
+            );
+          } else {
+            remoteRefs.push({ url: ref, usage, sortOrder, alt: alt ?? doc.title });
+          }
         };
-        addMediaIfLocal(doc.coverRef, 'COVER', 0, doc.coverAlt);
-        doc.galleryRefs.forEach((g, idx) => addMediaIfLocal(g, 'GALLERY', idx + 1, doc.galleryAlts[idx] ?? doc.title));
-        addMediaIfLocal(doc.beforeRef, 'BEFORE', 0, doc.beforeAlt);
-        addMediaIfLocal(doc.afterRef, 'AFTER', 0, doc.afterAlt);
+        addMediaRef(doc.coverRef, 'COVER', 0, doc.coverAlt);
+        doc.galleryRefs.forEach((g, idx) => addMediaRef(g, 'GALLERY', idx + 1, doc.galleryAlts[idx] ?? doc.title));
+        addMediaRef(doc.beforeRef, 'BEFORE', 0, doc.beforeAlt);
+        addMediaRef(doc.afterRef, 'AFTER', 0, doc.afterAlt);
+
+        const importJobStmts: SqlStatement[] = remoteRefs.length > 0
+          ? [
+              db.prepare(
+                "INSERT INTO background_jobs(id, job_type, aggregate_id, dedupe_key, payload_document, state, attempts, next_attempt_at, created_at) VALUES(?,'PROCESS_IMPORT_ROW',?,?,?,'PENDING',0,?,?)"
+              ).bind(
+                ids.uuid(),
+                projId,
+                `import-row:${id}:${rr.row_number}`,
+                JSON.stringify({ projectId: projId, batchId: id, rowNumber: rr.row_number, refs: remoteRefs }),
+                now,
+                now
+              )
+            ]
+          : [];
 
         projectStatements.push(
           db.prepare(
@@ -471,6 +490,7 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
           ),
           ...doc.services.map(svc => db.prepare('INSERT INTO project_services(project_id, service_code) VALUES(?,?)').bind(projId, svc)),
           ...mediaInserts,
+          ...importJobStmts,
           db.prepare("UPDATE import_rows SET state='SUCCEEDED', created_project_id=? WHERE id=?").bind(projId, rr.id)
         );
       }

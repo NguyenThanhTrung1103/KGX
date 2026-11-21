@@ -52,10 +52,16 @@ export interface R2ObjectResult {
   httpMetadata?: { contentType?: string };
 }
 
+export interface R2ListResult {
+  objects: { key: string }[];
+  truncated: boolean;
+}
+
 export interface R2BucketPort {
   put(key: string, value: Uint8Array | ArrayBuffer, options?: { httpMetadata?: { contentType?: string } }): Promise<void>;
   get(key: string): Promise<R2ObjectResult | null>;
   delete(keys: string | string[]): Promise<void>;
+  list?(options?: { prefix?: string; limit?: number }): Promise<R2ListResult>;
 }
 
 export interface ImageTransformPort {
@@ -63,4 +69,9 @@ export interface ImageTransformPort {
     source: Uint8Array,
     options: { width: number; quality: number }
   ): Promise<{ bytes: Uint8Array; width: number; height: number }>;
+}
+
+export interface ResendPort {
+  sendContactEmail(params: { idempotencyKey: string; leadId: string; receiptCode: string }): Promise<{ ok: boolean; status: number; hasErrorBody: boolean; providerId?: string }>;
+  sendDigestEmail?(params: { idempotencyKey: string; backupKey: string; digest: string }): Promise<{ ok: boolean; status: number; hasErrorBody: boolean; providerId?: string }>;
 }

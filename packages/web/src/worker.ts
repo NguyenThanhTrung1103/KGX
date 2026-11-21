@@ -5,21 +5,30 @@ import {
   createAdminHomepageService,
   createAdminProjectsService,
   createAuthService,
-  createD1RateLimiter,
   createBackupSnapshot,
+  createCloudflareImagesAdapter,
+  createD1RateLimiter,
   createImportService,
   createLeadService,
   createMediaService,
   createPrincipalResolver,
   createPublicReadService,
+  createResendEmailAdapter,
   createSessionCsrfOriginGuard,
   isRateLimitedPath,
+  runProcessImageJobs,
+  runProcessImportRowJobs,
   runT1Dispatcher,
+  runT2OpsInboxCron,
   runT3RetentionGc,
   type AuthConfig,
+  type CfImagesBinding,
+  type ImageTransformPort,
+  type ResendPort,
   type ServiceTokenCredential
 } from '../../core-ts/src/index.ts';
 import { createApp, type AppDeps, type OperationHandler, type SSR_ROUTES } from './app.ts';
+import { createAdminUiHandlers } from './admin-ui/admin-pages.ts';
 import type { WorkerBindings } from './env.ts';
 import { createAdminHomepageHandlers } from './handlers/admin-homepage.ts';
 import { createAdminProjectsHandlers } from './handlers/admin-projects.ts';
@@ -147,6 +156,24 @@ function runtimeSsrHandlers(): Record<(typeof SSR_ROUTES)[number], OperationHand
   };
 }
 
+function resolveImagesPort(images: WorkerBindings['IMAGES']): ImageTransformPort | undefined {
+  if (!images) return undefined;
+  if ('transformToWebp' in images) return images;
+  return createCloudflareImagesAdapter(images as CfImagesBinding);
+}
+
+function resolveResendPort(env: WorkerBindings): ResendPort | undefined {
+  if (env.RESEND) return env.RESEND;
+  if (env.RESEND_API_KEY && env.RESEND_FROM_EMAIL && env.RESEND_TO_EMAIL) {
+    return createResendEmailAdapter({
+      apiKey: env.RESEND_API_KEY,
+      fromEmail: env.RESEND_FROM_EMAIL,
+      toEmail: env.RESEND_TO_EMAIL
+    });
+  }
+  return undefined;
+}
+
 function runtimeMediaHandlers(): Record<string, OperationHandler> {
   const ops = [
     'listMedia', 'uploadMedia', 'getMedia', 'updateMediaMetadata',
@@ -154,10 +181,11 @@ function runtimeMediaHandlers(): Record<string, OperationHandler> {
   ] as const;
   const wrap = (op: (typeof ops)[number]): OperationHandler => async (c, next) => {
     if (!c.env?.DB || !c.env.MEDIA_BUCKET || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const imagesPort = resolveImagesPort(c.env.IMAGES);
     const service = createMediaService({
       db: c.env.DB,
       bucket: c.env.MEDIA_BUCKET,
-      ...(c.env.IMAGES ? { images: c.env.IMAGES } : {}),
+      ...(imagesPort ? { images: imagesPort } : {}),
       clock: { now: () => Date.now() },
       ids: { uuid: () => crypto.randomUUID() },
       cursorSecret: c.env.CURSOR_SECRET
@@ -223,7 +251,8 @@ export const productionDeps: AppDeps = {
     ...runtimeLeadHandlers()
   },
   ssrHandlers: runtimeSsrHandlers(),
-  seoHandlers: runtimeSeoHandlers()
+  seoHandlers: runtimeSeoHandlers(),
+  adminUiHandlers: createAdminUiHandlers()
 };
 
 function createRuntimeApp(env: WorkerBindings | undefined) {
@@ -237,7 +266,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       principalResolver: { resolve: async () => ANONYMOUS },
       handlers: productionDeps.handlers,
       ssrHandlers: productionDeps.ssrHandlers,
-      seoHandlers: productionDeps.seoHandlers
+      seoHandlers: productionDeps.seoHandlers,
+      adminUiHandlers: productionDeps.adminUiHandlers
     });
   }
   const serviceTokens = parseServiceTokens(env.SERVICE_TOKENS_JSON);
@@ -284,7 +314,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       ...createAuthHandlers(authService)
     },
     ssrHandlers: productionDeps.ssrHandlers,
-    seoHandlers: productionDeps.seoHandlers
+    seoHandlers: productionDeps.seoHandlers,
+    adminUiHandlers: productionDeps.adminUiHandlers
   });
 }
 
@@ -295,12 +326,41 @@ export default {
   async scheduled(event: { cron?: string }, env?: WorkerBindings) {
     if (!env?.DB) return;
     const clock = { now: () => Date.now() };
-    if (event.cron === '* * * * *' && env.RESEND) {
-      await runT1Dispatcher({ db: env.DB, resend: env.RESEND, clock });
+    const ids = { uuid: () => crypto.randomUUID() };
+    const resend = resolveResendPort(env);
+    const images = resolveImagesPort(env.IMAGES);
+
+    if (event.cron === '* * * * *') {
+      if (resend) await runT1Dispatcher({ db: env.DB, resend, clock });
+      if (env.MEDIA_BUCKET && env.CURSOR_SECRET) {
+        const mediaService = createMediaService({
+          db: env.DB,
+          bucket: env.MEDIA_BUCKET,
+          ...(images ? { images } : {}),
+          clock,
+          ids,
+          cursorSecret: env.CURSOR_SECRET
+        });
+        if (images) await runProcessImageJobs({ db: env.DB, mediaService, clock });
+        await runProcessImportRowJobs({ db: env.DB, bucket: env.MEDIA_BUCKET, ...(images ? { images } : {}), mediaService, clock, ids });
+      }
+    } else if (event.cron === '*/2 * * * *' && env.OPS_INBOX_BUCKET && env.OWNER_ED25519_PUBLIC_KEY) {
+      await runT2OpsInboxCron({
+        db: env.DB,
+        opsBucket: env.OPS_INBOX_BUCKET,
+        ownerPublicKeySpkiB64u: env.OWNER_ED25519_PUBLIC_KEY,
+        clock,
+        ids
+      });
     } else if (event.cron === '15 2 * * *') {
       await runT3RetentionGc({ db: env.DB, ...(env.MEDIA_BUCKET ? { bucket: env.MEDIA_BUCKET } : {}), clock });
-    } else if (event.cron === '30 3 * * *' && env.MEDIA_BUCKET) {
-      await createBackupSnapshot({ db: env.DB, bucket: env.MEDIA_BUCKET, clock });
+    } else if (event.cron === '30 3 * * *' && (env.RECOVERY_BUCKET || env.MEDIA_BUCKET)) {
+      await createBackupSnapshot({
+        db: env.DB,
+        bucket: (env.RECOVERY_BUCKET ?? env.MEDIA_BUCKET)!,
+        ...(resend ? { resend } : {}),
+        clock
+      });
     }
   }
 };

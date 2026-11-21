@@ -177,7 +177,10 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
 
       const jobId = ids.uuid();
       const dedupeKey = `process-image:${id}:0`;
-      await db.batch([
+      const hasGenerations = await db.prepare(
+        "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='asset_generations'"
+      ).first<{ ok: number }>();
+      const batchStmts = [
         db.prepare(
           `INSERT INTO media_assets(
              id, source_kind, private_source_key, original_filename, detected_type,
@@ -189,7 +192,13 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
              id, job_type, aggregate_id, dedupe_key, payload_document, state, attempts, next_attempt_at, created_at
            ) VALUES(?,'PROCESS_IMAGE',?,?,?,'PENDING',0,?,?)`
         ).bind(jobId, id, dedupeKey, JSON.stringify({ mediaId: id }), now, now)
-      ]);
+      ];
+      if (hasGenerations) {
+        batchStmts.push(
+          db.prepare("INSERT OR IGNORE INTO asset_generations(asset_id, generation, lifecycle, revision) VALUES(?,'g1','ACTIVE',0)").bind(id)
+        );
+      }
+      await db.batch(batchStmts);
 
       const row = await db.prepare(
         'SELECT id, private_source_key, original_filename, detected_type, width, height, default_alt, status, safe_error, revision, created_at FROM media_assets WHERE id=?'

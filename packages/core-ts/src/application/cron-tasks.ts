@@ -1,8 +1,13 @@
-// WP-09 Staggered Cron Triggers (T1–T4), RT-04 (exact 5 task_kind), RT-02 (HIGH-3), and BM-09 Restore Replay.
+// WP-09 Staggered Cron Triggers (T1–T4), PROCESS_IMAGE, PROCESS_IMPORT_ROW, T2 ops-inbox, RT-04, RT-02, and BM-09.
 import { AppError } from '../domain/errors.ts';
-import type { Clock, R2BucketPort, SqlDatabase, SqlStatement } from '../ports/index.ts';
+import type { Clock, IdGenerator, ImageTransformPort, R2BucketPort, ResendPort, SqlDatabase, SqlStatement } from '../ports/index.ts';
+import type { BuildAuditInsertFn, RunAtomicFn } from './admin-homepage.ts';
 import { sha256Hex } from './auth-crypto.ts';
-import { classifyResendFailure, updateContactEmailLastErrorStmt } from './contact-email-last-error.ts';
+import { classifyResendFailure, updateContactEmailLastErrorStmt, updateMediaOrImportJobStateStmt } from './contact-email-last-error.ts';
+import { inspectStaticImage } from './media-image-guard.ts';
+import type { MediaService } from './media-service.ts';
+import { processOpsInboxCommand, type SignedDeletionCommand } from './ops-inbox-deletion.ts';
+import { fetchSafeRemoteImage, type FetchLike } from './ssrf-fetch.ts';
 
 export const ALLOWED_TASK_KINDS = new Set(['LEDGER_EXPORT', 'LEAD_DELETE', 'GC_MARK', 'GC_SWEEP', 'LEASE_RECLAIM'] as const);
 const AUTO_RETRY_WINDOW_MS = 23 * 3600_000;
@@ -11,9 +16,7 @@ const DAY_7_MS = 7 * 24 * 3600_000;
 const DAY_90_MS = 90 * 24 * 3600_000;
 const DAY_365_MS = 365 * 24 * 3600_000;
 
-export interface ResendPort {
-  sendContactEmail(params: { idempotencyKey: string; leadId: string; receiptCode: string }): Promise<{ ok: boolean; status: number; hasErrorBody: boolean; providerId?: string }>;
-}
+export type { ResendPort };
 
 export async function runT1Dispatcher(deps: {
   db: SqlDatabase;
@@ -43,7 +46,6 @@ export async function runT1Dispatcher(deps: {
   if (due.length === 0) return { processed: 0, succeeded: 0, failed: 0, retried: 0 };
   const job = due[0]!;
 
-  // Lease fencing
   const leaseToken = crypto.randomUUID();
   const claimRes = await db.prepare(
     "UPDATE background_jobs SET state='RUNNING', lease_until=?, lease_token=? WHERE id=? AND ((state IN ('PENDING','RETRY_WAIT') AND next_attempt_at <= ?) OR (state='RUNNING' AND lease_until <= ?))"
@@ -103,6 +105,184 @@ export async function runT1Dispatcher(deps: {
   return { processed: 1, succeeded: 0, failed: 1, retried: 0 };
 }
 
+export async function runProcessImageJobs(deps: {
+  db: SqlDatabase;
+  mediaService: Pick<MediaService, 'processMediaJob'>;
+  clock: Clock;
+}): Promise<{ processed: number; succeeded: number; failed: number }> {
+  const { db, mediaService, clock } = deps;
+  const now = clock.now();
+  const due = (await db.prepare(
+    `SELECT id, aggregate_id, attempts FROM background_jobs
+     WHERE job_type='PROCESS_IMAGE'
+       AND ((state IN ('PENDING','RETRY_WAIT') AND next_attempt_at <= ?) OR (state='RUNNING' AND lease_until IS NOT NULL AND lease_until <= ?))
+     ORDER BY next_attempt_at ASC, created_at ASC, id ASC LIMIT 1`
+  ).bind(now, now).all<{ id: string; aggregate_id: string; attempts: number }>()).results;
+
+  if (due.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
+  const job = due[0]!;
+  const leaseToken = crypto.randomUUID();
+  const claim = await db.prepare(
+    "UPDATE background_jobs SET state='RUNNING', lease_until=?, lease_token=? WHERE id=? AND ((state IN ('PENDING','RETRY_WAIT') AND next_attempt_at <= ?) OR (state='RUNNING' AND lease_until <= ?))"
+  ).bind(now + LEASE_TTL_MS, leaseToken, job.id, now, now).run() as { meta?: { changes?: number } };
+  if ((claim?.meta?.changes ?? 1) === 0) return { processed: 0, succeeded: 0, failed: 0 };
+
+  try {
+    await mediaService.processMediaJob(job.aggregate_id);
+    await db.prepare(
+      "UPDATE background_jobs SET state='SUCCEEDED', attempts=attempts+1, completed_at=?, lease_until=NULL, lease_token=NULL WHERE id=?"
+    ).bind(now, job.id).run();
+    return { processed: 1, succeeded: 1, failed: 0 };
+  } catch (err) {
+    const safeCode = err instanceof AppError ? err.code : 'STORAGE_UNAVAILABLE';
+    const attempts = job.attempts + 1;
+    const terminal = attempts >= 3;
+    await db.batch([
+      updateMediaOrImportJobStateStmt(db, {
+        jobId: job.id,
+        jobType: 'PROCESS_IMAGE',
+        state: terminal ? 'FAILED' : 'RETRY_WAIT',
+        attempts,
+        nextAttemptAt: now + 60_000 * attempts,
+        lastError: safeCode,
+        completedAt: terminal ? now : null
+      }),
+      ...(terminal
+        ? [db.prepare("UPDATE media_assets SET status='FAILED', safe_error=?, updated_at=? WHERE id=?").bind(safeCode, now, job.aggregate_id)]
+        : [])
+    ]);
+    return { processed: 1, succeeded: 0, failed: 1 };
+  }
+}
+
+export async function runProcessImportRowJobs(deps: {
+  db: SqlDatabase;
+  bucket: R2BucketPort;
+  images?: ImageTransformPort;
+  mediaService: Pick<MediaService, 'processMediaJob'>;
+  clock: Clock;
+  ids: IdGenerator;
+  fetcher?: FetchLike;
+}): Promise<{ processed: number; succeeded: number; failed: number }> {
+  const { db, bucket, images, mediaService, clock, ids, fetcher } = deps;
+  const now = clock.now();
+  const due = (await db.prepare(
+    `SELECT id, aggregate_id, payload_document, attempts FROM background_jobs
+     WHERE job_type='PROCESS_IMPORT_ROW'
+       AND ((state IN ('PENDING','RETRY_WAIT') AND next_attempt_at <= ?) OR (state='RUNNING' AND lease_until IS NOT NULL AND lease_until <= ?))
+     ORDER BY next_attempt_at ASC, created_at ASC, id ASC LIMIT 1`
+  ).bind(now, now).all<{ id: string; aggregate_id: string; payload_document: string; attempts: number }>()).results;
+
+  if (due.length === 0) return { processed: 0, succeeded: 0, failed: 0 };
+  const job = due[0]!;
+  const leaseToken = crypto.randomUUID();
+  const claim = await db.prepare(
+    "UPDATE background_jobs SET state='RUNNING', lease_until=?, lease_token=? WHERE id=? AND ((state IN ('PENDING','RETRY_WAIT') AND next_attempt_at <= ?) OR (state='RUNNING' AND lease_until <= ?))"
+  ).bind(now + LEASE_TTL_MS, leaseToken, job.id, now, now).run() as { meta?: { changes?: number } };
+  if ((claim?.meta?.changes ?? 1) === 0) return { processed: 0, succeeded: 0, failed: 0 };
+
+  const payload = JSON.parse(job.payload_document) as {
+    projectId: string;
+    refs: { url: string; usage: 'COVER' | 'GALLERY' | 'BEFORE' | 'AFTER'; sortOrder: number; alt: string }[];
+  };
+
+  try {
+    for (const ref of payload.refs) {
+      const bytes = await fetchSafeRemoteImage(ref.url, fetcher);
+      const info = inspectStaticImage(bytes);
+      const checksum = await sha256Hex(bytes);
+
+      // Dedupe identical remote image bytes if already stored & READY
+      const existingMedia = await db.prepare("SELECT id, status FROM media_assets WHERE checksum=? AND status='READY'")
+        .bind(checksum).first<{ id: string; status: string }>();
+
+      let mediaId: string;
+      if (existingMedia) {
+        mediaId = existingMedia.id;
+      } else {
+        mediaId = ids.uuid();
+        const sourceKey = `media/source/${mediaId}/import.${info.ext}`;
+        await bucket.put(sourceKey, bytes, { httpMetadata: { contentType: info.mimeType } });
+        await db.prepare(
+          `INSERT INTO media_assets(
+             id, source_kind, private_source_key, source_url, original_filename, detected_type,
+             byte_size, width, height, checksum, default_alt, status, safe_error, revision, created_at, updated_at
+           ) VALUES(?,'REMOTE',?,?,?, ?,?,?,?,?, ?, 'PENDING', NULL, 0, ?, ?)`
+        ).bind(mediaId, sourceKey, ref.url, `import.${info.ext}`, info.mimeType, bytes.byteLength, info.width, info.height, checksum, ref.alt, now, now).run();
+
+        if (images) {
+          await mediaService.processMediaJob(mediaId);
+        }
+      }
+
+      const hasGenerations = await db.prepare(
+        "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='asset_generations'"
+      ).first<{ ok: number }>();
+      if (hasGenerations) {
+        await db.prepare(
+          "INSERT OR IGNORE INTO asset_generations(asset_id, generation, lifecycle, revision) VALUES(?,'g1','ACTIVE',0)"
+        ).bind(mediaId).run();
+      }
+
+      await db.prepare(
+        'INSERT OR IGNORE INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)'
+      ).bind(ids.uuid(), payload.projectId, mediaId, ref.usage, ref.sortOrder, ref.alt).run();
+    }
+
+    await db.prepare(
+      "UPDATE background_jobs SET state='SUCCEEDED', attempts=attempts+1, completed_at=?, lease_until=NULL, lease_token=NULL WHERE id=?"
+    ).bind(now, job.id).run();
+    return { processed: 1, succeeded: 1, failed: 0 };
+  } catch (err) {
+    const safeCode = err instanceof AppError ? err.code : 'REMOTE_SOURCE_FORBIDDEN';
+    const permanent = safeCode === 'REMOTE_SOURCE_FORBIDDEN' || safeCode === 'UNSUPPORTED_MEDIA_TYPE' || safeCode === 'PAYLOAD_TOO_LARGE' || safeCode === 'IMAGE_PIXEL_LIMIT';
+    const attempts = job.attempts + 1;
+    const terminal = permanent || attempts >= 3;
+    await db.prepare('SELECT 1').first(); // keep async flow clean
+    await updateMediaOrImportJobStateStmt(db, {
+      jobId: job.id,
+      jobType: 'PROCESS_IMPORT_ROW',
+      state: terminal ? 'FAILED' : 'RETRY_WAIT',
+      attempts,
+      nextAttemptAt: now + 60_000 * attempts,
+      lastError: safeCode,
+      completedAt: terminal ? now : null
+    }).run();
+    return { processed: 1, succeeded: 0, failed: 1 };
+  }
+}
+
+export async function runT2OpsInboxCron(deps: {
+  db: SqlDatabase;
+  opsBucket: R2BucketPort;
+  ownerPublicKeySpkiB64u: string;
+  clock: Clock;
+  ids: IdGenerator;
+  runAtomic: RunAtomicFn;
+  buildAuditInsert: BuildAuditInsertFn;
+}): Promise<{ processed: number; applied: number; rejected: number }> {
+  const { opsBucket, ...rest } = deps;
+  if (!opsBucket.list) return { processed: 0, applied: 0, rejected: 0 };
+  const listed = await opsBucket.list({ prefix: 'commands/', limit: 5 });
+  let processed = 0, applied = 0, rejected = 0;
+
+  for (const objInfo of listed.objects) {
+    const obj = await opsBucket.get(objInfo.key);
+    if (!obj) continue;
+    processed++;
+    try {
+      const cmd = JSON.parse(new TextDecoder().decode(await obj.arrayBuffer())) as SignedDeletionCommand;
+      const res = await processOpsInboxCommand(rest, cmd, rest.ids.uuid());
+      if (res.status === 'APPLIED' || res.status === 'ALREADY_APPLIED' || res.status === 'PLANNED') applied++;
+    } catch {
+      rejected++;
+    } finally {
+      await opsBucket.delete(objInfo.key);
+    }
+  }
+  return { processed, applied, rejected };
+}
+
 export async function runT3RetentionGc(deps: {
   db: SqlDatabase;
   bucket?: R2BucketPort;
@@ -111,7 +291,6 @@ export async function runT3RetentionGc(deps: {
   const { db, bucket, clock } = deps;
   const now = clock.now();
 
-  // Keep cli-plan-used for 7 days for idempotent replay; purge expired cli-plan and cli-nonce immediately.
   const resCliPlan = await db.prepare(
     "DELETE FROM command_receipts WHERE scope IN ('cli-plan','cli-nonce') AND created_at <= ?"
   ).bind(now).run() as { meta?: { changes?: number } };
@@ -183,9 +362,10 @@ export async function runT3RetentionGc(deps: {
 export async function createBackupSnapshot(deps: {
   db: SqlDatabase;
   bucket: R2BucketPort;
+  resend?: ResendPort;
   clock: Clock;
-}): Promise<{ backupKey: string; digest: string }> {
-  const { db, bucket, clock } = deps;
+}): Promise<{ backupKey: string; digest: string; digestEmailSent: boolean }> {
+  const { db, bucket, resend, clock } = deps;
   const now = clock.now();
   const leads = (await db.prepare('SELECT id, status, revision, created_at FROM leads').all()).results;
   const projects = (await db.prepare('SELECT id, slug, status, revision FROM projects').all()).results;
@@ -195,7 +375,12 @@ export async function createBackupSnapshot(deps: {
   await bucket.put(backupKey, new TextEncoder().encode(JSON.stringify({ payload, digest })), {
     httpMetadata: { contentType: 'application/json' }
   });
-  return { backupKey, digest };
+  let digestEmailSent = false;
+  if (resend?.sendDigestEmail) {
+    const r = await resend.sendDigestEmail({ idempotencyKey: `backup-digest:${now}`, backupKey, digest });
+    digestEmailSent = r.ok;
+  }
+  return { backupKey, digest, digestEmailSent };
 }
 
 export async function restoreFromBackup(deps: {
