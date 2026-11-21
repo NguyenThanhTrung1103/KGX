@@ -7,6 +7,7 @@ import {
   createAuthService,
   createD1RateLimiter,
   createImportService,
+  createLeadService,
   createMediaService,
   createPrincipalResolver,
   createPublicReadService,
@@ -20,6 +21,7 @@ import { createAdminHomepageHandlers } from './handlers/admin-homepage.ts';
 import { createAdminProjectsHandlers } from './handlers/admin-projects.ts';
 import { createAuthHandlers } from './handlers/auth.ts';
 import { createImportHandlers } from './handlers/imports.ts';
+import { createLeadHandlers } from './handlers/leads.ts';
 import { createMediaHandlers } from './handlers/media.ts';
 import { createPublicHandlers } from './handlers/public.ts';
 import { createSsrHandlers } from './ssr/public-pages.ts';
@@ -180,6 +182,21 @@ function runtimeImportHandlers(): Record<string, OperationHandler> {
   return Object.fromEntries(ops.map(op => [op, wrap(op)]));
 }
 
+function runtimeLeadHandlers(): Record<string, OperationHandler> {
+  const ops = ['submitLead', 'listLeads', 'getLead', 'setLeadStatus', 'retryNotification'] as const;
+  const wrap = (op: (typeof ops)[number]): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createLeadService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() },
+      cursorSecret: c.env.CURSOR_SECRET
+    });
+    return createLeadHandlers(service)[op]!(c, next);
+  };
+  return Object.fromEntries(ops.map(op => [op, wrap(op)]));
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
@@ -189,7 +206,8 @@ export const productionDeps: AppDeps = {
     ...runtimeAdminHomepageHandlers(),
     ...runtimeAdminProjectsHandlers(),
     ...runtimeMediaHandlers(),
-    ...runtimeImportHandlers()
+    ...runtimeImportHandlers(),
+    ...runtimeLeadHandlers()
   },
   ssrHandlers: runtimeSsrHandlers()
 };

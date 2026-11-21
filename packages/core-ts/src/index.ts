@@ -7,6 +7,11 @@ import {
   type AdminHomepageService
 } from './application/admin-homepage.ts';
 import {
+  createLeadService as createLeadServiceCore,
+  type LeadService,
+  type LeadServiceDeps
+} from './application/lead-service.ts';
+import {
   createImportService as createImportServiceCore,
   type ImportService,
   type ImportServiceDeps
@@ -116,6 +121,22 @@ export type { ImportRowInput } from './application/csv-v2-parser.ts';
 export { assertSafeRemoteUrl, fetchSafeRemoteImage } from './application/ssrf-fetch.ts';
 export type { FetchLike } from './application/ssrf-fetch.ts';
 export type { ImportBatchDto, ImportRowDto, ImportService, ImportServiceDeps, ImportValidationErrorDto } from './application/import-service.ts';
+
+export {
+  CONTACT_EMAIL_LAST_ERROR_CODES,
+  classifyResendFailure,
+  isContactEmailRetryable,
+  updateContactEmailLastErrorStmt
+} from './application/contact-email-last-error.ts';
+export type { ContactEmailLastErrorCode } from './application/contact-email-last-error.ts';
+export { LEAD_RETENTION_MS, normalizeVnPhone } from './application/lead-service.ts';
+export type { LeadDto, LeadReceiptDto, LeadService, LeadServiceDeps, LeadSubmitInput } from './application/lead-service.ts';
+
+export function createLeadService(
+  deps: Omit<LeadServiceDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
+): LeadService {
+  return createLeadServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
+}
 
 export function createImportService(
   deps: Omit<ImportServiceDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
