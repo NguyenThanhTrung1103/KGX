@@ -6,6 +6,7 @@ import {
   createAdminProjectsService,
   createAuthService,
   createD1RateLimiter,
+  createImportService,
   createMediaService,
   createPrincipalResolver,
   createPublicReadService,
@@ -18,6 +19,7 @@ import type { WorkerBindings } from './env.ts';
 import { createAdminHomepageHandlers } from './handlers/admin-homepage.ts';
 import { createAdminProjectsHandlers } from './handlers/admin-projects.ts';
 import { createAuthHandlers } from './handlers/auth.ts';
+import { createImportHandlers } from './handlers/imports.ts';
 import { createMediaHandlers } from './handlers/media.ts';
 import { createPublicHandlers } from './handlers/public.ts';
 import { createSsrHandlers } from './ssr/public-pages.ts';
@@ -159,6 +161,25 @@ function runtimeMediaHandlers(): Record<string, OperationHandler> {
   return Object.fromEntries(ops.map(op => [op, wrap(op)]));
 }
 
+function runtimeImportHandlers(): Record<string, OperationHandler> {
+  const ops = [
+    'importTemplate', 'listImports', 'uploadImport', 'createBulkImport',
+    'getImport', 'getImportRows', 'validateImport', 'confirmImport', 'retryImportRows'
+  ] as const;
+  const wrap = (op: (typeof ops)[number]): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.MEDIA_BUCKET || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createImportService({
+      db: c.env.DB,
+      bucket: c.env.MEDIA_BUCKET,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() },
+      cursorSecret: c.env.CURSOR_SECRET
+    });
+    return createImportHandlers(service)[op]!(c, next);
+  };
+  return Object.fromEntries(ops.map(op => [op, wrap(op)]));
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
@@ -167,7 +188,8 @@ export const productionDeps: AppDeps = {
     ...runtimePublicHandlers(),
     ...runtimeAdminHomepageHandlers(),
     ...runtimeAdminProjectsHandlers(),
-    ...runtimeMediaHandlers()
+    ...runtimeMediaHandlers(),
+    ...runtimeImportHandlers()
   },
   ssrHandlers: runtimeSsrHandlers()
 };

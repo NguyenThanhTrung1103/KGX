@@ -7,6 +7,11 @@ import {
   type AdminHomepageService
 } from './application/admin-homepage.ts';
 import {
+  createImportService as createImportServiceCore,
+  type ImportService,
+  type ImportServiceDeps
+} from './application/import-service.ts';
+import {
   createMediaService as createMediaServiceCore,
   type MediaService,
   type MediaServiceDeps
@@ -105,6 +110,18 @@ export function createAdminHomepageService(
 export { MAX_IMAGE_FILE_BYTES, MAX_IMAGE_DIMENSION, MAX_IMAGE_PIXELS, inspectStaticImage } from './application/media-image-guard.ts';
 export type { InspectedImage } from './application/media-image-guard.ts';
 export type { MediaAssetDto, MediaService, MediaServiceDeps, VariantProfile } from './application/media-service.ts';
+
+export { CSV_V2_COLUMNS, MAX_CSV_BYTES, MAX_CSV_ROWS, buildCsvV2Template, parseCsvV2 } from './application/csv-v2-parser.ts';
+export type { ImportRowInput } from './application/csv-v2-parser.ts';
+export { assertSafeRemoteUrl, fetchSafeRemoteImage } from './application/ssrf-fetch.ts';
+export type { FetchLike } from './application/ssrf-fetch.ts';
+export type { ImportBatchDto, ImportRowDto, ImportService, ImportServiceDeps, ImportValidationErrorDto } from './application/import-service.ts';
+
+export function createImportService(
+  deps: Omit<ImportServiceDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
+): ImportService {
+  return createImportServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
+}
 
 export function createMediaService(
   deps: Omit<MediaServiceDeps, 'runAtomic' | 'revisionMatches'>
