@@ -1,0 +1,42 @@
+# KGX Business MVP v2.1.0 — Staging Configuration Template (NON-SECRET PLACEHOLDERS ONLY)
+# Do NOT commit real Cloudflare account IDs, D1 database IDs, or secrets here.
+name = "kgx-web-staging"
+main = "packages/web/src/worker.ts"
+compatibility_date = "2026-08-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = false
+
+[triggers]
+# 4 staggered Cron Triggers within 5/account Free-tier ceiling (C-09):
+#   T1: Notification dispatcher (every minute)
+#   T2: Ops-inbox CLI deletion processor (every 2 minutes)
+#   T3: Retention & GC sweep (daily 02:15 UTC)
+#   T4: Backup & digest snapshot (daily 03:30 UTC)
+crons = ["* * * * *", "*/2 * * * *", "15 2 * * *", "30 3 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kgx-staging-db"
+database_id = "<OWNER_PROVISIONED_D1_ID>"
+
+[[r2_buckets]]
+binding = "MEDIA_BUCKET"
+bucket_name = "kgx-staging-media"
+
+[[r2_buckets]]
+binding = "OPS_INBOX_BUCKET"
+bucket_name = "kgx-staging-ops-inbox"
+
+[[r2_buckets]]
+binding = "RECOVERY_BUCKET"
+bucket_name = "kgx-staging-recovery"
+
+[images]
+binding = "IMAGES"
+
+[vars]
+ACCESS_ISSUER = "https://<TEAM_DOMAIN>.cloudflareaccess.com"
+ACCESS_AUDIENCE = "<ACCESS_AUD_TAG>"
+TRUSTED_ORIGIN = "https://staging.khonggianxanh79.io.vn"
+# Secrets set via `wrangler secret put`:
+#   CSRF_SECRET, CURSOR_SECRET, RATE_LIMIT_SECRET, ADMIN_SUBJECT_ALLOWLIST, SERVICE_TOKENS_JSON, OWNER_ED25519_PUBLIC_KEY

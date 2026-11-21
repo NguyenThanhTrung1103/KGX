@@ -1,0 +1,122 @@
+import { Hono, type Context, type Handler } from 'hono';
+import type { ContentfulStatusCode } from 'hono/utils/http-status';
+import {
+  AppError, ANONYMOUS, InfrastructureError, SAFE_ERROR_STATUS, createLogger, toErrorBody,
+  type Clock, type IdGenerator, type LogSink, type PrincipalResolver, type RateLimiter, type WriteSecurityGuard
+} from '../../core-ts/src/index.ts';
+import { OPERATIONS } from './generated/contract.ts';
+import { contractGuard } from './middleware/contract-guard.ts';
+import type { AppEnv } from './env.ts';
+
+// 5 public SSR routes (CR-BW). /dich-vu/:slug is forbidden. Rendering lands in WP-04.
+export const SSR_ROUTES = ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/:slug'] as const;
+
+export type OperationHandler = Handler<AppEnv>;
+
+export interface AppDeps {
+  logSink: LogSink;
+  clock?: Clock;
+  ids?: IdGenerator;
+  // Fail-closed default: everyone is ANONYMOUS until runtime Access/session resolver is wired.
+  principalResolver?: PrincipalResolver;
+  writeGuard?: WriteSecurityGuard;
+  rateLimiter?: RateLimiter;
+  handlers?: Partial<Record<string, OperationHandler>>;
+  ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
+  seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler };
+  adminUiHandlers?: { adminRoot?: OperationHandler; adminLogin?: OperationHandler };
+}
+
+const notImplemented: OperationHandler = () => {
+  throw new AppError('NOT_IMPLEMENTED');
+};
+
+// D-1 release gate: every contract operation without a real handler, plus SSR routes without a real handler.
+export function unimplementedRoutes(deps: AppDeps): string[] {
+  const ops = OPERATIONS.filter(op => !deps.handlers?.[op.operationId]).map(op => `${op.method} ${op.honoPath}`);
+  const ssr = SSR_ROUTES.filter(r => !deps.ssrHandlers?.[r]).map(r => `GET ${r}`);
+  return [...ops, ...ssr];
+}
+
+function errorResponse(c: Context<AppEnv>, err: unknown): Response {
+  const body = toErrorBody(err, c.get('requestId'));
+  // Logs get the safe diagnostic code for infrastructure failures; the client only ever sees the P10 envelope.
+  c.set('errorCode', err instanceof InfrastructureError ? err.diagnosticCode : body.error.code);
+  return c.json(body, SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode);
+}
+
+export function createApp(deps: AppDeps): Hono<AppEnv> {
+  const clock = deps.clock ?? { now: () => Date.now() };
+  const ids = deps.ids ?? { uuid: () => crypto.randomUUID() };
+  const resolver = deps.principalResolver ?? { resolve: async () => ANONYMOUS };
+  const logger = createLogger(deps.logSink, clock);
+  const app = new Hono<AppEnv>();
+
+  app.use('*', async (c, next) => {
+    const started = clock.now();
+    c.set('requestId', ids.uuid());
+    c.set('logger', logger);
+    c.set('principal', ANONYMOUS);
+    try {
+      if (deps.rateLimiter) {
+        const decision = await deps.rateLimiter.check(c.req.raw, new URL(c.req.url).pathname);
+        if (!decision.allowed) {
+          c.header('Retry-After', String(decision.retryAfterSec));
+          throw new AppError('RATE_LIMITED');
+        }
+      }
+      c.set('principal', await resolver.resolve(c.req.raw));
+      await next();
+    } catch (err) {
+      // Resolver/rate-limit failures occur before Hono's downstream error boundary. Finalize them
+      // here so they receive the same safe envelope, no-store header and access log.
+      c.res = errorResponse(c, err);
+    }
+    c.header('Cache-Control', 'no-store');
+    c.header('X-Content-Type-Options', 'nosniff');
+    c.header('X-Frame-Options', 'DENY');
+    const reqPath = new URL(c.req.url).pathname;
+    c.header('Referrer-Policy', reqPath.startsWith('/admin') ? 'no-referrer' : 'strict-origin-when-cross-origin');
+    c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+    const status = c.res.status;
+    const code = c.get('errorCode');
+    logger.log({
+      severity: status >= 500 ? 'ERROR' : status >= 400 ? 'WARN' : 'INFO',
+      module: 'http',
+      action: c.get('operation')?.operationId.toLowerCase() ?? 'unmatched',
+      requestId: c.get('requestId'),
+      durationMs: clock.now() - started,
+      ...(code ? { code } : {})
+    });
+  });
+
+  app.onError((err, c) => errorResponse(c, err));
+  app.notFound(c => errorResponse(c, new AppError('NOT_FOUND')));
+
+  // Static segments before parameterised ones so e.g. /imports/template is not shadowed by /imports/:id.
+  const ordered = [...OPERATIONS].sort((a, b) => (a.honoPath.match(/:/g)?.length ?? 0) - (b.honoPath.match(/:/g)?.length ?? 0));
+  for (const op of ordered) {
+    const handler = deps.handlers?.[op.operationId] ?? notImplemented;
+    app.on(op.method, op.honoPath, async (c, next) => {
+      c.set('operation', op);
+      if (deps.writeGuard) {
+        await deps.writeGuard.verify({
+          operationId: op.operationId,
+          method: op.method,
+          principal: c.get('principal'),
+          origin: c.req.header('Origin') ?? null,
+          csrfHeader: c.req.header('X-CSRF-Token') ?? null
+        });
+      }
+      await next();
+    }, contractGuard(op), handler);
+  }
+
+  for (const route of SSR_ROUTES) app.get(route, deps.ssrHandlers?.[route] ?? notImplemented);
+  if (deps.seoHandlers?.robots) app.get('/robots.txt', deps.seoHandlers.robots);
+  if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
+  if (deps.adminUiHandlers?.adminLogin) app.get('/admin/login', deps.adminUiHandlers.adminLogin);
+  if (deps.adminUiHandlers?.adminRoot) app.get('/admin', deps.adminUiHandlers.adminRoot);
+
+  return app;
+}

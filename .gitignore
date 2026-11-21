@@ -1,0 +1,45 @@
+# Harness core maintenance binary
+scripts/bin/harness
+scripts/bin/harness.exe
+
+# Dependencies, caches & local CLI state (Cloudflare Wrangler, Go/Sandbox caches)
+**/node_modules/
+**/.wrangler/
+sandbox-lab/.tools/
+sandbox-lab/.state/
+sandbox-lab/results/
+sandbox-lab/go-lab/*.exe
+sandbox-lab/go-lab/*.exe~
+
+# Secrets, environment files & cryptographic keys (NEVER commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+*secret*.json
+*credentials*.json
+
+# Local runtime SQLite files & WAL/SHM journals (keeps *.sql contracts & harness.db intact)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite-journal
+*.db-shm
+*.db-wal
+*.db-journal
+
+
+# WP-00B spike scratch (wrangler config with ephemeral ids, bundles)
+reports/.spike-tmp/
+
+# Owner evidence screenshots may contain PII (account email): keep local, commit only text records + SHA-256
+reports/evidence/*.png
+reports/.bundle-tmp/
