@@ -1,40 +1,34 @@
 # AI Memory Handoff — KGX Architecture Studio (`docs/contracts/ai-memory/handoff.md`)
 
-> **Date:** 2026-11-21T13:59:00+07:00
-> **Scope:** KGX Business MVP v2.1.0 — **Audit Remediation Complete (`CODE COMPLETE = YES`, Local Scope)**
+> **Date:** 2026-11-21T14:24:00+07:00
+> **Scope:** KGX Business MVP v2.1.0 — **Final Quality Gate & Real Chromium Browser E2E PASS; Remote SSH UAT BLOCKED (Awaiting Host Alias)**
 > **Release Verdict:** **`Production = NO-GO`** (`readinessProfile.productionEnabled === false`)
 
 ---
 
 ## 1. Current Status Summary
 
-| Area | Status | Notes |
+| Gate / Environment | Status | Details |
 | --- | --- | --- |
-| **WP-00A** | `COMPLETED` | Read-only Cloudflare Capability Probe (`C-09` PASS, `C-07` PASS) |
-| **WP-01 .. WP-09** | `IMPLEMENTED / TESTED (local), REVIEW_PENDING` | `39/39` OpenAPI ops, `5/5` Public SSR routes, full Admin Atelier UI (`/admin` XSS-safe DOM APIs + all MVP journeys), CF Images + Resend adapters, `T1`/`T2`/`T3`/`T4` Cron + idempotent `PROCESS_IMPORT_ROW` / `PROCESS_IMAGE` |
-| **WP-10 (Offline / Docker Prep)** | `IMPLEMENTED / TESTED (local)` | `docker/security-lab/Dockerfile` (Linux standalone `node:22-bookworm-slim` + `npm ci`, zero host `node_modules`), `docker-compose.yml` (`internal: true` + healthchecks), `verify-local-workerd-runtime.mjs` PASS |
-| **WP-10 (Docker Runtime / Cloud)** | `BLOCKED / NOT RUN` | Docker Desktop daemon not running on Windows host (`CONTAINER VERIFIED = NOT RUN`); Cloud Staging/Production blocked on `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, and Owner cloud credentials |
+| **CODE COMPLETE** | **`YES`** | All `39/39` OpenAPI ops, `5/5` Public SSR, Admin Atelier UI, CF Images + Resend adapters, `T1–T4` Cron, `PROCESS_IMAGE`/`PROCESS_IMPORT_ROW` complete |
+| **LOCAL VERIFIED** | **`YES`** | `187/187` tests PASS, `tsc` 0 errors, AST 41/41, `HIGH-3` 43/43, `check:bundle` (`114360 B` gzip), `check:release` (`0` unimplemented), `verify-local-workerd-runtime.mjs` PASS, `g8s` PASS |
+| **BROWSER E2E VERIFIED** | **`YES`** | Real Headless Chromium (`chromium-1254`) via CDP against live HTTP + Miniflare D1 (`real-browser-e2e.test.ts`): Desktop `1440x900` + Mobile `390x844` SSR, Login, Stored-XSS neutralization, Project Edit (preserving `body`) / Publish / `/du-an/:slug` / Unpublish, CSV Validate / Confirm, Leads, Logout |
+| **CONTAINER VERIFIED** | **`NOT RUN`** | `docker compose config -q` PASS; `Dockerfile` + `entrypoint.sh` initialize ephemeral D1 schema; local Windows Docker Desktop daemon is not running (`dockerDesktopLinuxEngine` pipe absent) |
+| **SSH UAT (PHASE 4–10)** | **`BLOCKED`** | Prompt contained placeholder `<KGX_UAT_SSH_ALIAS>` & `<APPROVED_UAT_DIRECTORY>` without real host alias / directory; no host guessing permitted |
+| **CLOUD STAGING / PROD** | **`NO` / `NO-GO`** | Blocked on `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, and Owner cloud credentials |
 
 ---
 
-## 2. Latest Verification Evidence
+## 2. Bugs Found & Fixed in This Session
 
-- `npm run verify`: **PASS (`exit 0`)** — `tsc` 0 errors, `check:ast` PASS (41 files, 0 violations), **186/186 tests PASS** (`0` fail, `0` skip — incl. `admin-ui-e2e.test.ts` & `import-media-retry.test.ts`), `verify-normative-sources.mjs` PASS (15 immutable files, 622 citations, `productionEnabled: false`).
-- `node scripts/check-high3-provenance.mjs`: **PASS (`exit 0`)** — 43 files checked, 0 violations.
-- `npm run check:bundle`: **PASS (`exit 0`)** — `834690 B` raw / `114241 B` gzip (under `1048576 B` soft budget).
-- `npm run check:release`: **PASS (`exit 0`)** — `unimplemented: 0`.
-- `node scripts/verify-local-workerd-runtime.mjs`: **PASS (`exit 0`)** — real `workerd` V8 isolate + D1.
-- `g8s doctor --tdd-trap-check`: **PASS (`exit 0`)** — 0 traps.
-- `docker compose -f docker/security-lab/docker-compose.yml config -q`: **PASS (`exit 0`)**.
-- `git diff --check`: **PASS (`exit 0`)**.
+1. **P1 (`admin-pages.ts`):** `updateProject` called `PATCH /api/v1/admin/projects/:id` instead of OpenAPI-specified `PUT`, causing `404 NOT_FOUND` on project edits (caught by real Chromium Browser E2E). Fixed to `PUT`.
+2. **P1 (`admin-pages.ts`):** `startEditProject` / `form-project` overwrote `body` and non-`COVER`/`GALLERY` media (`BEFORE`/`AFTER`) when editing an existing project. Fixed via `editingOriginalContent` preservation.
+3. **P1 (`docker/security-lab/entrypoint.sh`, `Dockerfile`):** Added ephemeral D1 schema initialization (`wrangler d1 execute kgx-lab-db --local --file=docs/contracts/schema.sqlite.sql`) before `wrangler dev --local` so container healthchecks do not hit empty-DB `500`s.
 
 ---
 
-## 3. Open Gates & Blockers
+## 3. Open Gates & Human Actions Required
 
-1. **`DEL-03` (`PENDING`):** Independent 7-point review + Owner sign-off + real D1 verification required before promoting `M-next-readiness-001..003` to `docs/contracts/migrations/`.
-2. **`DEL-00` (`NO-GO`):** `$0/month` runtime spike & cloud resource provisioning require Owner approval.
-3. **`CR-01` (`BLOCKED`):** Cloudflare WAF / Workers Rate Limiting decision pending Owner sign-off.
-4. **Independent Review (`REVIEW_PENDING`):** Separate-turn `Claude Opus 5.5 (Thinking)` review required before marking `ACCEPTED`.
-5. **Docker Daemon (`NOT RUN` locally):** Ready for Linux Docker host / CI build & run (`docker/security-lab/Dockerfile`), not executed locally because Windows Docker Desktop daemon is stopped.
-6. **`DOD-L5` & `Production = NO-GO`**.
+1. Provide real `SSH Host Alias` & `Approved Remote Directory` (or start local Docker Desktop daemon) to execute Phase 4–10 Docker UAT runtime checks.
+2. Separate-turn `Claude Opus 5.5 (Thinking)` independent review (`WP-01..WP-09` remain `REVIEW_PENDING`).
+3. Owner approvals for `DEL-03`, `DEL-00`, `CR-01`, and `DOD-L5` before Cloud Staging/Production.
