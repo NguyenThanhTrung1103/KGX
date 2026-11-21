@@ -10,9 +10,10 @@ COPY packages ./packages
 COPY docs/contracts ./docs/contracts
 COPY docker/security-lab ./docker/security-lab
 COPY scripts ./scripts
+RUN chmod +x docker/security-lab/entrypoint.sh
 
 ENV NODE_ENV=test
 ENV WRANGLER_SEND_METRICS=false
 
 EXPOSE 8787
-CMD ["npx", "--no-install", "wrangler", "dev", "--local", "--ip", "0.0.0.0", "--port", "8787", "-c", "docker/security-lab/wrangler.lab.toml"]
+CMD ["sh", "docker/security-lab/entrypoint.sh"]

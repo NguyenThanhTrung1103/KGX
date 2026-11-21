@@ -395,7 +395,9 @@ function renderAdminShellHtml(adminEmail: string): string {
       } catch (err) { showAlert(err.message, false); }
     }
 
+    let editingOriginalContent = null;
     function resetProjectForm() {
+      editingOriginalContent = null;
       document.getElementById('form-project').reset();
       document.getElementById('p-edit-id').value = '';
       document.getElementById('p-edit-rev').value = '';
@@ -408,6 +410,7 @@ function renderAdminShellHtml(adminEmail: string): string {
     document.getElementById('p-cancel-edit').addEventListener('click', resetProjectForm);
 
     function startEditProject(p) {
+      editingOriginalContent = p.content || null;
       document.getElementById('p-edit-id').value = p.id;
       document.getElementById('p-edit-rev').value = String(p.revision);
       document.getElementById('p-title').value = p.content.title || '';
@@ -848,19 +851,23 @@ function renderAdminShellHtml(adminEmail: string): string {
         galOpts.forEach((opt, idx) => {
           media.push({ mediaId: opt.value, usage: 'GALLERY', sortOrder: idx + 1, alt: altFallback });
         });
+        const preservedOtherMedia = (editingOriginalContent && Array.isArray(editingOriginalContent.media))
+          ? editingOriginalContent.media.filter(m => m.usage !== 'COVER' && m.usage !== 'GALLERY')
+          : [];
         const content = {
+          ...(editingOriginalContent || {}),
           title: document.getElementById('p-title').value,
           slug: document.getElementById('p-slug').value,
           projectCode: document.getElementById('p-code').value,
           category: document.getElementById('p-cat').value,
           summary: document.getElementById('p-sum').value,
-          body: { schemaVersion: 1, blocks: [] },
-          media,
+          body: (editingOriginalContent && editingOriginalContent.body) ? editingOriginalContent.body : { schemaVersion: 1, blocks: [] },
+          media: [...media, ...preservedOtherMedia],
           services
         };
         if (editId) {
           await api('/api/v1/admin/projects/' + encodeURIComponent(editId), {
-            method: 'PATCH',
+            method: 'PUT',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               expectedRevision: Number(document.getElementById('p-edit-rev').value),
