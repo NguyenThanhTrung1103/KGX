@@ -257,7 +257,7 @@ test('Admin Atelier UI E2E & Stored-XSS Neutralization: real D1 + full admin scr
   const htmlRes = await app.request('/admin');
   assert.equal(htmlRes.status, 200);
   const html = await htmlRes.text();
-  const scriptBody = /<script>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
+  const scriptBody = /<script[^>]*>([\s\S]*?)<\/script>/.exec(html)?.[1] ?? '';
   assert.ok(scriptBody.length > 500);
 
   const dom = createFakeDom(html);

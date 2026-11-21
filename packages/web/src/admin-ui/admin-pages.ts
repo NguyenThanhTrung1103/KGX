@@ -6,8 +6,15 @@
 //   Media Upload/Library/Preview/Alt/Retry, Leads Inbox/Status/Note/RetryEmail, Homepage Sections, Pagination, try/catch.
 import type { OperationHandler } from '../app.ts';
 
-const ADMIN_CSP =
-  "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'";
+function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes));
+}
+
+function buildAdminCsp(nonce: string): string {
+  return `default-src 'self'; script-src 'self' 'nonce-${nonce}'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'`;
+}
 
 const ADMIN_CSS = `
 :root {
@@ -77,7 +84,7 @@ th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color
 @media (max-width: 860px) { .admin-shell { grid-template-columns: 1fr; } .main-area { padding: 20px 16px; } }
 `;
 
-function renderLoginHtml(): string {
+function renderLoginHtml(nonce: string): string {
   return `<!doctype html>
 <html lang="vi">
 <head>
@@ -98,7 +105,7 @@ function renderLoginHtml(): string {
       <button id="btn-login" class="btn btn-primary" type="button" style="width:100%;">Tiếp tục vào Quản trị</button>
     </div>
   </main>
-  <script>
+  <script nonce="${nonce}">
     const msg = document.getElementById('login-msg');
     document.getElementById('btn-login').addEventListener('click', async () => {
       msg.dataset.visible = 'false';
@@ -125,7 +132,7 @@ function renderLoginHtml(): string {
 </html>`;
 }
 
-function renderAdminShellHtml(adminEmail: string): string {
+function renderAdminShellHtml(adminEmail: string, nonce: string): string {
   const esc = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   return `<!doctype html>
 <html lang="vi">
@@ -297,7 +304,7 @@ function renderAdminShellHtml(adminEmail: string): string {
     </div>
   </div>
 
-  <script>
+  <script nonce="${nonce}">
     let csrfToken = '';
     let projectCreateIdemKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
     const alertBox = document.getElementById('app-alert');
@@ -945,22 +952,24 @@ function renderAdminShellHtml(adminEmail: string): string {
 }
 
 export function createAdminUiHandlers(): { adminRoot: OperationHandler; adminLogin: OperationHandler } {
-  const headers = (c: Parameters<OperationHandler>[0]) => {
+  const applyHeaders = (c: Parameters<OperationHandler>[0], nonce: string) => {
     c.header('X-Robots-Tag', 'noindex, nofollow');
-    c.header('Content-Security-Policy', ADMIN_CSP);
+    c.header('Content-Security-Policy', buildAdminCsp(nonce));
   };
   return {
     adminLogin: async c => {
-      headers(c);
-      return c.html(renderLoginHtml(), 200);
+      const nonce = generateCspNonce();
+      applyHeaders(c, nonce);
+      return c.html(renderLoginHtml(nonce), 200);
     },
     adminRoot: async c => {
-      headers(c);
+      const nonce = generateCspNonce();
+      applyHeaders(c, nonce);
       const principal = c.get('principal');
       if (principal.kind !== 'HUMAN_ADMIN') {
-        return c.html(renderLoginHtml(), 200);
+        return c.html(renderLoginHtml(nonce), 200);
       }
-      return c.html(renderAdminShellHtml(principal.subject ?? 'Quản trị viên'), 200);
+      return c.html(renderAdminShellHtml(principal.subject ?? 'Quản trị viên', nonce), 200);
     }
   };
 }
