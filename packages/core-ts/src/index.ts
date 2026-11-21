@@ -1,5 +1,16 @@
 // Public API of @kgx/core-ts. packages/web may import ONLY this entry (NFR-08 gate).
 import { auditInsert } from './adapters/d1/audit-writer.ts';
+import { revisionMatches, runAtomic } from './adapters/d1/batch-runner.ts';
+import {
+  createAdminHomepageService as createAdminHomepageServiceCore,
+  type AdminHomepageDeps,
+  type AdminHomepageService
+} from './application/admin-homepage.ts';
+import {
+  createAdminProjectsService as createAdminProjectsServiceCore,
+  type AdminProjectsDeps,
+  type AdminProjectsService
+} from './application/admin-projects.ts';
 import {
   createAuthService as createAuthServiceCore,
   type AuthService,
@@ -58,6 +69,33 @@ export type {
   ServiceTokenCredential
 } from './application/auth-service.ts';
 
+export type {
+  AdminHomepageDeps,
+  AdminHomepageService,
+  HomepageSectionDto,
+  HomepageSectionKey
+} from './application/admin-homepage.ts';
+export type {
+  AdminProjectDto,
+  AdminProjectsDeps,
+  AdminProjectsService,
+  MediaPlacementInput,
+  ProjectInputDto,
+  ProjectPreviewData
+} from './application/admin-projects.ts';
+
 export function createAuthService(deps: Omit<AuthServiceDeps, 'buildAuditInsert'>): AuthService {
   return createAuthServiceCore({ ...deps, buildAuditInsert: auditInsert });
+}
+
+export function createAdminHomepageService(
+  deps: Omit<AdminHomepageDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
+): AdminHomepageService {
+  return createAdminHomepageServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
+}
+
+export function createAdminProjectsService(
+  deps: Omit<AdminProjectsDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
+): AdminProjectsService {
+  return createAdminProjectsServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
 }

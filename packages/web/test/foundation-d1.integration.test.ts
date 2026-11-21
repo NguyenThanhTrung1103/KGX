@@ -66,5 +66,5 @@ test('local Hono→D1 failed in-batch assertion returns 409 and leaves fixture u
 });
 
 test('local fixtures cannot satisfy production handler acceptance', () => {
-  assert.equal(unimplementedRoutes(productionDeps).length, 36);
+  assert.equal(unimplementedRoutes(productionDeps).length, 22);
 });

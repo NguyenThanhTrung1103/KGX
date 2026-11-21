@@ -22,16 +22,18 @@ export interface AppDeps {
   writeGuard?: WriteSecurityGuard;
   rateLimiter?: RateLimiter;
   handlers?: Partial<Record<string, OperationHandler>>;
+  ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
 }
 
 const notImplemented: OperationHandler = () => {
   throw new AppError('NOT_IMPLEMENTED');
 };
 
-// D-1 release gate: every contract operation without a real handler, plus SSR routes (rendered from WP-04).
+// D-1 release gate: every contract operation without a real handler, plus SSR routes without a real handler.
 export function unimplementedRoutes(deps: AppDeps): string[] {
   const ops = OPERATIONS.filter(op => !deps.handlers?.[op.operationId]).map(op => `${op.method} ${op.honoPath}`);
-  return [...ops, ...SSR_ROUTES.map(r => `GET ${r}`)];
+  const ssr = SSR_ROUTES.filter(r => !deps.ssrHandlers?.[r]).map(r => `GET ${r}`);
+  return [...ops, ...ssr];
 }
 
 function errorResponse(c: Context<AppEnv>, err: unknown): Response {
@@ -103,7 +105,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     }, contractGuard(op), handler);
   }
 
-  for (const route of SSR_ROUTES) app.get(route, notImplemented);
+  for (const route of SSR_ROUTES) app.get(route, deps.ssrHandlers?.[route] ?? notImplemented);
 
   return app;
 }

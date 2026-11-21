@@ -2,6 +2,8 @@ import {
   ANONYMOUS,
   AppError,
   createAccessJwksVerifier,
+  createAdminHomepageService,
+  createAdminProjectsService,
   createAuthService,
   createD1RateLimiter,
   createPrincipalResolver,
@@ -10,10 +12,13 @@ import {
   type AuthConfig,
   type ServiceTokenCredential
 } from '../../core-ts/src/index.ts';
-import { createApp, type AppDeps, type OperationHandler } from './app.ts';
+import { createApp, type AppDeps, type OperationHandler, type SSR_ROUTES } from './app.ts';
 import type { WorkerBindings } from './env.ts';
+import { createAdminHomepageHandlers } from './handlers/admin-homepage.ts';
+import { createAdminProjectsHandlers } from './handlers/admin-projects.ts';
 import { createAuthHandlers } from './handlers/auth.ts';
 import { createPublicHandlers } from './handlers/public.ts';
+import { createSsrHandlers } from './ssr/public-pages.ts';
 
 function parseServiceTokens(raw: string | undefined): ServiceTokenCredential[] {
   if (!raw) return [];
@@ -82,13 +87,66 @@ function runtimePublicHandlers(): Record<string, OperationHandler> {
   };
 }
 
+function runtimeAdminHomepageHandlers(): Record<string, OperationHandler> {
+  const wrap = (op: 'adminHomepageSection' | 'updateHomepageSection'): OperationHandler => async (c, next) => {
+    if (!c.env?.DB) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createAdminHomepageService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() }
+    });
+    return createAdminHomepageHandlers(service)[op]!(c, next);
+  };
+  return {
+    adminHomepageSection: wrap('adminHomepageSection'),
+    updateHomepageSection: wrap('updateHomepageSection')
+  };
+}
+
+function runtimeAdminProjectsHandlers(): Record<string, OperationHandler> {
+  const ops = [
+    'listAdminProjects', 'createProject', 'adminProject', 'updateProject',
+    'publishProject', 'unpublishProject', 'previewProject'
+  ] as const;
+  const wrap = (op: (typeof ops)[number]): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createAdminProjectsService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() },
+      cursorSecret: c.env.CURSOR_SECRET
+    });
+    return createAdminProjectsHandlers(service)[op]!(c, next);
+  };
+  return Object.fromEntries(ops.map(op => [op, wrap(op)]));
+}
+
+function runtimeSsrHandlers(): Record<(typeof SSR_ROUTES)[number], OperationHandler> {
+  const routes = ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/:slug'] as const;
+  const wrap = (route: (typeof routes)[number]): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
+    return createSsrHandlers(service)[route](c, next);
+  };
+  return {
+    '/': wrap('/'),
+    '/gioi-thieu': wrap('/gioi-thieu'),
+    '/dich-vu': wrap('/dich-vu'),
+    '/lien-he': wrap('/lien-he'),
+    '/du-an/:slug': wrap('/du-an/:slug')
+  };
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
   handlers: {
     ...runtimeAuthHandlers(),
-    ...runtimePublicHandlers()
-  }
+    ...runtimePublicHandlers(),
+    ...runtimeAdminHomepageHandlers(),
+    ...runtimeAdminProjectsHandlers()
+  },
+  ssrHandlers: runtimeSsrHandlers()
 };
 
 function createRuntimeApp(env: WorkerBindings | undefined) {
@@ -100,7 +158,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       logSink,
       clock,
       principalResolver: { resolve: async () => ANONYMOUS },
-      handlers: productionDeps.handlers
+      handlers: productionDeps.handlers,
+      ssrHandlers: productionDeps.ssrHandlers
     });
   }
   const serviceTokens = parseServiceTokens(env.SERVICE_TOKENS_JSON);
@@ -137,7 +196,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
     handlers: {
       ...productionDeps.handlers,
       ...createAuthHandlers(authService)
-    }
+    },
+    ssrHandlers: productionDeps.ssrHandlers
   });
 }
 
