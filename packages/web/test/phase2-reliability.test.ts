@@ -54,7 +54,7 @@ test('Phase 2: rate limiter isolates X-Forwarded-For clients and maps SQLITE_BUS
     batch: async () => []
   };
 
-  const rl = createD1RateLimiter({ db, clock: { now: () => 1000 }, secret: 'rl-secret' });
+  const rl = createD1RateLimiter({ db, clock: { now: () => 1000 }, secret: 'rl-secret', trustForwardedFor: true });
   // Client A hits 3/10m limit on leads
   for (let i = 0; i < 3; i++) {
     const d = await rl.check(new Request('https://kgx.vn/api/v1/public/leads', {
@@ -76,7 +76,7 @@ test('Phase 2: rate limiter isolates X-Forwarded-For clients and maps SQLITE_BUS
   // SQLITE_BUSY -> AppError('DATABASE_BUSY')
   const busyRl = createD1RateLimiter({ db: busyDb(), clock: { now: () => 1000 }, secret: 'rl-secret' });
   await assert.rejects(
-    () => busyRl.check(new Request('https://kgx.vn/api/v1/public/leads', { method: 'POST' }), '/api/v1/public/leads'),
+    () => busyRl.check(new Request('https://kgx.vn/api/v1/public/leads', { method: 'POST', headers: { 'CF-Connecting-IP': '203.0.113.10' } }), '/api/v1/public/leads'),
     (e: unknown) => (e as { code?: string }).code === 'DATABASE_BUSY'
   );
 });

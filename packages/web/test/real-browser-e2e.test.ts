@@ -348,6 +348,7 @@ test('Real Chromium Browser E2E: Public SSR (Desktop+Mobile), Admin Login, XSS N
     const editedProj = await projSvc.getProject((await db.prepare("SELECT id FROM projects WHERE slug='biet-thu-goc'").first<{ id: string }>())!.id);
     assert.deepEqual(editedProj.content.body, { schemaVersion: 1, blocks: [{ type: 'paragraph', text: 'Nội dung gốc cần bảo toàn' }] }, 'Edit must preserve existing body');
 
+    await cdp.waitFor('document.getElementById("projects-table-wrap")?.textContent.includes("Biệt thự Đã Sửa")', Boolean, 'projects table refreshed after edit');
     await cdp.eval('Array.from(document.querySelectorAll("#projects-table-wrap button")).find(b=>b.textContent==="Xuất bản").click()');
     await cdp.waitFor('document.getElementById("app-alert")?.textContent', t => t === 'Đã xuất bản công trình.', 'project published');
     const pubDetail = await fetch(`${baseUrl}/du-an/biet-thu-goc`);

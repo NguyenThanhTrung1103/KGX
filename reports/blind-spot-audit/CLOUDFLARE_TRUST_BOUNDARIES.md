@@ -1,0 +1,13 @@
+# CLOUDFLARE TRUST BOUNDARIES & STAGING GAPS — KGX
+
+| Hạng mục Cloudflare-Specific | Kiểm chứng đã làm trong Docker/Local | Rủi ro / Khoảng trống chưa thể chứng minh trong Docker | Trạng thái |
+| --- | --- | --- | :---: |
+| **Access / JWKS (`RS256`, `iss`, `aud`, `exp`, rotation, MFA)** | Mock JWKS & RSA keypair trong `auth-integration.test.ts` | Chưa xác thực token thật từ `<TEAM_DOMAIN>.cloudflareaccess.com/cdn-cgi/access/certs`, policy MFA, và hành vi thực tế khi Access xoay `kid` (liên quan `BS-01`). | `REQUIRES CLOUDFLARE STAGING` |
+| **SERVICE_TOKEN Policies** | Mock `CF-Access-Client-Id` / `CF-Access-Client-Secret` + `serviceTokenSubjects` | Chưa kiểm tra cấu hình Cloudflare Access Service Auth policy thật trên Zero Trust dashboard. | `REQUIRES CLOUDFLARE STAGING` |
+| **Preview Routes / Custom Domains (`workers_dev = false`)** | `wrangler.staging.example.toml` đặt `workers_dev = false` | Chưa kiểm tra trên Cloudflare account rằng Preview URLs / `*.workers.dev` đã tắt hoàn toàn và không bị bypass Access. | `REQUIRES CLOUDFLARE STAGING` |
+| **`CF-Connecting-IP` Trust Boundary** | Gửi header `CF-Connecting-IP` giả lập trong Miniflare/UAT | Trong `rate-limit.ts:65-68`, có fallback `X-Forwarded-For`. Cần xác minh Cloudflare Edge luôn ghi đè `CF-Connecting-IP` và chặn direct-to-origin. | `REQUIRES CLOUDFLARE STAGING` |
+| **WAF & Edge Rate Limiting (`M1` Free Plan)** | Đã mô hình hóa trong `cr-01-r2-route-policy.json` | Docker không mô phỏng được Cloudflare Edge WAF `1` rule / `10s`. Cần đo thực tế hiệu quả chặn flood trước khi chạm D1 `rate_limit_windows` (`BS-02`). | `REQUIRES CLOUDFLARE STAGING` |
+| **R2 Bucket Exposure, Lifecycle & IAM (`MEDIA_BUCKET`, `OPS_INBOX_BUCKET`, `RECOVERY_BUCKET`)** | `memoryR2` & Miniflare R2 mock | `wrangler.staging.example.toml` mới có `MEDIA_BUCKET`, thiếu `OPS_INBOX_BUCKET` & `RECOVERY_BUCKET` (`BS-05`). Chưa test R2 private IAM & `45d` lock. | `REQUIRES CLOUDFLARE STAGING` |
+| **D1 Resource Limits, Atomicity & `50,000 rows/day`** | Miniflare local D1 & Linux `workerd` D1 | Miniflare không áp trần `50,000 rows written/day` hay CPU `<= 10ms` của Cloudflare Free tier (`DEL-00` `C-01..C-09`). | `REQUIRES CLOUDFLARE STAGING` |
+| **Edge Cache của Authenticated Responses** | `app.ts:75` đặt `Cache-Control: no-store` trên mọi response | An toàn cho `/admin` & `/api/v1/admin/*`, nhưng cần kiểm tra Page Rules / Cache Rules trên Cloudflare Edge không ép cache đè lên response admin. | `REQUIRES CLOUDFLARE STAGING` |
+| **Worker Secrets & Deployment Permissions** | `wrangler deploy --dry-run` PASS với placeholder | Chưa xác minh secret provisioning (`wrangler secret put`), rotation, và least-privilege API token của deployer trên Cloudflare Staging. | `REQUIRES CLOUDFLARE STAGING` |

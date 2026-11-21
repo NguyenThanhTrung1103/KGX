@@ -76,13 +76,14 @@ try {
   execFileSync('node', ['docker/security-lab/run-security-lab.mjs', url], { cwd: ROOT, stdio: 'inherit' });
 
   // Verify SSR + Public API + Rate Limit (P12) inside real workerd V8 isolate
+  const cfEdgeHdr = { headers: { 'CF-Connecting-IP': '198.51.100.88' } };
   for (const p of ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/biet-thu-nha-trang', '/robots.txt', '/sitemap.xml']) {
-    const r = await fetch(`${url}${p}`);
+    const r = await fetch(`${url}${p}`, cfEdgeHdr);
     assert.equal(r.status, 200, `workerd ${p} must return 200`);
   }
-  const catApi = await fetch(`${url}/api/v1/public/categories`);
+  const catApi = await fetch(`${url}/api/v1/public/categories`, cfEdgeHdr);
   assert.equal(catApi.status, 200);
-  const projApi = await fetch(`${url}/api/v1/public/projects`);
+  const projApi = await fetch(`${url}/api/v1/public/projects`, cfEdgeHdr);
   assert.equal(projApi.status, 200);
   assert.equal((await projApi.json()).items.length, 1);
 

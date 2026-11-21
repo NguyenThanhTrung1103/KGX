@@ -1,0 +1,55 @@
+name: KGX Security & Verification Gates
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: read
+
+jobs:
+  security-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci --no-audit --no-fund
+
+      - name: Run full verification suite (typecheck, AST, unit/integration, normative)
+        run: npm run verify
+
+      - name: Verify HIGH-3 provenance guard
+        run: node scripts/check-high3-provenance.mjs
+
+      - name: Verify Worker bundle size budget
+        run: npm run check:bundle
+
+      - name: Verify release readiness gates
+        run: npm run check:release
+
+      - name: Production dependency vulnerability audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Secret pattern scan (tracked files)
+        run: |
+          if git grep -nE "AKIA[0-9A-Z]{16}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|re_[A-Za-z0-9_]{24,}" -- ':!docs/' ':!reports/'; then
+            echo "Potential hardcoded secret detected"
+            exit 1
+          fi
+
+      - name: Upload verification summary artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kgx-security-gate-reports
+          path: |
+            reports/bundle-size.json
+          if-no-files-found: ignore

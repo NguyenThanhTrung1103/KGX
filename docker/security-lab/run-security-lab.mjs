@@ -12,11 +12,11 @@ async function run() {
   assert.equal(csrfUnauth.status, 401, 'CSRF endpoint must fail-closed 401 without Access JWT');
 
   // 2. Forbidden routes & Estimator deferred (OD-01=C)
-  assert.equal((await fetch(`${BASE}/dich-vu/thiet-ke-kien-truc`)).status, 404);
-  assert.equal((await fetch(`${BASE}/api/v1/public/estimates`)).status, 404);
+  const labGetHdr = { headers: { 'CF-Connecting-IP': '203.0.113.55' } };
+  assert.equal((await fetch(`${BASE}/dich-vu/thiet-ke-kien-truc`, labGetHdr)).status, 404);
+  assert.equal((await fetch(`${BASE}/api/v1/public/estimates`, labGetHdr)).status, 404);
 
   // 3. All 5 Public SSR routes + SEO + /admin/login + /admin
-  const labGetHdr = { headers: { 'CF-Connecting-IP': '203.0.113.55' } };
   const listRes = await fetch(`${BASE}/api/v1/public/projects?limit=1`, labGetHdr);
   assert.equal(listRes.status, 200);
   const listJson = await listRes.json();
@@ -36,18 +36,18 @@ async function run() {
   assert.ok(!adminGateHtml.includes('id="tab-projects"'), 'Unauthenticated /admin must not leak admin shell');
 
   // 4. Public APIs & Contract validation (malformed JSON 400, extra property 422)
-  const catRes = await fetch(`${BASE}/api/v1/public/categories`);
+  const catRes = await fetch(`${BASE}/api/v1/public/categories`, labGetHdr);
   assert.equal(catRes.status, 200);
   const badJson = await fetch(`${BASE}/api/v1/public/leads`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), 'CF-Connecting-IP': '203.0.113.55' },
     body: '{bad'
   });
   assert.equal(badJson.status, 400);
 
   const extraProp = await fetch(`${BASE}/api/v1/public/leads`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+    headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID(), 'CF-Connecting-IP': '203.0.113.55' },
     body: JSON.stringify({ name: 'UAT', phone: '0901234567', extraEvil: true })
   });
   assert.equal(extraProp.status, 422);

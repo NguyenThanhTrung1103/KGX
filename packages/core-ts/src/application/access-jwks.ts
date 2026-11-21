@@ -92,12 +92,23 @@ export function createAccessJwksVerifier(opts: AccessJwksOptions): AccessJwtVeri
   let cachedKeys: CachedKey[] = [];
   let cacheExpiresAt = 0;
   let refreshTimestamps: number[] = [];
+  let inflightRefresh: Promise<CachedKey[] | null> | null = null;
+  const unknownKids = new Map<string, number>();
+  const UNKNOWN_KID_TTL_MS = 60_000;
+  const MAX_UNKNOWN_KIDS = 64;
 
-  async function loadKeys(forceRefresh: boolean): Promise<CachedKey[] | null> {
-    const now = clock.now();
-    if (!forceRefresh && cachedKeys.length > 0 && now < cacheExpiresAt) {
-      return cachedKeys;
+  function pruneUnknownKids(now: number) {
+    for (const [k, exp] of unknownKids) {
+      if (now >= exp) unknownKids.delete(k);
     }
+    while (unknownKids.size > MAX_UNKNOWN_KIDS) {
+      const oldest = unknownKids.keys().next().value;
+      if (oldest === undefined) break;
+      unknownKids.delete(oldest);
+    }
+  }
+
+  async function doFetchKeys(now: number): Promise<CachedKey[] | null> {
     refreshTimestamps = refreshTimestamps.filter(t => now - t < 60_000);
     if (refreshTimestamps.length >= JWKS_MAX_REFRESH_PER_MIN) {
       return cachedKeys.length > 0 && now < cacheExpiresAt ? cachedKeys : null;
@@ -131,12 +142,26 @@ export function createAccessJwksVerifier(opts: AccessJwksOptions): AccessJwtVeri
       if (imported.length === 0) return null;
       cachedKeys = imported;
       cacheExpiresAt = now + JWKS_TTL_MS;
+      for (const k of imported) unknownKids.delete(k.kid);
       return cachedKeys;
     } catch {
       return null;
     } finally {
       clearTimeout(timer);
     }
+  }
+
+  async function loadKeys(forceRefresh: boolean): Promise<CachedKey[] | null> {
+    const now = clock.now();
+    if (!forceRefresh && cachedKeys.length > 0 && now < cacheExpiresAt) {
+      return cachedKeys;
+    }
+    if (!inflightRefresh) {
+      inflightRefresh = doFetchKeys(now).finally(() => {
+        inflightRefresh = null;
+      });
+    }
+    return inflightRefresh;
   }
 
   return {
@@ -156,7 +181,8 @@ export function createAccessJwksVerifier(opts: AccessJwksOptions): AccessJwtVeri
         return null;
       }
 
-      if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid) return null;
+      if (header.alg !== 'RS256' || typeof header.kid !== 'string' || !header.kid || header.kid.length > 128) return null;
+      if (signature.byteLength < 128) return null;
       if (payload.iss !== opts.issuer) return null;
       if (!audMatches(payload.aud, opts.audience)) return null;
 
@@ -179,8 +205,15 @@ export function createAccessJwksVerifier(opts: AccessJwksOptions): AccessJwtVeri
       let keys = await loadKeys(false);
       let match = keys?.find(k => k.kid === header.kid);
       if (!match) {
+        const nowMs = clock.now();
+        pruneUnknownKids(nowMs);
+        const negExp = unknownKids.get(header.kid);
+        if (negExp !== undefined && nowMs < negExp) return null;
         keys = await loadKeys(true);
         match = keys?.find(k => k.kid === header.kid);
+        if (!match && keys && keys.length > 0) {
+          unknownKids.set(header.kid, clock.now() + UNKNOWN_KID_TTL_MS);
+        }
       }
       if (!match) return null;
 

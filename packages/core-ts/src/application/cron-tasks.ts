@@ -13,6 +13,7 @@ export const ALLOWED_TASK_KINDS = new Set(['LEDGER_EXPORT', 'LEAD_DELETE', 'GC_M
 const AUTO_RETRY_WINDOW_MS = 23 * 3600_000;
 const LEASE_TTL_MS = 60_000;
 const DAY_7_MS = 7 * 24 * 3600_000;
+const DAY_30_MS = 30 * 24 * 3600_000;
 const DAY_90_MS = 90 * 24 * 3600_000;
 const DAY_365_MS = 365 * 24 * 3600_000;
 
@@ -323,7 +324,7 @@ export async function runT3RetentionGc(deps: {
   db: SqlDatabase;
   bucket?: R2BucketPort;
   clock: Clock;
-}): Promise<{ expiredCliReceipts: number; purgedAudits: number; gcSwept: number }> {
+}): Promise<{ expiredCliReceipts: number; purgedAudits: number; gcSwept: number; purgedRateLimitWindows: number; purgedSessions: number }> {
   const { db, bucket, clock } = deps;
   const now = clock.now();
 
@@ -388,10 +389,20 @@ export async function runT3RetentionGc(deps: {
     }
   }
 
+  const resRateLimits = await db.prepare(
+    'DELETE FROM rate_limit_windows WHERE rowid IN (SELECT rowid FROM rate_limit_windows WHERE expires_at <= ? LIMIT 500)'
+  ).bind(now).run() as { meta?: { changes?: number } };
+
+  const resSessions = await db.prepare(
+    'DELETE FROM sessions WHERE id IN (SELECT id FROM sessions WHERE absolute_expires_at <= ? OR (revoked_at IS NOT NULL AND revoked_at <= ?) LIMIT 500)'
+  ).bind(now, now - DAY_30_MS).run() as { meta?: { changes?: number } };
+
   return {
     expiredCliReceipts: (resCliPlan?.meta?.changes ?? 0) + (resCliUsed?.meta?.changes ?? 0),
     purgedAudits: resAudit?.meta?.changes ?? 0,
-    gcSwept
+    gcSwept,
+    purgedRateLimitWindows: resRateLimits?.meta?.changes ?? 0,
+    purgedSessions: resSessions?.meta?.changes ?? 0
   };
 }
 

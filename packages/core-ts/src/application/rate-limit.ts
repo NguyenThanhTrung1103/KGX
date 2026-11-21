@@ -11,6 +11,8 @@ export interface D1RateLimiterDeps {
   db: SqlDatabase;
   clock: Clock;
   secret: string;
+  /** Only set true in local/synthetic UAT harnesses without Cloudflare Edge proxy. */
+  trustForwardedFor?: boolean;
 }
 
 interface WindowSpec {
@@ -55,17 +57,20 @@ export function isRateLimitedPath(method: string, pathname: string): boolean {
 }
 
 export function createD1RateLimiter(deps: D1RateLimiterDeps): RateLimiter {
-  const { db, clock, secret } = deps;
+  const { db, clock, secret, trustForwardedFor = false } = deps;
 
   return {
     async check(request: Request, pathname: string): Promise<RateLimitDecision> {
       const specs = classifyWindows(request.method, pathname);
       if (!specs) return { allowed: true };
 
-      const rawIp =
-        request.headers.get('CF-Connecting-IP')?.trim() ||
-        request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
-        'local-client';
+      const cfIp = request.headers.get('CF-Connecting-IP')?.trim();
+      const rawIp = trustForwardedFor
+        ? (cfIp || request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() || 'local-client')
+        : cfIp;
+      if (!rawIp) {
+        throw new AppError('DEPENDENCY_TIMEOUT');
+      }
       const ipHash = await hmacSha256B64u(secret, `rl:${rawIp}`);
       const now = clock.now();
 

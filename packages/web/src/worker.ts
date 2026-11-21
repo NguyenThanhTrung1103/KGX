@@ -301,7 +301,7 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
     principalResolver: createPrincipalResolver({ db: env.DB, clock, verifier, config }),
     writeGuard: createSessionCsrfOriginGuard({ db: env.DB, clock, trustedOrigin: env.TRUSTED_ORIGIN }),
     rateLimiter: env.RATE_LIMIT_SECRET
-      ? createD1RateLimiter({ db: env.DB, clock, secret: env.RATE_LIMIT_SECRET })
+      ? createD1RateLimiter({ db: env.DB, clock, secret: env.RATE_LIMIT_SECRET, trustForwardedFor: false })
       : {
           // Fail-closed on rate-limited endpoints when RATE_LIMIT_SECRET is missing.
           check: async (req, pathname) => {
@@ -344,7 +344,17 @@ export default {
         if (images) await runProcessImageJobs({ db: env.DB, mediaService, clock });
         await runProcessImportRowJobs({ db: env.DB, bucket: env.MEDIA_BUCKET, ...(images ? { images } : {}), mediaService, clock, ids });
       }
-    } else if (event.cron === '*/2 * * * *' && env.OPS_INBOX_BUCKET && env.OWNER_ED25519_PUBLIC_KEY) {
+    } else if (event.cron === '*/2 * * * *') {
+      if (!env.OPS_INBOX_BUCKET || !env.OWNER_ED25519_PUBLIC_KEY) {
+        console.log(JSON.stringify({
+          timestamp: new Date(clock.now()).toISOString(),
+          severity: 'ERROR',
+          module: 'cron',
+          action: 'ops_inbox_deletion',
+          code: 'OPS_INBOX_CONFIG_MISSING'
+        }));
+        return;
+      }
       await runT2OpsInboxCron({
         db: env.DB,
         opsBucket: env.OPS_INBOX_BUCKET,
@@ -354,10 +364,20 @@ export default {
       });
     } else if (event.cron === '15 2 * * *') {
       await runT3RetentionGc({ db: env.DB, ...(env.MEDIA_BUCKET ? { bucket: env.MEDIA_BUCKET } : {}), clock });
-    } else if (event.cron === '30 3 * * *' && (env.RECOVERY_BUCKET || env.MEDIA_BUCKET)) {
+    } else if (event.cron === '30 3 * * *') {
+      if (!env.RECOVERY_BUCKET) {
+        console.log(JSON.stringify({
+          timestamp: new Date(clock.now()).toISOString(),
+          severity: 'ERROR',
+          module: 'cron',
+          action: 'backup_snapshot',
+          code: 'RECOVERY_BUCKET_MISSING'
+        }));
+        return;
+      }
       await createBackupSnapshot({
         db: env.DB,
-        bucket: (env.RECOVERY_BUCKET ?? env.MEDIA_BUCKET)!,
+        bucket: env.RECOVERY_BUCKET,
         ...(resend ? { resend } : {}),
         clock
       });

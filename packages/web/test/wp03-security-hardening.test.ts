@@ -110,7 +110,7 @@ async function setupHardening() {
   const authService = createAuthService({ db, clock, ids: { uuid: () => crypto.randomUUID() }, config });
   const principalResolver = createPrincipalResolver({ db, clock, verifier, config });
   const writeGuard = createSessionCsrfOriginGuard({ db, clock, trustedOrigin: ORIGIN });
-  const rateLimiter = createD1RateLimiter({ db, clock, secret: RL_SECRET });
+  const rateLimiter = createD1RateLimiter({ db, clock, secret: RL_SECRET, trustForwardedFor: true });
 
   const app = createApp({
     logSink: { write: () => {} },
