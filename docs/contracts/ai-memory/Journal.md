@@ -290,3 +290,15 @@ Acceptance: WP-02C paused under serious security finding. M-001 and M-002 record
   - Added `packages/web/test/real-browser-e2e.test.ts` driving real headless Chromium (`chromium-1254`) via Chrome DevTools Protocol against a live HTTP server + Miniflare D1: verified 4 SSR routes (`Be Vietnam Pro`, `82px` header, 0 overflow on `1440x900` & `390x844`), `/admin/login` -> `/admin`, Stored-XSS neutralization (`window.__xss === undefined`), Lead update, Project Edit (preserving `body`) -> Publish -> `/du-an/biet-thu-goc` -> Unpublish, CSV Validate -> Confirm, Logout, 0 console errors, 0 uncaught exceptions.
 - **Verification:** `npm run verify` exit 0 (**`187/187 PASS`**, 0 fail, 0 skip); `check-high3-provenance.mjs` PASS (43/43); `check:bundle` PASS (`835206 B` raw / `114360 B` gzip); `check:release` PASS (`unimplemented: 0`); `verify-local-workerd-runtime.mjs` PASS; `g8s doctor --tdd-trap-check` PASS; `docker compose config -q` PASS; `git diff --check` PASS.
 - **Blockers (Phase 4–10):** Local Docker Desktop daemon not running (`CONTAINER VERIFIED = NOT RUN`); Remote SSH UAT (`<KGX_UAT_SSH_ALIAS>`, `<APPROVED_UAT_DIRECTORY>`) not provided (`BLOCKED`, no host/IP guessing). **`Production = NO-GO`.**
+
+
+## 2026-11-21T14:43:00+07:00 — Private LAN SSH UAT Verified (`192.168.99.75`, `/opt/kgx-uat`)
+- **UAT Fixes (`d86fe9c`, `5205ddd`, `e410735`):**
+  - Replaced `wrangler dev` (absent from `package.json`) with offline `docker/security-lab/start-workerd.mjs` using `esbuild` + `Miniflare` (`workerd` Linux binary) with `modulesRoot: OUT_DIR` and canonical D1 schema + synthetic seed.
+  - Expanded `docker/security-lab/run-security-lab.mjs` to cover `401` auth/csrf fail-closed, `404` forbidden/estimator routes, `5` SSR + `2` SEO routes + `/admin/login` + `/admin` unauth gate, `400`/`422` OpenAPI contract validation, and `P12` `429` lead rate limiting.
+- **Remote Linux Docker Execution (`192.168.99.75`, `/opt/kgx-uat`, project `kgx-uat`):**
+  - Image `kgx-uat-kgx-workerd:latest` (`sha256:e91528fd79c6d2796ea84b5f538342a0045af9085d9ba0133b4f32f1b5d131f3`) built cleanly on Linux `node:24-bookworm-slim`.
+  - `docker compose -p kgx-uat up --abort-on-container-exit --exit-code-from security-runner` **PASS (`exit 0`)**.
+  - `npm test` inside Linux `kgx-workerd` container (with `docs/`, `sandbox-lab/`, `reports/` mounted `:ro`) **PASS (`exit 0`)**.
+  - Existing server workloads (`kdp3d_*`, `exam-platform`) remained untouched and healthy; `kgx-uat` stack torn down cleanly via `docker compose -p kgx-uat down`.
+- **Governance:** Cloud Staging & **`Production = NO-GO`** unchanged pending `DEL-00`, `DEL-03`, `CR-01`, `DOD-L5`, and separate-turn Opus independent review.
