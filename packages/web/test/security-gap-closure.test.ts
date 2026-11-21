@@ -165,10 +165,10 @@ test('TASK 3 & 5 & Red-Team Edge Cases: D1 Idempotency, CORS, Nonce CSP, Upload 
   const svgBody = `--${boundary}\r\nContent-Disposition: form-data; name="file"; filename="evil.php.png"\r\nContent-Type: image/png\r\n\r\n<svg onload=alert(1)></svg>\r\n--${boundary}--\r\n`;
   const badUpload = await app.request('/api/v1/admin/media', {
     method: 'POST',
-    headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}` },
+    headers: { 'Content-Type': `multipart/form-data; boundary=${boundary}`, 'X-CSRF-Token': 'a'.repeat(32) },
     body: svgBody
   });
-  assert.equal(badUpload.status, 422);
+  assert.equal(badUpload.status, 415);
 
   // 4c. CSV formula injection rejected
   const headerLine = impSvc.getTemplateCsv().trim().split(/\r?\n/)[0]!;
@@ -177,7 +177,7 @@ test('TASK 3 & 5 & Red-Team Edge Cases: D1 Idempotency, CORS, Nonce CSP, Upload 
   const csvBody = `--${csvBoundary}\r\nContent-Disposition: form-data; name="file"; filename="evil.csv"\r\nContent-Type: text/csv\r\n\r\n${formulaCsv}\r\n--${csvBoundary}--\r\n`;
   const badCsv = await app.request('/api/v1/admin/imports', {
     method: 'POST',
-    headers: { 'Content-Type': `multipart/form-data; boundary=${csvBoundary}` },
+    headers: { 'Content-Type': `multipart/form-data; boundary=${csvBoundary}`, 'X-CSRF-Token': 'a'.repeat(32) },
     body: csvBody
   });
   assert.equal(badCsv.status, 422);
