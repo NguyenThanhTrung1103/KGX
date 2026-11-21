@@ -7,6 +7,11 @@ import {
   type AdminHomepageService
 } from './application/admin-homepage.ts';
 import {
+  createMediaService as createMediaServiceCore,
+  type MediaService,
+  type MediaServiceDeps
+} from './application/media-service.ts';
+import {
   createAdminProjectsService as createAdminProjectsServiceCore,
   type AdminProjectsDeps,
   type AdminProjectsService
@@ -24,8 +29,11 @@ export type { Principal, PrincipalKind } from './domain/principal.ts';
 export type {
   Clock,
   IdGenerator,
+  ImageTransformPort,
   LogSink,
   PrincipalResolver,
+  R2BucketPort,
+  R2ObjectResult,
   RateLimitDecision,
   RateLimiter,
   SqlDatabase,
@@ -92,6 +100,16 @@ export function createAdminHomepageService(
   deps: Omit<AdminHomepageDeps, 'runAtomic' | 'revisionMatches' | 'buildAuditInsert'>
 ): AdminHomepageService {
   return createAdminHomepageServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
+}
+
+export { MAX_IMAGE_FILE_BYTES, MAX_IMAGE_DIMENSION, MAX_IMAGE_PIXELS, inspectStaticImage } from './application/media-image-guard.ts';
+export type { InspectedImage } from './application/media-image-guard.ts';
+export type { MediaAssetDto, MediaService, MediaServiceDeps, VariantProfile } from './application/media-service.ts';
+
+export function createMediaService(
+  deps: Omit<MediaServiceDeps, 'runAtomic' | 'revisionMatches'>
+): MediaService {
+  return createMediaServiceCore({ ...deps, runAtomic, revisionMatches });
 }
 
 export function createAdminProjectsService(

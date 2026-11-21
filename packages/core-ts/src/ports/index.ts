@@ -46,3 +46,21 @@ export interface SqlDatabase {
   prepare(sql: string): SqlStatement;
   batch(statements: SqlStatement[]): Promise<unknown[]>;
 }
+
+export interface R2ObjectResult {
+  arrayBuffer(): Promise<ArrayBuffer>;
+  httpMetadata?: { contentType?: string };
+}
+
+export interface R2BucketPort {
+  put(key: string, value: Uint8Array | ArrayBuffer, options?: { httpMetadata?: { contentType?: string } }): Promise<void>;
+  get(key: string): Promise<R2ObjectResult | null>;
+  delete(keys: string | string[]): Promise<void>;
+}
+
+export interface ImageTransformPort {
+  transformToWebp(
+    source: Uint8Array,
+    options: { width: number; quality: number }
+  ): Promise<{ bytes: Uint8Array; width: number; height: number }>;
+}

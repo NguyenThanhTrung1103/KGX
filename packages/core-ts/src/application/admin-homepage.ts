@@ -20,7 +20,7 @@ export interface AtomicBatchPlan {
 
 export type RunAtomicFn = (db: SqlDatabase, operationId: string, plan: AtomicBatchPlan) => Promise<void>;
 export type RevisionMatchesFn = (
-  table: 'projects' | 'homepage_sections',
+  table: 'projects' | 'media_assets' | 'homepage_sections' | 'leads' | 'import_batches',
   id: string,
   expectedRevision: number
 ) => AtomicAssertion;

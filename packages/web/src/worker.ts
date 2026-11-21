@@ -6,6 +6,7 @@ import {
   createAdminProjectsService,
   createAuthService,
   createD1RateLimiter,
+  createMediaService,
   createPrincipalResolver,
   createPublicReadService,
   createSessionCsrfOriginGuard,
@@ -17,6 +18,7 @@ import type { WorkerBindings } from './env.ts';
 import { createAdminHomepageHandlers } from './handlers/admin-homepage.ts';
 import { createAdminProjectsHandlers } from './handlers/admin-projects.ts';
 import { createAuthHandlers } from './handlers/auth.ts';
+import { createMediaHandlers } from './handlers/media.ts';
 import { createPublicHandlers } from './handlers/public.ts';
 import { createSsrHandlers } from './ssr/public-pages.ts';
 
@@ -137,6 +139,26 @@ function runtimeSsrHandlers(): Record<(typeof SSR_ROUTES)[number], OperationHand
   };
 }
 
+function runtimeMediaHandlers(): Record<string, OperationHandler> {
+  const ops = [
+    'listMedia', 'uploadMedia', 'getMedia', 'updateMediaMetadata',
+    'retryMedia', 'publicMediaMetadata', 'publicMediaVariant', 'privateMediaVariant'
+  ] as const;
+  const wrap = (op: (typeof ops)[number]): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.MEDIA_BUCKET || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createMediaService({
+      db: c.env.DB,
+      bucket: c.env.MEDIA_BUCKET,
+      ...(c.env.IMAGES ? { images: c.env.IMAGES } : {}),
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() },
+      cursorSecret: c.env.CURSOR_SECRET
+    });
+    return createMediaHandlers(service)[op]!(c, next);
+  };
+  return Object.fromEntries(ops.map(op => [op, wrap(op)]));
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
@@ -144,7 +166,8 @@ export const productionDeps: AppDeps = {
     ...runtimeAuthHandlers(),
     ...runtimePublicHandlers(),
     ...runtimeAdminHomepageHandlers(),
-    ...runtimeAdminProjectsHandlers()
+    ...runtimeAdminProjectsHandlers(),
+    ...runtimeMediaHandlers()
   },
   ssrHandlers: runtimeSsrHandlers()
 };
