@@ -1,7 +1,9 @@
-// Phase 1 Admin Atelier UI (/admin, /admin/login) — strictly follows DESIGN.md §1–7:
+// Admin Atelier UI (/admin, /admin/login) — DESIGN.md §1–7 compliant:
 // - Single font: 'Be Vietnam Pro', 0px sharp geometry, Charcoal sidebar + Paper/Vellum workspace
-// - Zero numeric prefixes, zero emojis, zero Khái toán (OD-01=C)
-// - Plain Vietnamese UX copy (§7), focused 1-CTA confirmation modal, real API wiring with X-CSRF-Token.
+// - Zero numeric prefixes, zero emojis, zero Khai toan (OD-01=C)
+// - Safe DOM construction via createElement + textContent (zero untrusted innerHTML -> P0 XSS safe)
+// - Full MVP journeys: Projects CRUD/media/services/publish/unpublish, CSV Upload/Validate/Preview/Confirm/Retry,
+//   Media Upload/Library/Preview/Alt/Retry, Leads Inbox/Status/Note/RetryEmail, Homepage Sections, Pagination, try/catch.
 import type { OperationHandler } from '../app.ts';
 
 const ADMIN_CSP =
@@ -47,16 +49,22 @@ body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-fami
 .kpi-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-muted); }
 .kpi-val { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; margin-top: 6px; }
 .panel { background: var(--kgx-vellum); border: 1px solid var(--kgx-line); padding: 24px; margin-bottom: 24px; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 18px; font-family: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; border: 1px solid var(--kgx-line-strong); background: transparent; color: var(--kgx-ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 7px 14px; font-family: inherit; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; border: 1px solid var(--kgx-line-strong); background: transparent; color: var(--kgx-ink); text-decoration: none; }
 .btn-primary { background: var(--kgx-green); border-color: var(--kgx-green); color: #FFFFFF; }
 .btn-primary:hover { background: var(--kgx-green-deep); }
 .btn-danger { border-color: var(--status-danger); color: var(--status-danger); }
-.form-row { display: grid; gap: 12px; margin-bottom: 14px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.form-row { display: grid; gap: 8px; margin-bottom: 14px; }
+.form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.check-group { display: flex; gap: 16px; flex-wrap: wrap; }
+.check-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13.5px; }
+.check-item input { width: auto; }
 label { font-size: 12.5px; font-weight: 600; color: var(--kgx-ink); }
 input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--kgx-line); background: #FFFFFF; font-family: inherit; font-size: 14px; color: var(--kgx-ink); }
 table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--kgx-line); vertical-align: top; }
 th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kgx-muted); }
+.thumb { width: 72px; height: 48px; object-fit: cover; border: 1px solid var(--kgx-line); background: var(--kgx-limestone); display: block; }
 .badge { display: inline-block; padding: 3px 8px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
 .badge-ok { background: var(--status-success-bg); color: var(--status-success); }
 .badge-warn { background: var(--status-warn-bg); color: var(--status-warn); }
@@ -107,7 +115,7 @@ function renderLoginHtml(): string {
         if (!lRes.ok) throw new Error('Không thể khởi tạo phiên quản trị.');
         window.location.href = '/admin';
       } catch (e) {
-        msg.textContent = e.message || 'Đăng nhập thất bại.';
+        msg.textContent = e && e.message ? e.message : 'Đăng nhập thất bại.';
         msg.className = 'status-banner badge-err';
         msg.dataset.visible = 'true';
       }
@@ -162,21 +170,57 @@ function renderAdminShellHtml(adminEmail: string): string {
 
       <section id="tab-projects" class="tab-panel" hidden>
         <div class="panel">
-          <h2 style="margin-top:0;font-size:18px;">Tạo hồ sơ công trình nháp</h2>
-          <form id="form-create-project">
-            <div class="form-row"><label for="p-title">Tên công trình</label><input id="p-title" required /></div>
-            <div class="form-row"><label for="p-slug">Đường dẫn tĩnh</label><input id="p-slug" required pattern="^[a-z0-9]+(?:-[a-z0-9]+)*$" /></div>
-            <div class="form-row"><label for="p-code">Mã hồ sơ</label><input id="p-code" required /></div>
-            <div class="form-row"><label for="p-cat">Danh mục</label>
-              <select id="p-cat"><option value="biet-thu">Biệt thự</option><option value="nha-pho">Nhà phố</option><option value="can-ho">Căn hộ</option><option value="penthouse">Penthouse</option><option value="thuong-mai">Thương mại</option></select>
+          <h2 id="p-form-heading" style="margin-top:0;font-size:18px;">Tạo hồ sơ công trình nháp</h2>
+          <form id="form-project">
+            <input id="p-edit-id" type="hidden" />
+            <input id="p-edit-rev" type="hidden" />
+            <div class="form-grid">
+              <div class="form-row"><label for="p-title">Tên công trình</label><input id="p-title" required /></div>
+              <div class="form-row"><label for="p-slug">Đường dẫn tĩnh</label><input id="p-slug" required pattern="^[a-z0-9]+(?:-[a-z0-9]+)*$" /></div>
+              <div class="form-row"><label for="p-code">Mã hồ sơ</label><input id="p-code" required /></div>
+              <div class="form-row"><label for="p-cat">Danh mục</label>
+                <select id="p-cat"><option value="biet-thu">Biệt thự</option><option value="nha-pho">Nhà phố</option><option value="can-ho">Căn hộ</option><option value="penthouse">Penthouse</option><option value="thuong-mai">Thương mại</option></select>
+              </div>
             </div>
             <div class="form-row"><label for="p-sum">Tóm tắt</label><textarea id="p-sum" required rows="2"></textarea></div>
-            <button class="btn btn-primary" type="submit">Lưu nháp</button>
+            <div class="form-row">
+              <label>Dịch vụ áp dụng</label>
+              <div class="check-group">
+                <label class="check-item"><input type="checkbox" class="p-svc" value="thiet-ke-kien-truc" checked /> Thiết kế kiến trúc</label>
+                <label class="check-item"><input type="checkbox" class="p-svc" value="thiet-ke-noi-that" /> Thiết kế nội thất</label>
+                <label class="check-item"><input type="checkbox" class="p-svc" value="thi-cong" /> Thi công</label>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="p-cover">Ảnh đại diện (COVER)</label>
+                <select id="p-cover"><option value="">— Chưa chọn ảnh đại diện —</option></select>
+              </div>
+              <div class="form-row">
+                <label for="p-gallery">Thư viện ảnh (GALLERY, giữ Ctrl để chọn nhiều)</label>
+                <select id="p-gallery" multiple size="3"></select>
+              </div>
+            </div>
+            <div class="form-row" id="p-ack-row" hidden>
+              <label class="check-item"><input id="p-ack-url" type="checkbox" /> Xác nhận thay đổi đường dẫn công khai (URL đã xuất bản)</label>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="p-submit-btn">Lưu nháp</button>
+              <button class="btn" type="button" id="p-cancel-edit" hidden>Hủy chỉnh sửa</button>
+            </div>
           </form>
         </div>
         <div class="panel">
-          <h2 style="margin-top:0;font-size:18px;">Danh sách công trình</h2>
+          <div class="topbar" style="margin-bottom:16px;">
+            <h2 style="margin:0;font-size:18px;">Danh sách công trình</h2>
+            <div class="btn-row">
+              <input id="p-search" placeholder="Tìm theo tên hoặc mã..." style="width:200px;" />
+              <select id="p-filter-status" style="width:150px;"><option value="">Tất cả</option><option value="DRAFT">Bản nháp</option><option value="PUBLISHED">Đã xuất bản</option></select>
+              <button id="p-filter-btn" class="btn" type="button">Lọc</button>
+            </div>
+          </div>
           <div id="projects-table-wrap">Đang tải...</div>
+          <div id="projects-pager" style="margin-top:12px;"></div>
         </div>
       </section>
 
@@ -189,6 +233,7 @@ function renderAdminShellHtml(adminEmail: string): string {
           </div>
           <div class="form-row"><label for="hp-title">Tiêu đề chính</label><input id="hp-title" /></div>
           <div class="form-row"><label for="hp-desc">Mô tả</label><textarea id="hp-desc" rows="3"></textarea></div>
+          <div class="form-row"><label for="hp-extra">Cấu trúc bổ sung (JSON nội dung/ảnh/dự án)</label><textarea id="hp-extra" rows="5"></textarea></div>
           <button id="btn-save-hp" class="btn btn-primary" type="button">Cập nhật nội dung</button>
         </div>
       </section>
@@ -202,8 +247,12 @@ function renderAdminShellHtml(adminEmail: string): string {
           </form>
         </div>
         <div class="panel">
-          <h2 style="margin-top:0;font-size:18px;">Danh sách ảnh</h2>
+          <div class="topbar" style="margin-bottom:16px;">
+            <h2 style="margin:0;font-size:18px;">Danh sách ảnh</h2>
+            <select id="m-filter-status" style="width:160px;"><option value="">Tất cả trạng thái</option><option value="READY">Sẵn sàng</option><option value="PENDING">Đang xử lý</option><option value="FAILED">Lỗi xử lý</option></select>
+          </div>
           <div id="media-table-wrap">Đang tải...</div>
+          <div id="media-pager" style="margin-top:12px;"></div>
         </div>
       </section>
 
@@ -219,13 +268,19 @@ function renderAdminShellHtml(adminEmail: string): string {
         <div class="panel">
           <h2 style="margin-top:0;font-size:18px;">Lịch sử nhập liệu</h2>
           <div id="imports-table-wrap">Đang tải...</div>
+          <div id="imports-pager" style="margin-top:12px;"></div>
+          <div id="import-rows-wrap" style="margin-top:18px;"></div>
         </div>
       </section>
 
       <section id="tab-leads" class="tab-panel" hidden>
         <div class="panel">
-          <h2 style="margin-top:0;font-size:18px;">Hộp thư yêu cầu tư vấn</h2>
+          <div class="topbar" style="margin-bottom:16px;">
+            <h2 style="margin:0;font-size:18px;">Hộp thư yêu cầu tư vấn</h2>
+            <select id="l-filter-status" style="width:160px;"><option value="">Tất cả</option><option value="NEW">Mới</option><option value="PROCESSED">Đã xử lý</option></select>
+          </div>
           <div id="leads-table-wrap">Đang tải...</div>
+          <div id="leads-pager" style="margin-top:12px;"></div>
         </div>
       </section>
     </main>
@@ -244,30 +299,59 @@ function renderAdminShellHtml(adminEmail: string): string {
 
   <script>
     let csrfToken = '';
+    let projectCreateIdemKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
     const alertBox = document.getElementById('app-alert');
     function showAlert(text, ok = true) {
-      alertBox.textContent = text;
+      alertBox.textContent = String(text || '');
       alertBox.className = 'status-banner ' + (ok ? 'badge-ok' : 'badge-err');
       alertBox.dataset.visible = 'true';
+    }
+    function el(tag, attrs, children) {
+      const node = document.createElement(tag);
+      if (attrs) {
+        for (const [k, v] of Object.entries(attrs)) {
+          if (v === null || v === undefined || v === false) continue;
+          if (k === 'className') node.className = v;
+          else if (k === 'textContent') node.textContent = String(v);
+          else if (k === 'value') node.value = String(v);
+          else if (k === 'selected') node.selected = Boolean(v);
+          else if (k === 'onclick') node.addEventListener('click', v);
+          else node.setAttribute(k, String(v));
+        }
+      }
+      if (children) {
+        for (const ch of Array.isArray(children) ? children : [children]) {
+          if (ch === null || ch === undefined) continue;
+          node.appendChild(typeof ch === 'string' ? document.createTextNode(ch) : ch);
+        }
+      }
+      return node;
+    }
+    function clearNode(node) {
+      while (node.firstChild) node.removeChild(node.firstChild);
     }
     async function api(url, opts = {}) {
       const headers = { ...(opts.headers || {}) };
       if (opts.method && opts.method !== 'GET' && csrfToken) headers['X-CSRF-Token'] = csrfToken;
       const res = await fetch(url, { ...opts, headers, credentials: 'same-origin' });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data?.error?.message || 'Thao tác chưa thành công.');
+      if (!res.ok) throw new Error((data && data.error && data.error.message) || 'Thao tác chưa thành công.');
       return data;
     }
     function confirmModal(message) {
       return new Promise(resolve => {
         const modal = document.getElementById('confirm-modal');
-        document.getElementById('modal-desc').textContent = message;
+        document.getElementById('modal-desc').textContent = String(message || '');
         modal.dataset.open = 'true';
         const cleanup = val => { modal.dataset.open = 'false'; resolve(val); };
         document.getElementById('modal-cancel').onclick = () => cleanup(false);
         document.getElementById('modal-ok').onclick = () => cleanup(true);
       });
     }
+    document.addEventListener('keydown', e => {
+      const modal = document.getElementById('confirm-modal');
+      if (e.key === 'Escape' && modal.dataset.open === 'true') document.getElementById('modal-cancel').click();
+    });
 
     const tabs = document.querySelectorAll('.nav-btn');
     const panels = document.querySelectorAll('.tab-panel');
@@ -281,147 +365,558 @@ function renderAdminShellHtml(adminEmail: string): string {
     }));
 
     async function loadOverview() {
-      const [p, m, i, l] = await Promise.all([
-        api('/api/v1/admin/projects?limit=100'),
-        api('/api/v1/admin/media?limit=100'),
-        api('/api/v1/admin/imports?limit=100'),
-        api('/api/v1/admin/leads?limit=100')
-      ]);
-      document.getElementById('kpi-projects').textContent = String(p.items.length);
-      document.getElementById('kpi-media').textContent = String(m.items.length);
-      document.getElementById('kpi-imports').textContent = String(i.items.length);
-      document.getElementById('kpi-leads').textContent = String(l.items.length);
+      try {
+        const [p, m, i, l] = await Promise.all([
+          api('/api/v1/admin/projects?limit=100'),
+          api('/api/v1/admin/media?limit=100'),
+          api('/api/v1/admin/imports?limit=100'),
+          api('/api/v1/admin/leads?limit=100')
+        ]);
+        document.getElementById('kpi-projects').textContent = String(p.items.length);
+        document.getElementById('kpi-media').textContent = String(m.items.length);
+        document.getElementById('kpi-imports').textContent = String(i.items.length);
+        document.getElementById('kpi-leads').textContent = String(l.items.length);
+      } catch (err) { showAlert(err.message, false); }
     }
 
-    async function loadProjects() {
-      const data = await api('/api/v1/admin/projects?limit=50');
-      const wrap = document.getElementById('projects-table-wrap');
-      if (!data.items.length) { wrap.textContent = 'Chưa có hồ sơ công trình nào.'; return; }
-      wrap.innerHTML = '<table><thead><tr><th>Mã</th><th>Tên công trình</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>' +
-        data.items.map(p => '<tr><td>' + p.content.projectCode + '</td><td>' + p.content.title + '</td><td><span class="badge ' + (p.status === 'PUBLISHED' ? 'badge-ok' : 'badge-warn') + '">' + (p.status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp') + '</span></td><td><a class="btn" href="/admin/projects/' + p.id + '/preview" target="_blank">Xem trước</a></td></tr>').join('') +
-        '</tbody></table>';
+    async function refreshProjectMediaOptions(selectedCover, selectedGallery) {
+      try {
+        const data = await api('/api/v1/admin/media?status=READY&limit=100');
+        const coverSel = document.getElementById('p-cover');
+        const galSel = document.getElementById('p-gallery');
+        clearNode(coverSel);
+        clearNode(galSel);
+        coverSel.appendChild(el('option', { value: '', textContent: '— Chưa chọn ảnh đại diện —' }));
+        const galSet = new Set(selectedGallery || []);
+        for (const m of data.items) {
+          coverSel.appendChild(el('option', { value: m.id, textContent: m.originalFilename + ' (' + m.id.slice(0, 8) + ')', selected: m.id === selectedCover }));
+          galSel.appendChild(el('option', { value: m.id, textContent: m.originalFilename + ' (' + m.id.slice(0, 8) + ')', selected: galSet.has(m.id) }));
+        }
+      } catch (err) { showAlert(err.message, false); }
     }
 
-    async function loadMedia() {
-      const data = await api('/api/v1/admin/media?limit=50');
-      const wrap = document.getElementById('media-table-wrap');
-      if (!data.items.length) { wrap.textContent = 'Chưa có ảnh nào trong thư viện.'; return; }
-      wrap.innerHTML = '<table><thead><tr><th>Tệp</th><th>Trạng thái</th><th>Mô tả ảnh</th></tr></thead><tbody>' +
-        data.items.map(m => '<tr><td>' + m.originalFilename + '</td><td>' + m.status + '</td><td>' + m.defaultAlt + '</td></tr>').join('') +
-        '</tbody></table>';
+    function resetProjectForm() {
+      document.getElementById('form-project').reset();
+      document.getElementById('p-edit-id').value = '';
+      document.getElementById('p-edit-rev').value = '';
+      document.getElementById('p-form-heading').textContent = 'Tạo hồ sơ công trình nháp';
+      document.getElementById('p-submit-btn').textContent = 'Lưu nháp';
+      document.getElementById('p-cancel-edit').hidden = true;
+      document.getElementById('p-ack-row').hidden = true;
+      document.getElementById('p-ack-url').checked = false;
+    }
+    document.getElementById('p-cancel-edit').addEventListener('click', resetProjectForm);
+
+    function startEditProject(p) {
+      document.getElementById('p-edit-id').value = p.id;
+      document.getElementById('p-edit-rev').value = String(p.revision);
+      document.getElementById('p-title').value = p.content.title || '';
+      document.getElementById('p-slug').value = p.content.slug || '';
+      document.getElementById('p-code').value = p.content.projectCode || '';
+      document.getElementById('p-cat').value = p.content.category || 'biet-thu';
+      document.getElementById('p-sum').value = p.content.summary || '';
+      const svcSet = new Set(p.content.services || []);
+      document.querySelectorAll('.p-svc').forEach(cb => { cb.checked = svcSet.has(cb.value); });
+      const cover = (p.content.media || []).find(m => m.usage === 'COVER');
+      const gallery = (p.content.media || []).filter(m => m.usage === 'GALLERY').map(m => m.mediaId);
+      refreshProjectMediaOptions(cover ? cover.mediaId : '', gallery);
+      document.getElementById('p-form-heading').textContent = 'Chỉnh sửa công trình: ' + p.content.projectCode;
+      document.getElementById('p-submit-btn').textContent = 'Lưu thay đổi';
+      document.getElementById('p-cancel-edit').hidden = false;
+      document.getElementById('p-ack-row').hidden = p.status !== 'PUBLISHED';
     }
 
-    async function loadImports() {
-      const data = await api('/api/v1/admin/imports?limit=50');
-      const wrap = document.getElementById('imports-table-wrap');
-      if (!data.items.length) { wrap.textContent = 'Chưa có đợt nhập liệu nào.'; return; }
-      wrap.innerHTML = '<table><thead><tr><th>Số dòng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>' +
-        data.items.map(b => '<tr><td>' + b.totalRows + '</td><td>' + b.status + '</td><td>' + (b.status === 'VALIDATED' ? '<button class="btn btn-primary btn-confirm-imp" data-id="' + b.id + '" data-rev="' + b.revision + '" type="button">Xác nhận nhập</button>' : '') + '</td></tr>').join('') +
-        '</tbody></table>';
-      wrap.querySelectorAll('.btn-confirm-imp').forEach(btn => btn.addEventListener('click', async () => {
-        if (!(await confirmModal('Xác nhận nhập toàn bộ các dòng hợp lệ thành hồ sơ nháp?'))) return;
-        await api('/api/v1/admin/imports/' + btn.dataset.id + '/confirm', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ expectedRevision: Number(btn.dataset.rev) })
-        });
-        showAlert('Đã xác nhận nhập dữ liệu thành công.');
-        loadImports();
-      }));
+    async function loadProjects(cursor, append) {
+      try {
+        const q = document.getElementById('p-search').value.trim();
+        const st = document.getElementById('p-filter-status').value;
+        const params = new URLSearchParams({ limit: '50' });
+        if (q) params.set('q', q);
+        if (st) params.set('status', st);
+        if (cursor) params.set('cursor', cursor);
+        const data = await api('/api/v1/admin/projects?' + params.toString());
+        const wrap = document.getElementById('projects-table-wrap');
+        const pager = document.getElementById('projects-pager');
+        if (!append) clearNode(wrap);
+        clearNode(pager);
+        if (!append && !data.items.length) {
+          wrap.appendChild(el('p', { textContent: 'Chưa có hồ sơ công trình nào.' }));
+          return;
+        }
+        let tbody = wrap.querySelector('tbody');
+        if (!tbody) {
+          tbody = el('tbody');
+          wrap.appendChild(el('table', null, [
+            el('thead', null, el('tr', null, [
+              el('th', { textContent: 'Mã' }),
+              el('th', { textContent: 'Tên công trình' }),
+              el('th', { textContent: 'Trạng thái' }),
+              el('th', { textContent: 'Thao tác' })
+            ])),
+            tbody
+          ]));
+        }
+        for (const p of data.items) {
+          const actions = el('div', { className: 'btn-row' }, [
+            el('button', { className: 'btn', type: 'button', textContent: 'Sửa', onclick: () => startEditProject(p) }),
+            el('a', { className: 'btn', href: '/admin/projects/' + encodeURIComponent(p.id) + '/preview', target: '_blank', rel: 'noopener noreferrer', textContent: 'Xem trước' }),
+            p.status === 'DRAFT'
+              ? el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  textContent: 'Xuất bản',
+                  onclick: async () => {
+                    try {
+                      await api('/api/v1/admin/projects/' + encodeURIComponent(p.id) + '/publish', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: p.revision })
+                      });
+                      showAlert('Đã xuất bản công trình.');
+                      loadProjects();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+              : el('button', {
+                  className: 'btn btn-danger',
+                  type: 'button',
+                  textContent: 'Gỡ xuất bản',
+                  onclick: async () => {
+                    try {
+                      if (!(await confirmModal('Gỡ xuất bản công trình này khỏi trang công khai?'))) return;
+                      await api('/api/v1/admin/projects/' + encodeURIComponent(p.id) + '/unpublish', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: p.revision })
+                      });
+                      showAlert('Đã gỡ xuất bản công trình.');
+                      loadProjects();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+          ]);
+          tbody.appendChild(el('tr', null, [
+            el('td', { textContent: p.content.projectCode }),
+            el('td', { textContent: p.content.title }),
+            el('td', null, el('span', { className: 'badge ' + (p.status === 'PUBLISHED' ? 'badge-ok' : 'badge-warn'), textContent: p.status === 'PUBLISHED' ? 'Đã xuất bản' : 'Bản nháp' })),
+            el('td', null, actions)
+          ]));
+        }
+        if (data.nextCursor) {
+          pager.appendChild(el('button', { className: 'btn', type: 'button', textContent: 'Tải thêm công trình', onclick: () => loadProjects(data.nextCursor, true) }));
+        }
+      } catch (err) { showAlert(err.message, false); }
+    }
+    document.getElementById('p-filter-btn').addEventListener('click', () => loadProjects());
+
+    async function loadMedia(cursor, append) {
+      try {
+        const st = document.getElementById('m-filter-status').value;
+        const params = new URLSearchParams({ limit: '50' });
+        if (st) params.set('status', st);
+        if (cursor) params.set('cursor', cursor);
+        const data = await api('/api/v1/admin/media?' + params.toString());
+        const wrap = document.getElementById('media-table-wrap');
+        const pager = document.getElementById('media-pager');
+        if (!append) clearNode(wrap);
+        clearNode(pager);
+        if (!append && !data.items.length) {
+          wrap.appendChild(el('p', { textContent: 'Chưa có ảnh nào trong thư viện.' }));
+          return;
+        }
+        let tbody = wrap.querySelector('tbody');
+        if (!tbody) {
+          tbody = el('tbody');
+          wrap.appendChild(el('table', null, [
+            el('thead', null, el('tr', null, [
+              el('th', { textContent: 'Xem trước' }),
+              el('th', { textContent: 'Tệp' }),
+              el('th', { textContent: 'Trạng thái' }),
+              el('th', { textContent: 'Mô tả ảnh (Alt)' }),
+              el('th', { textContent: 'Thao tác' })
+            ])),
+            tbody
+          ]));
+        }
+        for (const m of data.items) {
+          const altInput = el('input', { value: m.defaultAlt || '', 'aria-label': 'Mô tả ảnh' });
+          const actionRow = el('div', { className: 'btn-row' }, [
+            el('button', {
+              className: 'btn',
+              type: 'button',
+              textContent: 'Lưu Alt',
+              onclick: async () => {
+                try {
+                  await api('/api/v1/admin/media/' + encodeURIComponent(m.id), {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ expectedRevision: m.revision, defaultAlt: altInput.value })
+                  });
+                  showAlert('Đã cập nhật mô tả ảnh.');
+                  loadMedia();
+                } catch (err) { showAlert(err.message, false); }
+              }
+            }),
+            m.status === 'FAILED'
+              ? el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  textContent: 'Thử lại',
+                  onclick: async () => {
+                    try {
+                      await api('/api/v1/admin/media/' + encodeURIComponent(m.id) + '/retry', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: m.revision })
+                      });
+                      showAlert('Đã đưa ảnh vào hàng đợi xử lý lại.');
+                      loadMedia();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+              : null
+          ]);
+          tbody.appendChild(el('tr', null, [
+            el('td', null, m.status === 'READY' ? el('img', { className: 'thumb', src: '/api/v1/admin/media/' + encodeURIComponent(m.id) + '/w480', alt: m.defaultAlt || m.originalFilename }) : el('span', { textContent: '—' })),
+            el('td', { textContent: m.originalFilename }),
+            el('td', null, el('span', { className: 'badge ' + (m.status === 'READY' ? 'badge-ok' : m.status === 'FAILED' ? 'badge-err' : 'badge-warn'), textContent: m.status })),
+            el('td', null, altInput),
+            el('td', null, actionRow)
+          ]));
+        }
+        if (data.nextCursor) {
+          pager.appendChild(el('button', { className: 'btn', type: 'button', textContent: 'Tải thêm ảnh', onclick: () => loadMedia(data.nextCursor, true) }));
+        }
+      } catch (err) { showAlert(err.message, false); }
+    }
+    document.getElementById('m-filter-status').addEventListener('change', () => loadMedia());
+
+    async function showImportRows(batch) {
+      try {
+        const rowsData = await api('/api/v1/admin/imports/' + encodeURIComponent(batch.id) + '/rows?limit=100');
+        const box = document.getElementById('import-rows-wrap');
+        clearNode(box);
+        box.appendChild(el('h3', { textContent: 'Chi tiết dòng đợt nhập (' + batch.id.slice(0, 8) + ')' }));
+        const tbody = el('tbody');
+        const failedRows = [];
+        for (const r of rowsData.items) {
+          if (r.state === 'FAILED') failedRows.push(r.rowNumber);
+          const errText = (r.validationErrors || []).map(e => (e.column ? e.column + ': ' : '') + e.message).join('; ');
+          tbody.appendChild(el('tr', null, [
+            el('td', { textContent: String(r.rowNumber) }),
+            el('td', { textContent: r.projectCode || '—' }),
+            el('td', { textContent: r.state }),
+            el('td', { textContent: errText || 'Hợp lệ' })
+          ]));
+        }
+        box.appendChild(el('table', null, [
+          el('thead', null, el('tr', null, [
+            el('th', { textContent: 'Dòng' }),
+            el('th', { textContent: 'Mã hồ sơ' }),
+            el('th', { textContent: 'Trạng thái' }),
+            el('th', { textContent: 'Lỗi / Ghi chú' })
+          ])),
+          tbody
+        ]));
+        if (failedRows.length) {
+          box.appendChild(el('button', {
+            className: 'btn btn-primary',
+            type: 'button',
+            textContent: 'Thử lại các dòng lỗi',
+            onclick: async () => {
+              try {
+                await api('/api/v1/admin/imports/' + encodeURIComponent(batch.id) + '/retry', {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({ expectedRevision: batch.revision, rowNumbers: failedRows })
+                });
+                showAlert('Đã gửi yêu cầu thử lại các dòng lỗi.');
+                loadImports();
+              } catch (err) { showAlert(err.message, false); }
+            }
+          }));
+        }
+      } catch (err) { showAlert(err.message, false); }
     }
 
-    async function loadLeads() {
-      const data = await api('/api/v1/admin/leads?limit=50');
-      const wrap = document.getElementById('leads-table-wrap');
-      if (!data.items.length) { wrap.textContent = 'Chưa có yêu cầu tư vấn nào.'; return; }
-      wrap.innerHTML = '<table><thead><tr><th>Khách hàng</th><th>Điện thoại</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>' +
-        data.items.map(l => '<tr><td>' + l.name + '</td><td>' + l.phone + '</td><td>' + (l.status === 'PROCESSED' ? 'Đã xử lý' : 'Mới') + '</td><td>' + (l.status === 'NEW' ? '<button class="btn btn-proc-lead" data-id="' + l.id + '" data-rev="' + l.revision + '" type="button">Đánh dấu đã xử lý</button>' : '') + '</td></tr>').join('') +
-        '</tbody></table>';
-      wrap.querySelectorAll('.btn-proc-lead').forEach(btn => btn.addEventListener('click', async () => {
-        await api('/api/v1/admin/leads/' + btn.dataset.id + '/status', {
-          method: 'PATCH',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ expectedRevision: Number(btn.dataset.rev), status: 'PROCESSED' })
-        });
-        showAlert('Đã cập nhật trạng thái khách hàng.');
-        loadLeads();
-      }));
+    async function loadImports(cursor, append) {
+      try {
+        const params = new URLSearchParams({ limit: '50' });
+        if (cursor) params.set('cursor', cursor);
+        const data = await api('/api/v1/admin/imports?' + params.toString());
+        const wrap = document.getElementById('imports-table-wrap');
+        const pager = document.getElementById('imports-pager');
+        if (!append) clearNode(wrap);
+        clearNode(pager);
+        if (!append && !data.items.length) {
+          wrap.appendChild(el('p', { textContent: 'Chưa có đợt nhập liệu nào.' }));
+          return;
+        }
+        let tbody = wrap.querySelector('tbody');
+        if (!tbody) {
+          tbody = el('tbody');
+          wrap.appendChild(el('table', null, [
+            el('thead', null, el('tr', null, [
+              el('th', { textContent: 'Tổng dòng' }),
+              el('th', { textContent: 'Lỗi' }),
+              el('th', { textContent: 'Trạng thái' }),
+              el('th', { textContent: 'Thao tác' })
+            ])),
+            tbody
+          ]));
+        }
+        for (const b of data.items) {
+          const actions = el('div', { className: 'btn-row' }, [
+            el('button', { className: 'btn', type: 'button', textContent: 'Xem dòng', onclick: () => showImportRows(b) }),
+            b.status === 'UPLOADED'
+              ? el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  textContent: 'Kiểm tra',
+                  onclick: async () => {
+                    try {
+                      await api('/api/v1/admin/imports/' + encodeURIComponent(b.id) + '/validate', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: b.revision })
+                      });
+                      showAlert('Đã hoàn tất kiểm tra dữ liệu CSV.');
+                      loadImports();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+              : null,
+            b.status === 'VALIDATED'
+              ? el('button', {
+                  className: 'btn btn-primary',
+                  type: 'button',
+                  textContent: 'Xác nhận nhập',
+                  onclick: async () => {
+                    try {
+                      if (!(await confirmModal('Xác nhận nhập toàn bộ các dòng hợp lệ thành hồ sơ nháp?'))) return;
+                      await api('/api/v1/admin/imports/' + encodeURIComponent(b.id) + '/confirm', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: b.revision })
+                      });
+                      showAlert('Đã xác nhận nhập dữ liệu thành công.');
+                      loadImports();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+              : null
+          ]);
+          tbody.appendChild(el('tr', null, [
+            el('td', { textContent: String(b.totalRows) }),
+            el('td', { textContent: String(b.errorCount || 0) }),
+            el('td', { textContent: b.status }),
+            el('td', null, actions)
+          ]));
+        }
+        if (data.nextCursor) {
+          pager.appendChild(el('button', { className: 'btn', type: 'button', textContent: 'Tải thêm đợt nhập', onclick: () => loadImports(data.nextCursor, true) }));
+        }
+      } catch (err) { showAlert(err.message, false); }
     }
+
+    async function loadLeads(cursor, append) {
+      try {
+        const st = document.getElementById('l-filter-status').value;
+        const params = new URLSearchParams({ limit: '50' });
+        if (st) params.set('status', st);
+        if (cursor) params.set('cursor', cursor);
+        const data = await api('/api/v1/admin/leads?' + params.toString());
+        const wrap = document.getElementById('leads-table-wrap');
+        const pager = document.getElementById('leads-pager');
+        if (!append) clearNode(wrap);
+        clearNode(pager);
+        if (!append && !data.items.length) {
+          wrap.appendChild(el('p', { textContent: 'Chưa có yêu cầu tư vấn nào.' }));
+          return;
+        }
+        let tbody = wrap.querySelector('tbody');
+        if (!tbody) {
+          tbody = el('tbody');
+          wrap.appendChild(el('table', null, [
+            el('thead', null, el('tr', null, [
+              el('th', { textContent: 'Khách hàng' }),
+              el('th', { textContent: 'Điện thoại / Dịch vụ' }),
+              el('th', { textContent: 'Trạng thái / Email' }),
+              el('th', { textContent: 'Ghi chú nội bộ' }),
+              el('th', { textContent: 'Thao tác' })
+            ])),
+            tbody
+          ]));
+        }
+        for (const l of data.items) {
+          const noteInput = el('input', { value: l.adminNote || '', maxlength: '500', placeholder: 'Ghi chú tư vấn...' });
+          const nextStatus = l.status === 'NEW' ? 'PROCESSED' : 'NEW';
+          const actions = el('div', { className: 'btn-row' }, [
+            el('button', {
+              className: 'btn btn-primary',
+              type: 'button',
+              textContent: l.status === 'NEW' ? 'Lưu & Đánh dấu đã xử lý' : 'Lưu ghi chú',
+              onclick: async () => {
+                try {
+                  await api('/api/v1/admin/leads/' + encodeURIComponent(l.id) + '/status', {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ expectedRevision: l.revision, status: l.status === 'NEW' ? nextStatus : l.status, adminNote: noteInput.value })
+                  });
+                  showAlert('Đã cập nhật thông tin khách hàng.');
+                  loadLeads();
+                } catch (err) { showAlert(err.message, false); }
+              }
+            }),
+            l.notificationStatus === 'FAILED'
+              ? el('button', {
+                  className: 'btn',
+                  type: 'button',
+                  textContent: 'Gửi lại email',
+                  onclick: async () => {
+                    try {
+                      await api('/api/v1/admin/leads/' + encodeURIComponent(l.id) + '/retry-notification', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ expectedRevision: l.revision })
+                      });
+                      showAlert('Đã đưa thông báo email vào hàng đợi.');
+                      loadLeads();
+                    } catch (err) { showAlert(err.message, false); }
+                  }
+                })
+              : null
+          ]);
+          tbody.appendChild(el('tr', null, [
+            el('td', { textContent: l.name }),
+            el('td', { textContent: l.phone + (l.interestedService ? ' · ' + l.interestedService : '') }),
+            el('td', { textContent: (l.status === 'PROCESSED' ? 'Đã xử lý' : 'Mới') + ' · ' + (l.notificationStatus || 'PENDING') }),
+            el('td', null, noteInput),
+            el('td', null, actions)
+          ]));
+        }
+        if (data.nextCursor) {
+          pager.appendChild(el('button', { className: 'btn', type: 'button', textContent: 'Tải thêm khách hàng', onclick: () => loadLeads(data.nextCursor, true) }));
+        }
+      } catch (err) { showAlert(err.message, false); }
+    }
+    document.getElementById('l-filter-status').addEventListener('change', () => loadLeads());
 
     let currentHp = null;
     async function loadHomepage() {
       const key = document.getElementById('hp-key').value;
       try {
-        currentHp = await api('/api/v1/admin/homepage/' + key);
-        document.getElementById('hp-title').value = currentHp.content.title || '';
-        document.getElementById('hp-desc').value = currentHp.content.description || '';
+        currentHp = await api('/api/v1/admin/homepage/' + encodeURIComponent(key));
+        const { title, description, ...rest } = currentHp.content || {};
+        document.getElementById('hp-title').value = title || '';
+        document.getElementById('hp-desc').value = description || '';
+        document.getElementById('hp-extra').value = JSON.stringify(rest, null, 2);
       } catch (e) { showAlert(e.message, false); }
     }
     document.getElementById('hp-key').addEventListener('change', loadHomepage);
     document.getElementById('btn-save-hp').addEventListener('click', async () => {
       if (!currentHp) return;
-      const key = document.getElementById('hp-key').value;
-      const nextContent = { ...currentHp.content, title: document.getElementById('hp-title').value, description: document.getElementById('hp-desc').value };
-      currentHp = await api('/api/v1/admin/homepage/' + key, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ expectedRevision: currentHp.revision, content: nextContent })
-      });
-      showAlert('Đã lưu nội dung trang chủ.');
+      try {
+        const key = document.getElementById('hp-key').value;
+        const extraRaw = document.getElementById('hp-extra').value.trim();
+        const extra = extraRaw ? JSON.parse(extraRaw) : {};
+        const nextContent = {
+          ...extra,
+          title: document.getElementById('hp-title').value,
+          description: document.getElementById('hp-desc').value
+        };
+        currentHp = await api('/api/v1/admin/homepage/' + encodeURIComponent(key), {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ expectedRevision: currentHp.revision, content: nextContent })
+        });
+        showAlert('Đã lưu nội dung trang chủ.');
+      } catch (err) { showAlert(err.message, false); }
     });
 
-    document.getElementById('form-create-project').addEventListener('submit', async e => {
+    document.getElementById('form-project').addEventListener('submit', async e => {
       e.preventDefault();
       try {
-        await api('/api/v1/admin/projects', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
-          body: JSON.stringify({
-            title: document.getElementById('p-title').value,
-            slug: document.getElementById('p-slug').value,
-            projectCode: document.getElementById('p-code').value,
-            category: document.getElementById('p-cat').value,
-            summary: document.getElementById('p-sum').value,
-            media: [],
-            services: ['thiet-ke-kien-truc']
-          })
+        const editId = document.getElementById('p-edit-id').value;
+        const services = Array.from(document.querySelectorAll('.p-svc')).filter(cb => cb.checked).map(cb => cb.value);
+        if (!services.length) throw new Error('Vui lòng chọn ít nhất 1 dịch vụ.');
+        const media = [];
+        const altFallback = document.getElementById('p-title').value.trim() || 'Hình ảnh công trình';
+        const coverId = document.getElementById('p-cover').value;
+        if (coverId) media.push({ mediaId: coverId, usage: 'COVER', sortOrder: 0, alt: altFallback });
+        const galOpts = Array.from(document.getElementById('p-gallery').selectedOptions || []);
+        galOpts.forEach((opt, idx) => {
+          media.push({ mediaId: opt.value, usage: 'GALLERY', sortOrder: idx + 1, alt: altFallback });
         });
-        showAlert('Đã lưu hồ sơ nháp.');
-        e.target.reset();
+        const content = {
+          title: document.getElementById('p-title').value,
+          slug: document.getElementById('p-slug').value,
+          projectCode: document.getElementById('p-code').value,
+          category: document.getElementById('p-cat').value,
+          summary: document.getElementById('p-sum').value,
+          body: { schemaVersion: 1, blocks: [] },
+          media,
+          services
+        };
+        if (editId) {
+          await api('/api/v1/admin/projects/' + encodeURIComponent(editId), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              expectedRevision: Number(document.getElementById('p-edit-rev').value),
+              content,
+              acknowledgeUrlChange: document.getElementById('p-ack-url').checked
+            })
+          });
+          showAlert('Đã cập nhật hồ sơ công trình.');
+        } else {
+          await api('/api/v1/admin/projects', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Idempotency-Key': projectCreateIdemKey },
+            body: JSON.stringify(content)
+          });
+          projectCreateIdemKey = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now());
+          showAlert('Đã lưu hồ sơ nháp.');
+        }
+        resetProjectForm();
         loadProjects();
       } catch (err) { showAlert(err.message, false); }
     });
 
     document.getElementById('form-upload-media').addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData();
-      fd.append('file', document.getElementById('m-file').files[0]);
       try {
+        const fd = new FormData();
+        fd.append('file', document.getElementById('m-file').files[0]);
         await api('/api/v1/admin/media', { method: 'POST', body: fd });
         showAlert('Đã tải ảnh lên hàng đợi xử lý.');
+        e.target.reset();
         loadMedia();
       } catch (err) { showAlert(err.message, false); }
     });
 
     document.getElementById('form-upload-csv').addEventListener('submit', async e => {
       e.preventDefault();
-      const fd = new FormData();
-      fd.append('file', document.getElementById('imp-file').files[0]);
       try {
+        const fd = new FormData();
+        fd.append('file', document.getElementById('imp-file').files[0]);
         await api('/api/v1/admin/imports', { method: 'POST', body: fd });
         showAlert('Đã tải tệp CSV lên.');
+        e.target.reset();
         loadImports();
       } catch (err) { showAlert(err.message, false); }
     });
 
     document.getElementById('btn-logout').addEventListener('click', async () => {
-      await api('/api/v1/auth/logout', { method: 'POST' });
-      window.location.href = '/admin/login';
+      try {
+        await api('/api/v1/auth/logout', { method: 'POST' });
+        window.location.href = '/admin/login';
+      } catch (err) { showAlert(err.message, false); }
     });
 
     function loadTab(name) {
       if (name === 'overview') loadOverview();
-      if (name === 'projects') loadProjects();
+      if (name === 'projects') { refreshProjectMediaOptions('', []); loadProjects(); }
       if (name === 'homepage') loadHomepage();
       if (name === 'media') loadMedia();
       if (name === 'imports') loadImports();

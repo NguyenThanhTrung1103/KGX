@@ -187,46 +187,82 @@ export async function runProcessImportRowJobs(deps: {
   };
 
   try {
+    const hasGenerations = Boolean(await db.prepare(
+      "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='asset_generations'"
+    ).first<{ ok: number }>());
+
     for (const ref of payload.refs) {
+      // Per-ref idempotency: skip refs already attached to this project from an earlier partial attempt
+      const existingAttachment = await db.prepare(
+        'SELECT 1 AS ok FROM project_media WHERE project_id=? AND usage=? AND sort_order=?'
+      ).bind(payload.projectId, ref.usage, ref.sortOrder).first<{ ok: number }>();
+      if (existingAttachment) continue;
+
       const bytes = await fetchSafeRemoteImage(ref.url, fetcher);
       const info = inspectStaticImage(bytes);
       const checksum = await sha256Hex(bytes);
 
-      // Dedupe identical remote image bytes if already stored & READY
-      const existingMedia = await db.prepare("SELECT id, status FROM media_assets WHERE checksum=? AND status='READY'")
+      // Dedupe identical remote image bytes if already stored (READY or PENDING) to prevent duplicate R2 uploads on retry
+      const existingMedia = await db.prepare("SELECT id, status FROM media_assets WHERE checksum=? AND status IN ('READY','PENDING')")
         .bind(checksum).first<{ id: string; status: string }>();
 
       let mediaId: string;
+      const stmts: SqlStatement[] = [];
       if (existingMedia) {
         mediaId = existingMedia.id;
+        if (existingMedia.status === 'PENDING' && images) {
+          await mediaService.processMediaJob(mediaId);
+        }
       } else {
         mediaId = ids.uuid();
         const sourceKey = `media/source/${mediaId}/import.${info.ext}`;
         await bucket.put(sourceKey, bytes, { httpMetadata: { contentType: info.mimeType } });
-        await db.prepare(
-          `INSERT INTO media_assets(
-             id, source_kind, private_source_key, source_url, original_filename, detected_type,
-             byte_size, width, height, checksum, default_alt, status, safe_error, revision, created_at, updated_at
-           ) VALUES(?,'REMOTE',?,?,?, ?,?,?,?,?, ?, 'PENDING', NULL, 0, ?, ?)`
-        ).bind(mediaId, sourceKey, ref.url, `import.${info.ext}`, info.mimeType, bytes.byteLength, info.width, info.height, checksum, ref.alt, now, now).run();
-
-        if (images) {
-          await mediaService.processMediaJob(mediaId);
+        stmts.push(
+          db.prepare(
+            `INSERT INTO media_assets(
+               id, source_kind, private_source_key, source_url, original_filename, detected_type,
+               byte_size, width, height, checksum, default_alt, status, safe_error, revision, created_at, updated_at
+             ) VALUES(?,'REMOTE',?,?,?, ?,?,?,?,?, ?, 'PENDING', NULL, 0, ?, ?)`
+          ).bind(mediaId, sourceKey, ref.url, `import.${info.ext}`, info.mimeType, bytes.byteLength, info.width, info.height, checksum, ref.alt, now, now)
+        );
+        if (hasGenerations) {
+          stmts.push(
+            db.prepare(
+              "INSERT OR IGNORE INTO asset_generations(asset_id, generation, lifecycle, revision) VALUES(?,'g1','ACTIVE',0)"
+            ).bind(mediaId)
+          );
+        }
+        if (!images) {
+          // Enqueue PROCESS_IMAGE so media_assets never gets stuck PENDING without a background job
+          stmts.push(
+            db.prepare(
+              `INSERT OR IGNORE INTO background_jobs(
+                 id, job_type, aggregate_id, dedupe_key, payload_document, state, attempts, next_attempt_at, created_at
+               ) VALUES(?,'PROCESS_IMAGE',?,?,?,'PENDING',0,?,?)`
+            ).bind(ids.uuid(), mediaId, `process-image:${mediaId}:0`, JSON.stringify({ mediaId }), now, now)
+          );
         }
       }
 
-      const hasGenerations = await db.prepare(
-        "SELECT 1 AS ok FROM sqlite_master WHERE type='table' AND name='asset_generations'"
-      ).first<{ ok: number }>();
-      if (hasGenerations) {
-        await db.prepare(
-          "INSERT OR IGNORE INTO asset_generations(asset_id, generation, lifecycle, revision) VALUES(?,'g1','ACTIVE',0)"
-        ).bind(mediaId).run();
+      if (hasGenerations && existingMedia) {
+        stmts.push(
+          db.prepare(
+            "INSERT OR IGNORE INTO asset_generations(asset_id, generation, lifecycle, revision) VALUES(?,'g1','ACTIVE',0)"
+          ).bind(mediaId)
+        );
       }
 
-      await db.prepare(
-        'INSERT OR IGNORE INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)'
-      ).bind(ids.uuid(), payload.projectId, mediaId, ref.usage, ref.sortOrder, ref.alt).run();
+      stmts.push(
+        db.prepare(
+          'INSERT OR IGNORE INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)'
+        ).bind(ids.uuid(), payload.projectId, mediaId, ref.usage, ref.sortOrder, ref.alt)
+      );
+
+      await db.batch(stmts);
+
+      if (!existingMedia && images) {
+        await mediaService.processMediaJob(mediaId);
+      }
     }
 
     await db.prepare(

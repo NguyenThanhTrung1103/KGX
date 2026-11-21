@@ -141,14 +141,45 @@ function makeCfBinding(): CfImagesBinding {
   };
 }
 
-test('Phase 2 Cloud Adapters: cf-images.ts and resend-adapter.ts handle success, errors, and never throw raw errors', async () => {
+test('Phase 2 Cloud Adapters: cf-images.ts (VP8X/VP8/VP8L/errors) and resend-adapter.ts (200/401/403/422/500/timeout)', async () => {
   const cfBinding = makeCfBinding();
   const imgAdapter = createCloudflareImagesAdapter(cfBinding);
   const out = await imgAdapter.transformToWebp(makeMinimalPng(), { width: 960, quality: 80 });
   assert.equal(out.width, 960);
   assert.equal(out.height, 576);
 
-  // Resend adapter (mocked global fetch)
+  const makeSingleWebpBinding = (bytes: Uint8Array | string, status = 200): CfImagesBinding => ({
+    input: () => {
+      const builder: ReturnType<CfImagesBinding['input']> = {
+        transform: () => builder,
+        output: async () => ({ response: () => new Response(bytes as unknown as BodyInit, { status }) })
+      };
+      return builder;
+    }
+  });
+
+  // VP8 lossy WebP dimension parsing
+  const vp8 = new Uint8Array(30);
+  vp8.set([0x52, 0x49, 0x46, 0x46, 22, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x20, 10, 0, 0, 0], 0);
+  vp8[26] = 480 & 0xff; vp8[27] = (480 >> 8) & 0x3f;
+  vp8[28] = 320 & 0xff; vp8[29] = (320 >> 8) & 0x3f;
+  const vp8Adapter = createCloudflareImagesAdapter(makeSingleWebpBinding(vp8));
+  const vp8Out = await vp8Adapter.transformToWebp(makeMinimalPng(), { width: 480, quality: 80 });
+  assert.deepEqual({ w: vp8Out.width, h: vp8Out.height }, { w: 480, h: 320 });
+
+  // VP8L lossless WebP + error cases
+  const vp8l = new Uint8Array(30);
+  vp8l.set([0x52, 0x49, 0x46, 0x46, 22, 0, 0, 0, 0x57, 0x45, 0x42, 0x50, 0x56, 0x50, 0x38, 0x4c, 10, 0, 0, 0, 0x2f], 0);
+  const packed = (639 & 0x3fff) | ((399 & 0x3fff) << 14);
+  vp8l[21] = packed & 0xff; vp8l[22] = (packed >> 8) & 0xff; vp8l[23] = (packed >> 16) & 0xff; vp8l[24] = (packed >> 24) & 0xff;
+  const vp8lAdapter = createCloudflareImagesAdapter(makeSingleWebpBinding(vp8l));
+  const vp8lOut = await vp8lAdapter.transformToWebp(makeMinimalPng(), { width: 640, quality: 80 });
+  assert.deepEqual({ w: vp8lOut.width, h: vp8lOut.height }, { w: 640, h: 400 });
+
+  const failAdapter = createCloudflareImagesAdapter(makeSingleWebpBinding('err', 500));
+  await assert.rejects(() => failAdapter.transformToWebp(makeMinimalPng(), { width: 480, quality: 80 }), /STORAGE_UNAVAILABLE/);
+
+  // Resend adapter (mocked global fetch: 200, 401, 403, 422, 500, timeout AbortError)
   const origFetch = globalThis.fetch;
   try {
     globalThis.fetch = (async () => new Response(JSON.stringify({ id: 're_123' }), { status: 200 })) as typeof fetch;
@@ -156,9 +187,15 @@ test('Phase 2 Cloud Adapters: cf-images.ts and resend-adapter.ts handle success,
     const okRes = await resend.sendContactEmail({ idempotencyKey: 'k1', leadId: 'l1', receiptCode: 'KGX-1' });
     assert.deepEqual(okRes, { ok: true, status: 200, hasErrorBody: false, providerId: 're_123' });
 
-    globalThis.fetch = (async () => new Response(JSON.stringify({ message: 'Invalid field' }), { status: 422 })) as typeof fetch;
-    const errRes = await resend.sendContactEmail({ idempotencyKey: 'k1', leadId: 'l1', receiptCode: 'KGX-1' });
-    assert.deepEqual(errRes, { ok: false, status: 422, hasErrorBody: true });
+    for (const status of [401, 403, 422, 500]) {
+      globalThis.fetch = (async () => new Response(JSON.stringify({ message: 'err' }), { status })) as typeof fetch;
+      const errRes = await resend.sendContactEmail({ idempotencyKey: 'k1', leadId: 'l1', receiptCode: 'KGX-1' });
+      assert.deepEqual(errRes, { ok: false, status, hasErrorBody: true });
+    }
+
+    globalThis.fetch = (async () => { throw new DOMException('timeout', 'AbortError'); }) as typeof fetch;
+    const timeoutRes = await resend.sendContactEmail({ idempotencyKey: 'k1', leadId: 'l1', receiptCode: 'KGX-1' });
+    assert.deepEqual(timeoutRes, { ok: false, status: 504, hasErrorBody: false });
   } finally {
     globalThis.fetch = origFetch;
   }

@@ -1,5 +1,6 @@
 # KGX Offline Docker workerd Security & Pentest Lab (docs/DOCKER-WORKERD-SECURITY-TEST-LOGIC.md)
 # Network is strictly isolated (`internal: true`) with zero internet egress or production credentials.
+# Host Windows node_modules are NEVER mounted; Linux dependencies are baked during `docker compose build`.
 networks:
   kgx-lab-net:
     driver: bridge
@@ -7,32 +8,42 @@ networks:
 
 services:
   mock-servers:
-    image: node:24-alpine
+    image: node:22-bookworm-slim
     working_dir: /app
     volumes:
       - ../..:/app:ro
     command: ["node", "docker/security-lab/mock-servers.mjs"]
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:9001/.well-known/jwks.json').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
     networks:
       - kgx-lab-net
 
   kgx-workerd:
-    image: node:24-alpine
-    working_dir: /app
-    volumes:
-      - ../..:/app
-    command: ["npx", "wrangler", "dev", "--local", "--ip", "0.0.0.0", "--port", "8787", "-c", "docker/security-lab/wrangler.lab.toml"]
+    build:
+      context: ../..
+      dockerfile: docker/security-lab/Dockerfile
     depends_on:
-      - mock-servers
+      mock-servers:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:8787/api/v1/public/categories').then(r=>process.exit(r.status<500?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
     networks:
       - kgx-lab-net
 
   security-runner:
-    image: node:24-alpine
+    image: node:22-bookworm-slim
     working_dir: /app
     volumes:
       - ../..:/app:ro
     command: ["node", "docker/security-lab/run-security-lab.mjs", "http://kgx-workerd:8787"]
     depends_on:
-      - kgx-workerd
+      kgx-workerd:
+        condition: service_healthy
     networks:
       - kgx-lab-net

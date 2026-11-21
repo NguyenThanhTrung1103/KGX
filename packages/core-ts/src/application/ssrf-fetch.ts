@@ -68,6 +68,7 @@ export async function fetchSafeRemoteImage(
         current = assertSafeRemoteUrl(new URL(loc, current).toString()).toString();
         continue;
       }
+      if (res.status >= 500 || res.status === 429) throw new AppError('STORAGE_UNAVAILABLE');
       if (!res.ok) throw new AppError('REMOTE_SOURCE_FORBIDDEN');
       const len = Number(res.headers.get('content-length'));
       if (Number.isFinite(len) && len > MAX_IMAGE_FILE_BYTES) throw new AppError('PAYLOAD_TOO_LARGE');
@@ -80,7 +81,7 @@ export async function fetchSafeRemoteImage(
     throw new AppError('REMOTE_SOURCE_FORBIDDEN');
   } catch (e) {
     if (e instanceof AppError) throw e;
-    throw new AppError('REMOTE_SOURCE_FORBIDDEN');
+    throw new AppError('STORAGE_UNAVAILABLE');
   } finally {
     clearTimeout(timer);
   }
