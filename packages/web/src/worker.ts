@@ -13,6 +13,7 @@ import {
   createPrincipalResolver,
   createPublicReadService,
   createSessionCsrfOriginGuard,
+  isRateLimitedPath,
   runT1Dispatcher,
   runT3RetentionGc,
   type AuthConfig,
@@ -269,7 +270,15 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
     clock,
     principalResolver: createPrincipalResolver({ db: env.DB, clock, verifier, config }),
     writeGuard: createSessionCsrfOriginGuard({ db: env.DB, clock, trustedOrigin: env.TRUSTED_ORIGIN }),
-    ...(env.RATE_LIMIT_SECRET ? { rateLimiter: createD1RateLimiter({ db: env.DB, clock, secret: env.RATE_LIMIT_SECRET }) } : {}),
+    rateLimiter: env.RATE_LIMIT_SECRET
+      ? createD1RateLimiter({ db: env.DB, clock, secret: env.RATE_LIMIT_SECRET })
+      : {
+          // Fail-closed on rate-limited endpoints when RATE_LIMIT_SECRET is missing.
+          check: async (req, pathname) => {
+            if (isRateLimitedPath(req.method, pathname)) throw new AppError('DEPENDENCY_TIMEOUT');
+            return { allowed: true };
+          }
+        },
     handlers: {
       ...productionDeps.handlers,
       ...createAuthHandlers(authService)

@@ -7,6 +7,18 @@ import type { Clock, IdGenerator, PrincipalResolver, SqlDatabase, SqlStatement }
 import type { AccessJwtVerifier } from './access-jwks.ts';
 import { constantTimeEqual, hmacSha256B64u, parseCookies, randomTokenB64u, sha256Hex } from './auth-crypto.ts';
 
+const TRANSIENT_DB_ERROR = /SQLITE_BUSY|database is locked|overloaded|queued for too long|Network connection lost|storage.*reset/i;
+async function withBusyMap<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (err) {
+    if (TRANSIENT_DB_ERROR.test(String((err as Error)?.message ?? err))) {
+      throw new AppError('DATABASE_BUSY');
+    }
+    throw err;
+  }
+}
+
 export const SESSION_COOKIE_NAME = 'kgx_sid';
 export const PREAUTH_CSRF_COOKIE_NAME = 'kgx_preauth_csrf';
 export const SESSION_IDLE_MS = 30 * 60_000;
@@ -198,9 +210,11 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
       const expected = await signPreAuthCookie(config.csrfSecret, subject, csrfHeader, expSec);
       if (!constantTimeEqual(preAuthVal, expected)) throw new AppError('CSRF_INVALID');
 
-      const admin = await db.prepare(
-        'SELECT id, normalized_email FROM admin_users WHERE identity_issuer = ? AND identity_subject = ? AND active = 1'
-      ).bind(config.issuer, subject).first<{ id: string; normalized_email: string }>();
+      const admin = await withBusyMap(() =>
+        db.prepare(
+          'SELECT id, normalized_email FROM admin_users WHERE identity_issuer = ? AND identity_subject = ? AND active = 1'
+        ).bind(config.issuer, subject).first<{ id: string; normalized_email: string }>()
+      );
       if (!admin) throw new AppError('AUTH_REQUIRED');
 
       const now = clock.now();
@@ -255,7 +269,7 @@ export function createAuthService(deps: AuthServiceDeps): AuthService {
         )
       );
 
-      await db.batch(batch);
+      await withBusyMap(() => db.batch(batch));
 
       const sidCookie = `${SESSION_COOKIE_NAME}=${rawSessionToken}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${Math.floor(SESSION_ABSOLUTE_MS / 1000)}`;
       const clearPreAuth = `${PREAUTH_CSRF_COOKIE_NAME}=; HttpOnly; Secure; SameSite=Lax; Path=/api/v1/auth; Max-Age=0`;

@@ -1,8 +1,11 @@
 // WP-03 D1-backed P12 Rate Limiter (TDD §E.11 P12, §E.9, OWASP #6).
 // Uses canonical `rate_limit_windows` table with HMAC-SHA256 IP bucketing (zero raw IP/PII stored).
 // /media/* is intentionally exempt from D1 P12 buckets per TDD §E.9 / §E.11.
+import { AppError } from '../domain/errors.ts';
 import type { Clock, RateLimitDecision, RateLimiter, SqlDatabase } from '../ports/index.ts';
 import { hmacSha256B64u } from './auth-crypto.ts';
+
+const TRANSIENT_DB_ERROR = /SQLITE_BUSY|database is locked|overloaded|queued for too long|Network connection lost|storage.*reset/i;
 
 export interface D1RateLimiterDeps {
   db: SqlDatabase;
@@ -47,6 +50,10 @@ function classifyWindows(method: string, pathname: string): readonly WindowSpec[
   return null;
 }
 
+export function isRateLimitedPath(method: string, pathname: string): boolean {
+  return classifyWindows(method, pathname) !== null;
+}
+
 export function createD1RateLimiter(deps: D1RateLimiterDeps): RateLimiter {
   const { db, clock, secret } = deps;
 
@@ -55,7 +62,10 @@ export function createD1RateLimiter(deps: D1RateLimiterDeps): RateLimiter {
       const specs = classifyWindows(request.method, pathname);
       if (!specs) return { allowed: true };
 
-      const rawIp = request.headers.get('CF-Connecting-IP')?.trim() || 'unknown';
+      const rawIp =
+        request.headers.get('CF-Connecting-IP')?.trim() ||
+        request.headers.get('X-Forwarded-For')?.split(',')[0]?.trim() ||
+        'local-client';
       const ipHash = await hmacSha256B64u(secret, `rl:${rawIp}`);
       const now = clock.now();
 
@@ -64,10 +74,18 @@ export function createD1RateLimiter(deps: D1RateLimiterDeps): RateLimiter {
         const expiresAt = windowStart + spec.windowMs;
         const bucketKey = `${spec.name}:${ipHash}`;
 
-        const row = await db.prepare(
-          'INSERT INTO rate_limit_windows(bucket_key, window_start, counter, expires_at) VALUES(?,?,1,?) ' +
-          'ON CONFLICT(bucket_key, window_start) DO UPDATE SET counter = counter + 1 RETURNING counter'
-        ).bind(bucketKey, windowStart, expiresAt).first<{ counter: number }>();
+        let row: { counter: number } | null;
+        try {
+          row = await db.prepare(
+            'INSERT INTO rate_limit_windows(bucket_key, window_start, counter, expires_at) VALUES(?,?,1,?) ' +
+            'ON CONFLICT(bucket_key, window_start) DO UPDATE SET counter = counter + 1 RETURNING counter'
+          ).bind(bucketKey, windowStart, expiresAt).first<{ counter: number }>();
+        } catch (err) {
+          if (TRANSIENT_DB_ERROR.test(String((err as Error)?.message ?? err))) {
+            throw new AppError('DATABASE_BUSY');
+          }
+          throw err;
+        }
 
         if ((row?.counter ?? 0) > spec.limit) {
           const retryAfterSec = Math.max(1, Math.ceil((expiresAt - now) / 1000));

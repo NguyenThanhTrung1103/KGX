@@ -2,7 +2,7 @@
 # Do NOT commit real Cloudflare account IDs, D1 database IDs, or secrets here.
 name = "kgx-web-staging"
 main = "packages/web/src/worker.ts"
-compatibility_date = "2026-11-01"
+compatibility_date = "2026-08-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = false
 

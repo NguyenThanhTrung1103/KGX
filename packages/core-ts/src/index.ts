@@ -67,7 +67,7 @@ export type {
 } from './ports/index.ts';
 export { createSessionCsrfOriginGuard } from './application/security-guard.ts';
 export type { SessionCsrfOriginGuardDeps } from './application/security-guard.ts';
-export { createD1RateLimiter } from './application/rate-limit.ts';
+export { createD1RateLimiter, isRateLimitedPath } from './application/rate-limit.ts';
 export type { D1RateLimiterDeps } from './application/rate-limit.ts';
 export { createPublicReadService } from './application/public-read.ts';
 export type {
