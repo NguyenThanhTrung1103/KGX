@@ -1,0 +1,12 @@
+.git
+.gitignore
+node_modules
+reports
+docs/ai-memory
+docs/contracts/ai-memory
+.env*
+.dev.vars*
+.wrangler
+*.sqlite*
+kgx-app
+sandbox-lab

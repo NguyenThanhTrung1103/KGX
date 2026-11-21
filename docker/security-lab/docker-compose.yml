@@ -1,6 +1,5 @@
 # KGX Offline Docker workerd Security & Pentest Lab (docs/DOCKER-WORKERD-SECURITY-TEST-LOGIC.md)
-# Network is strictly isolated (`internal: true`) with zero internet egress or production credentials.
-# Host Windows node_modules are NEVER mounted; Linux dependencies are baked during `docker compose build`.
+# Hardened: non-root user (1000:1000), cap_drop ALL, no-new-privileges, read_only + /tmp tmpfs, resource caps, internal: true.
 networks:
   kgx-lab-net:
     driver: bridge
@@ -9,6 +8,16 @@ networks:
 services:
   mock-servers:
     image: node:24-bookworm-slim
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    cpus: "0.5"
     working_dir: /app
     volumes:
       - ../..:/app:ro
@@ -25,6 +34,16 @@ services:
     build:
       context: ../..
       dockerfile: docker/security-lab/Dockerfile
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 512m
+    cpus: "1.0"
     depends_on:
       mock-servers:
         condition: service_healthy
@@ -38,6 +57,16 @@ services:
 
   security-runner:
     image: node:24-bookworm-slim
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+    mem_limit: 128m
+    cpus: "0.5"
     working_dir: /app
     volumes:
       - ../..:/app:ro

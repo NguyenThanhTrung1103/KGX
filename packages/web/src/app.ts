@@ -75,6 +75,9 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     c.header('Cache-Control', 'no-store');
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Frame-Options', 'DENY');
+    const reqPath = new URL(c.req.url).pathname;
+    c.header('Referrer-Policy', reqPath.startsWith('/admin') ? 'no-referrer' : 'strict-origin-when-cross-origin');
+    c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     const status = c.res.status;
     const code = c.get('errorCode');
     logger.log({

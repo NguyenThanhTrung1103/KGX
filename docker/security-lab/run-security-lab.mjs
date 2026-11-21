@@ -16,12 +16,19 @@ async function run() {
   assert.equal((await fetch(`${BASE}/api/v1/public/estimates`)).status, 404);
 
   // 3. All 5 Public SSR routes + SEO + /admin/login + /admin
-  for (const route of ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/biet-thu-lab', '/robots.txt', '/sitemap.xml', '/admin/login']) {
-    const res = await fetch(`${BASE}${route}`);
+  const labGetHdr = { headers: { 'CF-Connecting-IP': '203.0.113.55' } };
+  const listRes = await fetch(`${BASE}/api/v1/public/projects?limit=1`, labGetHdr);
+  assert.equal(listRes.status, 200);
+  const listJson = await listRes.json();
+  const sampleSlug = listJson?.items?.[0]?.slug ?? 'biet-thu-lab';
+  for (const route of ['/', '/gioi-thieu', '/dich-vu', '/lien-he', `/du-an/${sampleSlug}`, '/robots.txt', '/sitemap.xml', '/admin/login']) {
+    const res = await fetch(`${BASE}${route}`, labGetHdr);
     assert.equal(res.status, 200, `Expected 200 for ${route}`);
     assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
     assert.equal(res.headers.get('x-frame-options'), 'DENY');
     assert.equal(res.headers.get('cache-control'), 'no-store');
+    assert.equal(res.headers.get('referrer-policy'), route.startsWith('/admin') ? 'no-referrer' : 'strict-origin-when-cross-origin');
+    assert.equal(res.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
   }
   const adminGate = await fetch(`${BASE}/admin`);
   assert.equal(adminGate.status, 200);

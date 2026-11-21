@@ -116,9 +116,15 @@ test('Phase 1 Admin Atelier UI: /admin & /admin/login obey DESIGN.md §7, auth g
   assert.ok(html.includes('id="tab-leads"'));
   assert.ok(!/font-mono|font-serif|JetBrains|Cormorant|monospace|Khái toán/i.test(html));
 
-  // Real worker.fetch serves /admin/login
+  // Real worker.fetch serves /admin/login with full security headers
   const wRes = await worker.fetch(new Request('https://kgx.vn/admin/login'));
   assert.equal(wRes.status, 200);
+  assert.equal(wRes.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(wRes.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
+
+  const pubRes = await worker.fetch(new Request('https://kgx.vn/api/v1/public/categories'));
+  assert.equal(pubRes.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(pubRes.headers.get('permissions-policy'), 'camera=(), microphone=(), geolocation=()');
 });
 
 function makeCfBinding(): CfImagesBinding {

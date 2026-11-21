@@ -2,7 +2,6 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { build } from 'esbuild';
 import { Miniflare } from 'miniflare';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
@@ -16,22 +15,29 @@ function splitSql(sql) {
     .filter(Boolean);
 }
 
-await build({
-  entryPoints: [path.join(ROOT, 'packages/web/src/worker.ts')],
-  bundle: true,
-  format: 'esm',
-  platform: 'browser',
-  target: 'es2022',
-  conditions: ['workerd', 'worker', 'browser', 'import'],
-  mainFields: ['browser', 'module', 'main'],
-  outfile: path.join(OUT_DIR, 'worker.js'),
-  external: ['node:*', 'cloudflare:*']
-});
+const prebuiltWorker = path.join(ROOT, 'dist/worker.js');
+const workerScript = path.join(OUT_DIR, 'worker.js');
+if (fs.existsSync(prebuiltWorker)) {
+  fs.copyFileSync(prebuiltWorker, workerScript);
+} else {
+  const { build } = await import('esbuild');
+  await build({
+    entryPoints: [path.join(ROOT, 'packages/web/src/worker.ts')],
+    bundle: true,
+    format: 'esm',
+    platform: 'browser',
+    target: 'es2022',
+    conditions: ['workerd', 'worker', 'browser', 'import'],
+    mainFields: ['browser', 'module', 'main'],
+    outfile: workerScript,
+    external: ['node:*', 'cloudflare:*']
+  });
+}
 
 const mf = new Miniflare({
   modules: true,
   modulesRoot: OUT_DIR,
-  scriptPath: path.join(OUT_DIR, 'worker.js'),
+  scriptPath: workerScript,
   compatibilityDate: '2026-08-01',
   compatibilityFlags: ['nodejs_compat'],
   host: '0.0.0.0',
