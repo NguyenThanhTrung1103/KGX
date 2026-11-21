@@ -30,6 +30,7 @@ await build({
 
 const mf = new Miniflare({
   modules: true,
+  modulesRoot: OUT_DIR,
   scriptPath: path.join(OUT_DIR, 'worker.js'),
   compatibilityDate: '2026-08-01',
   compatibilityFlags: ['nodejs_compat'],
