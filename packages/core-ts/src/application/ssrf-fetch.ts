@@ -17,13 +17,18 @@ const PRIVATE_V4 = [
 ];
 
 function isBlockedHost(rawHost: string): boolean {
-  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, '');
+  const host = rawHost.toLowerCase().replace(/^\[|\]$/g, '').replace(/\.+$/, '');
   if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) {
     return true;
   }
   if (/^\d+$/.test(host) || /^0x/i.test(host)) return true; // decimal/hex IP obfuscation
   if (PRIVATE_V4.some(r => r.test(host))) return true;
-  if (host === '::1' || host === '::' || host.startsWith('fe80:') || host.startsWith('fc') || host.startsWith('fd') || host.includes('::ffff:')) {
+  if (
+    host === '::1' || host === '::' ||
+    /^fe[89ab][0-9a-f]:/i.test(host) ||
+    host.startsWith('fc') || host.startsWith('fd') ||
+    host.includes('::ffff:') || host.startsWith('64:ff9b:') || /^::[0-9a-f.:]+$/i.test(host)
+  ) {
     return true;
   }
   return false;

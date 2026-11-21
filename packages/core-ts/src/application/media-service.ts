@@ -90,7 +90,12 @@ async function decodeCursor(secret: string, cursor: string, expectedFilter: stri
   } catch {
     throw new AppError('INVALID_CURSOR');
   }
-  if (parsed.v !== 1 || typeof parsed.ca !== 'number' || typeof parsed.id !== 'string' || parsed.f !== expectedFilter) {
+  if (
+    parsed.v !== 1 ||
+    typeof parsed.ca !== 'number' || !Number.isFinite(parsed.ca) ||
+    typeof parsed.id !== 'string' || !parsed.id ||
+    parsed.f !== expectedFilter
+  ) {
     throw new AppError('INVALID_CURSOR');
   }
   return parsed as MediaCursor;
@@ -242,6 +247,8 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
       const row = await db.prepare('SELECT id, private_source_key, status FROM media_assets WHERE id=?')
         .bind(mediaId).first<{ id: string; private_source_key: string; status: string }>();
       if (!row) throw new AppError('NOT_FOUND');
+      if (row.status === 'READY') return;
+      if (row.status !== 'PENDING' && row.status !== 'PROCESSING') return;
       const obj = await bucket.get(row.private_source_key);
       if (!obj) throw new AppError('STORAGE_UNAVAILABLE');
       const sourceBytes = new Uint8Array(await obj.arrayBuffer());
@@ -264,7 +271,7 @@ export function createMediaService(deps: MediaServiceDeps): MediaService {
       const now = clock.now();
       await db.batch([
         ...variantInserts,
-        db.prepare("UPDATE media_assets SET status='READY', safe_error=NULL, revision=revision+1, updated_at=? WHERE id=?").bind(now, mediaId)
+        db.prepare("UPDATE media_assets SET status='READY', safe_error=NULL, revision=revision+1, updated_at=? WHERE id=? AND status IN ('PENDING','PROCESSING')").bind(now, mediaId)
       ]);
     },
 

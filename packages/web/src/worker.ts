@@ -13,6 +13,7 @@ import {
   createPrincipalResolver,
   createPublicReadService,
   createSessionCsrfOriginGuard,
+  runT1Dispatcher,
   runT3RetentionGc,
   type AuthConfig,
   type ServiceTokenCredential
@@ -26,7 +27,7 @@ import { createImportHandlers } from './handlers/imports.ts';
 import { createLeadHandlers } from './handlers/leads.ts';
 import { createMediaHandlers } from './handlers/media.ts';
 import { createPublicHandlers } from './handlers/public.ts';
-import { createSsrHandlers } from './ssr/public-pages.ts';
+import { createSeoHandlers, createSsrHandlers } from './ssr/public-pages.ts';
 
 function parseServiceTokens(raw: string | undefined): ServiceTokenCredential[] {
   if (!raw) return [];
@@ -199,6 +200,15 @@ function runtimeLeadHandlers(): Record<string, OperationHandler> {
   return Object.fromEntries(ops.map(op => [op, wrap(op)]));
 }
 
+function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHandler } {
+  const wrap = (op: 'robots' | 'sitemap'): OperationHandler => async (c, next) => {
+    if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
+    return createSeoHandlers(service)[op](c, next);
+  };
+  return { robots: wrap('robots'), sitemap: wrap('sitemap') };
+}
+
 // Production composition descriptor (inspected by release-readiness gate).
 export const productionDeps: AppDeps = {
   logSink: { write: line => console.log(line) },
@@ -211,7 +221,8 @@ export const productionDeps: AppDeps = {
     ...runtimeImportHandlers(),
     ...runtimeLeadHandlers()
   },
-  ssrHandlers: runtimeSsrHandlers()
+  ssrHandlers: runtimeSsrHandlers(),
+  seoHandlers: runtimeSeoHandlers()
 };
 
 function createRuntimeApp(env: WorkerBindings | undefined) {
@@ -224,7 +235,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       clock,
       principalResolver: { resolve: async () => ANONYMOUS },
       handlers: productionDeps.handlers,
-      ssrHandlers: productionDeps.ssrHandlers
+      ssrHandlers: productionDeps.ssrHandlers,
+      seoHandlers: productionDeps.seoHandlers
     });
   }
   const serviceTokens = parseServiceTokens(env.SERVICE_TOKENS_JSON);
@@ -262,7 +274,8 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       ...productionDeps.handlers,
       ...createAuthHandlers(authService)
     },
-    ssrHandlers: productionDeps.ssrHandlers
+    ssrHandlers: productionDeps.ssrHandlers,
+    seoHandlers: productionDeps.seoHandlers
   });
 }
 
@@ -273,7 +286,9 @@ export default {
   async scheduled(event: { cron?: string }, env?: WorkerBindings) {
     if (!env?.DB) return;
     const clock = { now: () => Date.now() };
-    if (event.cron === '15 2 * * *') {
+    if (event.cron === '* * * * *' && env.RESEND) {
+      await runT1Dispatcher({ db: env.DB, resend: env.RESEND, clock });
+    } else if (event.cron === '15 2 * * *') {
       await runT3RetentionGc({ db: env.DB, ...(env.MEDIA_BUCKET ? { bucket: env.MEDIA_BUCKET } : {}), clock });
     } else if (event.cron === '30 3 * * *' && env.MEDIA_BUCKET) {
       await createBackupSnapshot({ db: env.DB, bucket: env.MEDIA_BUCKET, clock });

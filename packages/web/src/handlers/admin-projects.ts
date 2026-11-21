@@ -15,15 +15,22 @@ function renderPreviewHtml(project: Awaited<ReturnType<AdminProjectsService['get
   const { project: p, categoryLabel } = project;
   const c = p.content;
   const blocks = (c.body as { blocks?: { type?: string; text?: string }[] } | undefined)?.blocks ?? [];
-  const bodyHtml = blocks
-    .map(b => {
-      const txt = esc(String(b.text ?? ''));
-      if (b.type === 'heading2') return `<h2>${txt}</h2>`;
-      if (b.type === 'heading3') return `<h3>${txt}</h3>`;
-      if (b.type === 'list-item') return `<li>${txt}</li>`;
-      return `<p>${txt}</p>`;
-    })
-    .join('\n');
+  const parts: string[] = [];
+  let inList = false;
+  for (const b of blocks) {
+    const txt = esc(String(b.text ?? ''));
+    if (b.type === 'list-item') {
+      if (!inList) { parts.push('<ul>'); inList = true; }
+      parts.push(`<li>${txt}</li>`);
+      continue;
+    }
+    if (inList) { parts.push('</ul>'); inList = false; }
+    if (b.type === 'heading2') parts.push(`<h2>${txt}</h2>`);
+    else if (b.type === 'heading3') parts.push(`<h3>${txt}</h3>`);
+    else parts.push(`<p>${txt}</p>`);
+  }
+  if (inList) parts.push('</ul>');
+  const bodyHtml = parts.join('\n');
 
   return `<!doctype html>
 <html lang="vi">
@@ -32,13 +39,20 @@ function renderPreviewHtml(project: Awaited<ReturnType<AdminProjectsService['get
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex, nofollow" />
   <title>${esc(c.title)} — Xem trước</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
   <style>
-    :root { --kgx-paper: #F4F1EA; --kgx-ink: #171715; --kgx-green: #236130; --kgx-line: #D4CEC2; --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; }
+    :root { --kgx-paper: #F4F1EA; --kgx-ink: #171715; --kgx-muted: #565249; --kgx-green: #236130; --kgx-line: #D4CEC2; --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif; }
+    *, *::before, *::after { box-sizing: border-box; border-radius: 0px; }
     body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-family: var(--font-sans); line-height: 1.7; }
     .container { max-width: 1420px; margin: 0 auto; padding: 48px 44px; }
     .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--kgx-green); color: var(--kgx-green); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
     h1 { font-size: clamp(2.1rem, 3.3vw, 3.15rem); font-weight: 500; margin: 16px 0; }
-    .meta { color: #565249; font-size: 14px; border-bottom: 1px solid var(--kgx-line); padding-bottom: 16px; margin-bottom: 24px; }
+    .meta { color: var(--kgx-muted); font-size: 14px; border-bottom: 1px solid var(--kgx-line); padding-bottom: 16px; margin-bottom: 24px; }
+    :focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
+    @media (max-width: 1024px) { .container { padding: 36px 28px; } }
+    @media (max-width: 768px) { .container { padding: 28px 18px; } }
   </style>
 </head>
 <body>
@@ -142,6 +156,7 @@ export function createAdminProjectsHandlers(service: AdminProjectsService): Reco
       const id = c.req.param('id') ?? '';
       const data = await service.getProjectForPreview(id);
       c.header('X-Robots-Tag', 'noindex, nofollow');
+      c.header('Content-Security-Policy', "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'");
       return c.html(renderPreviewHtml(data), 200);
     }
   };

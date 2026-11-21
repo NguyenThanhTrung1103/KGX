@@ -77,12 +77,23 @@ export function insertPendingContactEmailJobStmt(
 
 export function updateContactEmailLastErrorStmt(
   db: SqlDatabase,
-  params: { jobId: string; state: 'FAILED' | 'PENDING'; lastError: ContactEmailLastErrorCode | null; completedAt?: number | null }
+  params: {
+    jobId: string;
+    state: 'FAILED' | 'PENDING' | 'RETRY_WAIT';
+    lastError: ContactEmailLastErrorCode | null;
+    completedAt?: number | null;
+    nextAttemptAt?: number;
+  }
 ): SqlStatement {
   if (params.lastError !== null && !CONTACT_EMAIL_LAST_ERROR_CODES.includes(params.lastError)) {
     throw new Error(`INVALID_CONTACT_EMAIL_LAST_ERROR:${params.lastError}`);
   }
+  if (params.nextAttemptAt !== undefined) {
+    return db.prepare(
+      "UPDATE background_jobs SET state=?, last_error=?, completed_at=?, next_attempt_at=?, lease_until=NULL, lease_token=NULL WHERE id=? AND job_type='CONTACT_EMAIL'"
+    ).bind(params.state, params.lastError, params.completedAt ?? null, params.nextAttemptAt, params.jobId);
+  }
   return db.prepare(
-    "UPDATE background_jobs SET state=?, last_error=?, completed_at=? WHERE id=? AND job_type='CONTACT_EMAIL'"
+    "UPDATE background_jobs SET state=?, last_error=?, completed_at=?, lease_until=NULL, lease_token=NULL WHERE id=? AND job_type='CONTACT_EMAIL'"
   ).bind(params.state, params.lastError, params.completedAt ?? null, params.jobId);
 }

@@ -23,6 +23,7 @@ export interface AppDeps {
   rateLimiter?: RateLimiter;
   handlers?: Partial<Record<string, OperationHandler>>;
   ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
+  seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler };
 }
 
 const notImplemented: OperationHandler = () => {
@@ -71,6 +72,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       c.res = errorResponse(c, err);
     }
     c.header('Cache-Control', 'no-store');
+    c.header('X-Content-Type-Options', 'nosniff');
+    c.header('X-Frame-Options', 'DENY');
     const status = c.res.status;
     const code = c.get('errorCode');
     logger.log({
@@ -106,6 +109,8 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   }
 
   for (const route of SSR_ROUTES) app.get(route, deps.ssrHandlers?.[route] ?? notImplemented);
+  if (deps.seoHandlers?.robots) app.get('/robots.txt', deps.seoHandlers.robots);
+  if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
 
   return app;
 }

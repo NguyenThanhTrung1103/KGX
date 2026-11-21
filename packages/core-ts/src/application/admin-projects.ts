@@ -273,7 +273,7 @@ export function createAdminProjectsService(deps: AdminProjectsDeps): AdminProjec
         seoTitle: r.seo_title,
         seoDescription: r.seo_description,
         media: mediaMap.get(r.id) ?? [],
-        services: svcMap.get(r.id) ?? []
+        ...((svcMap.get(r.id) ?? []).length > 0 ? { services: svcMap.get(r.id)! } : {})
       }
     }));
   }
@@ -404,7 +404,20 @@ export function createAdminProjectsService(deps: AdminProjectsDeps): AdminProjec
           .bind(CREATE_SCOPE, idempotencyKey, fingerprint, id, now)
       ];
 
-      await runAtomic(db, requestId, { assertions, statements });
+      try {
+        await runAtomic(db, requestId, { assertions, statements });
+      } catch (err) {
+        if (err instanceof AppError && err.code === 'IDEMPOTENCY_PAYLOAD_CONFLICT') {
+          const raced = await db.prepare(
+            'SELECT request_fingerprint, result_id FROM command_receipts WHERE scope=? AND idempotency_key=?'
+          ).bind(CREATE_SCOPE, idempotencyKey).first<{ request_fingerprint: string; result_id: string }>();
+          if (raced && raced.request_fingerprint === fingerprint) {
+            const existingRow = await loadProjectRow(raced.result_id);
+            if (existingRow) return (await hydrateProjects([existingRow]))[0]!;
+          }
+        }
+        throw err;
+      }
       const row = await loadProjectRow(id);
       return (await hydrateProjects([row!]))[0]!;
     },

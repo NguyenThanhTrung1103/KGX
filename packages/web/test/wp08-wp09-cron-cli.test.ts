@@ -131,15 +131,15 @@ test('WP-09: T1 dispatcher (429->UNKNOWN), T3 retention/GC (IMPORT pin protectio
     requestId: crypto.randomUUID()
   });
 
-  // T1 with Resend 429 => must map to EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW (never PROVIDER_REJECTED_429)
+  // T1 with Resend 429 within 23h window => RETRY_WAIT + EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW (never PROVIDER_REJECTED_429)
   const t1Res = await runT1Dispatcher({
     db,
     clock,
     resend: { async sendContactEmail() { return { ok: false, status: 429, hasErrorBody: true }; } }
   });
-  assert.equal(t1Res.failed, 1);
-  const job = await db.prepare("SELECT last_error FROM background_jobs WHERE job_type='CONTACT_EMAIL'").first<{ last_error: string }>();
-  assert.equal(job?.last_error, 'EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW');
+  assert.equal(t1Res.retried, 1);
+  const job = await db.prepare("SELECT state, last_error FROM background_jobs WHERE job_type='CONTACT_EMAIL'").first<{ state: string; last_error: string }>();
+  assert.deepEqual(job, { state: 'RETRY_WAIT', last_error: 'EMAIL_DELIVERY_UNKNOWN_MANUAL_REVIEW' });
 
   // T3 GC_SWEEP respects IMPORT pin (GC-05)
   const mediaPinned = crypto.randomUUID();

@@ -217,8 +217,17 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
         where.push("actor_type='SERVICE_TOKEN' AND service_token_id=?");
         binds.push(principal.serviceTokenId);
       }
+      const actorKey = principal.kind === 'SERVICE_TOKEN' ? `tok:${principal.serviceTokenId}` : 'admin';
       if (cursor) {
-        const c = await decodeCursor<{ ca: number; id: string }>(cursorSecret, 'imp-list', cursor);
+        const c = await decodeCursor<{ v?: number; ca?: number; id?: string; f?: string }>(cursorSecret, 'imp-list', cursor);
+        if (
+          c.v !== 1 ||
+          typeof c.ca !== 'number' || !Number.isFinite(c.ca) ||
+          typeof c.id !== 'string' || !c.id ||
+          c.f !== actorKey
+        ) {
+          throw new AppError('INVALID_CURSOR');
+        }
         where.push('(created_at < ? OR (created_at = ? AND id < ?))');
         binds.push(c.ca, c.ca, c.id);
       }
@@ -232,7 +241,9 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
       const slice = hasMore ? rows.slice(0, lim) : rows;
       const items = await Promise.all(slice.map(hydrateBatch));
       const last = slice[slice.length - 1];
-      const nextCursor = hasMore && last ? await encodeCursor(cursorSecret, 'imp-list', { ca: last.created_at, id: last.id }) : null;
+      const nextCursor = hasMore && last
+        ? await encodeCursor(cursorSecret, 'imp-list', { v: 1, ca: last.created_at, id: last.id, f: actorKey })
+        : null;
       return { items, nextCursor };
     },
 
@@ -273,24 +284,37 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
       const sourceKey = `imports/bulk/${batchId}.json`;
       await bucket.put(sourceKey, rawJson, { httpMetadata: { contentType: 'application/json' } });
 
-      return insertBatchAndRows({
-        batchId,
-        principal,
-        sourceKey,
-        sourceHash: fingerprint,
-        rows,
-        requestId,
-        extraAssertions: [{
-          key: 'idem-free',
-          sql: 'NOT EXISTS(SELECT 1 FROM command_receipts WHERE scope=? AND idempotency_key=?)',
-          binds: [scope, idempotencyKey],
-          onFail: 'IDEMPOTENCY_PAYLOAD_CONFLICT'
-        }],
-        extraStatements: [
-          db.prepare('INSERT INTO command_receipts(scope, idempotency_key, request_fingerprint, result_id, created_at) VALUES(?,?,?,?,?)')
-            .bind(scope, idempotencyKey, fingerprint, batchId, clock.now())
-        ]
-      });
+      try {
+        return await insertBatchAndRows({
+          batchId,
+          principal,
+          sourceKey,
+          sourceHash: fingerprint,
+          rows,
+          requestId,
+          extraAssertions: [{
+            key: 'idem-free',
+            sql: 'NOT EXISTS(SELECT 1 FROM command_receipts WHERE scope=? AND idempotency_key=?)',
+            binds: [scope, idempotencyKey],
+            onFail: 'IDEMPOTENCY_PAYLOAD_CONFLICT'
+          }],
+          extraStatements: [
+            db.prepare('INSERT INTO command_receipts(scope, idempotency_key, request_fingerprint, result_id, created_at) VALUES(?,?,?,?,?)')
+              .bind(scope, idempotencyKey, fingerprint, batchId, clock.now())
+          ]
+        });
+      } catch (err) {
+        if (err instanceof AppError && err.code === 'IDEMPOTENCY_PAYLOAD_CONFLICT') {
+          const raced = await db.prepare(
+            'SELECT request_fingerprint, result_id FROM command_receipts WHERE scope=? AND idempotency_key=?'
+          ).bind(scope, idempotencyKey).first<{ request_fingerprint: string; result_id: string }>();
+          if (raced && raced.request_fingerprint === fingerprint) {
+            const batch = assertBatchAccess(await loadBatch(raced.result_id), principal);
+            return hydrateBatch(batch);
+          }
+        }
+        throw err;
+      }
     },
 
     async getImport({ id, principal }) {
@@ -307,8 +331,16 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
         where.push('state=?');
         binds.push(state);
       }
+      const stateFilter = state ?? '';
       if (cursor) {
-        const c = await decodeCursor<{ rn: number }>(cursorSecret, 'imp-rows', cursor);
+        const c = await decodeCursor<{ v?: number; rn?: number; b?: string; s?: string }>(cursorSecret, 'imp-rows', cursor);
+        if (
+          c.v !== 1 ||
+          typeof c.rn !== 'number' || !Number.isFinite(c.rn) ||
+          c.b !== id || c.s !== stateFilter
+        ) {
+          throw new AppError('INVALID_CURSOR');
+        }
         where.push('row_number > ?');
         binds.push(c.rn);
       }
@@ -331,12 +363,17 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
         };
       });
       const last = slice[slice.length - 1];
-      const nextCursor = hasMore && last ? await encodeCursor(cursorSecret, 'imp-rows', { rn: last.row_number }) : null;
+      const nextCursor = hasMore && last
+        ? await encodeCursor(cursorSecret, 'imp-rows', { v: 1, rn: last.row_number, b: id, s: stateFilter })
+        : null;
       return { items, nextCursor };
     },
 
     async validateImport({ id, expectedRevision, principal, requestId }) {
       const batch = assertBatchAccess(await loadBatch(id), principal);
+      if (batch.status !== 'UPLOADED' && batch.status !== 'VALIDATED' && batch.status !== 'INVALID') {
+        throw new AppError('IMPORT_NOT_CONFIRMABLE');
+      }
       const srcObj = await bucket.get(batch.source_file_private_key);
       if (!srcObj) throw new AppError('STORAGE_UNAVAILABLE');
       const srcBytes = new Uint8Array(await srcObj.arrayBuffer());
@@ -386,6 +423,11 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
       ).bind(id).all<{ id: string; row_number: number; normalized_document: string }>()).results;
 
       const projectStatements: SqlStatement[] = [];
+      const confirmAssertions: AtomicAssertion[] = [
+        revisionMatches('import_batches', id, expectedRevision),
+        { key: 'status-validated', sql: "EXISTS(SELECT 1 FROM import_batches WHERE id=? AND status='VALIDATED')", binds: [id], onFail: 'IMPORT_NOT_CONFIRMABLE' }
+      ];
+
       for (const rr of rowRecords) {
         const doc = JSON.parse(rr.normalized_document) as ImportRowInput;
         const projId = ids.uuid();
@@ -394,6 +436,26 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
           blocks: doc.bodyText ? [{ type: 'paragraph', text: doc.bodyText }] : []
         });
         const materialsDoc = doc.materialsText ? JSON.stringify({ schemaVersion: 1, blocks: [{ type: 'paragraph', text: doc.materialsText }] }) : null;
+
+        confirmAssertions.push(
+          { key: `slug-free:${rr.row_number}`, sql: 'NOT EXISTS(SELECT 1 FROM projects WHERE slug=?)', binds: [doc.slug], onFail: 'DUPLICATE_PROJECT_SLUG' },
+          { key: `code-free:${rr.row_number}`, sql: 'NOT EXISTS(SELECT 1 FROM projects WHERE project_code=?)', binds: [doc.projectCode], onFail: 'DUPLICATE_PROJECT_CODE' }
+        );
+
+        const mediaInserts: SqlStatement[] = [];
+        const addMediaIfLocal = (ref: string | null, usage: 'COVER' | 'GALLERY' | 'BEFORE' | 'AFTER', sortOrder: number, alt: string | null) => {
+          if (!ref) return;
+          const m = UUID_REF.exec(ref);
+          if (!m) return;
+          mediaInserts.push(
+            db.prepare('INSERT INTO project_media(id, project_id, media_id, usage, sort_order, contextual_alt) VALUES(?,?,?,?,?,?)')
+              .bind(ids.uuid(), projId, m[1]!, usage, sortOrder, alt ?? doc.title)
+          );
+        };
+        addMediaIfLocal(doc.coverRef, 'COVER', 0, doc.coverAlt);
+        doc.galleryRefs.forEach((g, idx) => addMediaIfLocal(g, 'GALLERY', idx + 1, doc.galleryAlts[idx] ?? doc.title));
+        addMediaIfLocal(doc.beforeRef, 'BEFORE', 0, doc.beforeAlt);
+        addMediaIfLocal(doc.afterRef, 'AFTER', 0, doc.afterAlt);
 
         projectStatements.push(
           db.prepare(
@@ -408,15 +470,13 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
             bodyDoc, doc.climateConcept ?? null, materialsDoc, doc.seoTitle ?? null, doc.seoDescription ?? null, now, now
           ),
           ...doc.services.map(svc => db.prepare('INSERT INTO project_services(project_id, service_code) VALUES(?,?)').bind(projId, svc)),
+          ...mediaInserts,
           db.prepare("UPDATE import_rows SET state='SUCCEEDED', created_project_id=? WHERE id=?").bind(projId, rr.id)
         );
       }
 
       await runAtomic(db, requestId, {
-        assertions: [
-          revisionMatches('import_batches', id, expectedRevision),
-          { key: 'status-validated', sql: "EXISTS(SELECT 1 FROM import_batches WHERE id=? AND status='VALIDATED')", binds: [id], onFail: 'IMPORT_NOT_CONFIRMABLE' }
-        ],
+        assertions: confirmAssertions,
         statements: [
           ...projectStatements,
           db.prepare("UPDATE import_batches SET status='COMPLETED', revision=revision+1 WHERE id=?").bind(id),
@@ -435,7 +495,10 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
     },
 
     async retryImportRows({ id, expectedRevision, rowNumbers, principal, requestId }) {
-      assertBatchAccess(await loadBatch(id), principal);
+      const batch = assertBatchAccess(await loadBatch(id), principal);
+      if (batch.status === 'UPLOADED' || batch.status === 'INVALID') {
+        throw new AppError('IMPORT_NOT_CONFIRMABLE');
+      }
       const placeholders = rowNumbers.map(() => '?').join(',');
       await runAtomic(db, requestId, {
         assertions: [revisionMatches('import_batches', id, expectedRevision)],

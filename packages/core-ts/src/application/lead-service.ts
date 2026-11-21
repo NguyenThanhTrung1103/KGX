@@ -141,7 +141,7 @@ function toDto(r: LeadRow): LeadDto {
 }
 
 async function encodeCursor(secret: string, payload: { ca: number; id: string; f: string }): Promise<string> {
-  const body = toBase64Url(new TextEncoder().encode(JSON.stringify(payload)));
+  const body = toBase64Url(new TextEncoder().encode(JSON.stringify({ v: 1, ...payload })));
   const sig = await hmacSha256B64u(secret, `lead:${body}`);
   return `${body}.${sig}`;
 }
@@ -153,13 +153,18 @@ async function decodeCursor(secret: string, cursor: string, expectedFilter: stri
   const sig = cursor.slice(dot + 1);
   const expected = await hmacSha256B64u(secret, `lead:${body}`);
   if (!constantTimeEqual(sig, expected)) throw new AppError('INVALID_CURSOR');
-  let parsed: { ca?: number; id?: string; f?: string };
+  let parsed: { v?: number; ca?: number; id?: string; f?: string };
   try {
-    parsed = JSON.parse(decodeUtf8(fromBase64Url(body))) as { ca?: number; id?: string; f?: string };
+    parsed = JSON.parse(decodeUtf8(fromBase64Url(body))) as { v?: number; ca?: number; id?: string; f?: string };
   } catch {
     throw new AppError('INVALID_CURSOR');
   }
-  if (typeof parsed.ca !== 'number' || typeof parsed.id !== 'string' || parsed.f !== expectedFilter) {
+  if (
+    parsed.v !== 1 ||
+    typeof parsed.ca !== 'number' || !Number.isFinite(parsed.ca) ||
+    typeof parsed.id !== 'string' || !parsed.id ||
+    parsed.f !== expectedFilter
+  ) {
     throw new AppError('INVALID_CURSOR');
   }
   return { ca: parsed.ca, id: parsed.id };
@@ -270,7 +275,19 @@ export function createLeadService(deps: LeadServiceDeps): LeadService {
         );
       }
 
-      await runAtomic(db, requestId, { assertions, statements });
+      try {
+        await runAtomic(db, requestId, { assertions, statements });
+      } catch (err) {
+        if (err instanceof AppError && err.code === 'IDEMPOTENCY_PAYLOAD_CONFLICT') {
+          const raced = await db.prepare(
+            'SELECT public_receipt_code, request_fingerprint, created_at FROM leads WHERE idempotency_key=?'
+          ).bind(idempotencyKey).first<{ public_receipt_code: string; request_fingerprint: string; created_at: number }>();
+          if (raced && raced.request_fingerprint === fingerprint) {
+            return { receiptCode: raced.public_receipt_code, receivedAt: new Date(raced.created_at).toISOString() };
+          }
+        }
+        throw err;
+      }
       return { receiptCode, receivedAt: new Date(now).toISOString() };
     },
 
@@ -349,10 +366,24 @@ export function createLeadService(deps: LeadServiceDeps): LeadService {
       }
 
       await runAtomic(db, requestId, {
-        assertions: [revisionMatches('leads', id, expectedRevision)],
+        assertions: [
+          revisionMatches('leads', id, expectedRevision),
+          {
+            key: 'job-failed',
+            sql: "EXISTS(SELECT 1 FROM background_jobs WHERE id=? AND state='FAILED')",
+            binds: [existing.job_id],
+            onFail: 'NOTIFICATION_NOT_RETRYABLE'
+          }
+        ],
         statements: [
           db.prepare('UPDATE leads SET revision=revision+1 WHERE id=?').bind(id),
-          updateContactEmailLastErrorStmt(db, { jobId: existing.job_id, state: 'PENDING', lastError: null, completedAt: null }),
+          updateContactEmailLastErrorStmt(db, {
+            jobId: existing.job_id,
+            state: 'PENDING',
+            lastError: null,
+            completedAt: null,
+            nextAttemptAt: clock.now()
+          }),
           buildAuditInsert(db, {
             adminId,
             action: 'NOTIFICATION_RETRY_REQUESTED',

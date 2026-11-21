@@ -1,10 +1,11 @@
-import type { ImageTransformPort, Logger, Principal, R2BucketPort, SqlDatabase } from '../../core-ts/src/index.ts';
+import type { ImageTransformPort, Logger, Principal, R2BucketPort, ResendPort, SqlDatabase } from '../../core-ts/src/index.ts';
 import type { Operation } from './generated/contract.ts';
 
 export type WorkerBindings = {
   DB?: SqlDatabase;
   MEDIA_BUCKET?: R2BucketPort;
   IMAGES?: ImageTransformPort;
+  RESEND?: ResendPort;
   ACCESS_ISSUER?: string;
   ACCESS_AUDIENCE?: string;
   ACCESS_JWKS_URL?: string;
