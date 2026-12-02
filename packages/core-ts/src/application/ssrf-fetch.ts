@@ -41,7 +41,7 @@ export function assertSafeRemoteUrl(rawUrl: string): URL {
   } catch {
     throw new AppError('REMOTE_SOURCE_FORBIDDEN');
   }
-  if (u.protocol !== 'https:' || u.username || u.password) {
+  if (u.protocol !== 'https:' || u.username || u.password || (u.port !== '' && u.port !== '443')) {
     throw new AppError('REMOTE_SOURCE_FORBIDDEN');
   }
   if (isBlockedHost(u.hostname)) {

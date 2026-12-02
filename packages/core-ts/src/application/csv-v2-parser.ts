@@ -38,11 +38,47 @@ export interface ImportRowInput {
   seoDescription: string | null;
 }
 
-const FORMULA_PREFIX = /^[=+\-@\t\r]/;
+const FORMULA_PREFIX = /^[=+\-@\t\r\n]/;
+export const IMPORT_SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const MAX_SLUG_LENGTH = 180;
 
-function assertSafeCell(value: string): string {
-  if (FORMULA_PREFIX.test(value)) throw new AppError('CSV_SCHEMA_INVALID');
+export function assertSafeCell(value: string): string {
+  if (FORMULA_PREFIX.test(value) || FORMULA_PREFIX.test(value.trimStart())) {
+    throw new AppError('CSV_SCHEMA_INVALID');
+  }
   return value;
+}
+
+export function assertValidImportSlug(slug: string): string {
+  assertSafeCell(slug);
+  if (!slug || slug.length > MAX_SLUG_LENGTH || !IMPORT_SLUG_PATTERN.test(slug)) {
+    throw new AppError('CSV_SCHEMA_INVALID');
+  }
+  return slug;
+}
+
+export function assertSafeImportRow(row: ImportRowInput): void {
+  assertSafeCell(row.projectCode);
+  if (!row.projectCode.trim()) throw new AppError('CSV_SCHEMA_INVALID');
+  assertValidImportSlug(row.slug);
+  assertSafeCell(row.title);
+  assertSafeCell(row.summary);
+  assertSafeCell(row.coverAlt);
+  for (const alt of row.galleryAlts) assertSafeCell(alt);
+  const optionalText = [
+    row.location,
+    row.conditionLabel,
+    row.bodyText,
+    row.climateConcept,
+    row.materialsText,
+    row.beforeAlt,
+    row.afterAlt,
+    row.seoTitle,
+    row.seoDescription
+  ];
+  for (const val of optionalText) {
+    if (val !== null && val !== undefined) assertSafeCell(val);
+  }
 }
 
 function parseCsvRecords(text: string): string[][] {
@@ -139,8 +175,8 @@ export function parseCsvV2(bytes: Uint8Array): ImportRowInput[] {
     if (ver !== '2') throw new AppError('UNSUPPORTED_TEMPLATE_VERSION');
 
     const projectCode = assertSafeCell(cols[1]!.trim());
-    const slug = assertSafeCell(cols[2]!.trim());
-    if (!projectCode || !slug) throw new AppError('CSV_SCHEMA_INVALID');
+    const slug = assertValidImportSlug(cols[2]!.trim());
+    if (!projectCode) throw new AppError('CSV_SCHEMA_INVALID');
     if (seenCodes.has(projectCode) || seenSlugs.has(slug)) throw new AppError('CSV_DUPLICATE_ROW');
     seenCodes.add(projectCode);
     seenSlugs.add(slug);

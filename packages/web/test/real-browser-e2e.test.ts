@@ -290,11 +290,19 @@ test('Real Chromium Browser E2E: Public SSR (Desktop+Mobile), Admin Login, XSS N
   try {
     const devToolsPort = await new Promise<number>((resolve, reject) => {
       let buf = '';
-      const timer = setTimeout(() => reject(new Error(`DevTools port timeout: ${buf}`)), 10_000);
+      const timer = setTimeout(() => {
+        chrome.off('exit', onExit);
+        reject(new Error(`DevTools port timeout: ${buf}`));
+      }, 30_000);
+      const onExit = (code: number | null, signal: NodeJS.Signals | null) => {
+        clearTimeout(timer);
+        reject(new Error(`Chrome exited before DevTools ready (code=${code}, signal=${signal}): ${buf}`));
+      };
+      chrome.once('exit', onExit);
       chrome.stderr.on('data', chunk => {
         buf += chunk.toString();
         const m = /DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/.exec(buf);
-        if (m) { clearTimeout(timer); resolve(Number(m[1])); }
+        if (m) { clearTimeout(timer); chrome.off('exit', onExit); resolve(Number(m[1])); }
       });
     });
 

@@ -1,0 +1,51 @@
+{
+  "status": "PROPOSED_LOCAL_ONLY",
+  "units": [
+    {
+      "unit": "U1",
+      "unitSha256": "ff062f8e53d4fbdcac4efe1f67191929d5a9e93da4e472d641038454683d8578",
+      "files": [
+        {
+          "version": "M-next-readiness-001",
+          "path": "sandbox-lab/readiness/migrations/M-next-readiness-001.sql",
+          "expectedSha256": "92869b7cc2ef2162b8b82236885d18e20330708ae58adf2472924554c0732eca"
+        },
+        {
+          "version": "M-next-readiness-001a-legacy-media-backfill",
+          "path": "sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill-r2.sql",
+          "expectedSha256": "4f230532104ccf563f3016e5c665684a3e7e13383066e8f8a941fdfe0c770de2",
+          "supersedes": {
+            "path": "sandbox-lab/readiness/migrations/proposed/M-next-readiness-001a-legacy-media-backfill.sql",
+            "sha256": "c9e8656612eba5d9338cda4aafa7528c0c73baac786159a8d42a8e7e368f77c2"
+          }
+        }
+      ]
+    },
+    {
+      "unit": "U2",
+      "unitSha256": "fd004ec551dfc0c0deb4628ce0e54a72b0ca27bb6f7694a3def227aa2294f876",
+      "files": [
+        {
+          "version": "M-next-readiness-002-approved-profile",
+          "path": "sandbox-lab/readiness/migrations/M-next-readiness-002-approved-profile.sql",
+          "expectedSha256": "651899ebde99e05db728571c7a4c8425b21c9b48edf66e5da85ccfce70a55d58"
+        }
+      ]
+    },
+    {
+      "unit": "U3",
+      "unitSha256": "8568971af4ae25efdea68737aebd8d0d0e69337503695d20b88d18789ebb090a",
+      "files": [
+        {
+          "version": "M-next-readiness-003-full-readiness",
+          "path": "sandbox-lab/readiness/migrations/proposed/M-next-readiness-003-full-readiness-r2.sql",
+          "expectedSha256": "6a00f32977f56d2049175f46f232e4fba37cd17276eeaf6b26b38e3602ca0e02",
+          "supersedes": {
+            "path": "sandbox-lab/readiness/migrations/M-next-readiness-003-full-readiness.sql",
+            "sha256": "3ce758e30513cf2abfb8054322c10a57964de9e41301a780da942f47320c0d03"
+          }
+        }
+      ]
+    }
+  ]
+}

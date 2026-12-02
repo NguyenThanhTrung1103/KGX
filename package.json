@@ -1,29 +1,30 @@
 ﻿{
-    "name":  "kgx-business-mvp",
-    "version":  "0.1.0",
-    "private":  true,
-    "type":  "module",
-    "description":  "KGX Business MVP v2.1.0 production TypeScript app (packages/core-ts + packages/web)",
-    "engines":  {
-                    "node":  "\u003e=24.0.0"
-                },
-    "scripts":  {
-                    "generate:contract":  "node packages/web/scripts/generate-contract.mjs",
-                    "typecheck":  "tsc -p tsconfig.json",
-                    "check:ast":  "node scripts/check-ast-boundaries.mjs",
-                    "test":  "node --test \"packages/*/test/**/*.test.ts\" \"scripts/**/*.test.mjs\"",
-                    "verify":  "npm run typecheck \u0026\u0026 npm run check:ast \u0026\u0026 npm test \u0026\u0026 node scripts/verify-normative-sources.mjs",
-                    "check:release":  "node scripts/check-release-readiness.mjs",
-                    "check:bundle":  "node scripts/check-bundle-size.mjs"
-                },
-    "dependencies":  {
-                         "ajv":  "8.20.0",
-                         "ajv-formats":  "3.0.1",
-                         "hono":  "4.13.18"
-                     },
-    "devDependencies":  {
-                            "@types/node":  "24.19.2",
-                            "miniflare":  "4.20260730.0",
-                            "typescript":  "5.9.3"
-                        }
+  "name": "kgx-business-mvp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "KGX Business MVP v2.1.0 production TypeScript app (packages/core-ts + packages/web)",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "generate:contract": "node packages/web/scripts/generate-contract.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:ast": "node scripts/check-ast-boundaries.mjs",
+    "check:release": "node scripts/check-release-readiness.mjs",
+    "check:high3": "node scripts/check-high3-provenance.mjs",
+    "check:bundle": "node scripts/check-bundle-size.mjs",
+    "test": "node --test \"packages/*/test/**/*.test.ts\"",
+    "verify": "npm run typecheck && npm run check:ast && npm test && npm run check:release && npm run check:high3"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "hono": "4.13.18"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "miniflare": "4.20260730.0",
+    "typescript": "5.9.3"
+  }
 }

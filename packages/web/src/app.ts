@@ -42,6 +42,7 @@ function errorResponse(c: Context<AppEnv>, err: unknown): Response {
   const body = toErrorBody(err, c.get('requestId'));
   // Logs get the safe diagnostic code for infrastructure failures; the client only ever sees the P10 envelope.
   c.set('errorCode', err instanceof InfrastructureError ? err.diagnosticCode : body.error.code);
+  c.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
   return c.json(body, SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode);
 }
 
@@ -75,6 +76,9 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     c.header('Cache-Control', 'no-store');
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Frame-Options', 'DENY');
+    if (!c.res.headers.has('Content-Security-Policy')) {
+      c.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    }
     const reqPath = new URL(c.req.url).pathname;
     c.header('Referrer-Policy', reqPath.startsWith('/admin') ? 'no-referrer' : 'strict-origin-when-cross-origin');
     c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
