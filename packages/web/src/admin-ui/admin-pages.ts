@@ -150,6 +150,7 @@ function renderAdminShellHtml(adminEmail: string, nonce: string): string {
       <div class="sidebar-brand">Không Gian Xanh · Atelier</div>
       <button class="nav-btn" data-tab="overview" aria-selected="true" type="button">Tổng quan</button>
       <button class="nav-btn" data-tab="projects" aria-selected="false" type="button">Công trình</button>
+      <button class="nav-btn" data-tab="menus" aria-selected="false" type="button">Menu &amp; Bài viết</button>
       <button class="nav-btn" data-tab="homepage" aria-selected="false" type="button">Trang chủ</button>
       <button class="nav-btn" data-tab="media" aria-selected="false" type="button">Thư viện ảnh</button>
       <button class="nav-btn" data-tab="imports" aria-selected="false" type="button">Nhập dữ liệu</button>
@@ -228,6 +229,61 @@ function renderAdminShellHtml(adminEmail: string, nonce: string): string {
           </div>
           <div id="projects-table-wrap">Đang tải...</div>
           <div id="projects-pager" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <section id="tab-menus" class="tab-panel" hidden>
+        <div class="panel">
+          <div class="topbar" style="margin-bottom:16px;">
+            <h2 id="mn-form-heading" style="margin:0;font-size:18px;">Tạo mục menu &amp; bài viết</h2>
+            <a id="mn-preview-link" class="btn" href="/" target="_blank" rel="noopener noreferrer" hidden>Xem bài viết thực tế</a>
+          </div>
+          <form id="form-menu">
+            <input id="mn-edit-id" type="hidden" />
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="mn-parent">Thuộc nhóm menu</label>
+                <select id="mn-parent"><option value="">— Nhóm menu cấp 1 —</option></select>
+              </div>
+              <div class="form-row">
+                <label for="mn-title">Tên hiển thị menu</label>
+                <input id="mn-title" required placeholder="Ví dụ: Thiết Kế &amp; Thi Công Kiến Trúc" />
+              </div>
+              <div class="form-row">
+                <label for="mn-slug">Đường dẫn (để trống để tự tạo)</label>
+                <input id="mn-slug" placeholder="thiet-ke-thi-cong-kien-truc" />
+              </div>
+              <div class="form-row">
+                <label for="mn-order">Thứ tự hiển thị</label>
+                <input id="mn-order" type="number" min="0" max="999" value="1" />
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="mn-target">Liên kết trực tiếp (để trống để mở trang bài viết riêng)</label>
+                <input id="mn-target" placeholder="Ví dụ: /?service=thiet-ke-kien-truc#cong-trinh" />
+              </div>
+              <div class="form-row" style="display:flex;align-items:flex-end;">
+                <label class="check-item"><input id="mn-visible" type="checkbox" checked /> Hiển thị trên thanh điều hướng</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="mn-summary">Tóm tắt ngắn</label>
+              <textarea id="mn-summary" rows="2" placeholder="Giới thiệu ngắn hiển thị ở đầu trang chuyên mục..."></textarea>
+            </div>
+            <div class="form-row">
+              <label for="mn-body">Nội dung bài viết trong mục menu (dùng ## cho tiêu đề phụ, - cho gạch đầu dòng)</label>
+              <textarea id="mn-body" rows="9" placeholder="## Giới thiệu chuyên mục&#10;Nhập nội dung bài viết chi tiết tại đây..."></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-primary" type="submit" id="mn-submit-btn">Lưu menu &amp; bài viết</button>
+              <button class="btn" type="button" id="mn-reset-btn">Tạo mục mới</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h2 style="margin-top:0;font-size:18px;">Cây Menu &amp; Danh sách bài viết hiện tại</h2>
+          <div id="menus-tree-wrap">Đang tải...</div>
         </div>
       </section>
 
@@ -928,9 +984,149 @@ function renderAdminShellHtml(adminEmail: string, nonce: string): string {
       } catch (err) { showAlert(err.message, false); }
     });
 
+    let cachedMenuTree = [];
+    function resetMenuForm(presetParentId) {
+      document.getElementById('form-menu').reset();
+      document.getElementById('mn-edit-id').value = '';
+      document.getElementById('mn-order').value = '1';
+      document.getElementById('mn-visible').checked = true;
+      document.getElementById('mn-parent').value = presetParentId || '';
+      document.getElementById('mn-form-heading').textContent = presetParentId ? 'Thêm menu con & bài viết' : 'Tạo mục menu & bài viết';
+      document.getElementById('mn-submit-btn').textContent = 'Lưu menu & bài viết';
+      document.getElementById('mn-preview-link').hidden = true;
+    }
+    document.getElementById('mn-reset-btn').addEventListener('click', () => resetMenuForm(''));
+
+    function populateMenuParentSelect(selectedId) {
+      const sel = document.getElementById('mn-parent');
+      clearNode(sel);
+      sel.appendChild(el('option', { value: '', textContent: '— Nhóm menu cấp 1 —' }));
+      for (const g of cachedMenuTree) {
+        sel.appendChild(el('option', { value: g.id, textContent: g.title, selected: g.id === selectedId }));
+      }
+    }
+
+    function startEditMenu(item) {
+      populateMenuParentSelect(item.parentId || '');
+      document.getElementById('mn-edit-id').value = item.id;
+      document.getElementById('mn-parent').value = item.parentId || '';
+      document.getElementById('mn-title').value = item.title || '';
+      document.getElementById('mn-slug').value = item.slug || '';
+      document.getElementById('mn-order').value = String(item.sortOrder ?? 0);
+      document.getElementById('mn-target').value = item.targetUrl || '';
+      document.getElementById('mn-visible').checked = item.visible !== false;
+      document.getElementById('mn-summary').value = item.summary || '';
+      document.getElementById('mn-body').value = item.articleBody || '';
+      document.getElementById('mn-form-heading').textContent = 'Chỉnh sửa: ' + item.title;
+      document.getElementById('mn-submit-btn').textContent = 'Cập nhật menu & bài viết';
+      const prev = document.getElementById('mn-preview-link');
+      prev.href = item.targetUrl || ('/chuyen-muc/' + encodeURIComponent(item.slug));
+      prev.hidden = false;
+      document.getElementById('mn-title').focus();
+    }
+
+    async function loadMenus() {
+      try {
+        const data = await api('/api/v1/admin/menus');
+        cachedMenuTree = data.items || [];
+        populateMenuParentSelect(document.getElementById('mn-parent').value || '');
+        const wrap = document.getElementById('menus-tree-wrap');
+        clearNode(wrap);
+        if (!cachedMenuTree.length) {
+          wrap.appendChild(el('p', { textContent: 'Chưa có mục menu nào.' }));
+          return;
+        }
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Tên menu', 'Đường dẫn', 'Thứ tự', 'Trạng thái', 'Thao tác'].forEach(h => hr.appendChild(el('th', { textContent: h })));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tbody = el('tbody');
+
+        const addRow = (item, isChild) => {
+          const tr = el('tr');
+          const nameCell = el('td', { textContent: (isChild ? '— ' : '') + item.title });
+          if (!isChild) nameCell.style.fontWeight = '600';
+          tr.appendChild(nameCell);
+          tr.appendChild(el('td', { textContent: item.targetUrl || ('/chuyen-muc/' + item.slug) }));
+          tr.appendChild(el('td', { textContent: String(item.sortOrder ?? 0) }));
+          const stCell = el('td');
+          stCell.appendChild(el('span', { className: 'badge ' + (item.visible ? 'badge-ok' : 'badge-warn'), textContent: item.visible ? 'Hiển thị' : 'Đang ẩn' }));
+          tr.appendChild(stCell);
+          const actCell = el('td');
+          const rowBtns = el('div', { className: 'btn-row' });
+          const editBtn = el('button', { className: 'btn', type: 'button', textContent: isChild ? 'Sửa bài viết' : 'Sửa nhóm' });
+          editBtn.onclick = () => startEditMenu(item);
+          rowBtns.appendChild(editBtn);
+          if (!isChild) {
+            const addSubBtn = el('button', { className: 'btn btn-primary', type: 'button', textContent: '+ Thêm menu con' });
+            addSubBtn.onclick = () => { populateMenuParentSelect(item.id); resetMenuForm(item.id); document.getElementById('mn-title').focus(); };
+            rowBtns.appendChild(addSubBtn);
+          }
+          const delBtn = el('button', { className: 'btn btn-danger', type: 'button', textContent: 'Xóa' });
+          delBtn.onclick = async () => {
+            if (!await askConfirm('Xóa mục menu?', 'Xóa "' + item.title + '" khỏi thanh điều hướng' + (!isChild ? ' cùng các menu con bên trong?' : '?'), 'Xóa mục này')) return;
+            try {
+              await api('/api/v1/admin/menus/' + encodeURIComponent(item.id), { method: 'DELETE' });
+              showAlert('Đã xóa mục menu.');
+              resetMenuForm('');
+              loadMenus();
+            } catch (err) { showAlert(err.message, false); }
+          };
+          rowBtns.appendChild(delBtn);
+          actCell.appendChild(rowBtns);
+          tr.appendChild(actCell);
+          tbody.appendChild(tr);
+        };
+
+        for (const group of cachedMenuTree) {
+          addRow(group, false);
+          for (const child of (group.children || [])) addRow(child, true);
+        }
+        tbl.appendChild(tbody);
+        wrap.appendChild(tbl);
+      } catch (err) { showAlert(err.message, false); }
+    }
+
+    document.getElementById('form-menu').addEventListener('submit', async e => {
+      e.preventDefault();
+      try {
+        const editId = document.getElementById('mn-edit-id').value;
+        const payload = {
+          parentId: document.getElementById('mn-parent').value || null,
+          title: document.getElementById('mn-title').value,
+          slug: document.getElementById('mn-slug').value,
+          sortOrder: Number(document.getElementById('mn-order').value || 0),
+          targetUrl: document.getElementById('mn-target').value || null,
+          visible: document.getElementById('mn-visible').checked,
+          summary: document.getElementById('mn-summary').value,
+          articleBody: document.getElementById('mn-body').value
+        };
+        if (editId) {
+          await api('/api/v1/admin/menus/' + encodeURIComponent(editId), {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          showAlert('Đã cập nhật mục menu và bài viết.');
+        } else {
+          await api('/api/v1/admin/menus', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          showAlert('Đã tạo mục menu mới.');
+        }
+        resetMenuForm('');
+        loadMenus();
+      } catch (err) { showAlert(err.message, false); }
+    });
+
     function loadTab(name) {
       if (name === 'overview') loadOverview();
       if (name === 'projects') { refreshProjectMediaOptions('', []); loadProjects(); }
+      if (name === 'menus') loadMenus();
       if (name === 'homepage') loadHomepage();
       if (name === 'media') loadMedia();
       if (name === 'imports') loadImports();

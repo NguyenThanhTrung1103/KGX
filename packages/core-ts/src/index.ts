@@ -211,3 +211,13 @@ export function createAdminProjectsService(
 ): AdminProjectsService {
   return createAdminProjectsServiceCore({ ...deps, runAtomic, revisionMatches, buildAuditInsert: auditInsert });
 }
+
+export { createMenuService } from './application/menu-service.ts';
+export type {
+  MenuService,
+  MenuServiceDeps,
+  SiteMenuDetailDto,
+  SiteMenuGroupDto,
+  SiteMenuItemDto,
+  SiteMenuWriteInput
+} from './application/menu-service.ts';

@@ -1,7 +1,15 @@
 // WP-04 Public SSR Pages (/, /gioi-thieu, /dich-vu, /lien-he, /du-an/:slug) + /robots.txt + /sitemap.xml.
-// Strictly follows DESIGN.md (Be Vietnam Pro, 0px radius, 82px header, 1420px max, 96px/64px padding,
-// zero numeric prefixes, zero Khái toán, zero forbidden fonts), WCAG 2.2 AA, and CSP/href XSS hardening.
-import { AppError, type PublicMediaDto, type PublicReadService } from '../../../core-ts/src/index.ts';
+// Architectural Editorial Monograph layout aligned with mockup v2 & strictly compliant with DESIGN.md:
+// - Single font: 'Be Vietnam Pro', 0px sharp geometry, 82px header, 1420px max, 96px/64px padding
+// - Zero numeric prefixes, zero Khai toan (OD-01=C), zero forbidden fonts, WCAG 2.2 AA, XSS/CSP hardened.
+import {
+  AppError,
+  type MenuService,
+  type ProjectCardDto,
+  type PublicMediaDto,
+  type PublicReadService,
+  type SiteMenuGroupDto
+} from '../../../core-ts/src/index.ts';
 import type { OperationHandler, SSR_ROUTES } from '../app.ts';
 
 type SsrRoute = (typeof SSR_ROUTES)[number];
@@ -12,8 +20,15 @@ const SERVICE_LABELS: Record<string, string> = {
   'thi-cong': 'Thi công trọn gói'
 };
 
-const SSR_CSP =
-  "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'";
+function generateCspNonce(): string {
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return btoa(String.fromCharCode(...bytes));
+}
+
+function buildSsrCsp(nonce: string): string {
+  return `default-src 'self'; script-src 'self' 'nonce-${nonce}'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'`;
+}
 
 function esc(value: unknown): string {
   return String(value ?? '')
@@ -44,44 +59,120 @@ function renderBlocks(blocks: { type?: string; text?: string }[]): string {
   let inList = false;
   for (const b of blocks) {
     const txt = esc(b.text ?? '');
+    if (!txt) continue;
     if (b.type === 'list-item') {
-      if (!inList) { parts.push('<ul>'); inList = true; }
+      if (!inList) { parts.push('<ul class="essay-list">'); inList = true; }
       parts.push(`<li>${txt}</li>`);
       continue;
     }
     if (inList) { parts.push('</ul>'); inList = false; }
-    if (b.type === 'heading2') parts.push(`<h2>${txt}</h2>`);
-    else if (b.type === 'heading3') parts.push(`<h3>${txt}</h3>`);
-    else parts.push(`<p>${txt}</p>`);
+    if (b.type === 'heading2') parts.push(`<h2 class="essay-h2">${txt}</h2>`);
+    else if (b.type === 'heading3') parts.push(`<h3 class="essay-h3">${txt}</h3>`);
+    else parts.push(`<p class="essay-p">${txt}</p>`);
   }
   if (inList) parts.push('</ul>');
   return parts.join('');
 }
 
+function preferredVariant(media: PublicMediaDto | undefined) {
+  if (!media || media.variants.length === 0) return null;
+  return media.variants.find(v => v.profile === 'w1600') ?? media.variants.find(v => v.profile === 'w960') ?? media.variants[0]!;
+}
+
 function mediaImg(media: PublicMediaDto | undefined, eager = false, cls = ''): string {
-  if (!media || media.variants.length === 0) return '';
-  const preferred = media.variants.find(v => v.profile === 'w960') ?? media.variants[0]!;
+  const preferred = preferredVariant(media);
+  if (!media || !preferred) return '';
   const srcset = media.variants
     .map(v => `${esc(v.url)} ${v.width}w`)
     .join(', ');
   return `<img src="${esc(preferred.url)}" srcset="${srcset}" sizes="(max-width: 768px) 100vw, 50vw" width="${preferred.width}" height="${preferred.height}" alt="${esc(media.alt)}"${eager ? ' decoding="async"' : ' loading="lazy" decoding="async"'}${cls ? ` class="${cls}"` : ''} />`;
 }
 
+function placeholderPlate(caption: string): string {
+  return `<div class="arch-placeholder" role="img" aria-label="${esc(caption)}">
+    <svg viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <rect width="640" height="420" fill="#EAE5DA"/>
+      <g stroke="#D4CEC2" stroke-width="1">
+        <line x1="80" y1="0" x2="80" y2="420"/><line x1="200" y1="0" x2="200" y2="420"/>
+        <line x1="320" y1="0" x2="320" y2="420"/><line x1="440" y1="0" x2="440" y2="420"/>
+        <line x1="560" y1="0" x2="560" y2="420"/><line x1="0" y1="105" x2="640" y2="105"/>
+        <line x1="0" y1="210" x2="640" y2="210"/><line x1="0" y1="315" x2="640" y2="315"/>
+      </g>
+      <rect x="130" y="96" width="380" height="228" stroke="#236130" stroke-width="1.5" fill="#F4F1EA"/>
+      <line x1="130" y1="264" x2="510" y2="264" stroke="#888B8D" stroke-width="1"/>
+      <polygon points="186,264 252,152 318,264" stroke="#236130" stroke-width="1.5" fill="rgba(35,97,48,0.08)"/>
+      <rect x="334" y="176" width="124" height="88" stroke="#171715" stroke-width="1.2" fill="#FAF8F3"/>
+      <line x1="334" y1="220" x2="458" y2="220" stroke="#D4CEC2" stroke-width="1"/>
+      <line x1="396" y1="176" x2="396" y2="264" stroke="#D4CEC2" stroke-width="1"/>
+    </svg>
+    <span class="arch-placeholder-label">${esc(caption)}</span>
+  </div>`;
+}
+
+function brandLogoSvg(variant: 'light' | 'dark'): string {
+  const main = variant === 'dark' ? '#F4F1EA' : '#236130';
+  const sub = variant === 'dark' ? '#B6B1A5' : '#236130';
+  const bar = variant === 'dark' ? '#8A8E91' : '#888B8D';
+  return `<svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+    <polygon points="18,52 21,49.5 21,102 18,102" fill="${bar}"/>
+    <polygon points="23,48 26,45.5 26,102 23,102" fill="${bar}"/>
+    <polygon points="28,44 31,41.5 31,102 28,102" fill="${bar}"/>
+    <polygon points="33,40 44,48 44,102 33,102" fill="${main}"/>
+    <polygon points="47,22 75,2 75,102 47,102" fill="${main}"/>
+    <polygon points="78,5 83,10 83,102 78,102" fill="${bar}"/>
+    <polygon points="87,13 92,18 92,102 87,102" fill="${bar}"/>
+    <polygon points="96,21 100,25 100,102 96,102" fill="${bar}"/>
+    <polygon points="81,36 106,19 106,102 81,102" fill="${main}"/>
+    <polygon points="109,22 114,27 114,102 109,102" fill="${bar}"/>
+    <polygon points="118,30 123,35 123,102 118,102" fill="${bar}"/>
+    <polygon points="127,38 131,42 131,102 127,102" fill="${bar}"/>
+    <polygon points="116,52 134,38 134,102 116,102" fill="${main}"/>
+    <polygon points="137,41 140,44 140,102 137,102" fill="${bar}"/>
+    <polygon points="143,46 146,49 146,102 143,102" fill="${bar}"/>
+    <polygon points="149,51 152,54 152,102 149,102" fill="${bar}"/>
+    <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="${main}"/>
+    <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="${main}"/>
+    <polygon points="308,102 357,53 377,53 328,102" fill="${main}"/>
+    <polygon points="310,53 330,53 342,65 332,75" fill="${main}"/>
+    <polygon points="353,80 363,70 377,102 357,102" fill="${main}"/>
+    <rect x="14" y="106" width="363" height="3" fill="${bar}"/>
+    <text x="195" y="129" text-anchor="middle" fill="${main}" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
+    <text x="195" y="147" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+  </svg>`;
+}
+
 const SHARED_CSS = `
 :root {
   --kgx-green: #236130;
   --kgx-green-deep: #15391D;
+  --kgx-green-tint: rgba(35, 97, 48, 0.08);
   --kgx-paper: #F4F1EA;
   --kgx-limestone: #EAE5DA;
+  --kgx-limestone-deep: #DFD9CC;
   --kgx-vellum: #FAF8F3;
+  --kgx-white: #FFFFFF;
   --kgx-charcoal: #141815;
+  --kgx-dark-bg: #141815;
+  --kgx-dark-deep: #0F1210;
   --kgx-ink: #171715;
   --kgx-muted: #565249;
   --kgx-line: #D4CEC2;
+  --kgx-line-subtle: rgba(23, 23, 21, 0.11);
   --kgx-line-strong: #171715;
   --kgx-dark-ink: #F4F1EA;
   --kgx-dark-muted: #B6B1A5;
+  --kgx-dark-muted-soft: #D5D0C5;
+  --kgx-dark-muted-alt: #ADA79B;
   --kgx-dark-accent: #9CC0A4;
+  --kgx-dark-accent-tint: rgba(156, 192, 164, 0.08);
+  --kgx-dark-line: rgba(244, 241, 234, 0.14);
+  --kgx-dark-scrim: rgba(20, 24, 21, 0.9);
+  --kgx-dark-border-soft: rgba(244, 241, 234, 0.35);
+  --status-success-deep: #12351A;
+  --status-success-bg: #E7F0E9;
+  --status-danger: #8E251F;
+  --status-danger-deep: #7F1D1D;
+  --status-danger-bg: #F9E9E8;
   --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --header-height: 82px;
   --container-max: 1420px;
@@ -89,53 +180,545 @@ const SHARED_CSS = `
   --section-padding-y: 96px;
   --section-padding-y-mobile: 64px;
   --radius-editorial: 0px;
+  --ease-architectural: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 260ms;
 }
 *, *::before, *::after { box-sizing: border-box; border-radius: var(--radius-editorial); }
-body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.72; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
+img { display: block; max-width: 100%; height: auto; }
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.italic-accent { font-style: italic; color: var(--kgx-green); }
 .skip-link { position: absolute; left: -9999px; top: 0; background: var(--kgx-green); color: #FFFFFF; padding: 10px 18px; z-index: 100; font-size: 13px; font-weight: 600; }
 .skip-link:focus { left: 16px; top: 16px; }
-img { display: block; max-width: 100%; height: auto; }
-.container { max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding-x); }
-.site-header { position: sticky; top: 0; z-index: 50; min-height: var(--header-height); background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); border-bottom: 1px solid var(--kgx-line); display: flex; align-items: center; }
-.header-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; width: 100%; gap: 16px 24px; padding: 12px 0; }
-.brand-mark { font-weight: 600; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--kgx-ink); }
-.desktop-nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
-.nav-link { font-size: 12.5px; font-weight: 500; line-height: 1.4; letter-spacing: 0.07em; text-transform: uppercase; padding: 6px 0; border-bottom: 1.5px solid transparent; }
-.nav-link[aria-current="page"], .nav-link:hover { color: var(--kgx-green); border-bottom-color: var(--kgx-green); }
+.container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 var(--container-padding-x); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+/* Header */
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--kgx-line); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
+.brand-logo { display: block; width: 176px; flex-shrink: 0; }
+.brand-logo svg { width: 100%; height: auto; display: block; }
+.desktop-nav { display: flex; align-items: center; gap: 24px; }
+.nav-group { position: relative; display: inline-flex; align-items: center; }
+.nav-link { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 500; line-height: 1.4; letter-spacing: 0.07em; text-transform: uppercase; color: var(--kgx-ink); padding: 8px 0; border: none; border-bottom: 1.5px solid transparent; background: none; font-family: var(--font-sans); cursor: pointer; transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; white-space: nowrap; }
+.nav-link:hover, .nav-link[aria-current="page"], .nav-link[aria-current="true"], .nav-link[aria-expanded="true"] { color: var(--kgx-green); border-bottom-color: var(--kgx-green); }
+.nav-chevron { display: inline-block; width: 6px; height: 6px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-fast) ease; }
+.nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(-135deg) translateY(-1px); }
+.nav-dropdown { position: absolute; top: calc(100% + 1px); left: 0; min-width: 264px; background: var(--kgx-vellum); border: 1px solid var(--kgx-line-strong); padding: 6px 0; z-index: 60; display: grid; }
+.nav-dropdown[hidden] { display: none; }
+.nav-group:hover > .nav-dropdown, .nav-group:focus-within > .nav-dropdown { display: grid; }
+.nav-dropdown a { display: block; padding: 11px 18px; font-size: 13px; font-weight: 500; color: var(--kgx-ink); border-bottom: 1px solid var(--kgx-line-subtle); transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
+.nav-dropdown a:last-child { border-bottom: none; }
+.nav-dropdown a:hover, .nav-dropdown a[aria-current="page"] { background: var(--kgx-green-tint); color: var(--kgx-green); }
+.mobile-group { border-bottom: 1px solid var(--kgx-line); padding: 8px 0; }
+.mobile-group-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-green); padding: 6px 2px 4px; }
+.mobile-sub-links { display: grid; }
+.mobile-sub-links a { padding: 9px 2px 9px 12px; font-size: 15.5px; font-weight: 500; color: var(--kgx-ink); border-bottom: none; }
+.mobile-sub-links a:hover { color: var(--kgx-green); }
+.sibling-nav-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--kgx-line); }
+.sibling-nav-list li { border-bottom: 1px solid var(--kgx-line-subtle); }
+.sibling-nav-list a { display: block; padding: 11px 4px; font-size: 14px; font-weight: 500; color: var(--kgx-ink); }
+.sibling-nav-list a:hover, .sibling-nav-list a[aria-current="page"] { color: var(--kgx-green); font-weight: 600; }
+.header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.mobile-menu-btn { display: none; min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid var(--kgx-line-strong); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; }
+.mobile-drawer { display: none; border-top: 1px solid var(--kgx-line); background: var(--kgx-paper); padding: 14px 20px 24px; }
+.mobile-drawer.open { display: block; }
+.mobile-drawer-links { display: grid; }
+.mobile-drawer-links a { display: flex; align-items: center; justify-content: space-between; padding: 13px 2px; border-bottom: 1px solid var(--kgx-line); font-size: 18px; font-weight: 500; color: var(--kgx-ink); }
+.mobile-drawer-links a:hover, .mobile-drawer-links a[aria-current="page"] { color: var(--kgx-green); }
+
+/* Buttons */
+.btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 24px; background: var(--kgx-green); color: var(--kgx-white); border: 1px solid var(--kgx-green); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.btn-primary:hover { background: var(--kgx-green-deep); border-color: var(--kgx-green-deep); }
+.btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 22px; background: transparent; color: var(--kgx-ink); border: 1px solid var(--kgx-line-strong); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; cursor: pointer; transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
+.btn-secondary:hover { background: var(--kgx-ink); color: var(--kgx-paper); }
+.btn-editorial-link { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 4px; background: none; border: none; border-bottom: 1px solid var(--kgx-line-strong); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; cursor: pointer; transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.btn-editorial-link:hover { color: var(--kgx-green); border-bottom-color: var(--kgx-green); }
+
+/* Hero Monograph */
+.hero-section { border-bottom: 1px solid var(--kgx-line); }
+.hero-grid { display: grid; grid-template-columns: 5fr 7fr; max-width: var(--container-max); margin: 0 auto; }
+.hero-manifesto, .hero-plate-col { min-width: 0; }
+.hero-manifesto { padding: 56px 44px 48px; border-right: 1px solid var(--kgx-line); display: flex; flex-direction: column; justify-content: space-between; gap: 36px; }
+.eyebrow-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-muted); padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--kgx-line-subtle); }
+.hero-title, .monograph-title { font-size: clamp(2.4rem, 4.05vw, 3.7rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.015em; margin: 0; color: var(--kgx-ink); }
+.hero-lead { margin: 22px 0 0; font-size: 15.5px; line-height: 1.76; color: var(--kgx-muted); max-width: 54ch; }
+.hero-cta-group { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 26px; margin-top: 28px; }
+.hero-pillars { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--kgx-line); padding-top: 24px; }
+.hero-pillar-item { border-left: 1px solid var(--kgx-line); padding: 0 14px; }
+.hero-pillar-item:first-child { border-left: none; padding-left: 0; }
+.pillar-label { display: block; font-size: 11px; color: var(--kgx-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+.pillar-val { display: block; font-size: 23px; font-weight: 600; color: var(--kgx-ink); line-height: 1.18; margin-top: 4px; }
+.pillar-sub { display: block; font-size: 12px; color: var(--kgx-muted); margin-top: 3px; }
+.hero-plate-col { display: flex; flex-direction: column; justify-content: space-between; background: var(--kgx-limestone); }
+.hero-img-frame { position: relative; flex: 1; min-height: 500px; overflow: hidden; background: var(--kgx-limestone-deep); }
+.hero-img-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hero-slide-panel { width: 100%; height: 100%; }
+.hero-slide-panel[hidden] { display: none; }
+.hero-caption-bar { background: var(--kgx-paper); border-top: 1px solid var(--kgx-line); padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero-caption-text { min-width: 0; }
+.hero-caption-meta { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kgx-muted); display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-caption-code { color: var(--kgx-green); font-weight: 600; }
+.hero-caption-title { display: block; margin-top: 4px; font-size: 21px; font-weight: 500; line-height: 1.26; color: var(--kgx-ink); }
+.hero-caption-title:hover { color: var(--kgx-green); }
+.slide-switcher { display: flex; gap: 6px; flex-shrink: 0; }
+.slide-idx-btn { min-width: 44px; min-height: 44px; border: 1px solid var(--kgx-line); background: transparent; color: var(--kgx-muted); font-family: var(--font-sans); font-size: 12px; font-weight: 600; cursor: pointer; transition: background var(--dur-fast) ease, color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.slide-idx-btn:hover { border-color: var(--kgx-ink); color: var(--kgx-ink); }
+.slide-idx-btn[aria-pressed="true"] { background: var(--kgx-ink); color: var(--kgx-paper); border-color: var(--kgx-ink); }
+
+/* Generic Sections */
 .section-block, .subpage-body { padding: var(--section-padding-y) 0; border-bottom: 1px solid var(--kgx-line); scroll-margin-top: var(--header-height); }
-.section-dark { background: var(--kgx-charcoal); color: var(--kgx-dark-ink); }
-.section-limestone { background: var(--kgx-limestone); }
-.section-eyebrow { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--kgx-green); margin-bottom: 12px; }
+.section-limestone { background: color-mix(in srgb, var(--kgx-limestone) 58%, var(--kgx-paper)); }
+.section-dark { background: var(--kgx-dark-bg); color: var(--kgx-dark-ink); border-bottom-color: var(--kgx-dark-line); }
+.section-eyebrow { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em; color: var(--kgx-green); margin-bottom: 12px; }
 .section-dark .section-eyebrow { color: var(--kgx-dark-accent); }
-.hero-title, .monograph-title { font-size: clamp(2.4rem, 4.05vw, 3.7rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 20px; }
-.section-heading { font-size: clamp(2.1rem, 3.3vw, 3.15rem); font-weight: 500; line-height: 1.14; letter-spacing: -0.01em; margin: 0 0 20px; }
-.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 32px; }
-.project-card { background: var(--kgx-vellum); border: 1px solid var(--kgx-line); display: flex; flex-direction: column; }
-.project-card-media { aspect-ratio: 16 / 10.4; overflow: hidden; border-bottom: 1px solid var(--kgx-line); background: var(--kgx-limestone); }
-.project-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1); }
+.section-heading { font-size: clamp(2.1rem, 3.3vw, 3.15rem); font-weight: 500; line-height: 1.12; letter-spacing: -0.01em; margin: 0; }
+.section-lead { margin: 18px 0 30px; color: var(--kgx-muted); font-size: 15.5px; line-height: 1.76; max-width: 56ch; }
+
+/* Architectural Placeholder */
+.arch-placeholder { position: relative; width: 100%; height: 100%; min-height: 260px; background: var(--kgx-limestone); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.arch-placeholder svg { width: 100%; height: 100%; object-fit: cover; }
+.arch-placeholder-label { position: absolute; bottom: 14px; left: 16px; background: color-mix(in srgb, var(--kgx-paper) 92%, transparent); border: 1px solid var(--kgx-line-strong); padding: 4px 10px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kgx-ink); }
+
+/* Portfolio Grid */
+.portfolio-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding-bottom: 26px; border-bottom: 1px solid var(--kgx-line); }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.filter-chip { display: inline-flex; align-items: center; background: none; border: none; border-bottom: 2px solid transparent; padding: 10px 2px; min-height: 44px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-muted); transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
+.filter-chip:hover { color: var(--kgx-ink); }
+.filter-chip[aria-current="true"] { color: var(--kgx-ink); border-bottom-color: var(--kgx-green); }
+.projects-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 52px 38px; margin-top: 44px; }
+.project-card { grid-column: span 6; display: flex; flex-direction: column; min-width: 0; }
+.project-card.span-7 { grid-column: span 7; }
+.project-card.span-5 { grid-column: span 5; }
+.project-card-media { position: relative; aspect-ratio: 16 / 10.4; overflow: hidden; background: var(--kgx-limestone); border: 1px solid var(--kgx-line); }
+.project-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease-architectural); }
 .project-card:hover .project-card-media img { transform: scale(1.028); }
-.project-card-body { padding: 24px; }
-.project-card-title { font-size: 23px; font-weight: 500; line-height: 1.25; margin: 8px 0; }
-.project-card-title a:hover { color: var(--kgx-green); text-decoration: underline; }
-.project-meta-line { font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kgx-muted); }
-.btn-primary { display: inline-flex; align-items: center; justify-content: center; background: var(--kgx-green); color: #FFFFFF; border: 1px solid var(--kgx-green); min-height: 46px; padding: 12px 24px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
-.btn-primary:hover { background: var(--kgx-green-deep); }
-.btn-secondary { display: inline-flex; align-items: center; justify-content: center; background: transparent; color: var(--kgx-ink); border: 1px solid var(--kgx-line-strong); min-height: 46px; padding: 12px 24px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; }
-.site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-ink); padding: 64px 0; }
-.footer-muted { color: var(--kgx-dark-muted); font-size: 13px; }
-.filter-bar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 32px; }
-.filter-chip { border: 1px solid var(--kgx-line-strong); padding: 8px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; }
-.filter-chip[aria-current="true"] { background: var(--kgx-green); color: #FFFFFF; border-color: var(--kgx-green); }
-.empty-state { padding: 32px; border: 1px solid var(--kgx-line); background: var(--kgx-vellum); color: var(--kgx-muted); }
-@media (max-width: 1024px) { .container { padding: 0 28px; } }
+.project-status-badge { position: absolute; top: 14px; left: 14px; background: color-mix(in srgb, var(--kgx-paper) 94%, transparent); color: var(--kgx-ink); border: 1px solid var(--kgx-line-strong); padding: 4px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; }
+.project-card-body { padding-top: 16px; border-top: 1px solid var(--kgx-line); margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.project-meta-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 600; color: var(--kgx-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.project-card-title { font-size: 24px; font-weight: 500; line-height: 1.24; margin: 2px 0 0; color: var(--kgx-ink); }
+.project-card-title a:hover { color: var(--kgx-green); }
+.project-card-summary { margin: 0; font-size: 14.5px; color: var(--kgx-muted); line-height: 1.68; }
+.project-detail-trigger { display: inline-flex; align-items: center; gap: 8px; padding: 8px 0; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-green); border-bottom: 1px solid transparent; width: fit-content; }
+.project-detail-trigger:hover { color: var(--kgx-green-deep); border-bottom-color: var(--kgx-green-deep); }
+.empty-state { padding: 36px; border: 1px solid var(--kgx-line); background: var(--kgx-vellum); color: var(--kgx-muted); margin-top: 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+.empty-state p { margin: 0; }
+
+/* Services Sticky Layout */
+.services-layout { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.services-sticky-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 18px; }
+.services-preview-frame { aspect-ratio: 4 / 3; overflow: hidden; background: var(--kgx-limestone); margin-bottom: 14px; }
+.services-preview-code { display: block; font-size: 11.5px; font-weight: 600; color: var(--kgx-green); text-transform: uppercase; letter-spacing: 0.08em; }
+.services-preview-caption p { margin: 6px 0 0; font-size: 13.5px; color: var(--kgx-muted); line-height: 1.62; }
+.services-list { border-top: 1px solid var(--kgx-line-strong); }
+.service-item { border-bottom: 1px solid var(--kgx-line); }
+.service-trigger { width: 100%; background: none; border: none; padding: 24px 0; text-align: left; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; cursor: pointer; color: var(--kgx-ink); font-family: var(--font-sans); }
+.service-name { font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 500; margin: 0; transition: color var(--dur-fast) ease; }
+.service-trigger:hover .service-name { color: var(--kgx-green); }
+.service-icon { font-size: 20px; color: var(--kgx-muted); font-weight: 500; }
+.service-panel { display: none; padding: 0 0 26px; }
+.service-item.expanded .service-panel { display: block; }
+.service-item.expanded .service-icon { color: var(--kgx-green); }
+.service-panel p { margin: 0 0 18px; color: var(--kgx-muted); font-size: 15px; line-height: 1.74; }
+
+/* About Philosophy & Voices */
+.about-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.about-essay { margin: 0; font-size: 16px; line-height: 1.82; color: var(--kgx-ink); max-width: 62ch; }
+.philosophy-ledger { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 48px; border-top: 1px solid var(--kgx-line-strong); border-bottom: 1px solid var(--kgx-line); }
+.philosophy-cell { padding: 30px 28px; border-right: 1px solid var(--kgx-line); }
+.philosophy-cell:first-child { padding-left: 0; }
+.philosophy-cell:last-child { border-right: none; padding-right: 0; }
+.pillar-box-code { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-green); margin-bottom: 10px; }
+.philosophy-cell h3 { font-size: 23px; font-weight: 500; margin: 0 0 10px; color: var(--kgx-ink); line-height: 1.25; }
+.philosophy-cell p { margin: 0; font-size: 14.5px; color: var(--kgx-muted); line-height: 1.72; }
+.voices-section { margin-top: 52px; }
+.voices-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--kgx-muted); padding-bottom: 14px; border-bottom: 1px solid var(--kgx-line); }
+.voices-ledger { display: grid; grid-template-columns: repeat(2, 1fr); }
+.voice-entry { margin: 0; padding: 30px 34px 26px 0; border-right: 1px solid var(--kgx-line); border-bottom: 1px solid var(--kgx-line-subtle); display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+.voice-entry:nth-child(even) { border-right: none; padding-left: 34px; padding-right: 0; }
+.voice-quote-text { font-size: 18.5px; line-height: 1.56; color: var(--kgx-ink); margin: 0; }
+.voice-meta { font-size: 11.5px; font-weight: 600; color: var(--kgx-muted); text-transform: uppercase; letter-spacing: 0.06em; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-top: 12px; border-top: 1px solid var(--kgx-line-subtle); }
+
+/* Factory & Comparator */
+.factory-header-grid { display: grid; grid-template-columns: 6fr 6fr; gap: 48px; align-items: end; margin-bottom: 36px; }
+.factory-lead { margin: 0; font-size: 15px; color: var(--kgx-dark-muted); line-height: 1.76; }
+.comparator-frame-wrap { border: 1px solid var(--kgx-dark-line); background: var(--kgx-dark-deep); }
+.comparator-top-caption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 12px 18px; border-bottom: 1px solid var(--kgx-dark-line); font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kgx-dark-muted); }
+.comparator-stage { position: relative; width: 100%; aspect-ratio: 21 / 9.8; background: var(--kgx-dark-deep); overflow: hidden; user-select: none; touch-action: pan-y; cursor: ew-resize; }
+.comparator-after-img, .comparator-before-clip img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.comparator-before-clip { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+.comparator-divider { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: var(--kgx-paper); pointer-events: none; z-index: 5; }
+.comparator-badge { position: absolute; bottom: 16px; padding: 6px 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; z-index: 4; pointer-events: none; }
+.comparator-badge.before { left: 16px; background: var(--kgx-paper); color: var(--kgx-ink); border: 1px solid var(--kgx-ink); }
+.comparator-badge.after { right: 16px; background: var(--kgx-dark-scrim); color: var(--kgx-paper); border: 1px solid var(--kgx-dark-border-soft); }
+.comparator-handle { position: absolute; top: 0; bottom: 0; left: 50%; transform: translateX(-50%); z-index: 6; display: flex; align-items: center; justify-content: center; width: 48px; background: transparent; border: none; padding: 0; cursor: ew-resize; }
+.comparator-knob { width: 42px; height: 50px; background: var(--kgx-paper); color: var(--kgx-ink); border: 1px solid var(--kgx-ink); display: flex; align-items: center; justify-content: center; }
+.comparator-handle:hover .comparator-knob { background: var(--kgx-green); color: var(--kgx-white); border-color: var(--kgx-white); }
+.comparator-scale-bar { display: flex; justify-content: space-between; gap: 12px; padding: 10px 18px; border-top: 1px solid var(--kgx-dark-line); font-size: 10.5px; font-weight: 600; letter-spacing: 0.1em; color: var(--kgx-dark-muted); }
+.materials-strip { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 44px; border-top: 1px solid var(--kgx-dark-line); border-bottom: 1px solid var(--kgx-dark-line); }
+.material-cell { padding: 26px 22px; border-right: 1px solid var(--kgx-dark-line); }
+.material-cell:first-child { padding-left: 0; }
+.material-cell:last-child { border-right: none; padding-right: 0; }
+.material-cell-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-dark-accent); margin-bottom: 6px; }
+.material-cell strong { display: block; font-size: 17px; font-weight: 600; color: var(--kgx-dark-ink); margin-bottom: 6px; }
+.material-cell p { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.64; }
+
+/* Contact Split & Lead Form */
+.contact-split { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+.offices-ledger { border-top: 1px solid var(--kgx-line-strong); display: grid; margin-top: 24px; }
+.office-item { padding: 16px 0; border-bottom: 1px solid var(--kgx-line); }
+.office-region { font-size: 11.5px; font-weight: 600; color: var(--kgx-green); text-transform: uppercase; letter-spacing: 0.08em; display: block; }
+.office-addr { margin: 4px 0 0; font-size: 14px; color: var(--kgx-ink); line-height: 1.6; }
+.office-actions { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--kgx-muted); }
+.office-map-link { color: var(--kgx-green); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 11.5px; }
+.office-map-link:hover { text-decoration: underline; }
+.direct-channels-ledger { margin-top: 22px; display: grid; gap: 10px; font-size: 13px; }
+.channel-row { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--kgx-line-subtle); }
+.channel-row span { color: var(--kgx-muted); text-transform: uppercase; font-size: 11.5px; letter-spacing: 0.06em; }
+.channel-row a { color: var(--kgx-ink); font-weight: 600; }
+.channel-row a.channel-hotline { color: var(--kgx-green); font-weight: 700; }
+.form-box { background: var(--kgx-vellum); border: 1px solid var(--kgx-line-strong); padding: 36px 38px; }
+.form-sheet-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--kgx-line); }
+.form-sheet-code { display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kgx-green); }
+.form-box-title { margin: 4px 0 0; font-size: 22px; font-weight: 500; }
+.form-sla-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kgx-muted); }
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.field-group { margin-bottom: 18px; }
+.field-label { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--kgx-ink); margin-bottom: 8px; }
+.field-input, .field-select, .field-textarea { width: 100%; min-height: 46px; padding: 11px 13px; background: var(--kgx-paper); border: 1px solid var(--kgx-line); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 14.5px; }
+.field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--kgx-green); background: var(--kgx-white); }
+.form-submit-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; border-top: 1px solid var(--kgx-line); }
+.form-privacy-note { font-size: 12px; color: var(--kgx-muted); margin: 0; }
+.status-banner { display: none; padding: 14px 16px; margin-top: 18px; border: 1px solid; font-size: 14px; }
+.status-banner.visible { display: block; }
+.status-banner.success { background: var(--status-success-bg); border-color: var(--kgx-green); color: var(--status-success-deep); }
+.status-banner.error { background: var(--status-danger-bg); border-color: var(--status-danger); color: var(--status-danger-deep); }
+
+/* Project Monograph Sub-page */
+.subpage-folio-bar { border-bottom: 1px solid var(--kgx-line); background: var(--kgx-vellum); }
+.subpage-folio-inner { min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.subpage-back-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kgx-ink); }
+.subpage-back-btn:hover { color: var(--kgx-green); }
+.subpage-breadcrumb { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kgx-green); }
+.monograph-header { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--kgx-line-strong); }
+.monograph-summary-lead { margin: 0; font-size: 15.5px; line-height: 1.76; color: var(--kgx-muted); }
+.monograph-spec-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--kgx-line); margin-bottom: 36px; }
+.monograph-spec-cell { padding: 16px 18px; border-right: 1px solid var(--kgx-line); }
+.monograph-spec-cell:first-child { padding-left: 0; }
+.monograph-spec-cell:last-child { border-right: none; padding-right: 0; }
+.monograph-spec-label { display: block; font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-muted); margin-bottom: 4px; }
+.monograph-spec-val { font-size: 13.5px; font-weight: 600; color: var(--kgx-ink); }
+.monograph-hero-plate { aspect-ratio: 16 / 9.2; background: var(--kgx-limestone); border: 1px solid var(--kgx-line); overflow: hidden; }
+.monograph-hero-plate img { width: 100%; height: 100%; object-fit: cover; }
+.detail-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+.detail-gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--kgx-line); background: var(--kgx-limestone); }
+.detail-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
+.monograph-essay-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--kgx-line); }
+.essay-h2 { font-size: 24px; font-weight: 500; margin: 24px 0 12px; }
+.essay-h3 { font-size: 19px; font-weight: 600; margin: 20px 0 10px; }
+.essay-p { margin: 0 0 16px; color: var(--kgx-ink); line-height: 1.78; }
+.essay-list { margin: 0 0 18px; padding-left: 20px; color: var(--kgx-ink); }
+.monograph-aside-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+
+/* Footer */
+.site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
+.footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; border-bottom: 1px solid var(--kgx-dark-line); }
+.footer-logo { width: 168px; margin-bottom: 16px; }
+.footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.66; max-width: 42ch; }
+.footer-col-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-dark-accent); margin-bottom: 16px; }
+.footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13.5px; }
+.footer-links a { color: var(--kgx-dark-muted-soft); transition: color var(--dur-fast) ease; }
+.footer-links a:hover { color: var(--kgx-white); }
+.footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11.5px; color: var(--kgx-dark-muted-alt); letter-spacing: 0.04em; }
+
+/* Responsive */
+@media (max-width: 1120px) {
+  .desktop-nav { display: none; }
+  .mobile-menu-btn { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-grid, .services-layout, .about-grid, .factory-header-grid, .contact-split, .monograph-header, .monograph-essay-grid { grid-template-columns: 1fr; }
+  .hero-manifesto { border-right: none; border-bottom: 1px solid var(--kgx-line); padding: 40px 28px; }
+  .hero-img-frame { min-height: 360px; aspect-ratio: 16 / 10; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 1024px) {
+  .container { padding: 0 28px; }
+}
+@media (max-width: 960px) {
+  .project-card, .project-card.span-7, .project-card.span-5 { grid-column: span 12; }
+  .projects-grid { gap: 38px 0; }
+  .philosophy-ledger, .voices-ledger { grid-template-columns: 1fr; }
+  .philosophy-cell { padding: 22px 0; border-right: none; border-bottom: 1px solid var(--kgx-line); }
+  .philosophy-cell:last-child { border-bottom: none; }
+  .voice-entry, .voice-entry:nth-child(even) { padding: 24px 0; border-right: none; }
+  .materials-strip { grid-template-columns: repeat(2, 1fr); }
+  .material-cell { padding: 20px 16px; border-bottom: 1px solid var(--kgx-dark-line); }
+  .monograph-spec-strip { grid-template-columns: repeat(2, 1fr); }
+  .monograph-spec-cell { padding: 14px 12px; border-bottom: 1px solid var(--kgx-line); }
+}
 @media (max-width: 768px) {
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
-  .desktop-nav { gap: 10px 14px; }
+  .brand-logo { width: 132px; }
+  .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 40px; }
+  .hero-manifesto { padding: 32px 18px; }
+  .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
+  .hero-pillar-item { border-left: none; padding: 0 0 12px; border-bottom: 1px solid var(--kgx-line-subtle); }
+  .hero-pillar-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .hero-caption-bar { flex-direction: column; align-items: flex-start; padding: 18px; }
+  .form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+  .form-box { padding: 24px 18px; }
+  .materials-strip, .footer-grid { grid-template-columns: 1fr; }
+  .material-cell { padding: 18px 0; border-right: none; }
+  .comparator-stage { aspect-ratio: 16 / 11; }
 }
 `;
+
+const CLIENT_ENHANCEMENT_JS = `
+(function(){
+  var mBtn = document.getElementById('kgxMobileBtn');
+  var mDrawer = document.getElementById('kgxMobileDrawer');
+  if (mBtn && mDrawer) {
+    mBtn.addEventListener('click', function(){
+      var open = mDrawer.classList.toggle('open');
+      mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  }
+
+  document.querySelectorAll('.nav-toggle').forEach(function(toggle){
+    toggle.addEventListener('click', function(){
+      var targetId = toggle.getAttribute('aria-controls');
+      var panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      var willOpen = panel.hasAttribute('hidden');
+      document.querySelectorAll('.nav-toggle').forEach(function(other){
+        var oId = other.getAttribute('aria-controls');
+        var oPanel = oId ? document.getElementById(oId) : null;
+        if (oPanel) oPanel.setAttribute('hidden', '');
+        other.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        panel.removeAttribute('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', function(ev){
+    if (!ev.target || !ev.target.closest || !ev.target.closest('.nav-group')) {
+      document.querySelectorAll('.nav-toggle').forEach(function(other){
+        var oId = other.getAttribute('aria-controls');
+        var oPanel = oId ? document.getElementById(oId) : null;
+        if (oPanel) oPanel.setAttribute('hidden', '');
+        other.setAttribute('aria-expanded', 'false');
+      });
+    }
+  });
+
+  var slideBtns = document.querySelectorAll('[data-hero-slide-btn]');
+  if (slideBtns.length > 0) {
+    slideBtns.forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var idx = btn.getAttribute('data-hero-slide-btn');
+        slideBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        document.querySelectorAll('[data-hero-slide-panel]').forEach(function(p){
+          if (p.getAttribute('data-hero-slide-panel') === idx) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('[data-hero-caption-panel]').forEach(function(c){
+          if (c.getAttribute('data-hero-caption-panel') === idx) c.removeAttribute('hidden');
+          else c.setAttribute('hidden', '');
+        });
+      });
+    });
+  }
+
+  var svcItems = document.querySelectorAll('.service-item');
+  if (svcItems.length > 0) {
+    var svcCap = document.getElementById('kgxSvcCaption');
+    var svcSub = document.getElementById('kgxSvcSubText');
+    svcItems.forEach(function(item){
+      var trig = item.querySelector('.service-trigger');
+      if (!trig) return;
+      trig.addEventListener('click', function(){
+        svcItems.forEach(function(other){
+          var active = other === item;
+          other.classList.toggle('expanded', active);
+          var t = other.querySelector('.service-trigger');
+          if (t) t.setAttribute('aria-expanded', active ? 'true' : 'false');
+          var ic = other.querySelector('.service-icon');
+          if (ic) ic.textContent = active ? '−' : '+';
+        });
+        if (svcCap) svcCap.textContent = item.getAttribute('data-svc-title') || '';
+        if (svcSub) svcSub.textContent = item.getAttribute('data-svc-desc') || '';
+      });
+    });
+  }
+
+  document.querySelectorAll('.comparator-frame-wrap').forEach(function(wrap){
+    var stage = wrap.querySelector('.comparator-stage');
+    var clip = wrap.querySelector('.comparator-before-clip');
+    var div = wrap.querySelector('.comparator-divider');
+    var handle = wrap.querySelector('.comparator-handle');
+    if (!stage || !clip || !handle) return;
+    var pct = 50;
+    function apply(v){
+      pct = Math.max(5, Math.min(95, v));
+      clip.style.clipPath = 'inset(0 ' + (100 - pct) + '% 0 0)';
+      if (div) div.style.left = pct + '%';
+      handle.style.left = pct + '%';
+      handle.setAttribute('aria-valuenow', String(Math.round(pct)));
+    }
+    var dragging = false;
+    function fromClientX(x){
+      var r = stage.getBoundingClientRect();
+      if (r.width > 0) apply(((x - r.left) / r.width) * 100);
+    }
+    stage.addEventListener('pointerdown', function(e){ dragging = true; fromClientX(e.clientX); });
+    window.addEventListener('pointermove', function(e){ if (dragging) fromClientX(e.clientX); });
+    window.addEventListener('pointerup', function(){ dragging = false; });
+    handle.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowLeft') { e.preventDefault(); apply(pct - 5); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); apply(pct + 5); }
+    });
+  });
+
+  var form = document.getElementById('kgxLeadForm');
+  if (form) {
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var banner = document.getElementById('kgxLeadBanner');
+      var btn = form.querySelector('button[type="submit"]');
+      if (banner) { banner.className = 'status-banner'; banner.textContent = ''; }
+      var fd = new FormData(form);
+      var name = String(fd.get('name') || '').trim();
+      var phone = String(fd.get('phone') || '').trim();
+      var email = String(fd.get('email') || '').trim();
+      var region = String(fd.get('region') || '').trim();
+      var svc = String(fd.get('interestedService') || '').trim();
+      var message = String(fd.get('message') || '').trim();
+      var website = String(fd.get('website') || '');
+      if (!name || phone.length < 8) {
+        if (banner) {
+          banner.className = 'status-banner visible error';
+          banner.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ (tối thiểu 8 ký tự).';
+        }
+        return;
+      }
+      var payload = {
+        name: name,
+        phone: phone,
+        email: email || null,
+        region: region || null,
+        interestedService: svc || null,
+        message: message || null,
+        website: website
+      };
+      if (btn) btn.setAttribute('disabled', 'disabled');
+      try {
+        var idemKey = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('lead-' + Date.now() + '-' + Math.random().toString(16).slice(2));
+        var res = await fetch('/api/v1/public/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idemKey },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          form.reset();
+          if (banner) {
+            banner.className = 'status-banner visible success';
+            banner.textContent = 'Đã tiếp nhận yêu cầu tư vấn. Kiến trúc sư Không Gian Xanh sẽ liên hệ trong vòng 24 giờ.';
+          }
+        } else {
+          var errData = await res.json().catch(function(){ return null; });
+          if (banner) {
+            banner.className = 'status-banner visible error';
+            banner.textContent = (errData && errData.detail) ? String(errData.detail) : 'Không thể gửi yêu cầu lúc này. Vui lòng gọi trực tiếp hotline.';
+          }
+        }
+      } catch (_err) {
+        if (banner) {
+          banner.className = 'status-banner visible error';
+          banner.textContent = 'Lỗi kết nối mạng. Vui lòng thử lại hoặc liên hệ qua hotline.';
+        }
+      } finally {
+        if (btn) btn.removeAttribute('disabled');
+      }
+    });
+  }
+})();
+`;
+
+const DEFAULT_MENU_GROUPS: { title: string; slug: string; children: { title: string; slug: string; href?: string }[] }[] = [
+  {
+    title: 'Dịch Vụ',
+    slug: 'dich-vu-nhom',
+    children: [
+      { title: 'Thiết Kế & Thi Công Kiến Trúc', slug: 'thiet-ke-thi-cong-kien-truc' },
+      { title: 'Thiết Kế & Thi Công Xây Dựng', slug: 'thiet-ke-thi-cong-xay-dung' }
+    ]
+  },
+  {
+    title: 'Dự Án',
+    slug: 'du-an-nhom',
+    children: [
+      { title: 'Thiết Kế Kiến Trúc', slug: 'du-an-thiet-ke-kien-truc', href: '/?service=thiet-ke-kien-truc#cong-trinh' },
+      { title: 'Thiết Kế Nội Thất', slug: 'du-an-thiet-ke-noi-that', href: '/?service=thiet-ke-noi-that#cong-trinh' },
+      { title: 'Thi Công & Hoàn Thiện', slug: 'du-an-thi-cong-hoan-thien', href: '/?service=thi-cong#cong-trinh' }
+    ]
+  },
+  {
+    title: 'Tin Tức',
+    slug: 'tin-tuc-nhom',
+    children: [
+      { title: 'Góc Nhìn Gia Chủ', slug: 'goc-nhin-gia-chu' },
+      { title: 'Cẩm Nang Xây Nhà', slug: 'cam-nang-xay-nha' }
+    ]
+  },
+  {
+    title: 'Hồ Sơ & Báo Giá',
+    slug: 'ho-so-bao-gia-nhom',
+    children: [
+      { title: 'Tư Vấn & Báo Giá Thiết Kế', slug: 'tu-van-bao-gia-thiet-ke' },
+      { title: 'Tư Vấn & Báo Giá Thi Công', slug: 'tu-van-bao-gia-thi-cong' }
+    ]
+  }
+];
+
+function menuHref(item: { slug: string; targetUrl?: string | null; href?: string }): string {
+  if (item.targetUrl) {
+    if (item.targetUrl.startsWith('/')) return item.targetUrl;
+    const safe = safeHref(item.targetUrl);
+    if (safe) return safe;
+  }
+  if (item.href) return item.href;
+  return `/chuyen-muc/${encodeURIComponent(item.slug)}`;
+}
+
+function renderMarkdownArticle(raw: string): string {
+  const lines = String(raw ?? '').split(/\r?\n/);
+  const parts: string[] = [];
+  let inList = false;
+  for (const line of lines) {
+    const t = line.trim();
+    if (!t) {
+      if (inList) { parts.push('</ul>'); inList = false; }
+      continue;
+    }
+    if (t.startsWith('- ') || t.startsWith('• ')) {
+      if (!inList) { parts.push('<ul class="essay-list">'); inList = true; }
+      parts.push(`<li>${esc(t.slice(2).trim())}</li>`);
+      continue;
+    }
+    if (inList) { parts.push('</ul>'); inList = false; }
+    if (t.startsWith('### ')) parts.push(`<h3 class="essay-h3">${esc(t.slice(4).trim())}</h3>`);
+    else if (t.startsWith('## ')) parts.push(`<h2 class="essay-h2">${esc(t.slice(3).trim())}</h2>`);
+    else parts.push(`<p class="essay-p">${esc(t)}</p>`);
+  }
+  if (inList) parts.push('</ul>');
+  return parts.join('');
+}
 
 function renderShell(params: {
   title: string;
@@ -144,18 +727,49 @@ function renderShell(params: {
   origin: string;
   activePath: string;
   body: string;
+  nonce: string;
+  menus?: SiteMenuGroupDto[];
 }): string {
-  const nav = [
-    { href: '/', label: 'Trang chủ' },
-    { href: '/gioi-thieu', label: 'Giới thiệu' },
-    { href: '/dich-vu', label: 'Dịch vụ' },
-    { href: '/#cong-trinh', label: 'Công trình' },
-    { href: '/lien-he', label: 'Liên hệ' }
-  ];
-  const navHtml = nav
-    .map(item => {
-      const active = item.href === params.activePath ? ' aria-current="page"' : '';
-      return `<a class="nav-link" href="${item.href}"${active}>${item.label}</a>`;
+  const groups = params.menus && params.menus.length > 0
+    ? params.menus.map(g => ({
+        title: g.title,
+        slug: g.slug,
+        targetUrl: g.targetUrl,
+        children: g.children.map(ch => ({ title: ch.title, slug: ch.slug, targetUrl: ch.targetUrl }))
+      }))
+    : DEFAULT_MENU_GROUPS;
+
+  const navHtml = groups
+    .map((group, idx) => {
+      if (group.children.length === 0) {
+        const href = menuHref(group);
+        const active = href === params.activePath ? ' aria-current="page"' : '';
+        return `<a class="nav-link" href="${esc(href)}"${active}>${esc(group.title)}</a>`;
+      }
+      const subId = `desktop-submenu-${idx}`;
+      const subLinks = group.children
+        .map(ch => {
+          const href = menuHref(ch);
+          const active = href === params.activePath ? ' aria-current="page"' : '';
+          return `<a href="${esc(href)}"${active}>${esc(ch.title)}</a>`;
+        })
+        .join('');
+      return `<div class="nav-group">
+        <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="${subId}">${esc(group.title)}<span class="nav-chevron" aria-hidden="true"></span></button>
+        <div id="${subId}" class="nav-dropdown" hidden>${subLinks}</div>
+      </div>`;
+    })
+    .join('');
+
+  const mobileNavHtml = groups
+    .map(group => {
+      if (group.children.length === 0) {
+        return `<a href="${esc(menuHref(group))}">${esc(group.title)}</a>`;
+      }
+      const subLinks = group.children
+        .map(ch => `<a href="${esc(menuHref(ch))}">${esc(ch.title)}</a>`)
+        .join('');
+      return `<div class="mobile-group"><span class="mobile-group-title">${esc(group.title)}</span><div class="mobile-sub-links">${subLinks}</div></div>`;
     })
     .join('');
 
@@ -181,17 +795,59 @@ function renderShell(params: {
   <a class="skip-link" href="#main-content">Bỏ qua điều hướng</a>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand-mark" href="/">Không Gian Xanh</a>
+      <a class="brand-logo" href="/" aria-label="Không Gian Xanh — Trang chủ">
+        ${brandLogoSvg('light')}
+      </a>
       <nav class="desktop-nav" aria-label="Điều hướng chính">${navHtml}</nav>
+      <div class="header-actions">
+        <a class="btn-primary header-cta-btn" href="/lien-he">Đặt lịch tư vấn</a>
+        <button type="button" id="kgxMobileBtn" class="mobile-menu-btn" aria-expanded="false" aria-controls="kgxMobileDrawer" aria-label="Mở menu điều hướng">Menu</button>
+      </div>
     </div>
+    <nav id="kgxMobileDrawer" class="mobile-drawer" aria-label="Điều hướng di động">
+      <div class="mobile-drawer-links">${mobileNavHtml}</div>
+    </nav>
   </header>
   <main id="main-content">${params.body}</main>
   <footer class="site-footer">
     <div class="container">
-      <p>Không Gian Xanh — Kiến trúc &amp; Nội thất</p>
-      <p class="footer-muted">Bản quyền thuộc về Không Gian Xanh.</p>
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">${brandLogoSvg('dark')}</div>
+          <p class="footer-desc">Công ty Cổ phần Kiến trúc Không Gian Xanh — Tư vấn thiết kế kiến trúc, thi công xây dựng và chế tác nội thất đồng bộ với nhà xưởng 2.500m².</p>
+        </div>
+        <div>
+          <span class="footer-col-title">Danh mục Chuyên môn</span>
+          <ul class="footer-links">
+            <li><a href="/#cong-trinh">Hồ sơ công trình tiêu biểu</a></li>
+            <li><a href="/dich-vu">Thiết kế Kiến trúc &amp; Nội thất</a></li>
+            <li><a href="/gioi-thieu">Triết lý &amp; Xưởng sản xuất</a></li>
+            <li><a href="/lien-he">Liên hệ đặt lịch tư vấn</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">Tiêu chuẩn Bàn giao</span>
+          <ul class="footer-links">
+            <li>Cốt ván chống ẩm chuẩn E0</li>
+            <li>Nghiệm thu mộc thô tại xưởng</li>
+            <li>Bảo hành kết cấu dài hạn</li>
+            <li>Bảo trì kỹ thuật định kỳ</li>
+          </ul>
+        </div>
+        <div>
+          <span class="footer-col-title">Hệ thống Quản trị</span>
+          <ul class="footer-links">
+            <li><a href="/admin">Không gian Quản trị Atelier</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2011–2026 CÔNG TY CỔ PHẦN KIẾN TRÚC KHÔNG GIAN XANH (KGX). BẢO LƯU MỌI QUYỀN.</span>
+        <span>TP. HỒ CHÍ MINH • BÀ RỊA – VŨNG TÀU • ĐÀ NẴNG</span>
+      </div>
     </div>
   </footer>
+  <script nonce="${esc(params.nonce)}">${CLIENT_ENHANCEMENT_JS}</script>
 </body>
 </html>`;
 }
@@ -207,38 +863,385 @@ function sectionMap(sections: { key: string; content: unknown }[]): Record<strin
 }
 
 function renderProjectCard(
-  p: Awaited<ReturnType<PublicReadService['listPublicProjects']>>['items'][number],
+  p: ProjectCardDto,
+  index: number,
   eager = false,
   headingTag: 'h2' | 'h3' = 'h3'
 ): string {
   const servicesText = p.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
   const href = `/du-an/${esc(p.slug)}`;
-  return `<article class="project-card">
-    <a href="${href}" tabindex="-1" aria-hidden="true"><div class="project-card-media">${mediaImg(p.cover, eager)}</div></a>
+  const pattern = ['span-7', 'span-5', 'span-5', 'span-7'];
+  const spanCls = pattern[index % pattern.length]!;
+  const imgHtml = mediaImg(p.cover, eager) || placeholderPlate(p.title);
+  return `<article class="project-card ${spanCls}">
+    <a href="${href}" tabindex="-1" aria-hidden="true">
+      <div class="project-card-media">
+        ${imgHtml}
+        <span class="project-status-badge">${esc(p.category.label)}</span>
+      </div>
+    </a>
     <div class="project-card-body">
-      <div class="project-meta-line">${esc(p.category.label)}${servicesText ? ` · ${esc(servicesText)}` : ''}</div>
+      <div class="project-meta-line">
+        <span>${esc(p.projectCode)}${servicesText ? ` · ${esc(servicesText)}` : ''}</span>
+      </div>
       <${headingTag} class="project-card-title"><a href="${href}">${esc(p.title)}</a></${headingTag}>
-      <p>${esc(p.summary)}</p>
+      <p class="project-card-summary">${esc(p.summary)}</p>
+      <a class="project-detail-trigger" href="${href}">Xem hồ sơ công trình &rarr;</a>
     </div>
   </article>`;
 }
 
-export function createSsrHandlers(service: PublicReadService): Record<SsrRoute, OperationHandler> {
+function renderContactSection(contact: Record<string, unknown>, isSubpage: boolean): string {
+  const title = String(contact.title ?? 'Trò chuyện trực tiếp cùng Kiến trúc sư chủ trì');
+  const desc = String(
+    contact.description ??
+      'Mời bạn ghé thăm văn phòng hoặc trực tiếp tham quan nhà xưởng sản xuất nội thất 2.500m² của Không Gian Xanh trước khi quyết định phương án đầu tư.'
+  );
+  const zaloSafe = safeHref(contact.zaloUrl, true);
+  const rawOffices = Array.isArray(contact.offices)
+    ? (contact.offices as { name?: string; address?: string; phone?: string; mapUrl?: string | null }[])
+    : [];
+  const offices = rawOffices.length > 0
+    ? rawOffices
+    : [
+        { name: 'Văn phòng TP. Hồ Chí Minh', address: 'TP. Hồ Chí Minh', phone: '', mapUrl: null },
+        { name: 'Văn phòng Bà Rịa — Vũng Tàu', address: 'TP. Vũng Tàu', phone: '', mapUrl: null },
+        { name: 'Văn phòng Đà Nẵng & Xưởng 2.500m²', address: 'TP. Đà Nẵng & Nhà xưởng chế tác nội thất', phone: '', mapUrl: null }
+      ];
+
+  const officesHtml = offices
+    .map(o => {
+      const mapSafe = safeHref(o.mapUrl);
+      const officeName = String(o.name ?? 'Văn phòng');
+      return `<div class="office-item">
+        <span class="office-region">${esc(officeName)}</span>
+        <p class="office-addr">${esc(o.address ?? '')}</p>
+        ${(o.phone || mapSafe) ? `<div class="office-actions">
+          ${o.phone ? `<span class="tabular-nums">${esc(o.phone)}</span>` : ''}
+          ${mapSafe ? `<a class="office-map-link" href="${esc(mapSafe)}" rel="noopener noreferrer" aria-label="Xem bản đồ ${esc(officeName)}">Xem bản đồ &rarr;</a>` : ''}
+        </div>` : ''}
+      </div>`;
+    })
+    .join('');
+
+  const headingHtml = isSubpage
+    ? `<h1 class="monograph-title">${esc(title)}</h1>`
+    : `<h2 class="section-heading">${esc(title)}</h2>`;
+
+  return `<section id="lien-he" class="${isSubpage ? 'subpage-body' : 'section-block'}">
+    <div class="container">
+      <div class="contact-split">
+        <div>
+          <span class="section-eyebrow">Liên hệ &amp; Đặt lịch Tư vấn</span>
+          ${headingHtml}
+          <p class="section-lead">${esc(desc)}</p>
+          <div class="offices-ledger">${officesHtml}</div>
+          <div class="direct-channels-ledger">
+            ${contact.hotline ? `<div class="channel-row"><span>Hotline Kiến trúc sư</span><a class="channel-hotline tabular-nums" href="tel:${esc(String(contact.hotline).replace(/\s+/g, ''))}">${esc(contact.hotline)}</a></div>` : ''}
+            ${contact.email ? `<div class="channel-row"><span>Email Studio</span><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></div>` : ''}
+            ${zaloSafe ? `<div class="channel-row"><span>Trao đổi nhanh</span><a class="channel-hotline" href="${esc(zaloSafe)}" rel="noopener noreferrer">Nhắn qua Zalo &rarr;</a></div>` : ''}
+          </div>
+        </div>
+        <div class="form-box">
+          <div class="form-sheet-header">
+            <div>
+              <span class="form-sheet-code">Phiếu đăng ký tư vấn chuyên sâu</span>
+              <h3 class="form-box-title">Gửi thông tin nhu cầu công trình</h3>
+            </div>
+            <span class="form-sla-tag">Phản hồi trong 24h</span>
+          </div>
+          <form id="kgxLeadForm" novalidate>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="kgxName">Họ và tên Gia chủ *</label>
+                <input class="field-input" id="kgxName" name="name" required maxlength="120" placeholder="Nguyễn Minh Quân" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kgxPhone">Số điện thoại liên hệ *</label>
+                <input class="field-input tabular-nums" id="kgxPhone" name="phone" required maxlength="32" placeholder="0909 888 234" />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="field-group">
+                <label class="field-label" for="kgxEmail">Địa chỉ Email</label>
+                <input class="field-input" id="kgxEmail" name="email" type="email" maxlength="254" placeholder="minhquan@domain.com" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="kgxRegion">Khu vực công trình</label>
+                <input class="field-input" id="kgxRegion" name="region" maxlength="200" placeholder="TP. Hồ Chí Minh, Vũng Tàu, Đà Nẵng..." />
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="kgxService">Dịch vụ quan tâm</label>
+              <select class="field-select" id="kgxService" name="interestedService">
+                <option value="">Chọn phạm vi tư vấn</option>
+                <option value="thiet-ke-kien-truc">Thiết kế kiến trúc</option>
+                <option value="thiet-ke-noi-that">Thiết kế nội thất</option>
+                <option value="thi-cong">Thi công trọn gói</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="kgxMessage">Ghi chú hiện trạng &amp; Mong muốn không gian</label>
+              <textarea class="field-textarea" id="kgxMessage" name="message" rows="3" maxlength="4000" placeholder="Chia sẻ sơ bộ diện tích, số tầng, phong cách hoặc thời điểm dự kiến triển khai..."></textarea>
+            </div>
+            <div class="sr-only" aria-hidden="true">
+              <label for="kgxWebsite">Website</label>
+              <input id="kgxWebsite" name="website" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="form-submit-row">
+              <p class="form-privacy-note">${esc(contact.privacyNotice ?? 'Thông tin được bảo mật và chỉ sử dụng để tư vấn thiết kế.')}</p>
+              <button type="submit" class="btn-primary">Gửi yêu cầu tư vấn</button>
+            </div>
+          </form>
+          <div id="kgxLeadBanner" class="status-banner" role="alert" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderServicesSection(services: Record<string, unknown>, isSubpage: boolean): string {
+  const rawItems = Array.isArray(services.items)
+    ? (services.items as { title?: string; description?: string }[])
+    : [];
+  const items = rawItems.length > 0
+    ? rawItems
+    : [
+        {
+          title: 'Thiết kế Kiến trúc',
+          description: 'Phân tích vi khí hậu nhiệt đới, tổ chức thông gió tự nhiên, ánh sáng và mặt bằng công năng đa thế hệ.'
+        },
+        {
+          title: 'Thiết kế Nội thất',
+          description: 'Đồng bộ ngôn ngữ kiến trúc, vật liệu gỗ tự nhiên, đá và ánh sáng — tối ưu công năng sử dụng lâu dài.'
+        },
+        {
+          title: 'Thi công Xây dựng & Nội thất Trọn gói',
+          description: 'Một đầu mối chịu trách nhiệm từ khung kết cấu đến sản xuất lắp đặt tại nhà xưởng 2.500m², bảo toàn 100% tỷ lệ bản vẽ.'
+        }
+      ];
+
+  const first = items[0]!;
+  const headingHtml = isSubpage
+    ? `<h1 class="monograph-title">${esc(services.title ?? 'Một đầu mối chịu trách nhiệm xuyên suốt.')}</h1>`
+    : `<h2 class="section-heading">${esc(services.title ?? 'Một đầu mối chịu trách nhiệm xuyên suốt.')}</h2>`;
+
+  const listHtml = items
+    .map((it, idx) => {
+      const expanded = idx === 0;
+      const t = String(it.title ?? 'Dịch vụ');
+      const d = String(it.description ?? '');
+      return `<article class="service-item${expanded ? ' expanded' : ''}" data-svc-title="${esc(t)}" data-svc-desc="${esc(d)}">
+        <button type="button" class="service-trigger" aria-expanded="${expanded ? 'true' : 'false'}">
+          <h3 class="service-name">${esc(t)}</h3>
+          <span class="service-icon" aria-hidden="true">${expanded ? '−' : '+'}</span>
+        </button>
+        <div class="service-panel">
+          <p>${esc(d)}</p>
+          <a class="btn-editorial-link" href="/lien-he">Trao đổi nhu cầu dịch vụ này &rarr;</a>
+        </div>
+      </article>`;
+    })
+    .join('');
+
+  return `<section class="${isSubpage ? 'subpage-body' : 'section-block section-limestone'}">
+    <div class="container">
+      <div class="services-layout">
+        <div>
+          <span class="section-eyebrow">Năng lực Thực hành Chuyên sâu</span>
+          ${headingHtml}
+          <p class="section-lead">${esc(services.description ?? 'Kiến trúc sư chủ trì phối hợp trực tiếp cùng Kỹ sư kết cấu và Quản đốc nhà xưởng ngay từ bản phác thảo đầu tiên.')}</p>
+          <div class="services-sticky-card">
+            <div class="services-preview-frame">${placeholderPlate(String(first.title ?? 'Chuyên môn Không Gian Xanh'))}</div>
+            <div class="services-preview-caption">
+              <span id="kgxSvcCaption" class="services-preview-code">${esc(first.title ?? 'Thiết kế Kiến trúc')}</span>
+              <p id="kgxSvcSubText">${esc(first.description ?? '')}</p>
+            </div>
+          </div>
+        </div>
+        <div class="services-list">${listHtml}</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean): string {
+  const rawPhils = Array.isArray(about.philosophies)
+    ? (about.philosophies as { title?: string; description?: string; code?: string }[])
+    : [];
+  const phils = rawPhils.length > 0
+    ? rawPhils
+    : [
+        {
+          code: 'Triết lý kiến trúc',
+          title: 'Tổ chức Vi khí hậu Tự nhiên',
+          description: 'Phân tích hướng nắng và luồng gió để bố trí giếng trời đối lưu, khoảng đệm xanh và hệ lam chắn bức xạ nhiệt hiệu quả.'
+        },
+        {
+          code: 'Năng lực chế tác',
+          title: 'Xưởng Mộc Nội bộ 2.500m²',
+          description: 'Chủ động dây chuyền CNC, dán cạnh không đường line PUR và buồng sơn 5 lớp tiêu chuẩn cao — không qua trung gian thương mại.'
+        },
+        {
+          code: 'Cam kết minh bạch',
+          title: 'Dự toán & Nghiệm thu Mộc',
+          description: 'Bóc tách rõ ràng từng mã cốt ván E0, đá tự nhiên, phụ kiện; mời Gia chủ nghiệm thu mộc thô tại xưởng trước khi lắp đặt.'
+        }
+      ];
+
+  const rawVoices = Array.isArray(about.testimonials)
+    ? (about.testimonials as { name?: string; quote?: string; context?: string }[])
+    : [];
+  const voices = rawVoices.length > 0
+    ? rawVoices
+    : [
+        {
+          name: 'Gia đình Anh Minh & Chị Thảo',
+          context: 'Biệt thự Lavida Residences, Vũng Tàu',
+          quote: 'Điều gia đình tôi trân trọng nhất ở Không Gian Xanh là sự đồng bộ giữa bản vẽ của Kiến trúc sư và chất lượng nội thất lắp đặt thực tế.'
+        },
+        {
+          name: 'Anh Hoàng Quốc Bảo',
+          context: 'Penthouse Thủ Thiêm, TP.HCM',
+          quote: 'Tôi trực tiếp xuống xưởng 2.500m² nghiệm thu phần mộc thô và kiểm tra từng tấm cốt ván chống ẩm trước khi sơn hoàn thiện.'
+        }
+      ];
+
+  const headingHtml = isSubpage
+    ? `<h1 class="monograph-title">${esc(about.title ?? 'Mười lăm năm kiên định với giá trị thật của không gian ở.')}</h1>`
+    : `<h2 class="section-heading">${esc(about.title ?? 'Mười lăm năm kiên định với giá trị thật của không gian ở.')}</h2>`;
+
+  return `<section class="${isSubpage ? 'subpage-body' : 'section-block'}">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="section-eyebrow">Bản sắc Không Gian Xanh</span>
+          ${headingHtml}
+        </div>
+        <p class="about-essay">${esc(about.description ?? 'Ra đời năm 2011, Không Gian Xanh phát triển mô hình khép kín Thiết kế – Xây dựng – Xưởng chế tác nội thất, lấy giải pháp vi khí hậu nhiệt đới và độ bền vật liệu làm thước đo chất lượng.')}</p>
+      </div>
+      <div class="philosophy-ledger">
+        ${phils.map(p => `<article class="philosophy-cell">
+          <span class="pillar-box-code">${esc(p.code ?? 'Nguyên tắc thực hành')}</span>
+          <h3>${esc(p.title ?? '')}</h3>
+          <p>${esc(p.description ?? '')}</p>
+        </article>`).join('')}
+      </div>
+      <div class="voices-section">
+        <div class="voices-header">
+          <span>Ghi nhận từ gia chủ đã bàn giao</span>
+          <span>Nghiệm thu thực tế</span>
+        </div>
+        <div class="voices-ledger">
+          ${voices.map(v => `<blockquote class="voice-entry">
+            <p class="voice-quote-text">“${esc(v.quote ?? '')}”</p>
+            <footer class="voice-meta">
+              <strong>${esc(v.name ?? '')}</strong>
+              <span>${esc(v.context ?? '')}</span>
+            </footer>
+          </blockquote>`).join('')}
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderFactorySection(factory: Record<string, unknown>, isSubpage: boolean): string {
+  const rawSpecs = Array.isArray(factory.specifications)
+    ? (factory.specifications as { label?: string; value?: string; description?: string }[])
+    : [];
+  const specs = rawSpecs.length > 0
+    ? rawSpecs
+    : [
+        { label: 'Tiêu chuẩn cốt ván', value: 'An Cường E0 / Gỗ Óc Chó', description: 'Độ ẩm sấy tiêu chuẩn kháng cong vênh trong khí hậu nhiệt đới ẩm.' },
+        { label: 'Công nghệ gia công', value: 'CNC Nesting & Dán cạnh PUR', description: 'Đường keo chống ẩm bền bỉ, độ chính xác lắp dựng cao.' },
+        { label: 'Hoàn thiện bề mặt', value: 'Buồng sơn Tĩnh điện 5 Lớp', description: 'Giữ nguyên tom gỗ tự nhiên và tăng độ bền chống trầy xước.' },
+        { label: 'Quy trình nghiệm thu', value: 'Kiểm định đa cấp độ', description: 'Nghiệm thu mộc thô tại xưởng, lắp đặt chuẩn xác và bàn giao bảo hành.' }
+      ];
+
+  return `<section class="${isSubpage ? 'subpage-body' : 'section-block'} section-dark">
+    <div class="container">
+      <div class="factory-header-grid">
+        <div>
+          <span class="section-eyebrow">Xưởng Chế tác 2.500m² &amp; Năng lực Thi công</span>
+          <h2 class="section-heading">${esc(factory.title ?? 'Kiểm chứng sự chuyển hóa từ khung bê tông thô đến không gian hoàn thiện.')}</h2>
+        </div>
+        <p class="factory-lead">${esc(factory.description ?? 'Mỗi chi tiết mộc đều trải qua kiểm định độ ẩm và tiêu chuẩn cốt gỗ an toàn sức khỏe trước khi xuất xưởng lắp đặt tại công trình.')}</p>
+      </div>
+      <div class="materials-strip">
+        ${specs.map(sp => `<div class="material-cell">
+          <span class="material-cell-label">${esc(sp.label ?? '')}</span>
+          <strong>${esc(sp.value ?? '')}</strong>
+          ${sp.description ? `<p>${esc(sp.description)}</p>` : ''}
+        </div>`).join('')}
+      </div>
+    </div>
+  </section>`;
+}
+
+export function createSsrHandlers(service: PublicReadService, menuService?: MenuService): Record<SsrRoute, OperationHandler> {
+  const loadMenus = async () => (menuService ? menuService.listTree(false).catch(() => []) : []);
   return {
     '/': async c => {
+      const nonce = generateCspNonce();
       const url = new URL(c.req.url);
       const category = url.searchParams.get('category') || undefined;
       const serviceFilter = url.searchParams.get('service') || undefined;
-      const [hp, cats, list] = await Promise.all([
+      const [hp, cats, list, menus] = await Promise.all([
         service.getHomepage(),
         service.listCategories(),
-        service.listPublicProjects({ limit: 12, ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}) })
+        service.listPublicProjects({ limit: 12, ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}) }),
+        loadMenus()
       ]);
       const secs = sectionMap(hp.sections);
       const hero = secs.hero ?? {};
+      const services = secs.services ?? {};
       const about = secs.about ?? {};
       const factory = secs.factory ?? {};
-      const heroProject = hp.featuredProjects[0];
+      const contact = secs.contact ?? {};
+
+      const heroProjects = hp.featuredProjects.length > 0 ? hp.featuredProjects.slice(0, 4) : list.items.slice(0, 4);
+      const rawPillars = Array.isArray(hero.pillars)
+        ? (hero.pillars as { label?: string; value?: string; sub?: string }[])
+        : [];
+      const pillars = rawPillars.length > 0
+        ? rawPillars.slice(0, 3)
+        : [
+            { label: 'Hành trình', value: 'Từ 2011', sub: 'TP.HCM • Vũng Tàu • Đà Nẵng' },
+            { label: 'Chế tác nội bộ', value: '2.500 m²', sub: 'Xưởng mộc CNC & Sơn 5 lớp' },
+            { label: 'Cam kết kỹ thuật', value: '5 – 10 Năm', sub: 'Bảo hành kết cấu & Nội thất' }
+          ];
+
+      const heroMediaHtml = heroProjects.length > 0
+        ? heroProjects.map((p, idx) =>
+            `<div class="hero-slide-panel" data-hero-slide-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(p.cover, idx === 0) || placeholderPlate(p.title)}</div>`
+          ).join('')
+        : placeholderPlate('Không Gian Xanh — Hồ sơ công trình tiêu biểu');
+
+      const heroCaptionHtml = heroProjects.length > 0
+        ? heroProjects.map((p, idx) => {
+            const svcs = p.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
+            return `<div class="hero-caption-text" data-hero-caption-panel="${idx}"${idx === 0 ? '' : ' hidden'}>
+              <div class="hero-caption-meta">
+                <span class="hero-caption-code">HỒ SƠ ${esc(p.projectCode)}</span>
+                <span aria-hidden="true">—</span>
+                <span>${esc(p.category.label)}${svcs ? ` · ${esc(svcs)}` : ''}</span>
+              </div>
+              <a class="hero-caption-title" href="/du-an/${esc(p.slug)}">${esc(p.title)}</a>
+            </div>`;
+          }).join('')
+        : `<div class="hero-caption-text">
+            <div class="hero-caption-meta"><span class="hero-caption-code">STUDIO KIẾN TRÚC KGX</span><span aria-hidden="true">—</span><span>HỒ SƠ CÔNG TRÌNH</span></div>
+            <a class="hero-caption-title" href="/#cong-trinh">Khám phá tuyển tập công trình thiết kế &amp; thi công</a>
+          </div>`;
+
+      const switcherHtml = heroProjects.length > 1
+        ? `<div class="slide-switcher" aria-label="Chuyển ảnh công trình tiêu biểu">
+            ${heroProjects.map((_p, idx) =>
+              `<button type="button" class="slide-idx-btn tabular-nums" data-hero-slide-btn="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="Xem công trình ${idx + 1}">${idx + 1}</button>`
+            ).join('')}
+          </div>`
+        : '';
 
       const filterChips = [
         `<a class="filter-chip" href="/#cong-trinh"${!category && !serviceFilter ? ' aria-current="true"' : ''}>Tất cả</a>`,
@@ -248,200 +1251,306 @@ export function createSsrHandlers(service: PublicReadService): Record<SsrRoute, 
       ].join('');
 
       const cardsHtml = list.items.length > 0
-        ? `<div class="grid-cards">${list.items.map(p => renderProjectCard(p, false, 'h3')).join('')}</div>`
+        ? `<div class="projects-grid">${list.items.map((p, idx) => renderProjectCard(p, idx, false, 'h3')).join('')}</div>`
         : `<div class="empty-state"><p>Chưa có công trình phù hợp bộ lọc hiện tại.</p><a class="btn-secondary" href="/#cong-trinh">Xem tất cả công trình</a></div>`;
 
-      const heroDesc = String(hero.description ?? 'Kiến trúc, nội thất và thi công đồng bộ.');
+      const heroTitle = String(hero.title ?? 'Kiến tạo không gian sống bền vững từ giải pháp vi khí hậu & xưởng chế tác riêng.');
+      const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) là đơn vị tư vấn thiết kế kiến trúc, thi công xây dựng và sản xuất nội thất trọn gói một đầu mối.');
+
       const body = `
-        <section class="section-block">
-          <div class="container">
-            <span class="section-eyebrow">Studio Kiến trúc</span>
-            <h1 class="hero-title">${esc(hero.title ?? 'Không Gian Xanh')}</h1>
-            <p>${esc(heroDesc)}</p>
-            ${heroProject ? `<div style="margin:32px 0;">${mediaImg(heroProject.cover, true)}</div>` : ''}
-            <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
+        <section class="hero-section">
+          <div class="hero-grid">
+            <div class="hero-manifesto">
+              <div>
+                <div class="eyebrow-row">
+                  <span>Thực hành kiến trúc từ 2011</span>
+                  <span>TP.HCM • Vũng Tàu • Đà Nẵng</span>
+                </div>
+                <h1 class="hero-title">${esc(heroTitle)}</h1>
+                <p class="hero-lead">${esc(heroDesc)}</p>
+                <div class="hero-cta-group">
+                  <a class="btn-primary" href="/#cong-trinh">Khám phá công trình &rarr;</a>
+                  <a class="btn-editorial-link" href="/lien-he">Nhận tư vấn cùng Kiến trúc sư chủ trì &nearr;</a>
+                </div>
+              </div>
+              <div class="hero-pillars" aria-label="Năng lực cốt lõi Không Gian Xanh">
+                ${pillars.map(pl => `<div class="hero-pillar-item">
+                  <span class="pillar-label">${esc(pl.label ?? '')}</span>
+                  <span class="pillar-val tabular-nums">${esc(pl.value ?? '')}</span>
+                  ${pl.sub ? `<span class="pillar-sub">${esc(pl.sub)}</span>` : ''}
+                </div>`).join('')}
+              </div>
+            </div>
+            <div class="hero-plate-col">
+              <div class="hero-img-frame">${heroMediaHtml}</div>
+              <div class="hero-caption-bar">
+                ${heroCaptionHtml}
+                ${switcherHtml}
+              </div>
+            </div>
           </div>
         </section>
-        <section id="cong-trinh" class="section-block section-limestone">
+        <section id="cong-trinh" class="section-block">
           <div class="container">
-            <span class="section-eyebrow">Hồ sơ công trình</span>
-            <h2 class="section-heading">Công trình tiêu biểu</h2>
-            <div class="filter-bar">${filterChips}</div>
+            <div class="portfolio-toolbar">
+              <div>
+                <span class="section-eyebrow">Danh mục Hồ sơ Công trình</span>
+                <h2 class="section-heading">Tuyển tập dự án thiết kế &amp; thi công</h2>
+              </div>
+              <div class="filter-bar" role="navigation" aria-label="Lọc công trình theo danh mục">${filterChips}</div>
+            </div>
             ${cardsHtml}
           </div>
         </section>
-        <section class="section-block">
-          <div class="container">
-            <span class="section-eyebrow">Triết lý</span>
-            <h2 class="section-heading">${esc(about.title ?? 'Về Không Gian Xanh')}</h2>
-            <p>${esc(about.description ?? '')}</p>
-          </div>
-        </section>
-        <section class="section-block section-dark">
-          <div class="container">
-            <span class="section-eyebrow">Năng lực sản xuất</span>
-            <h2 class="section-heading">${esc(factory.title ?? 'Xưởng nội thất')}</h2>
-            <p>${esc(factory.description ?? '')}</p>
-          </div>
-        </section>`;
+        ${renderServicesSection(services, false)}
+        ${renderAboutSection(about, false)}
+        ${renderFactorySection(factory, false)}
+        ${renderContactSection(contact, false)}`;
 
-      c.header('Content-Security-Policy', SSR_CSP);
+      c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
-        title: `${String(hero.title ?? 'Không Gian Xanh')}`,
+        title: `${String(hero.title ?? 'Không Gian Xanh — Kiến trúc, Xây dựng & Nội thất')}`,
         description: heroDesc,
         canonicalPath: '/',
         origin: url.origin,
         activePath: '/',
-        body
+        body,
+        nonce,
+        menus
       }), 200);
     },
 
     '/gioi-thieu': async c => {
+      const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const hp = await service.getHomepage();
+      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
       const secs = sectionMap(hp.sections);
       const about = secs.about ?? {};
       const factory = secs.factory ?? {};
       const aboutDesc = String(about.description ?? 'Giới thiệu về studio kiến trúc Không Gian Xanh.');
-      const body = `
-        <section class="subpage-body">
-          <div class="container">
-            <span class="section-eyebrow">Giới thiệu</span>
-            <h1 class="monograph-title">${esc(about.title ?? 'Về Không Gian Xanh')}</h1>
-            <p>${esc(aboutDesc)}</p>
-          </div>
-        </section>
-        <section class="subpage-body section-dark">
-          <div class="container">
-            <span class="section-eyebrow">Xưởng sản xuất</span>
-            <h2 class="section-heading">${esc(factory.title ?? 'Xưởng nội thất')}</h2>
-            <p>${esc(factory.description ?? '')}</p>
-          </div>
-        </section>`;
-      c.header('Content-Security-Policy', SSR_CSP);
+      const body = `${renderAboutSection(about, true)}${renderFactorySection(factory, true)}`;
+      c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
         title: 'Giới thiệu — Không Gian Xanh',
         description: aboutDesc,
         canonicalPath: '/gioi-thieu',
         origin: url.origin,
         activePath: '/gioi-thieu',
-        body
+        body,
+        nonce,
+        menus
       }), 200);
     },
 
     '/dich-vu': async c => {
+      const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const hp = await service.getHomepage();
+      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
       const secs = sectionMap(hp.sections);
       const services = secs.services ?? {};
-      const items = Array.isArray(services.items) ? (services.items as { title?: string; description?: string }[]) : [];
       const svcDesc = String(services.description ?? 'Dịch vụ thiết kế kiến trúc, nội thất và thi công.');
-      const cardsHtml = items.length > 0
-        ? `<div class="grid-cards" style="margin-top:32px;">${items.map(it => `<article class="project-card"><div class="project-card-body"><h2 class="project-card-title">${esc(it.title)}</h2><p>${esc(it.description)}</p></div></article>`).join('')}</div>`
-        : `<div class="empty-state" style="margin-top:32px;"><p>Thông tin dịch vụ đang được cập nhật.</p></div>`;
-      const body = `
-        <section class="subpage-body">
-          <div class="container">
-            <span class="section-eyebrow">Dịch vụ</span>
-            <h1 class="monograph-title">${esc(services.title ?? 'Dịch vụ thiết kế và thi công')}</h1>
-            <p>${esc(svcDesc)}</p>
-            ${cardsHtml}
-            <div style="margin-top:32px;"><a class="btn-primary" href="/lien-he">Liên hệ tư vấn</a></div>
-          </div>
-        </section>`;
-      c.header('Content-Security-Policy', SSR_CSP);
+      const body = renderServicesSection(services, true);
+      c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
         title: 'Dịch vụ — Không Gian Xanh',
         description: svcDesc,
         canonicalPath: '/dich-vu',
         origin: url.origin,
         activePath: '/dich-vu',
-        body
+        body,
+        nonce,
+        menus
       }), 200);
     },
 
     '/lien-he': async c => {
+      const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const hp = await service.getHomepage();
+      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
       const secs = sectionMap(hp.sections);
       const contact = secs.contact ?? {};
       const contactDesc = String(contact.description ?? 'Liên hệ đặt lịch tư vấn kiến trúc cùng Không Gian Xanh.');
-      const zaloSafe = safeHref(contact.zaloUrl, true);
-      const offices = Array.isArray(contact.offices) ? (contact.offices as { name?: string; address?: string; phone?: string; mapUrl?: string | null }[]) : [];
-      const officesHtml = offices.length > 0
-        ? `<div class="grid-cards" style="margin-top:32px;">${offices.map(o => {
-            const mapSafe = safeHref(o.mapUrl);
-            const officeName = String(o.name ?? 'Văn phòng');
-            return `<div class="project-card"><div class="project-card-body"><h2>${esc(officeName)}</h2><p>${esc(o.address)}</p><p>${esc(o.phone)}</p>${mapSafe ? `<a class="btn-secondary" href="${esc(mapSafe)}" rel="noopener noreferrer" aria-label="Xem bản đồ ${esc(officeName)}">Xem bản đồ</a>` : ''}</div></div>`;
-          }).join('')}</div>`
-        : `<div class="empty-state" style="margin-top:32px;"><p>Thông tin văn phòng đang được cập nhật.</p></div>`;
-
-      const contactLine = [
-        contact.hotline ? `Hotline: ${esc(contact.hotline)}` : '',
-        contact.email ? `Email: ${esc(contact.email)}` : ''
-      ].filter(Boolean).join(' · ');
-
-      const body = `
-        <section class="subpage-body">
-          <div class="container">
-            <span class="section-eyebrow">Liên hệ</span>
-            <h1 class="monograph-title">${esc(contact.title ?? 'Liên hệ tư vấn')}</h1>
-            <p>${esc(contactDesc)}</p>
-            ${contactLine ? `<p>${contactLine}</p>` : ''}
-            ${zaloSafe ? `<p><a class="btn-primary" href="${esc(zaloSafe)}" rel="noopener noreferrer">Nhắn qua Zalo</a></p>` : ''}
-            ${officesHtml}
-            ${contact.privacyNotice ? `<p style="margin-top:24px;color:var(--kgx-muted);">${esc(contact.privacyNotice)}</p>` : ''}
-          </div>
-        </section>`;
-      c.header('Content-Security-Policy', SSR_CSP);
+      const body = renderContactSection(contact, true);
+      c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
         title: 'Liên hệ — Không Gian Xanh',
         description: contactDesc,
         canonicalPath: '/lien-he',
         origin: url.origin,
         activePath: '/lien-he',
-        body
+        body,
+        nonce,
+        menus
       }), 200);
     },
 
     '/du-an/:slug': async c => {
+      const nonce = generateCspNonce();
       const url = new URL(c.req.url);
       const slug = c.req.param('slug') ?? '';
-      const project = await service.getPublicProjectBySlug(slug);
+      const [project, menus] = await Promise.all([service.getPublicProjectBySlug(slug), loadMenus()]);
       if (!project) throw new AppError('NOT_FOUND');
 
       const blocks = (project.body as { blocks?: { type?: string; text?: string }[] } | undefined)?.blocks ?? [];
       const bodyHtml = renderBlocks(blocks);
-
+      const cover = project.media.find(m => m.usage === 'COVER') ?? project.media[0];
+      const gallery = project.media.filter(m => m.usage === 'GALLERY');
       const before = project.media.find(m => m.usage === 'BEFORE');
       const after = project.media.find(m => m.usage === 'AFTER');
+      const servicesText = project.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
+
       const comparatorHtml = before && after
-        ? `<section class="subpage-body section-limestone" data-comparator="true"><div class="container"><span class="section-eyebrow">So sánh hiện trạng</span><h2>Trước &amp; Sau cải tạo</h2><div class="grid-cards"><div>${mediaImg(before.asset)}</div><div>${mediaImg(after.asset)}</div></div></div></section>`
+        ? `<section class="subpage-body section-dark" data-comparator="true">
+            <div class="container">
+              <span class="section-eyebrow">So sánh hiện trạng</span>
+              <h2 class="section-heading" style="margin-bottom:28px;">Trước &amp; Sau cải tạo</h2>
+              <div class="comparator-frame-wrap">
+                <div class="comparator-top-caption">
+                  <span>Hồ sơ đối chiếu thực tế — ${esc(project.projectCode)}</span>
+                  <span>Kéo thanh trượt hoặc dùng phím mũi tên</span>
+                </div>
+                <div class="comparator-stage">
+                  ${mediaImg(after.asset, false, 'comparator-after-img')}
+                  <span class="comparator-badge after">Sau: Hoàn thiện</span>
+                  <div class="comparator-before-clip">${mediaImg(before.asset, false)}</div>
+                  <span class="comparator-badge before">Trước: Hiện trạng</span>
+                  <div class="comparator-divider" aria-hidden="true"></div>
+                  <button type="button" class="comparator-handle" role="slider" aria-label="Thanh trượt đối chiếu Trước và Sau" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+                    <span class="comparator-knob" aria-hidden="true">&harr;</span>
+                  </button>
+                </div>
+                <div class="comparator-scale-bar" aria-hidden="true">
+                  <span>Hiện trạng thô</span>
+                  <span>Mặt cắt đối chiếu</span>
+                  <span>Bàn giao hoàn thiện</span>
+                </div>
+              </div>
+            </div>
+          </section>`
         : '';
 
+      const materialsArr = Array.isArray(project.materials)
+        ? (project.materials as unknown[]).map(m => String(m)).filter(Boolean)
+        : typeof project.materials === 'string' && project.materials.trim()
+          ? [project.materials.trim()]
+          : [];
+
       const body = `
+        <div class="subpage-folio-bar">
+          <div class="container subpage-folio-inner">
+            <a class="subpage-back-btn" href="/#cong-trinh">&larr; Quay lại Danh mục Công trình</a>
+            <span class="subpage-breadcrumb">Hồ sơ ${esc(project.projectCode)} · ${esc(project.category.label)}</span>
+          </div>
+        </div>
         <section class="subpage-body">
           <div class="container">
-            <span class="section-eyebrow">${esc(project.category.label)} · ${esc(project.projectCode)}</span>
-            <h1 class="monograph-title">${esc(project.title)}</h1>
-            <p>${esc(project.summary)}</p>
-            <article>${bodyHtml}</article>
-            ${project.climateConcept ? `<p><strong>Giải pháp khí hậu:</strong> ${esc(project.climateConcept)}</p>` : ''}
+            <div class="monograph-header">
+              <div>
+                <span class="section-eyebrow">${esc(project.category.label)}${servicesText ? ` · ${esc(servicesText)}` : ''}</span>
+                <h1 class="monograph-title">${esc(project.title)}</h1>
+              </div>
+              <p class="monograph-summary-lead">${esc(project.summary)}</p>
+            </div>
+            <div class="monograph-spec-strip">
+              <div class="monograph-spec-cell"><span class="monograph-spec-label">Mã hồ sơ</span><span class="monograph-spec-val tabular-nums">${esc(project.projectCode)}</span></div>
+              <div class="monograph-spec-cell"><span class="monograph-spec-label">Loại hình</span><span class="monograph-spec-val">${esc(project.category.label)}</span></div>
+              <div class="monograph-spec-cell"><span class="monograph-spec-label">Địa điểm</span><span class="monograph-spec-val">${esc(project.location ?? 'Đang cập nhật')}</span></div>
+              <div class="monograph-spec-cell"><span class="monograph-spec-label">Diện tích</span><span class="monograph-spec-val tabular-nums">${project.areaM2 ? `${esc(project.areaM2)} m²` : 'Đang cập nhật'}</span></div>
+              <div class="monograph-spec-cell"><span class="monograph-spec-label">Năm hoàn thành</span><span class="monograph-spec-val tabular-nums">${esc(project.completionYear ?? 'Đang cập nhật')}</span></div>
+            </div>
+            <div class="monograph-hero-plate">
+              ${cover ? mediaImg(cover.asset, true) : placeholderPlate(project.title)}
+            </div>
+            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<div class="detail-gallery-item">${mediaImg(g.asset, false)}</div>`).join('')}</div>` : ''}
+            <div class="monograph-essay-grid">
+              <article>${bodyHtml || `<p class="essay-p">${esc(project.summary)}</p>`}</article>
+              <aside class="monograph-aside-card">
+                <span class="section-eyebrow" style="margin-bottom:0;">Thông số chuyên môn</span>
+                ${project.conditionLabel ? `<div><strong>Hiện trạng &amp; Bàn giao:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.conditionLabel)}</p></div>` : ''}
+                ${project.climateConcept ? `<div><strong>Giải pháp khí hậu:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.climateConcept)}</p></div>` : ''}
+                ${materialsArr.length > 0 ? `<div><strong>Vật liệu chủ đạo:</strong><ul class="essay-list" style="margin-top:6px;">${materialsArr.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
+                <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn công trình tương tự</a>
+              </aside>
+            </div>
           </div>
         </section>
         ${comparatorHtml}
-        ${project.related.length > 0 ? `<section class="subpage-body"><div class="container"><span class="section-eyebrow">Hồ sơ khác</span><h2>Công trình liên quan</h2><div class="grid-cards">${project.related.map(r => renderProjectCard(r, false, 'h3')).join('')}</div></div></section>` : ''}`;
+        ${project.related.length > 0 ? `<section class="subpage-body section-limestone"><div class="container"><span class="section-eyebrow">Hồ sơ khác</span><h2 class="section-heading">Công trình liên quan</h2><div class="projects-grid">${project.related.map((r, idx) => renderProjectCard(r, idx, false, 'h3')).join('')}</div></div></section>` : ''}`;
 
-      c.header('Content-Security-Policy', SSR_CSP);
+      c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
         title: project.seoTitle ?? `${project.title} — Không Gian Xanh`,
         description: project.seoDescription ?? project.summary,
         canonicalPath: `/du-an/${encodeURIComponent(project.slug)}`,
         origin: url.origin,
         activePath: '/#cong-trinh',
-        body
+        body,
+        nonce,
+        menus
       }), 200);
     }
+  };
+}
+
+export function createMenuArticleHandler(menuService: MenuService): OperationHandler {
+  return async c => {
+    const nonce = generateCspNonce();
+    const url = new URL(c.req.url);
+    const slug = c.req.param('slug') ?? '';
+    const [detail, menus] = await Promise.all([
+      menuService.getBySlug(slug),
+      menuService.listTree(false).catch(() => [])
+    ]);
+    if (!detail) throw new AppError('NOT_FOUND');
+
+    const { item, parent, siblings } = detail;
+    const articleHtml = renderMarkdownArticle(item.articleBody) || `<p class="essay-p">${esc(item.summary || 'Nội dung chuyên mục đang được cập nhật.')}</p>`;
+    const siblingListHtml = siblings.length > 0
+      ? `<ul class="sibling-nav-list">${siblings.map(s => {
+          const href = menuHref(s);
+          const current = s.slug === item.slug ? ' aria-current="page"' : '';
+          return `<li><a href="${esc(href)}"${current}>${esc(s.title)}</a></li>`;
+        }).join('')}</ul>`
+      : '';
+
+    const body = `
+      <div class="subpage-folio-bar">
+        <div class="container subpage-folio-inner">
+          <a class="subpage-back-btn" href="/">&larr; Quay lại Trang chủ</a>
+          <span class="subpage-breadcrumb">${parent ? `${esc(parent.title)} · ` : ''}${esc(item.title)}</span>
+        </div>
+      </div>
+      <section class="subpage-body">
+        <div class="container">
+          <div class="monograph-header">
+            <div>
+              <span class="section-eyebrow">${esc(parent?.title ?? 'Chuyên mục Không Gian Xanh')}</span>
+              <h1 class="monograph-title">${esc(item.title)}</h1>
+            </div>
+            <p class="monograph-summary-lead">${esc(item.summary || 'Chuyên mục tư vấn & kiến thức kiến trúc từ Không Gian Xanh.')}</p>
+          </div>
+          <div class="monograph-essay-grid">
+            <article>${articleHtml}</article>
+            <aside class="monograph-aside-card">
+              <span class="section-eyebrow" style="margin-bottom:0;">${esc(parent?.title ?? 'Danh mục liên quan')}</span>
+              ${siblingListHtml}
+              <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn cùng Kiến trúc sư</a>
+            </aside>
+          </div>
+        </div>
+      </section>`;
+
+    c.header('Content-Security-Policy', buildSsrCsp(nonce));
+    return c.html(renderShell({
+      title: `${item.title} — Không Gian Xanh`,
+      description: item.summary || item.title,
+      canonicalPath: `/chuyen-muc/${encodeURIComponent(item.slug)}`,
+      origin: url.origin,
+      activePath: `/chuyen-muc/${encodeURIComponent(item.slug)}`,
+      body,
+      nonce,
+      menus
+    }), 200);
   };
 }
 

@@ -25,6 +25,14 @@ export interface AppDeps {
   ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
   seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler };
   adminUiHandlers?: { adminRoot?: OperationHandler; adminLogin?: OperationHandler };
+  menuHandlers?: {
+    publicList?: OperationHandler;
+    adminList?: OperationHandler;
+    adminCreate?: OperationHandler;
+    adminUpdate?: OperationHandler;
+    adminDelete?: OperationHandler;
+  };
+  menuArticleHandler?: OperationHandler;
 }
 
 const notImplemented: OperationHandler = () => {
@@ -121,6 +129,24 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
   if (deps.adminUiHandlers?.adminLogin) app.get('/admin/login', deps.adminUiHandlers.adminLogin);
   if (deps.adminUiHandlers?.adminRoot) app.get('/admin', deps.adminUiHandlers.adminRoot);
+  if (deps.menuArticleHandler) app.get('/chuyen-muc/:slug', deps.menuArticleHandler);
+  if (deps.menuHandlers?.publicList) app.get('/api/v1/public/menus', deps.menuHandlers.publicList);
+  if (deps.menuHandlers?.adminList) app.get('/api/v1/admin/menus', deps.menuHandlers.adminList);
+  const guardMenuWrite = (opId: string, method: string): OperationHandler => async (c, next) => {
+    if (deps.writeGuard) {
+      await deps.writeGuard.verify({
+        operationId: opId,
+        method,
+        principal: c.get('principal'),
+        origin: c.req.header('Origin') ?? null,
+        csrfHeader: c.req.header('X-CSRF-Token') ?? null
+      });
+    }
+    await next();
+  };
+  if (deps.menuHandlers?.adminCreate) app.post('/api/v1/admin/menus', guardMenuWrite('createMenu', 'POST'), deps.menuHandlers.adminCreate);
+  if (deps.menuHandlers?.adminUpdate) app.put('/api/v1/admin/menus/:id', guardMenuWrite('updateMenu', 'PUT'), deps.menuHandlers.adminUpdate);
+  if (deps.menuHandlers?.adminDelete) app.delete('/api/v1/admin/menus/:id', guardMenuWrite('deleteMenu', 'DELETE'), deps.menuHandlers.adminDelete);
 
   return app;
 }
