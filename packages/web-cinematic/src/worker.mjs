@@ -1,3 +1,4 @@
+import { illustrateStages } from './construction.mjs';
 import { immersive } from './immersive.mjs';
 import { styles } from './styles.mjs';
 
@@ -43,7 +44,8 @@ export default {
     }
     // Only B is a homepage-only preview. A follows every public SSR navigation.
     if (publicHtml && (theme === 'a' || (home && response.ok))) {
-      const page = await response.text();
+      const html = await response.text();
+      const page = theme === 'a' ? illustrateStages(html) : html;
       // The hero now fills the screen. Keep the original asset URLs and srcset.
       const sizes = theme === 'a' ? 'max(100vw, 155svh)' : '100vw';
       body = page.replace(/(<div class="hero-slide-panel"[^>]*><img [^>]*?sizes=")[^"]*"/g,

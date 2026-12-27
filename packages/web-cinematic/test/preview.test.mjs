@@ -101,3 +101,23 @@ test('Decorative panes follow the active slide and reuse only supplied media pat
   assert.doesNotMatch(immersive(images[0]), /--primary:/);
   assert.doesNotMatch(immersive('<img src="https://example.com/image">'), /example.com/);
 });
+
+test('Only A illustrates the four construction stages without changing their content', async () => {
+  const cells = Array.from({length:4}, (_,i) => `<div class="material-cell"><strong>Stage ${i}</strong></div>`).join('');
+  const page = html.replace('<body>', '<body><div class="materials-strip">'+cells+'</div>');
+  for (const theme of ['a','b']) {
+    const response = await worker.fetch(new Request(host+'/?theme='+theme), {
+      STAGING: {fetch: async () => new Response(page,{headers:{'content-type':'text/html'}})}
+    });
+    const body = (await response.text()).split('<body>')[1];
+    assert.equal(body.match(/<svg aria-hidden="true"/g)?.length ?? 0, theme==='a'?4:0);
+    assert.equal(body.replace(/<svg[^]*?<\/svg>/g,''),page.split('<body>')[1]);
+  }
+});
+
+test('The process anchor targets only the timeline and custom steps keep their text', async () => {
+  const { illustrateStages } = await import('../src/construction.mjs');
+  const custom = '<section class="section-block section-dark"><div class="container"><div class="factory-header-grid">Process</div><div class="material-cell">Custom</div></div></section>';
+  assert.equal(illustrateStages(custom),custom.replace('<section ', '<section id="qua-trinh-thi-cong" '));
+  assert.equal(illustrateStages('<section class="subpage-body section-dark" data-comparator="true">'),'<section class="subpage-body section-dark" data-comparator="true">');
+});
