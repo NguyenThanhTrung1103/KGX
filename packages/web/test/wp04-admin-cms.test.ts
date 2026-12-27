@@ -269,6 +269,10 @@ test('WP-04 Admin Projects: create (idempotency + duplicates), list (filters + c
   const html = await prevRes.text();
   assert.ok(!html.includes('<script>alert(1)</script>'));
   assert.ok(html.includes('&lt;script&gt;alert(1)&lt;/script&gt;'));
+  assert.ok(createPayload.media.length > 0);
+  for (const m of createPayload.media) {
+    assert.ok(html.includes(`src="/api/v1/admin/media/${m.mediaId}/`), `preview shows ${m.usage} photo`);
+  }
 
   // Update PUBLISHED project slug without acknowledgeUrlChange => 422 URL_CHANGE_ACK_REQUIRED
   const noAck = await app.request(`/api/v1/admin/projects/${PROJ_PUB}`, {

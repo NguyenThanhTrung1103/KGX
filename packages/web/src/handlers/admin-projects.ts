@@ -32,6 +32,16 @@ function renderPreviewHtml(project: Awaited<ReturnType<AdminProjectsService['get
   if (inList) parts.push('</ul>');
   const bodyHtml = parts.join('\n');
 
+  const order = { COVER: 0, GALLERY: 1, BEFORE: 2, AFTER: 3 } as const;
+  const usageLabel = { COVER: 'Ảnh bìa', GALLERY: 'Ảnh công trình', BEFORE: 'Trước cải tạo', AFTER: 'Sau cải tạo' } as const;
+  const figures = [...c.media]
+    .sort((a, b) => order[a.usage] - order[b.usage] || a.sortOrder - b.sortOrder)
+    .map(m => {
+      const profile = m.usage === 'COVER' ? 'w1600' : 'w960';
+      return `<figure class="${m.usage === 'COVER' ? 'cover' : 'photo'}"><img src="/api/v1/admin/media/${encodeURIComponent(m.mediaId)}/${profile}" alt="${esc(m.alt)}" /><figcaption>${usageLabel[m.usage]}: ${esc(m.alt)}</figcaption></figure>`;
+    });
+  const mediaHtml = figures.length > 0 ? `<div class="photos">${figures.join('')}</div>` : '<p class="meta">Dự án chưa có ảnh.</p>';
+
   return `<!doctype html>
 <html lang="vi">
 <head>
@@ -50,6 +60,12 @@ function renderPreviewHtml(project: Awaited<ReturnType<AdminProjectsService['get
     .badge { display: inline-block; padding: 4px 10px; border: 1px solid var(--kgx-green); color: var(--kgx-green); font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; }
     h1 { font-size: clamp(2.1rem, 3.3vw, 3.15rem); font-weight: 500; margin: 16px 0; }
     .meta { color: var(--kgx-muted); font-size: 14px; border-bottom: 1px solid var(--kgx-line); padding-bottom: 16px; margin-bottom: 24px; }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin: 24px 0; }
+    figure { margin: 0; }
+    figure.cover { grid-column: 1 / -1; }
+    figure img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--kgx-line); }
+    figure.cover img { aspect-ratio: 16 / 9; max-height: 680px; }
+    figcaption { margin-top: 8px; font-size: 13px; color: var(--kgx-muted); }
     :focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
     @media (max-width: 1024px) { .container { padding: 36px 28px; } }
     @media (max-width: 768px) { .container { padding: 28px 18px; } }
@@ -61,6 +77,7 @@ function renderPreviewHtml(project: Awaited<ReturnType<AdminProjectsService['get
     <h1>${esc(c.title)}</h1>
     <div class="meta">Mã: ${esc(c.projectCode)} · Danh mục: ${esc(categoryLabel ?? c.category ?? 'Chưa phân loại')}</div>
     <p>${esc(c.summary)}</p>
+    ${mediaHtml}
     <article>${bodyHtml}</article>
   </main>
 </body>
