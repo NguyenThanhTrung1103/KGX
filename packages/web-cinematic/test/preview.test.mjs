@@ -61,3 +61,23 @@ test('Theme selection persists on filters, only hero sizing changes', async () =
   assert.ok(body.includes('data-cinematic="b"'));
   assert.ok(body.includes(image.replace('50vw','100vw')+'</div>'+image));
 });
+
+test('Only A receives the immersive layout, including sections beyond the hero', async () => {
+  for (const theme of ['a','b']) {
+    const body = await (await worker.fetch(new Request(host+'/?theme='+theme), env)).text();
+    for (const selector of ['.site-header', '.services-layout', '.about-grid', '.materials-strip', '.contact-split', '.site-footer']) {
+      assert.equal(body.includes(selector), theme === 'a', selector);
+    }
+    assert.match(body,/prefers-reduced-motion/);
+  }
+});
+
+test('Decorative panes follow the active slide and reuse only supplied media paths', async () => {
+  const { immersive } = await import('../src/immersive.mjs');
+  const images = ['aa','bb','cc','dd'].map((id,i) =>
+    `<div data-hero-slide-panel="${i}"${i ? ' hidden' : ''}><img src="/media/${id}/w1600"></div>`);
+  const css = immersive(images.join(''));
+  assert.match(css,/panel="3"[^}]*--next: url\("\/media\/aa\/w1600"\)/);
+  assert.doesNotMatch(immersive(images[0]), /--primary:/);
+  assert.doesNotMatch(immersive('<img src="https://example.com/image">'), /example.com/);
+});

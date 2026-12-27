@@ -1,3 +1,4 @@
+import { immersive } from './immersive.mjs';
 import { styles } from './styles.mjs';
 
 const upstream = 'https://staging.khonggianxanh79.io.vn';
@@ -41,7 +42,7 @@ export default {
       body = page.replace(/(<div class="hero-slide-panel"[^>]*><img [^>]*?sizes=")[^"]*"/g,
         (_, prefix) => prefix + sizes + '"')
         .replace('<html', '<html data-cinematic="' + theme + '"')
-        .replace('</head>', () => '<style data-v2>' + styles + '</style></head>');
+        .replace('</head>', () => '<style data-v2>' + (theme === 'a' ? immersive(page) : styles) + '</style></head>');
       for (const key of ['content-length','content-encoding','etag','last-modified']) out.delete(key);
       out.set('cache-control','private, no-store');
       if (choice === 'a' || choice === 'b') {
