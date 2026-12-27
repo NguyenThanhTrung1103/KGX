@@ -88,6 +88,11 @@ function mediaImg(media: PublicMediaDto | undefined, eager = false, cls = ''): s
   return `<img src="${esc(preferred.url)}" srcset="${srcset}" sizes="(max-width: 768px) 100vw, 50vw" width="${preferred.width}" height="${preferred.height}" alt="${esc(media.alt)}"${eager ? ' decoding="async"' : ' loading="lazy" decoding="async"'}${cls ? ` class="${cls}"` : ''} />`;
 }
 
+// Khung ảnh nhỏ cắt theo tỷ lệ 4/3; liên kết này mở ảnh nguyên khung.
+function largestVariantUrl(media: PublicMediaDto): string {
+  return media.variants.reduce((a, b) => (b.width > a.width ? b : a), media.variants[0]!).url;
+}
+
 function placeholderPlate(caption: string): string {
   return `<div class="arch-placeholder" role="img" aria-label="${esc(caption)}">
     <svg viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -424,6 +429,7 @@ img { display: block; max-width: 100%; height: auto; }
 .detail-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
 .detail-gallery-figure { margin: 0; }
 .detail-gallery-figure figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--kgx-muted); }
+a.detail-gallery-item { display: block; cursor: zoom-in; }
 .detail-gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--kgx-line); background: var(--kgx-limestone); }
 .detail-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 .monograph-essay-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--kgx-line); }
@@ -475,6 +481,9 @@ img { display: block; max-width: 100%; height: auto; }
   .monograph-spec-strip { border-bottom: none; }
 }
 @media (max-width: 768px) {
+  .footer-links { gap: 0; }
+  .footer-links a, .channel-row a, .subpage-back-btn, .aside-phone, .office-map-link { display: inline-flex; align-items: center; min-height: 40px; }
+  .channel-row { align-items: center; padding-bottom: 0; }
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
   .brand-logo { width: 132px; }
@@ -679,6 +688,7 @@ const COMPANY = {
   registeredAddress: '147 Hương Lộ Ngọc Hiệp, phường Ngọc Hiệp, thành phố Nha Trang, tỉnh Khánh Hòa',
   officeAddress: 'Lô 26, ô 9b, KTĐC Đất Lành, phường Nam Nha Trang, Khánh Hòa',
   phone: '0937 177 792',
+  zaloUrl: 'https://zalo.me/0937177792',
   email: 'khonggianxanh7879@gmail.com'
 } as const;
 
@@ -857,6 +867,7 @@ function renderShell(params: {
           <span class="footer-col-title">Thông tin Liên hệ</span>
           <ul class="footer-links">
             <li><a class="tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a></li>
+            <li><a href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn qua Zalo</a></li>
             <li><a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
             <li>${esc(COMPANY.officeAddress)}</li>
           </ul>
@@ -929,7 +940,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
   );
   const hotline = String(contact.hotline || COMPANY.phone);
   const email = String(contact.email || COMPANY.email);
-  const zaloSafe = safeHref(contact.zaloUrl, true);
+  const zaloSafe = safeHref(contact.zaloUrl || COMPANY.zaloUrl, true);
   const rawOffices = Array.isArray(contact.offices)
     ? (contact.offices as { name?: string; address?: string; phone?: string; mapUrl?: string | null }[])
     : [];
@@ -969,7 +980,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
           <div class="direct-channels-ledger">
             <div class="channel-row"><span>Điện thoại</span><a class="channel-hotline tabular-nums" href="tel:${esc(hotline.replace(/\s+/g, ''))}">${esc(hotline)}</a></div>
             <div class="channel-row"><span>Email</span><a href="mailto:${esc(email)}">${esc(email)}</a></div>
-            ${zaloSafe ? `<div class="channel-row"><span>Trao đổi nhanh</span><a class="channel-hotline" href="${esc(zaloSafe)}" rel="noopener noreferrer">Nhắn qua Zalo &rarr;</a></div>` : ''}
+            ${zaloSafe ? `<div class="channel-row"><span>Zalo</span><a class="channel-hotline" href="${esc(zaloSafe)}" target="_blank" rel="noopener noreferrer">Nhắn qua Zalo &rarr;</a></div>` : ''}
           </div>
         </div>
         <div class="form-box">
@@ -1448,7 +1459,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const bodyHtml = renderBlocks(blocks);
       const cover = project.media.find(m => m.usage === 'COVER') ?? project.media[0];
       // Dự án chỉ có một ảnh dùng lại ảnh bìa làm GALLERY (điều kiện xuất bản): không hiển thị trùng.
-      const gallery = project.media.filter(m => m.usage === 'GALLERY' && m.asset.alt !== cover?.asset.alt);
+      const gallery = project.media.filter(m => m.usage === 'GALLERY' && m.asset.variants.length > 0 && m.asset.alt !== cover?.asset.alt);
       const before = project.media.find(m => m.usage === 'BEFORE');
       const after = project.media.find(m => m.usage === 'AFTER');
       const servicesText = project.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
@@ -1519,7 +1530,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             <div class="monograph-hero-plate">
               ${cover ? mediaImg(cover.asset, true) : placeholderPlate(project.title)}
             </div>
-            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<figure class="detail-gallery-figure"><div class="detail-gallery-item">${mediaImg(g.asset, false)}</div>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<figure class="detail-gallery-figure"><a class="detail-gallery-item" href="${esc(largestVariantUrl(g.asset))}" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ: ${esc(g.asset.alt)}">${mediaImg(g.asset, false)}</a>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
             <div class="monograph-essay-grid">
               <article>${bodyHtml || `<p class="essay-p">${esc(project.summary)}</p>`}</article>
               <aside class="monograph-aside-card">
@@ -1528,7 +1539,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
                 ${project.climateConcept ? `<div><strong>Giải pháp khí hậu:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.climateConcept)}</p></div>` : ''}
                 ${materialsArr.length > 0 ? `<div><strong>Vật liệu chủ đạo:</strong><ul class="essay-list" style="margin-top:6px;">${materialsArr.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
                 <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
-                <p class="essay-p" style="margin:0;">Hoặc gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a></p>
+                <p class="essay-p" style="margin:0;">Hoặc gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a> · <a class="aside-phone" href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></p>
               </aside>
             </div>
           </div>

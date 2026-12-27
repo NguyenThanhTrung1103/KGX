@@ -127,3 +127,10 @@ test('published guide joins the main menu, has a working index and articles', as
   const html = await article.text();
   assert.ok(html.includes('Nội dung bài.') && html.includes('href="/chuyen-muc/cam-nang-xay-nha"'));
 });
+
+test('visitors can message on Zalo and open gallery photos uncropped', async () => {
+  const zalo = 'href="https://zalo.me/0937177792" target="_blank" rel="noopener noreferrer"';
+  assert.ok((await get('/lien-he')).includes('Nhắn qua Zalo &rarr;'));
+  for (const path of ['/', '/lien-he', '/du-an/nha-pho']) assert.ok((await get(path)).includes(zalo), path);
+  assert.ok((await get('/du-an/nha-pho')).includes('<a class="detail-gallery-item" href="/media/c" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ: Hố móng">'));
+});
