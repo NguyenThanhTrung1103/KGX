@@ -5,6 +5,7 @@ main = "packages/web/src/worker.ts"
 compatibility_date = "2026-08-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = false
+routes = [{ pattern = "staging.khonggianxanh79.io.vn", custom_domain = true }]
 
 [triggers]
 # 4 staggered Cron Triggers within 5/account Free-tier ceiling (C-09):
