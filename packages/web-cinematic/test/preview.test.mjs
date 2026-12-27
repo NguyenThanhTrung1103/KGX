@@ -30,8 +30,28 @@ test('Only forward same-origin form posts once', async () => {
   assert.equal((await post('https://example.com')).status,403);
   assert.equal((await post(host)).status,201);
 });
-test('Keep secondary pages unchanged',async()=>{
-  assert.equal(await (await worker.fetch(new Request(host+'/lien-he'),env)).text(),html);
+for (const path of ['/gioi-thieu','/dich-vu','/lien-he','/du-an/mau-nha-pho-hien-dai-mat-tien-vom','/chuyen-muc/bai-viet']) {
+  test('A uses the shared dark theme, B keeps original SSR at '+path, async () => {
+    for (const cookie of ['', 'kgx_preview=a','kgx_preview=b']) {
+      const response = await worker.fetch(new Request(host+path,{headers:{cookie}}),env);
+      const body = await response.text();
+      if (cookie === 'kgx_preview=b') {
+        assert.equal(body,html);
+      } else {
+        assert.match(body, /data-cinematic="a"/);
+        assert.ok(body.includes('.monograph-hero-plate'));
+        assert.ok(body.includes('.nav-dropdown'));
+        assert.equal(body.replace(' data-cinematic="a"','').replace(/<style data-v2>[^]*?<\/style>/,''),html);
+      }
+    }
+  });
+}
+test('Explicit theme on a deep link wins over the last preview choice',async()=>{
+  for (const theme of ['a','b']) {
+    const r=await worker.fetch(new Request(host+'/lien-he?theme='+theme,{headers:{cookie:'kgx_preview='+(theme==='a'?'b':'a')}}),env);
+    assert.ok(r.headers.get('set-cookie')?.startsWith('kgx_preview='+theme+';'));
+    assert.equal((await r.text()).includes('data-cinematic="a"'),theme==='a');
+  }
 });
 test('Preserve Cloudflare client metadata required by the staging rate limiter', async () => {
   const request = new Request(host, {headers:{'CF-Connecting-IP':'192.0.2.1','X-Forwarded-For':'192.0.2.5'}});

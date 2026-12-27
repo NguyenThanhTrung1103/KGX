@@ -35,7 +35,14 @@ export default {
     out.delete('set-cookie');
     out.set('X-Robots-Tag', robots['X-Robots-Tag']);
     let body = response.body;
-    if (home && response.ok && out.get('content-type')?.includes('text/html')) {
+    const publicHtml = !lead && !url.pathname.startsWith('/media/') &&
+      out.get('content-type')?.includes('text/html');
+    if (publicHtml && (choice === 'a' || choice === 'b')) {
+      out.set('set-cookie', 'kgx_preview=' + theme + '; Path=/; HttpOnly; Secure; SameSite=Lax');
+      out.set('cache-control', 'private, no-store');
+    }
+    // Only B is a homepage-only preview. A follows every public SSR navigation.
+    if (publicHtml && (theme === 'a' || (home && response.ok))) {
       const page = await response.text();
       // The hero now fills the screen. Keep the original asset URLs and srcset.
       const sizes = theme === 'a' ? 'max(100vw, 155svh)' : '100vw';
@@ -45,9 +52,6 @@ export default {
         .replace('</head>', () => '<style data-v2>' + (theme === 'a' ? immersive(page) : styles) + '</style></head>');
       for (const key of ['content-length','content-encoding','etag','last-modified']) out.delete(key);
       out.set('cache-control','private, no-store');
-      if (choice === 'a' || choice === 'b') {
-        out.set('set-cookie', 'kgx_preview=' + theme + '; Path=/; HttpOnly; Secure; SameSite=Lax');
-      }
     }
     return new Response(body, {status: response.status, headers: out});
   }

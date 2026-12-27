@@ -1,6 +1,6 @@
 # KGX Cinematic Architecture V2
 
-Two staging homepage layouts use the existing public SSR, assets, slide controls and lead handler. The A and B links select a layout for the browser session. A new session defaults to A. Filter links retain the choice. Secondary pages use the current public design.
+Two staging previews use the existing public SSR, assets, slide controls and lead handler. The A and B links select a layout for the browser session. A new session defaults to A. Filter links retain the choice. A applies the cinematic dark theme to every public page, including projects and guides. B changes only the homepage and keeps the original secondary pages. Explicit theme links also work on secondary pages.
 
 - [A · Immersive](https://stagingv2.khonggianxanh79.io.vn/?theme=a)
 - [B · Editorial](https://stagingv2.khonggianxanh79.io.vn/?theme=b)
