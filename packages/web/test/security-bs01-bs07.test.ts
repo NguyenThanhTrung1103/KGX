@@ -10,6 +10,7 @@ import { createLeadHandlers } from '../src/handlers/leads.ts';
 import { createImportHandlers } from '../src/handlers/imports.ts';
 import { createSeoHandlers, createSsrHandlers } from '../src/ssr/public-pages.ts';
 import {
+  assertSafeRemoteUrl,
   createAccessJwksVerifier,
   createD1RateLimiter,
   createImportService,
@@ -393,4 +394,132 @@ test('TASK 6 (BS-07): Concurrent validate/confirm, expired PREVIEW_TTL_MS, revis
     () => impSvc.confirmImport({ id: batch.id, expectedRevision: 1, principal, requestId: crypto.randomUUID() }),
     /IMPORT_PREVIEW_EXPIRED/
   );
+
+  // 4. UAT Pentest regressions: createBulkImport formula-injection parity & slug regex + error CSP
+  await assert.rejects(
+    () => impSvc.createBulkImport({
+      principal,
+      idempotencyKey: crypto.randomUUID(),
+      requestId: crypto.randomUUID(),
+      rows: [{
+        projectCode: 'KGX-FORM-1',
+        slug: 'kgx-form-1',
+        title: '=CMD|\' /C calc\'!A0',
+        category: 'biet-thu',
+        services: ['thi-cong'],
+        location: null, areaM2: null, completionYear: null, conditionLabel: null,
+        summary: 'Summary', bodyText: null, climateConcept: null, materialsText: null,
+        coverRef: 'https://cdn.example.com/cover.png', coverAlt: 'Cover',
+        galleryRefs: ['https://cdn.example.com/g1.png'], galleryAlts: ['G1'],
+        beforeRef: null, beforeAlt: null, afterRef: null, afterAlt: null,
+        seoTitle: null, seoDescription: null
+      }]
+    }),
+    /CSV_SCHEMA_INVALID/
+  );
+
+  await assert.rejects(
+    () => impSvc.createBulkImport({
+      principal,
+      idempotencyKey: crypto.randomUUID(),
+      requestId: crypto.randomUUID(),
+      rows: [{
+        projectCode: 'KGX-SLUG-1',
+        slug: '../Bad_Slug!',
+        title: 'Valid Title',
+        category: 'biet-thu',
+        services: ['thi-cong'],
+        location: null, areaM2: null, completionYear: null, conditionLabel: null,
+        summary: 'Summary', bodyText: null, climateConcept: null, materialsText: null,
+        coverRef: 'https://cdn.example.com/cover.png', coverAlt: 'Cover',
+        galleryRefs: ['https://cdn.example.com/g1.png'], galleryAlts: ['G1'],
+        beforeRef: null, beforeAlt: null, afterRef: null, afterAlt: null,
+        seoTitle: null, seoDescription: null
+      }]
+    }),
+    /CSV_SCHEMA_INVALID/
+  );
+
+  const badSlugCsv = new TextEncoder().encode(
+    `${impSvc.getTemplateCsv().split('\n')[0]}\n2,KGX-CSV-BAD,Invalid_Slug,Title,biet-thu,"[""thi-cong""]",,,,,Summary,,,,https://cdn.example.com/c.png,Cover,"[""https://cdn.example.com/g.png""]","[""G1""]",,,,,,\n`
+  );
+  await assert.rejects(
+    () => impSvc.uploadImport({ csvBytes: badSlugCsv, principal, requestId: crypto.randomUUID() }),
+    /CSV_SCHEMA_INVALID/
+  );
+
+  const notFoundRes = await app.request('/non-existent-route-404');
+  assert.equal(notFoundRes.status, 404);
+  assert.equal(notFoundRes.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
+
+  // 5. Scenario #1-#4 & #6 regressions: whitespace/newline formula bypass, blank projectCode, non-443 SSRF port, 429/200 CSP
+  for (const payload of [' =CMD|calc!A0', '\n=1+1', '\t+2+2']) {
+    await assert.rejects(
+      () => impSvc.createBulkImport({
+        principal,
+        idempotencyKey: crypto.randomUUID(),
+        requestId: crypto.randomUUID(),
+        rows: [{
+          projectCode: 'KGX-WS-1',
+          slug: 'kgx-ws-1',
+          title: payload,
+          category: 'biet-thu',
+          services: ['thi-cong'],
+          location: null, areaM2: null, completionYear: null, conditionLabel: null,
+          summary: 'Summary', bodyText: null, climateConcept: null, materialsText: null,
+          coverRef: 'https://cdn.example.com/cover.png', coverAlt: 'Cover',
+          galleryRefs: ['https://cdn.example.com/g1.png'], galleryAlts: ['G1'],
+          beforeRef: null, beforeAlt: null, afterRef: null, afterAlt: null,
+          seoTitle: null, seoDescription: null
+        }]
+      }),
+      /CSV_SCHEMA_INVALID/
+    );
+  }
+
+  await assert.rejects(
+    () => impSvc.createBulkImport({
+      principal,
+      idempotencyKey: crypto.randomUUID(),
+      requestId: crypto.randomUUID(),
+      rows: [{
+        projectCode: '   ',
+        slug: 'kgx-blank-code',
+        title: 'Valid Title',
+        category: 'biet-thu',
+        services: ['thi-cong'],
+        location: null, areaM2: null, completionYear: null, conditionLabel: null,
+        summary: 'Summary', bodyText: null, climateConcept: null, materialsText: null,
+        coverRef: 'https://cdn.example.com/cover.png', coverAlt: 'Cover',
+        galleryRefs: ['https://cdn.example.com/g1.png'], galleryAlts: ['G1'],
+        beforeRef: null, beforeAlt: null, afterRef: null, afterAlt: null,
+        seoTitle: null, seoDescription: null
+      }]
+    }),
+    /CSV_SCHEMA_INVALID/
+  );
+
+  const wsGalleryCsv = new TextEncoder().encode(
+    `${impSvc.getTemplateCsv().split('\n')[0]}\n2,KGX-CSV-WS,kgx-csv-ws,Title,biet-thu,"[""thi-cong""]",,,,,Summary,,,,https://cdn.example.com/c.png,Cover,"[""https://cdn.example.com/g.png""]","["" =1+1""]",,,,,,\n`
+  );
+  await assert.rejects(
+    () => impSvc.uploadImport({ csvBytes: wsGalleryCsv, principal, requestId: crypto.randomUUID() }),
+    /CSV_SCHEMA_INVALID/
+  );
+
+  assert.throws(() => assertSafeRemoteUrl('https://cdn.example.com:8443/a.jpg'), /REMOTE_SOURCE_FORBIDDEN/);
+  assert.equal(assertSafeRemoteUrl('https://cdn.example.com:443/a.jpg').hostname, 'cdn.example.com');
+
+  const okJsonRes = await app.request('/api/v1/admin/imports');
+  assert.equal(okJsonRes.status, 200);
+  assert.equal(okJsonRes.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
+
+  const limitedApp = createApp({
+    logSink: { write: () => {} },
+    clock,
+    rateLimiter: { check: async () => ({ allowed: false, retryAfterSec: 10 }) }
+  });
+  const limitedRes = await limitedApp.request('/api/v1/public/leads', { method: 'POST' });
+  assert.equal(limitedRes.status, 429);
+  assert.equal(limitedRes.headers.get('content-security-policy'), "default-src 'none'; frame-ancestors 'none'");
 });

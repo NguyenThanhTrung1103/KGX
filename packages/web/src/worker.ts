@@ -11,6 +11,7 @@ import {
   createImportService,
   createLeadService,
   createMediaService,
+  createMenuService,
   createPrincipalResolver,
   createPublicReadService,
   createResendEmailAdapter,
@@ -36,8 +37,9 @@ import { createAuthHandlers } from './handlers/auth.ts';
 import { createImportHandlers } from './handlers/imports.ts';
 import { createLeadHandlers } from './handlers/leads.ts';
 import { createMediaHandlers } from './handlers/media.ts';
+import { createMenuHandlers } from './handlers/menus.ts';
 import { createPublicHandlers } from './handlers/public.ts';
-import { createSeoHandlers, createSsrHandlers } from './ssr/public-pages.ts';
+import { createMenuArticleHandler, createSeoHandlers, createSsrHandlers } from './ssr/public-pages.ts';
 
 function parseServiceTokens(raw: string | undefined): ServiceTokenCredential[] {
   if (!raw) return [];
@@ -145,7 +147,12 @@ function runtimeSsrHandlers(): Record<(typeof SSR_ROUTES)[number], OperationHand
   const wrap = (route: (typeof routes)[number]): OperationHandler => async (c, next) => {
     if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
     const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
-    return createSsrHandlers(service)[route](c, next);
+    const menuService = createMenuService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() }
+    });
+    return createSsrHandlers(service, menuService)[route](c, next);
   };
   return {
     '/': wrap('/'),
@@ -153,6 +160,37 @@ function runtimeSsrHandlers(): Record<(typeof SSR_ROUTES)[number], OperationHand
     '/dich-vu': wrap('/dich-vu'),
     '/lien-he': wrap('/lien-he'),
     '/du-an/:slug': wrap('/du-an/:slug')
+  };
+}
+
+function runtimeMenuHandlers() {
+  const wrap = (op: 'publicList' | 'adminList' | 'adminCreate' | 'adminUpdate' | 'adminDelete'): OperationHandler => async (c, next) => {
+    if (!c.env?.DB) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createMenuService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() }
+    });
+    return createMenuHandlers(service)[op](c, next);
+  };
+  return {
+    publicList: wrap('publicList'),
+    adminList: wrap('adminList'),
+    adminCreate: wrap('adminCreate'),
+    adminUpdate: wrap('adminUpdate'),
+    adminDelete: wrap('adminDelete')
+  };
+}
+
+function runtimeMenuArticleHandler(): OperationHandler {
+  return async (c, next) => {
+    if (!c.env?.DB) throw new AppError('DEPENDENCY_TIMEOUT');
+    const service = createMenuService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() }
+    });
+    return createMenuArticleHandler(service)(c, next);
   };
 }
 
@@ -252,7 +290,9 @@ export const productionDeps: AppDeps = {
   },
   ssrHandlers: runtimeSsrHandlers(),
   seoHandlers: runtimeSeoHandlers(),
-  adminUiHandlers: createAdminUiHandlers()
+  adminUiHandlers: createAdminUiHandlers(),
+  menuHandlers: runtimeMenuHandlers(),
+  menuArticleHandler: runtimeMenuArticleHandler()
 };
 
 function createRuntimeApp(env: WorkerBindings | undefined) {
@@ -267,7 +307,9 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
       handlers: productionDeps.handlers,
       ssrHandlers: productionDeps.ssrHandlers,
       seoHandlers: productionDeps.seoHandlers,
-      adminUiHandlers: productionDeps.adminUiHandlers
+      adminUiHandlers: productionDeps.adminUiHandlers,
+      menuHandlers: productionDeps.menuHandlers,
+      menuArticleHandler: productionDeps.menuArticleHandler
     });
   }
   const serviceTokens = parseServiceTokens(env.SERVICE_TOKENS_JSON);
@@ -315,7 +357,9 @@ function createRuntimeApp(env: WorkerBindings | undefined) {
     },
     ssrHandlers: productionDeps.ssrHandlers,
     seoHandlers: productionDeps.seoHandlers,
-    adminUiHandlers: productionDeps.adminUiHandlers
+    adminUiHandlers: productionDeps.adminUiHandlers,
+    menuHandlers: productionDeps.menuHandlers,
+    menuArticleHandler: productionDeps.menuArticleHandler
   });
 }
 

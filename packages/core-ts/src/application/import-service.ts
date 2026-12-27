@@ -4,7 +4,7 @@ import type { Principal } from '../domain/principal.ts';
 import type { Clock, IdGenerator, R2BucketPort, SqlDatabase, SqlStatement } from '../ports/index.ts';
 import type { AtomicAssertion, BuildAuditInsertFn, RevisionMatchesFn, RunAtomicFn } from './admin-homepage.ts';
 import { constantTimeEqual, decodeUtf8, fromBase64Url, hmacSha256B64u, sha256Hex, toBase64Url } from './auth-crypto.ts';
-import { buildCsvV2Template, parseCsvV2, type ImportRowInput } from './csv-v2-parser.ts';
+import { assertSafeImportRow, buildCsvV2Template, parseCsvV2, type ImportRowInput } from './csv-v2-parser.ts';
 import { assertSafeRemoteUrl } from './ssrf-fetch.ts';
 
 export interface ImportBatchDto {
@@ -275,6 +275,7 @@ export function createImportService(deps: ImportServiceDeps): ImportService {
       const seenCodes = new Set<string>();
       const seenSlugs = new Set<string>();
       for (const r of rows) {
+        assertSafeImportRow(r);
         if (seenCodes.has(r.projectCode) || seenSlugs.has(r.slug)) throw new AppError('CSV_DUPLICATE_ROW');
         seenCodes.add(r.projectCode);
         seenSlugs.add(r.slug);
