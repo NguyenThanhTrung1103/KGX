@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "kgx-business-mvp",
   "version": "0.1.0",
   "private": true,
@@ -25,6 +25,7 @@
   "devDependencies": {
     "@types/node": "24.19.2",
     "miniflare": "4.20260730.0",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "wrangler": "4.116.0"
   }
 }
