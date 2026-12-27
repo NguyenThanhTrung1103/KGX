@@ -121,3 +121,86 @@ test('The process anchor targets only the timeline and custom steps keep their t
   assert.equal(illustrateStages(custom),custom.replace('<section ', '<section id="qua-trinh-thi-cong" '));
   assert.equal(illustrateStages('<section class="subpage-body section-dark" data-comparator="true">'),'<section class="subpage-body section-dark" data-comparator="true">');
 });
+
+test('Only A upgrades sizes for full-width cards, project covers and odd gallery plates', async () => {
+  const makeCard = id => `<article class="project-card span-6"><a href="/du-an/${id}"><div class="project-card-media"><img src="/media/${id}/w1600" sizes="(max-width: 768px) 100vw, 50vw"></div></a><div class="project-card-body"><h3>${id}</h3></div></article>`;
+  const makeFig = id => `<figure class="detail-gallery-figure"><a class="detail-gallery-item" href="/media/${id}/w2400"><img src="/media/${id}/w1600" sizes="(max-width: 768px) 100vw, 50vw"></a></figure>`;
+  const fixture = (galleryCount) =>
+    `<html><head></head><body>` +
+    `<div class="monograph-hero-plate"><img src="/media/cover/w1600" sizes="(max-width: 768px) 100vw, 50vw"></div>` +
+    `<div class="projects-grid">${[0, 1, 2, 3, 4].map(i => makeCard(`c${i}`)).join('')}</div>` +
+    `<div class="detail-gallery-grid">${Array.from({ length: galleryCount }, (_, i) => makeFig(`g${i}`)).join('')}</div>` +
+    `</body></html>`;
+
+  const sizesFor = (body, id) => body.match(new RegExp(`src="/media/${id}/w1600" sizes="([^"]+)"`))?.[1];
+
+  const oddA = await (await worker.fetch(new Request(host + '/?theme=a'), {
+    STAGING: { fetch: async () => new Response(fixture(3), { headers: { 'content-type': 'text/html' } }) }
+  })).text();
+  assert.equal(sizesFor(oddA, 'cover'), '100vw');
+  assert.equal(sizesFor(oddA, 'c0'), '100vw');
+  assert.equal(sizesFor(oddA, 'c1'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(oddA, 'c2'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(oddA, 'c3'), '100vw');
+  assert.equal(sizesFor(oddA, 'c4'), '100vw');
+  assert.equal(sizesFor(oddA, 'g0'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(oddA, 'g1'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(oddA, 'g2'), '100vw');
+
+  const evenA = await (await worker.fetch(new Request(host + '/?theme=a'), {
+    STAGING: { fetch: async () => new Response(fixture(4), { headers: { 'content-type': 'text/html' } }) }
+  })).text();
+  assert.equal(sizesFor(evenA, 'g3'), '(max-width: 768px) 100vw, 50vw');
+
+  const b = await (await worker.fetch(new Request(host + '/?theme=b'), {
+    STAGING: { fetch: async () => new Response(fixture(3), { headers: { 'content-type': 'text/html' } }) }
+  })).text();
+  assert.equal(sizesFor(b, 'cover'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(b, 'c0'), '(max-width: 768px) 100vw, 50vw');
+  assert.equal(sizesFor(b, 'g2'), '(max-width: 768px) 100vw, 50vw');
+});
+
+test('Header stays opaque without scroll-timeline motion, mobile hero drops seam, odd gallery uses 16/9 on desktop', async () => {
+  const { immersive } = await import('../src/immersive.mjs');
+  const css = immersive(html);
+  assert.match(css, /\.site-header\s*\{[^}]*background:\s*var\(--kgx-dark-bg\)/);
+  assert.doesNotMatch(css, /\.site-header\s*\{[^}]*var\(--kgx-dark-scrim\)/);
+  const motionStart = css.indexOf('@media (prefers-reduced-motion: no-preference)');
+  const scrollAnimStart = css.indexOf('@supports (animation-timeline: scroll())');
+  assert.ok(motionStart !== -1 && scrollAnimStart > motionStart, 'scroll-timeline header animation must be inside prefers-reduced-motion: no-preference');
+  assert.match(css, /@media \(max-width: 768px\)[\s\S]*?\.hero-img-frame::before,\.hero-grid::after\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(css, /@media \(min-width: 769px\)[\s\S]*?\.detail-gallery-figure:last-child:nth-child\(odd\)\s+\.detail-gallery-item\s*\{\s*aspect-ratio:\s*16\s*\/\s*9;\s*\}/);
+  assert.match(immersive(html, { processPhoto: 'https://evil.example/x.jpg' }), /--process-photo:\s*none/);
+});
+
+test('Subpages with construction timeline share the second homepage slide as --process-photo', async () => {
+  const { resetProcessPhotoCache } = await import('../src/worker.mjs');
+  resetProcessPhotoCache();
+  const homePage = '<html><head></head><body>' +
+    '<div data-hero-slide-panel="0"><img src="/media/aaaa1111/w1600"></div>' +
+    '<div data-hero-slide-panel="1" hidden><img src="/media/bbbb2222/w1600"></div>' +
+    '</body></html>';
+  const aboutPage = '<html><head></head><body><section class="subpage-body section-dark"><div class="container"><div class="factory-header-grid">Process</div></div></section></body></html>';
+  const servicesPage = '<html><head></head><body><img src="/media/cccc3333/w1600"><section class="subpage-body section-dark"><div class="container"><div class="factory-header-grid">Process</div></div></section></body></html>';
+
+  let homeFetches = 0;
+  const subEnv = {
+    STAGING: {
+      fetch: async req => {
+        const p = new URL(req.url).pathname;
+        if (p === '/') { homeFetches += 1; return new Response(homePage, { headers: { 'content-type': 'text/html' } }); }
+        if (p === '/gioi-thieu') return new Response(aboutPage, { headers: { 'content-type': 'text/html' } });
+        if (p === '/dich-vu') return new Response(servicesPage, { headers: { 'content-type': 'text/html' } });
+        return new Response('', { status: 404 });
+      }
+    }
+  };
+
+  const aboutBody = await (await worker.fetch(new Request(host + '/gioi-thieu?theme=a'), subEnv)).text();
+  assert.match(aboutBody, /--process-photo:\s*url\("\/media\/bbbb2222\/w1600"\)/);
+  assert.equal(homeFetches, 1);
+
+  const servicesBody = await (await worker.fetch(new Request(host + '/dich-vu?theme=a'), subEnv)).text();
+  assert.match(servicesBody, /--process-photo:\s*url\("\/media\/bbbb2222\/w1600"\)/);
+  assert.equal(homeFetches, 1, 'should reuse cached process photo without refetching homepage');
+});

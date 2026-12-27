@@ -134,3 +134,9 @@ test('visitors can message on Zalo and open gallery photos uncropped', async () 
   for (const path of ['/', '/lien-he', '/du-an/nha-pho']) assert.ok((await get(path)).includes(zalo), path);
   assert.ok((await get('/du-an/nha-pho')).includes('<a class="detail-gallery-item" href="/media/c" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ: Hố móng">'));
 });
+
+test('desktop dropdown script closes open submenu on Escape and restores focus', async () => {
+  const html = await get('/');
+  assert.match(html, /document\.addEventListener\('keydown',\s*function\(event\)\{\s*if \(event\.key !== 'Escape'\) return;\s*var openToggle = document\.querySelector\('\.nav-toggle\[aria-expanded="true"\]'\);/);
+  assert.match(html, /panel\.setAttribute\('hidden', ''\);\s*openToggle\.setAttribute\('aria-expanded', 'false'\);\s*openToggle\.focus\(\);/);
+});

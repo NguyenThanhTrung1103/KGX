@@ -1,8 +1,16 @@
 // The public renderer owns the controls, captions, content and active slide.
 // Derive only decorative backgrounds from its existing, same-origin assets.
-export function immersive(page) {
+const MEDIA_PATH = /^\/media\/[a-f0-9-]+\/w\d+$/;
+const SLIDE_IMG_RE = /data-hero-slide-panel="\d+"[^>]*><img src="(\/media\/[a-f0-9-]+\/w\d+)"/g;
+
+export function extractProcessPhoto(page) {
+  const slides = [...page.matchAll(SLIDE_IMG_RE)];
+  return slides[1]?.[1] || null;
+}
+
+export function immersive(page, options = {}) {
   const fallback = page.match(/<img src="(\/media\/[a-f0-9-]+\/w\d+)"/)?.[1];
-  const slides = [...page.matchAll(/data-hero-slide-panel="\d+"[^>]*><img src="(\/media\/[a-f0-9-]+\/w\d+)"/g)];
+  const slides = [...page.matchAll(SLIDE_IMG_RE)];
   const panes = slides.length < 3 ? '' : slides.map((_, index) => `
     .hero-img-frame:has([data-hero-slide-panel="${index}"]:not([hidden])) {
       --next: url("${slides[(index + 1) % slides.length][1]}");
@@ -10,7 +18,10 @@ export function immersive(page) {
       --primary: 56%;
     }`).join('');
   const feature = slides.at(-1)?.[1] || fallback;
-  const processPhoto = slides[1]?.[1] || fallback;
+  const override = typeof options.processPhoto === 'string' && MEDIA_PATH.test(options.processPhoto)
+    ? options.processPhoto
+    : null;
+  const processPhoto = slides[1]?.[1] || override || fallback;
   return `:root { --process-photo: ${processPhoto ? 'url("' + processPhoto + '")' : 'none'}; --detail: ${feature ? 'url("' + feature + '")' : 'none'}; }` + panes + layout;
 }
 
@@ -19,17 +30,13 @@ const layout = `
 :root { --kgx-dark-grid-line: rgba(244,241,234,.04); --gutter: max(5vw, (100vw - var(--container-max)) / 2 + 44px); }
 .site-header {
   margin-bottom: calc(-1 * var(--header-height));
-  background: var(--kgx-dark-scrim); backdrop-filter: none;
+  background: var(--kgx-dark-bg); backdrop-filter: none;
 }
 .header-inner { border-color: var(--kgx-dark-line); }
 .brand-logo { filter: brightness(0) invert(1); }
 .header-inner .nav-link, .header-inner .mobile-menu-btn { color: var(--kgx-paper); }
 .header-inner .mobile-menu-btn { border-color: var(--kgx-dark-border-soft); }
 .header-inner .nav-link:is(:hover,[aria-current=page],[aria-expanded=true]) { border-color: var(--kgx-dark-accent); }
-@supports (animation-timeline: scroll()) {
-  .site-header { animation: bar linear both; animation-timeline: scroll(root); animation-range: 0px 120px; }
-  @keyframes bar { from { background-color: transparent; } to { background-color: var(--kgx-dark-bg); } }
-}
 .hero-section, #cong-trinh, .section-limestone {
   background: var(--kgx-dark-deep); color: var(--kgx-paper);
   border-color: var(--kgx-dark-line);
@@ -223,6 +230,7 @@ const layout = `
 }
 @media (max-width: 768px) {
   :root { --gutter: 18px; }
+  .hero-img-frame::before,.hero-grid::after { display: none; }
   .hero-title { font-size: clamp(2.45rem,11vw,4rem); line-height: 1.08; }
   .hero-lead { margin-top: 18px; line-height: 1.6; }
   .hero-cta-group { gap: 8px 18px; margin-top: 22px; }
@@ -260,6 +268,10 @@ const layout = `
   .hero-lead { font-size: 14.5px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .site-header { animation: bar linear both; animation-timeline: scroll(root); animation-range: 0px 120px; }
+    @keyframes bar { from { background-color: transparent; } to { background-color: var(--kgx-dark-bg); } }
+  }
   .hero-slide-panel:not([hidden]) img,.services-preview-frame:not([hidden]) img { animation: settle 1.45s var(--ease-architectural) both; }
   .hero-title,.hero-caption-text:not([hidden]) { animation: arrive .75s var(--ease-architectural) both; }
   @supports (animation-timeline: view()) {
@@ -373,6 +385,9 @@ body:not(:has(.hero-section)) .site-header {
 .monograph-spec-label { color: var(--kgx-dark-accent); }
 .detail-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 36px 24px; }
 .detail-gallery-figure:last-child:nth-child(odd) { grid-column: 1/-1; }
+@media (min-width: 769px) {
+  .detail-gallery-figure:last-child:nth-child(odd) .detail-gallery-item { aspect-ratio: 16 / 9; }
+}
 .detail-gallery-item img { transition: transform .7s var(--ease-architectural); }
 @media (prefers-reduced-motion:no-preference) {
   .monograph-hero-plate img { animation: settle 1.45s var(--ease-architectural) both; }

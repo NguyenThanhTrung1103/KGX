@@ -562,6 +562,16 @@ const CLIENT_ENHANCEMENT_JS = `
       });
     }
   });
+  document.addEventListener('keydown', function(event){
+    if (event.key !== 'Escape') return;
+    var openToggle = document.querySelector('.nav-toggle[aria-expanded="true"]');
+    if (!openToggle) return;
+    var targetId = openToggle.getAttribute('aria-controls');
+    var panel = targetId ? document.getElementById(targetId) : null;
+    if (panel) panel.setAttribute('hidden', '');
+    openToggle.setAttribute('aria-expanded', 'false');
+    openToggle.focus();
+  });
 
   var slideBtns = document.querySelectorAll('[data-hero-slide-btn]');
   if (slideBtns.length > 0) {
