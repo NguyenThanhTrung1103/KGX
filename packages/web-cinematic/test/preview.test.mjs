@@ -188,7 +188,11 @@ test('Subpages with construction timeline share the second homepage slide as --p
     STAGING: {
       fetch: async req => {
         const p = new URL(req.url).pathname;
-        if (p === '/') { homeFetches += 1; return new Response(homePage, { headers: { 'content-type': 'text/html' } }); }
+        if (p === '/') {
+          homeFetches += 1;
+          if (req.headers.get('cf-connecting-ip') !== '192.0.2.9') return new Response('', { status: 503 });
+          return new Response(homePage, { headers: { 'content-type': 'text/html' } });
+        }
         if (p === '/gioi-thieu') return new Response(aboutPage, { headers: { 'content-type': 'text/html' } });
         if (p === '/dich-vu') return new Response(servicesPage, { headers: { 'content-type': 'text/html' } });
         return new Response('', { status: 404 });
@@ -196,11 +200,11 @@ test('Subpages with construction timeline share the second homepage slide as --p
     }
   };
 
-  const aboutBody = await (await worker.fetch(new Request(host + '/gioi-thieu?theme=a'), subEnv)).text();
+  const aboutBody = await (await worker.fetch(new Request(host + '/gioi-thieu?theme=a', { headers: { 'CF-Connecting-IP': '192.0.2.9' } }), subEnv)).text();
   assert.match(aboutBody, /--process-photo:\s*url\("\/media\/bbbb2222\/w1600"\)/);
   assert.equal(homeFetches, 1);
 
-  const servicesBody = await (await worker.fetch(new Request(host + '/dich-vu?theme=a'), subEnv)).text();
+  const servicesBody = await (await worker.fetch(new Request(host + '/dich-vu?theme=a', { headers: { 'CF-Connecting-IP': '192.0.2.9' } }), subEnv)).text();
   assert.match(servicesBody, /--process-photo:\s*url\("\/media\/bbbb2222\/w1600"\)/);
   assert.equal(homeFetches, 1, 'should reuse cached process photo without refetching homepage');
 });

@@ -113,7 +113,10 @@ export default {
       }
       if (theme === 'a' && !home && response.ok && html.includes('factory-header-grid') && !cachedProcessPhoto) {
         try {
-          const homeRes = await env.STAGING.fetch(new Request(upstream + '/', { headers: { accept: 'text/html' } }));
+          const homeHeaders = new Headers({ accept: 'text/html' });
+          const clientIp = request.headers.get('cf-connecting-ip');
+          if (clientIp) homeHeaders.set('cf-connecting-ip', clientIp);
+          const homeRes = await env.STAGING.fetch(new Request(upstream + '/', { headers: homeHeaders }));
           if (homeRes.ok) {
             cachedProcessPhoto = extractProcessPhoto(await homeRes.text()) || cachedProcessPhoto;
           }
