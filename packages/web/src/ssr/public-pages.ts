@@ -210,6 +210,13 @@ img { display: block; max-width: 100%; height: auto; }
 .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(-135deg) translateY(-1px); }
 .nav-dropdown { position: absolute; top: calc(100% + 1px); left: 0; min-width: 264px; background: var(--kgx-vellum); border: 1px solid var(--kgx-line-strong); padding: 6px 0; z-index: 60; display: grid; }
 .nav-dropdown[hidden] { display: none; }
+.nav-dropdown a { max-width: 380px; line-height: 1.5; }
+.guide-list { list-style: none; margin: 0; padding: 0; }
+.guide-list li { padding: 24px 0; border-bottom: 1px solid var(--kgx-line); }
+.guide-list li:first-child { padding-top: 0; }
+.guide-list h2 { margin: 0 0 8px; }
+.guide-list a { color: inherit; text-decoration: none; }
+.guide-list a:hover { color: var(--kgx-green); }
 .nav-group:hover > .nav-dropdown, .nav-group:focus-within > .nav-dropdown { display: grid; }
 .nav-dropdown a { display: block; padding: 11px 18px; font-size: 13px; font-weight: 500; color: var(--kgx-ink); border-bottom: 1px solid var(--kgx-line-subtle); transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
 .nav-dropdown a:last-child { border-bottom: none; }
@@ -400,7 +407,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* Project Monograph Sub-page */
 .subpage-folio-bar { border-bottom: 1px solid var(--kgx-line); background: var(--kgx-vellum); }
-.subpage-folio-inner { min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; }
+.subpage-folio-inner { min-height: 54px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding-top: 10px; padding-bottom: 10px; }
 .subpage-back-btn { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--kgx-ink); }
 .subpage-back-btn:hover { color: var(--kgx-green); }
 .subpage-breadcrumb { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kgx-green); }
@@ -424,7 +431,10 @@ img { display: block; max-width: 100%; height: auto; }
 .essay-h3 { font-size: 19px; font-weight: 600; margin: 20px 0 10px; }
 .essay-p { margin: 0 0 16px; color: var(--kgx-ink); line-height: 1.78; }
 .essay-list { margin: 0 0 18px; padding-left: 20px; color: var(--kgx-ink); }
-.monograph-aside-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 28px; display: flex; flex-direction: column; gap: 18px; }
+.monograph-aside-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 28px; display: flex; flex-direction: column; gap: 18px; align-self: start; }
+.aside-phone { font-weight: 600; color: var(--kgx-green); }
+.show-all-row { display: flex; justify-content: center; margin-top: 48px; }
+.services-preview-frame img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Footer */
 .site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
@@ -459,7 +469,10 @@ img { display: block; max-width: 100%; height: auto; }
   .materials-strip { grid-template-columns: repeat(2, 1fr); }
   .material-cell { padding: 20px 16px; border-bottom: 1px solid var(--kgx-dark-line); }
   .monograph-spec-strip { grid-template-columns: repeat(2, 1fr); }
-  .monograph-spec-cell { padding: 14px 12px; border-bottom: 1px solid var(--kgx-line); }
+  .monograph-spec-cell, .monograph-spec-cell:last-child { padding: 14px 12px; border-bottom: 1px solid var(--kgx-line); }
+  .monograph-spec-cell:nth-child(odd) { padding-left: 0; }
+  .monograph-spec-cell:nth-child(even) { border-right: none; padding-right: 0; }
+  .monograph-spec-strip { border-bottom: none; }
 }
 @media (max-width: 768px) {
   .container { padding: 0 18px; }
@@ -541,7 +554,7 @@ const CLIENT_ENHANCEMENT_JS = `
   if (svcItems.length > 0) {
     var svcCap = document.getElementById('kgxSvcCaption');
     var svcSub = document.getElementById('kgxSvcSubText');
-    svcItems.forEach(function(item){
+    svcItems.forEach(function(item, itemIdx){
       var trig = item.querySelector('.service-trigger');
       if (!trig) return;
       trig.addEventListener('click', function(){
@@ -552,6 +565,10 @@ const CLIENT_ENHANCEMENT_JS = `
           if (t) t.setAttribute('aria-expanded', active ? 'true' : 'false');
           var ic = other.querySelector('.service-icon');
           if (ic) ic.textContent = active ? '−' : '+';
+        });
+        document.querySelectorAll('[data-svc-photo]').forEach(function(ph){
+          if (ph.getAttribute('data-svc-photo') === String(itemIdx)) ph.removeAttribute('hidden');
+          else ph.setAttribute('hidden', '');
         });
         if (svcCap) svcCap.textContent = item.getAttribute('data-svc-title') || '';
         if (svcSub) svcSub.textContent = item.getAttribute('data-svc-desc') || '';
@@ -602,10 +619,11 @@ const CLIENT_ENHANCEMENT_JS = `
       var svc = String(fd.get('interestedService') || '').trim();
       var message = String(fd.get('message') || '').trim();
       var website = String(fd.get('website') || '');
-      if (!name || phone.length < 8) {
+      var digits = phone.replace(/[^0-9]/g, '');
+      if (!name || digits.length < 9 || digits.length > 15 || /[^0-9+().\\s-]/.test(phone)) {
         if (banner) {
           banner.className = 'status-banner visible error';
-          banner.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ (tối thiểu 8 ký tự).';
+          banner.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ, ví dụ 0901 234 567.';
         }
         return;
       }
@@ -630,19 +648,19 @@ const CLIENT_ENHANCEMENT_JS = `
           form.reset();
           if (banner) {
             banner.className = 'status-banner visible success';
-            banner.textContent = 'Đã tiếp nhận yêu cầu tư vấn. Kiến trúc sư Không Gian Xanh sẽ liên hệ trong vòng 24 giờ.';
+            banner.textContent = 'Đã tiếp nhận yêu cầu tư vấn. Không Gian Xanh sẽ liên hệ lại với bạn qua số điện thoại đã để lại.';
           }
         } else {
           var errData = await res.json().catch(function(){ return null; });
           if (banner) {
             banner.className = 'status-banner visible error';
-            banner.textContent = (errData && errData.detail) ? String(errData.detail) : 'Không thể gửi yêu cầu lúc này. Vui lòng gọi trực tiếp hotline.';
+            banner.textContent = (errData && errData.error && errData.error.message) ? String(errData.error.message) + ' Bạn cũng có thể gọi 0937 177 792.' : 'Không thể gửi yêu cầu lúc này. Vui lòng gọi 0937 177 792.';
           }
         }
       } catch (_err) {
         if (banner) {
           banner.className = 'status-banner visible error';
-          banner.textContent = 'Lỗi kết nối mạng. Vui lòng thử lại hoặc liên hệ qua hotline.';
+          banner.textContent = 'Lỗi kết nối mạng. Vui lòng thử lại hoặc gọi 0937 177 792.';
         }
       } finally {
         if (btn) btn.removeAttribute('disabled');
@@ -664,40 +682,21 @@ const COMPANY = {
   email: 'khonggianxanh7879@gmail.com'
 } as const;
 
-const DEFAULT_MENU_GROUPS: { title: string; slug: string; children: { title: string; slug: string; href?: string }[] }[] = [
+const DEFAULT_MENU_GROUPS: { title: string; slug: string; href?: string; children: { title: string; slug: string; href?: string }[] }[] = [
+  { title: 'Trang chủ', slug: 'trang-chu', href: '/', children: [] },
+  { title: 'Giới thiệu', slug: 'gioi-thieu', href: '/gioi-thieu', children: [] },
+  { title: 'Dịch vụ', slug: 'dich-vu', href: '/dich-vu', children: [] },
   {
-    title: 'Dịch Vụ',
-    slug: 'dich-vu-nhom',
+    title: 'Công trình',
+    slug: 'cong-trinh',
     children: [
-      { title: 'Thiết Kế & Thi Công Kiến Trúc', slug: 'thiet-ke-thi-cong-kien-truc' },
-      { title: 'Thiết Kế & Thi Công Xây Dựng', slug: 'thiet-ke-thi-cong-xay-dung' }
+      { title: 'Tất cả công trình', slug: 'tat-ca', href: '/?xem=tat-ca#cong-trinh' },
+      { title: 'Thiết kế kiến trúc', slug: 'du-an-thiet-ke-kien-truc', href: '/?service=thiet-ke-kien-truc#cong-trinh' },
+      { title: 'Thiết kế nội thất', slug: 'du-an-thiet-ke-noi-that', href: '/?service=thiet-ke-noi-that#cong-trinh' },
+      { title: 'Thi công & hoàn thiện', slug: 'du-an-thi-cong', href: '/?service=thi-cong#cong-trinh' }
     ]
   },
-  {
-    title: 'Dự Án',
-    slug: 'du-an-nhom',
-    children: [
-      { title: 'Thiết Kế Kiến Trúc', slug: 'du-an-thiet-ke-kien-truc', href: '/?service=thiet-ke-kien-truc#cong-trinh' },
-      { title: 'Thiết Kế Nội Thất', slug: 'du-an-thiet-ke-noi-that', href: '/?service=thiet-ke-noi-that#cong-trinh' },
-      { title: 'Thi Công & Hoàn Thiện', slug: 'du-an-thi-cong-hoan-thien', href: '/?service=thi-cong#cong-trinh' }
-    ]
-  },
-  {
-    title: 'Tin Tức',
-    slug: 'tin-tuc-nhom',
-    children: [
-      { title: 'Góc Nhìn Gia Chủ', slug: 'goc-nhin-gia-chu' },
-      { title: 'Cẩm Nang Xây Nhà', slug: 'cam-nang-xay-nha' }
-    ]
-  },
-  {
-    title: 'Hồ Sơ & Báo Giá',
-    slug: 'ho-so-bao-gia-nhom',
-    children: [
-      { title: 'Tư Vấn & Báo Giá Thiết Kế', slug: 'tu-van-bao-gia-thiet-ke' },
-      { title: 'Tư Vấn & Báo Giá Thi Công', slug: 'tu-van-bao-gia-thi-cong' }
-    ]
-  }
+  { title: 'Liên hệ', slug: 'lien-he', href: '/lien-he', children: [] }
 ];
 
 function menuHref(item: { slug: string; targetUrl?: string | null; href?: string }): string {
@@ -734,6 +733,8 @@ function renderMarkdownArticle(raw: string): string {
   return parts.join('');
 }
 
+const FAVICON = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" fill="#236130"/><path fill="#fff" d="M5 26V14l4-2v14zM11 26V8l5-3v21zM18 26V10l4 2v14zM24 26V15l3 2v9z"/></svg>')}`;
+
 function renderShell(params: {
   title: string;
   description: string;
@@ -743,15 +744,20 @@ function renderShell(params: {
   body: string;
   nonce: string;
   menus?: SiteMenuGroupDto[];
+  image?: PublicMediaDto | undefined;
 }): string {
-  const groups = params.menus && params.menus.length > 0
-    ? params.menus.map(g => ({
-        title: g.title,
-        slug: g.slug,
-        targetUrl: g.targetUrl,
-        children: g.children.map(ch => ({ title: ch.title, slug: ch.slug, targetUrl: ch.targetUrl }))
-      }))
-    : DEFAULT_MENU_GROUPS;
+  // Chuyên mục do quản trị viên đăng được thêm vào menu chính, ngay trước Liên hệ; trùng slug thì thay mục mặc định.
+  const custom = (params.menus ?? []).map(g => ({
+    title: g.title,
+    slug: g.slug,
+    targetUrl: g.targetUrl,
+    children: g.children.map(ch => ({ title: ch.title, slug: ch.slug, targetUrl: ch.targetUrl }))
+  }));
+  const extra = custom.filter(g => !DEFAULT_MENU_GROUPS.some(d => d.slug === g.slug));
+  const groups = DEFAULT_MENU_GROUPS.flatMap(d => {
+    const item = custom.find(g => g.slug === d.slug) ?? d;
+    return d.slug === 'lien-he' ? [...extra, item] : [item];
+  });
 
   const navHtml = groups
     .map((group, idx) => {
@@ -788,6 +794,7 @@ function renderShell(params: {
     .join('');
 
   const canonicalUrl = `${params.origin}${params.canonicalPath}`;
+  const shareImage = preferredVariant(params.image);
   return `<!doctype html>
 <html lang="vi">
 <head>
@@ -800,6 +807,13 @@ function renderShell(params: {
   <meta property="og:title" content="${esc(params.title)}" />
   <meta property="og:description" content="${esc(params.description)}" />
   <meta property="og:url" content="${esc(canonicalUrl)}" />
+  <meta property="og:site_name" content="Không Gian Xanh" />
+  <meta property="og:locale" content="vi_VN" />${shareImage ? `
+  <meta property="og:image" content="${esc(new URL(shareImage.url, params.origin).href)}" />
+  <meta property="og:image:width" content="${shareImage.width}" />
+  <meta property="og:image:height" content="${shareImage.height}" />
+  <meta name="twitter:card" content="summary_large_image" />` : ''}
+  <link rel="icon" href="${FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
@@ -831,10 +845,10 @@ function renderShell(params: {
           <p class="footer-desc">${esc(COMPANY.legalName)}. Thiết kế, giám sát và thi công nhà ở tại Nha Trang, Khánh Hòa.</p>
         </div>
         <div>
-          <span class="footer-col-title">Danh mục Chuyên môn</span>
+          <span class="footer-col-title">Không Gian Xanh</span>
           <ul class="footer-links">
-            <li><a href="/#cong-trinh">Hồ sơ công trình tiêu biểu</a></li>
-            <li><a href="/dich-vu">Thiết kế Kiến trúc &amp; Nội thất</a></li>
+            <li><a href="/">Trang chủ</a></li>
+            <li><a href="/dich-vu">Dịch vụ thiết kế &amp; thi công</a></li>
             <li><a href="/gioi-thieu">Giới thiệu công ty</a></li>
             <li><a href="/lien-he">Liên hệ đặt lịch tư vấn</a></li>
           </ul>
@@ -848,9 +862,12 @@ function renderShell(params: {
           </ul>
         </div>
         <div>
-          <span class="footer-col-title">Hệ thống Quản trị</span>
+          <span class="footer-col-title">Công trình</span>
           <ul class="footer-links">
-            <li><a href="/admin">Không gian Quản trị Atelier</a></li>
+            <li><a href="/?xem=tat-ca#cong-trinh">Tất cả công trình</a></li>
+            <li><a href="/?service=thi-cong#cong-trinh">Thi công &amp; hoàn thiện</a></li>
+            <li><a href="/?service=thiet-ke-kien-truc#cong-trinh">Thiết kế kiến trúc</a></li>
+            <li><a href="/?service=thiet-ke-noi-that#cong-trinh">Thiết kế nội thất</a></li>
           </ul>
         </div>
       </div>
@@ -895,11 +912,11 @@ function renderProjectCard(
     </a>
     <div class="project-card-body">
       <div class="project-meta-line">
-        <span>${esc(p.projectCode)}${servicesText ? ` · ${esc(servicesText)}` : ''}</span>
+        <span>${esc(servicesText || p.category.label)}</span>
       </div>
       <${headingTag} class="project-card-title"><a href="${href}">${esc(p.title)}</a></${headingTag}>
       <p class="project-card-summary">${esc(p.summary)}</p>
-      <a class="project-detail-trigger" href="${href}">Xem hồ sơ công trình &rarr;</a>
+      <a class="project-detail-trigger" href="${href}">Xem công trình &rarr;</a>
     </div>
   </article>`;
 }
@@ -919,7 +936,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
   const offices = rawOffices.length > 0
     ? rawOffices
     : [
-        { name: 'Văn phòng Nha Trang', address: COMPANY.officeAddress, phone: '', mapUrl: null }
+        { name: 'Văn phòng Nha Trang', address: COMPANY.officeAddress, phone: '', mapUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(COMPANY.officeAddress)}` }
       ];
 
   const officesHtml = offices
@@ -967,17 +984,17 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
             <div class="form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="kgxName">Họ và tên Gia chủ *</label>
-                <input class="field-input" id="kgxName" name="name" required maxlength="120" placeholder="Nguyễn Minh Quân" />
+                <input class="field-input" id="kgxName" name="name" required autocomplete="name" maxlength="120" placeholder="Ví dụ: Nguyễn Văn An" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxPhone">Số điện thoại liên hệ *</label>
-                <input class="field-input tabular-nums" id="kgxPhone" name="phone" required maxlength="32" placeholder="0909 888 234" />
+                <input class="field-input tabular-nums" id="kgxPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" placeholder="Ví dụ: 0901 234 567" />
               </div>
             </div>
             <div class="form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="kgxEmail">Địa chỉ Email</label>
-                <input class="field-input" id="kgxEmail" name="email" type="email" maxlength="254" placeholder="minhquan@domain.com" />
+                <input class="field-input" id="kgxEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Không bắt buộc" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxRegion">Khu vực công trình</label>
@@ -1013,7 +1030,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
   </section>`;
 }
 
-function renderServicesSection(services: Record<string, unknown>, isSubpage: boolean): string {
+function renderServicesSection(services: Record<string, unknown>, isSubpage: boolean, projects: ProjectCardDto[] = []): string {
   const rawItems = Array.isArray(services.items)
     ? (services.items as { title?: string; description?: string }[])
     : [];
@@ -1034,10 +1051,19 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
         }
       ];
 
+  // Ảnh công trình thật theo thứ tự ba dịch vụ mặc định; ưu tiên ảnh khác nhau cho từng dịch vụ.
+  const used = new Set<string>();
+  const photos = ['thiet-ke-kien-truc', 'thiet-ke-noi-that', 'thi-cong'].map((code, idx) => {
+    if (idx >= items.length) return undefined;
+    const matches = projects.filter(p => p.cover && (p.services as readonly string[]).includes(code));
+    const pick = matches.find(p => p.services.length === 1 && !used.has(p.slug)) ?? matches.find(p => !used.has(p.slug)) ?? matches[0];
+    if (pick) used.add(pick.slug);
+    return pick?.cover ?? undefined;
+  });
   const first = items[0]!;
   const headingHtml = isSubpage
-    ? `<h1 class="monograph-title">${esc(services.title ?? 'Một đầu mối chịu trách nhiệm xuyên suốt.')}</h1>`
-    : `<h2 class="section-heading">${esc(services.title ?? 'Một đầu mối chịu trách nhiệm xuyên suốt.')}</h2>`;
+    ? `<h1 class="monograph-title">${esc(services.title ?? 'Một đầu mối, từ bản vẽ đến ngày nhận nhà')}</h1>`
+    : `<h2 class="section-heading">${esc(services.title ?? 'Một đầu mối, từ bản vẽ đến ngày nhận nhà')}</h2>`;
 
   const listHtml = items
     .map((it, idx) => {
@@ -1061,11 +1087,11 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
     <div class="container">
       <div class="services-layout">
         <div>
-          <span class="section-eyebrow">Năng lực Thực hành Chuyên sâu</span>
+          <span class="section-eyebrow">Dịch vụ</span>
           ${headingHtml}
           <p class="section-lead">${esc(services.description ?? 'Người thiết kế và đội thi công làm việc cùng nhau từ đầu, giúp gia chủ chỉ cần trao đổi với một đơn vị trong suốt quá trình xây nhà.')}</p>
           <div class="services-sticky-card">
-            <div class="services-preview-frame">${placeholderPlate(String(first.title ?? 'Chuyên môn Không Gian Xanh'))}</div>
+            ${items.map((it, idx) => `<div class="services-preview-frame" data-svc-photo="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(photos[idx]) || placeholderPlate(String(it.title ?? 'Dịch vụ'))}</div>`).join('')}
             <div class="services-preview-caption">
               <span id="kgxSvcCaption" class="services-preview-code">${esc(first.title ?? 'Thiết kế Kiến trúc')}</span>
               <p id="kgxSvcSubText">${esc(first.description ?? '')}</p>
@@ -1202,10 +1228,12 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const url = new URL(c.req.url);
       const category = url.searchParams.get('category') || undefined;
       const serviceFilter = url.searchParams.get('service') || undefined;
-      const [hp, cats, list, menus] = await Promise.all([
+      const showAll = url.searchParams.get('xem') === 'tat-ca';
+      const [hp, cats, list, all, menus] = await Promise.all([
         service.getHomepage(),
         service.listCategories(),
-        service.listPublicProjects({ limit: 12, ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}) }),
+        service.listPublicProjects({ limit: showAll ? 100 : 12, ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}) }),
+        service.listPublicProjects({ limit: 100 }),
         loadMenus()
       ]);
       const secs = sectionMap(hp.sections);
@@ -1215,7 +1243,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const factory = secs.factory ?? {};
       const contact = secs.contact ?? {};
 
-      const heroProjects = hp.featuredProjects.length > 0 ? hp.featuredProjects.slice(0, 4) : list.items.slice(0, 4);
+      const heroProjects = hp.featuredProjects.length > 0 ? hp.featuredProjects.slice(0, 4) : all.items.slice(0, 4);
       const rawPillars = Array.isArray(hero.pillars)
         ? (hero.pillars as { label?: string; value?: string; sub?: string }[])
         : [];
@@ -1238,9 +1266,9 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             const svcs = p.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
             return `<div class="hero-caption-text" data-hero-caption-panel="${idx}"${idx === 0 ? '' : ' hidden'}>
               <div class="hero-caption-meta">
-                <span class="hero-caption-code">HỒ SƠ ${esc(p.projectCode)}</span>
+                <span class="hero-caption-code">${esc(p.category.label)}</span>${svcs ? `
                 <span aria-hidden="true">—</span>
-                <span>${esc(p.category.label)}${svcs ? ` · ${esc(svcs)}` : ''}</span>
+                <span>${esc(svcs)}</span>` : ''}
               </div>
               <a class="hero-caption-title" href="/du-an/${esc(p.slug)}">${esc(p.title)}</a>
             </div>`;
@@ -1260,7 +1288,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
 
       const filterChips = [
         `<a class="filter-chip" href="/#cong-trinh"${!category && !serviceFilter ? ' aria-current="true"' : ''}>Tất cả</a>`,
-        ...cats.items.map(cat =>
+        ...cats.items.filter(cat => all.nextCursor || cat.code === category || all.items.some(p => p.category.code === cat.code)).map(cat =>
           `<a class="filter-chip" href="/?category=${encodeURIComponent(cat.code)}#cong-trinh"${category === cat.code ? ' aria-current="true"' : ''}>${esc(cat.label)}</a>`
         )
       ].join('');
@@ -1268,6 +1296,13 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const cardsHtml = list.items.length > 0
         ? `<div class="projects-grid">${list.items.map((p, idx) => renderProjectCard(p, idx, false, 'h3')).join('')}</div>`
         : `<div class="empty-state"><p>Chưa có công trình phù hợp bộ lọc hiện tại.</p><a class="btn-secondary" href="/#cong-trinh">Xem tất cả công trình</a></div>`;
+
+      const allParams = new URLSearchParams({ ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}), xem: 'tat-ca' });
+      const showAllHtml = list.nextCursor && !showAll
+        ? `<div class="show-all-row"><a class="btn-secondary" href="/?${esc(allParams.toString())}#cong-trinh">Xem tất cả công trình</a></div>`
+        : '';
+      const serviceLabel = serviceFilter ? (SERVICE_LABELS as Record<string, string>)[serviceFilter] : undefined;
+      const listHeading = serviceLabel ? `Công trình: ${serviceLabel}` : 'Công trình thiết kế & thi công';
 
       const heroTitle = String(hero.title ?? 'Thiết kế và xây nhà phù hợp với khí hậu Nha Trang');
       const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) đồng hành cùng gia chủ từ bản vẽ đầu tiên, qua từng giai đoạn thi công, đến ngày nhận nhà.');
@@ -1309,15 +1344,16 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
           <div class="container">
             <div class="portfolio-toolbar">
               <div>
-                <span class="section-eyebrow">Danh mục Hồ sơ Công trình</span>
-                <h2 class="section-heading">Tuyển tập dự án thiết kế &amp; thi công</h2>
+                <span class="section-eyebrow">Công trình</span>
+                <h2 class="section-heading">${esc(listHeading)}</h2>
               </div>
               <div class="filter-bar" role="navigation" aria-label="Lọc công trình theo danh mục">${filterChips}</div>
             </div>
             ${cardsHtml}
+            ${showAllHtml}
           </div>
         </section>
-        ${renderServicesSection(services, false)}
+        ${renderServicesSection(services, false, all.items)}
         ${renderAboutSection(about, false)}
         ${renderFactorySection(factory, false)}
         ${renderContactSection(contact, false)}`;
@@ -1327,6 +1363,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         title: `${String(hero.title ?? 'Không Gian Xanh — Kiến trúc, Xây dựng & Nội thất')}`,
         description: heroDesc,
         canonicalPath: '/',
+        image: heroProjects[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/',
         body,
@@ -1360,16 +1397,17 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
     '/dich-vu': async c => {
       const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
+      const [hp, menus, list] = await Promise.all([service.getHomepage(), loadMenus(), service.listPublicProjects({ limit: 100 })]);
       const secs = sectionMap(hp.sections);
       const services = secs.services ?? {};
       const svcDesc = String(services.description ?? 'Dịch vụ thiết kế kiến trúc, nội thất và thi công.');
-      const body = renderServicesSection(services, true);
+      const body = `${renderServicesSection(services, true, list.items)}${renderFactorySection(secs.factory ?? {}, false)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
         title: 'Dịch vụ — Không Gian Xanh',
         description: svcDesc,
         canonicalPath: '/dich-vu',
+        image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/dich-vu',
         body,
@@ -1430,7 +1468,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
               <h2 class="section-heading" style="margin-bottom:28px;">Trước &amp; Sau cải tạo</h2>
               <div class="comparator-frame-wrap">
                 <div class="comparator-top-caption">
-                  <span>Hồ sơ đối chiếu thực tế — ${esc(project.projectCode)}</span>
+                  <span>Hình ảnh đối chiếu thực tế</span>
                   <span>Kéo thanh trượt hoặc dùng phím mũi tên</span>
                 </div>
                 <div class="comparator-stage">
@@ -1463,7 +1501,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         <div class="subpage-folio-bar">
           <div class="container subpage-folio-inner">
             <a class="subpage-back-btn" href="/#cong-trinh">&larr; Quay lại Danh mục Công trình</a>
-            <span class="subpage-breadcrumb">Hồ sơ ${esc(project.projectCode)} · ${esc(project.category.label)}</span>
+            <span class="subpage-breadcrumb">${esc(project.category.label)}</span>
           </div>
         </div>
         <section class="subpage-body">
@@ -1489,7 +1527,8 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
                 <p class="essay-p" style="margin:0;">Chia sẻ diện tích đất, số tầng và nhu cầu của gia đình để được tư vấn phương án phù hợp.</p>
                 ${project.climateConcept ? `<div><strong>Giải pháp khí hậu:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.climateConcept)}</p></div>` : ''}
                 ${materialsArr.length > 0 ? `<div><strong>Vật liệu chủ đạo:</strong><ul class="essay-list" style="margin-top:6px;">${materialsArr.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
-                <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn công trình tương tự</a>
+                <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
+                <p class="essay-p" style="margin:0;">Hoặc gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a></p>
               </aside>
             </div>
           </div>
@@ -1502,6 +1541,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         title: project.seoTitle ?? `${project.title} — Không Gian Xanh`,
         description: project.seoDescription ?? project.summary,
         canonicalPath: `/du-an/${encodeURIComponent(project.slug)}`,
+        image: cover?.asset,
         origin: url.origin,
         activePath: '/#cong-trinh',
         body,
@@ -1524,8 +1564,11 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
     if (!detail) throw new AppError('NOT_FOUND');
 
     const { item, parent, siblings } = detail;
-    const articleHtml = renderMarkdownArticle(item.articleBody) || `<p class="essay-p">${esc(item.summary || 'Nội dung chuyên mục đang được cập nhật.')}</p>`;
-    const siblingListHtml = siblings.length > 0
+    const isIndex = !parent && !item.articleBody.trim() && siblings.length > 0;
+    const articleHtml = isIndex
+      ? `<ul class="guide-list">${siblings.map(s => `<li><h2 class="essay-h3"><a href="${esc(menuHref(s))}">${esc(s.title)}</a></h2><p class="essay-p">${esc(s.summary)}</p></li>`).join('')}</ul>`
+      : renderMarkdownArticle(item.articleBody) || `<p class="essay-p">${esc(item.summary || 'Nội dung chuyên mục đang được cập nhật.')}</p>`;
+    const siblingListHtml = siblings.length > 0 && !isIndex
       ? `<ul class="sibling-nav-list">${siblings.map(s => {
           const href = menuHref(s);
           const current = s.slug === item.slug ? ' aria-current="page"' : '';
@@ -1536,8 +1579,8 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
     const body = `
       <div class="subpage-folio-bar">
         <div class="container subpage-folio-inner">
-          <a class="subpage-back-btn" href="/">&larr; Quay lại Trang chủ</a>
-          <span class="subpage-breadcrumb">${parent ? `${esc(parent.title)} · ` : ''}${esc(item.title)}</span>
+          ${parent ? `<a class="subpage-back-btn" href="${esc(menuHref(parent))}">&larr; ${esc(parent.title)}</a>` : '<a class="subpage-back-btn" href="/">&larr; Quay lại Trang chủ</a>'}
+          <span class="subpage-breadcrumb">${esc(parent?.title ?? item.title)}</span>
         </div>
       </div>
       <section class="subpage-body">
@@ -1554,7 +1597,7 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
             <aside class="monograph-aside-card">
               <span class="section-eyebrow" style="margin-bottom:0;">${esc(parent?.title ?? 'Danh mục liên quan')}</span>
               ${siblingListHtml}
-              <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn cùng Kiến trúc sư</a>
+              <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
             </aside>
           </div>
         </div>
@@ -1599,4 +1642,30 @@ export function createSeoHandlers(service: PublicReadService): { robots: Operati
       return new Response(xml, { status: 200, headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
     }
   };
+}
+
+const ERROR_COPY: Record<number, { title: string; text: string }> = {
+  404: { title: 'Không tìm thấy trang này', text: 'Đường dẫn có thể đã thay đổi hoặc nội dung không còn được đăng.' },
+  429: { title: 'Bạn thao tác hơi nhanh', text: 'Vui lòng đợi vài giây rồi tải lại trang.' }
+};
+
+// Trang lỗi cho người xem bằng trình duyệt; API vẫn trả về JSON theo hợp đồng.
+export function renderErrorPage(status: number, origin: string, requestId: string): { html: string; csp: string } {
+  const nonce = generateCspNonce();
+  const copy = ERROR_COPY[status] ?? { title: 'Trang đang gặp sự cố', text: 'Vui lòng thử lại sau ít phút.' };
+  const html = renderShell({
+    title: `${copy.title} — Không Gian Xanh`,
+    description: copy.text,
+    canonicalPath: '/',
+    origin,
+    activePath: '',
+    nonce,
+    body: `<section class="subpage-body"><div class="container">
+      <h1 class="monograph-title">${esc(copy.title)}</h1>
+      <p class="section-lead">${esc(copy.text)} Nếu cần hỗ trợ, bạn gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a>.</p>
+      <div class="hero-cta-group"><a class="btn-primary" href="/">Về trang chủ</a><a class="btn-secondary" href="/?xem=tat-ca#cong-trinh">Xem công trình</a></div>
+      <p class="form-privacy-note" style="margin-top:28px;">Mã hỗ trợ: ${esc(requestId)}</p>
+    </div></section>`
+  });
+  return { html, csp: buildSsrCsp(nonce) };
 }

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.ts';
-import { createSsrHandlers } from '../src/ssr/public-pages.ts';
+import { createMenuArticleHandler, createSsrHandlers } from '../src/ssr/public-pages.ts';
 
 const img = (id: string, alt: string) => ({ id, alt, variants: [{ profile: 'w960', url: `/media/${id}`, width: 960, height: 640 }] });
 const card = {
@@ -53,4 +53,77 @@ test('project page hides empty facts, shows status and captions, and does not re
   assert.ok(html.includes('<figcaption>Hố móng</figcaption>'));
   assert.ok(!html.includes('<figcaption>Mặt tiền</figcaption>'));
   assert.ok(html.includes('<h2 class="essay-h2">Phần móng</h2>'));
+});
+
+test('default navigation follows DESIGN.md, has no dead links and no public admin link', async () => {
+  const html = await get('/');
+  for (const label of ['Trang chủ', 'Giới thiệu', 'Dịch vụ', 'Công trình', 'Liên hệ']) assert.ok(html.includes(`>${label}<`), label);
+  assert.ok(!html.includes('/chuyen-muc/'), 'default menu must not link to articles that do not exist');
+  assert.ok(!html.includes('href="/admin"'));
+  assert.ok(html.includes('rel="icon"') && html.includes('property="og:image"'));
+  assert.ok(!html.includes('KGX-1'), 'internal project code stays internal');
+  const links = new Set([...html.matchAll(/href="(\/[^"#]*)/g)].map(m => m[1]!.replaceAll('&amp;', '&')));
+  for (const link of links) await get(link);
+});
+
+test('browsers get a friendly error page while API clients keep the JSON envelope', async () => {
+  const page = await app.request('/khong-co', { headers: { Accept: 'text/html' } });
+  assert.equal(page.status, 404);
+  assert.match(page.headers.get('content-type') ?? '', /text\/html/);
+  assert.match(page.headers.get('content-security-policy') ?? '', /script-src 'self' 'nonce-/);
+  assert.ok((await page.text()).includes('Không tìm thấy trang này'));
+  for (const path of ['/khong-co', '/api/v1/khong-co']) {
+    const res = await app.request(path, path.startsWith('/api') ? { headers: { Accept: 'text/html' } } : {});
+    assert.equal(res.status, 404);
+    assert.equal(((await res.json()) as { error: { code: string } }).error.code, 'NOT_FOUND');
+  }
+});
+
+test('staging host is kept out of search engines, other hosts are not', async () => {
+  assert.equal((await app.request('https://staging.example.vn/')).headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.equal((await app.request('https://example.vn/')).headers.get('x-robots-tag'), null);
+});
+
+test('home offers every project when the first page is full', async () => {
+  const many = createApp({ logSink: { write: () => {} }, ssrHandlers: createSsrHandlers({
+    ...service,
+    async listCategories() { return { items: [{ code: 'nha-pho', label: 'Nhà phố' }, { code: 'biet-thu', label: 'Biệt thự' }] }; },
+    async listPublicProjects({ limit }: { limit: number }) { return { items: Array.from({ length: Math.min(limit, 24) }, () => card), nextCursor: limit < 24 ? 'next' : null }; }
+  } as never) });
+  const cards = (h: string) => h.split('<article class="project-card ').length - 1;
+  const first = await (await many.request('/?service=thi-cong')).text();
+  assert.equal(cards(first), 12);
+  assert.ok(first.includes('href="/?service=thi-cong&amp;xem=tat-ca#cong-trinh"'));
+  assert.ok(!first.includes('Biệt thự'), 'empty categories are hidden');
+  const all = await (await many.request('/?service=thi-cong&xem=tat-ca')).text();
+  assert.equal(cards(all), 24);
+  assert.ok(!all.includes('Xem tất cả công trình</a></div>'));
+});
+
+test('published guide joins the main menu, has a working index and articles', async () => {
+  const mk = (id: string, slug: string, title: string, parentId: string | null, articleBody = '') =>
+    ({ id, slug, title, parentId, targetUrl: null, summary: `Tóm tắt ${title}`, articleBody, sortOrder: 1, visible: true, updatedAt: 1 });
+  const parent = mk('g', 'cam-nang-xay-nha', 'Cẩm nang xây nhà', null);
+  const child = mk('c', 'chong-tham', 'Chống thấm', 'g', '## Kiểm tra\nNội dung bài.');
+  const menuService = {
+    async listTree() { return [{ ...parent, children: [child] }]; },
+    async getBySlug(slug: string) {
+      if (slug === parent.slug) return { item: parent, parent: null, siblings: [child] };
+      return slug === child.slug ? { item: child, parent, siblings: [child] } : null;
+    }
+  };
+  const guide = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers(service as never, menuService as never),
+    menuArticleHandler: createMenuArticleHandler(menuService as never)
+  });
+  const home = await (await guide.request('/')).text();
+  for (const label of ['Giới thiệu', 'Dịch vụ', 'Chống thấm', 'Liên hệ']) assert.ok(home.includes(`>${label}<`), label);
+  const index = await guide.request('/chuyen-muc/cam-nang-xay-nha');
+  assert.equal(index.status, 200);
+  assert.ok((await index.text()).includes('Tóm tắt Chống thấm'));
+  const article = await guide.request('/chuyen-muc/chong-tham');
+  assert.equal(article.status, 200);
+  const html = await article.text();
+  assert.ok(html.includes('Nội dung bài.') && html.includes('href="/chuyen-muc/cam-nang-xay-nha"'));
 });
