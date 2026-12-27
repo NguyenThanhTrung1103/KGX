@@ -1,0 +1,60 @@
+name: Deploy KGX Staging
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [staging]
+
+permissions:
+  contents: read
+
+jobs:
+  verify-and-deploy:
+    runs-on: ubuntu-latest
+    environment: staging
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies cleanly
+        run: npm ci --no-audit --no-fund
+
+      - name: Run full verification suite (typecheck, AST, unit/integration, normative)
+        run: npm run verify
+
+      - name: Verify HIGH-3 provenance guard
+        run: node scripts/check-high3-provenance.mjs
+
+      - name: Verify Worker bundle size budget
+        run: npm run check:bundle
+
+      - name: Verify release readiness gates
+        run: npm run check:release
+
+      - name: Build wrangler.staging.toml from template
+        env:
+          CF_D1_DATABASE_ID: ${{ secrets.CF_D1_DATABASE_ID }}
+          CF_ACCESS_AUD_TAG: ${{ secrets.CF_ACCESS_AUD_TAG }}
+          CF_ACCESS_TEAM_DOMAIN: ${{ vars.CF_ACCESS_TEAM_DOMAIN }}
+          TRUSTED_ORIGIN: ${{ vars.TRUSTED_ORIGIN }}
+        run: |
+          if [ -z "$CF_D1_DATABASE_ID" ] || [ -z "$CF_ACCESS_AUD_TAG" ] || [ -z "$CF_ACCESS_TEAM_DOMAIN" ] || [ -z "$TRUSTED_ORIGIN" ]; then
+            echo "Missing required config: ensure secrets (CF_D1_DATABASE_ID, CF_ACCESS_AUD_TAG) and variables (CF_ACCESS_TEAM_DOMAIN, TRUSTED_ORIGIN) are set."
+            exit 1
+          fi
+          cp wrangler.staging.example.toml wrangler.staging.toml
+          sed -i "s|<OWNER_PROVISIONED_D1_ID>|${CF_D1_DATABASE_ID}|g" wrangler.staging.toml
+          sed -i "s|<TEAM_DOMAIN>|${CF_ACCESS_TEAM_DOMAIN}|g" wrangler.staging.toml
+          sed -i "s|<ACCESS_AUD_TAG>|${CF_ACCESS_AUD_TAG}|g" wrangler.staging.toml
+          sed -i "s|https://staging.khonggianxanh79.io.vn|${TRUSTED_ORIGIN}|g" wrangler.staging.toml
+
+      - name: Deploy Worker to Cloudflare Staging
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --config wrangler.staging.toml
