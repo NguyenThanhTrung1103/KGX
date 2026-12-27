@@ -1,0 +1,63 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import worker from '../src/worker.mjs';
+
+const host = 'https://stagingv2.khonggianxanh79.io.vn';
+const html = '<html><head><style>body{}</style></head><body><button>Menu</button><img src="/media/test/w480"><script nonce="test">form()</script></body></html>';
+const env = { STAGING: { fetch: async req => {
+  assert.equal(new URL(req.url).origin, 'https://staging.khonggianxanh79.io.vn');
+  assert.equal(req.headers.has('cookie'), false);
+  assert.equal(req.headers.has('authorization'), false);
+  if (req.method === 'POST') return new Response(await req.text(), { status: 201 });
+  return new Response(html, { headers: { 'Content-Type':'text/html', 'Content-Security-Policy':"script-src 'nonce-test'" } });
+} } };
+for (const theme of ['a','b']) test('Preserve SSR, CSP and controls for '+theme, async () => {
+  const r = await worker.fetch(new Request(host+'/?theme='+theme, { headers: {cookie:'theme=old',authorization:'test'} }), env);
+  assert.equal(r.headers.get('x-robots-tag'),'noindex, nofollow');
+  assert.equal(r.headers.get('content-security-policy'),"script-src 'nonce-test'");
+  const body = await r.text();
+  assert.ok(body.includes('data-cinematic="'+theme+'"'));
+  assert.equal(body.replace(' data-cinematic="'+theme+'"','').replace(/<style data-v2>[^]*?<\/style>/,''), html);
+});
+test('Block non-public requests before reaching the binding', async () => {
+  for (const path of ['/admin','/api/v1/admin/imports','/media/../admin','/api/v1/public/leads']) {
+    assert.equal((await worker.fetch(new Request(host+path), {})).status,404);
+  }
+  assert.equal((await worker.fetch(new Request(host+'/',{method:'POST'}),{})).status,404);
+});
+test('Only forward same-origin form posts once', async () => {
+  const post = origin => worker.fetch(new Request(host+'/api/v1/public/leads',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{}'}),env);
+  assert.equal((await post('https://example.com')).status,403);
+  assert.equal((await post(host)).status,201);
+});
+test('Keep secondary pages unchanged',async()=>{
+  assert.equal(await (await worker.fetch(new Request(host+'/lien-he'),env)).text(),html);
+});
+test('Preserve Cloudflare client metadata required by the staging rate limiter', async () => {
+  const request = new Request(host, {headers:{'CF-Connecting-IP':'192.0.2.1','X-Forwarded-For':'192.0.2.5'}});
+  await worker.fetch(request,{STAGING:{async fetch(req) {
+    assert.equal(req.headers.get('CF-Connecting-IP'),'192.0.2.1');
+    assert.equal(req.headers.get('X-Forwarded-For'),null);
+    return new Response('');
+  }}});
+});
+test('Mobile caption links retain a usable touch target', async () => {
+  const { styles } = await import('../src/styles.mjs');
+  assert.match(styles, /\.hero-caption-title\s*\{[^}]*min-height: 40px/);
+});
+test('Theme selection persists on filters, only hero sizing changes', async () => {
+  const image = '<img src="/media/test/w1600" sizes="50vw" alt="Công trình">';
+  const page = '<html><head></head><body><div class="hero-slide-panel" data-hero-slide-panel="0">'+image+'</div>'+image+'</body></html>';
+  let query;
+  const service = {STAGING:{async fetch(req) {
+    query = new URL(req.url).search;
+    return new Response(page,{headers:{'content-type':'text/html'}});
+  }}};
+  const b = await worker.fetch(new Request(host+'/?theme=b'),service);
+  const cookie = b.headers.get('set-cookie').split(';')[0];
+  const next = await worker.fetch(new Request(host+'/?category=can-ho',{headers:{cookie}}),service);
+  assert.equal(query,'?category=can-ho');
+  const body = await next.text();
+  assert.ok(body.includes('data-cinematic="b"'));
+  assert.ok(body.includes(image.replace('50vw','100vw')+'</div>'+image));
+});

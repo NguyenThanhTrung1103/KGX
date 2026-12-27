@@ -1,0 +1,10 @@
+name = "kgx-web-staging-v2"
+main = "packages/web-cinematic/src/worker.mjs"
+compatibility_date = "2026-08-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "stagingv2.khonggianxanh79.io.vn", custom_domain = true }]
+
+[[services]]
+binding = "STAGING"
+service = "kgx-web-staging"
