@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.ts';
-import { createSsrHandlers } from '../src/ssr/public-pages.ts';
+import { createMenuArticleHandler, createSsrHandlers } from '../src/ssr/public-pages.ts';
 
 const img = (id: string, alt: string) => ({ id, alt, variants: [{ profile: 'w960', url: `/media/${id}`, width: 960, height: 640 }] });
 const card = {
@@ -98,4 +98,32 @@ test('home offers every project when the first page is full', async () => {
   const all = await (await many.request('/?service=thi-cong&xem=tat-ca')).text();
   assert.equal(cards(all), 24);
   assert.ok(!all.includes('Xem tất cả công trình</a></div>'));
+});
+
+test('published guide joins the main menu, has a working index and articles', async () => {
+  const mk = (id: string, slug: string, title: string, parentId: string | null, articleBody = '') =>
+    ({ id, slug, title, parentId, targetUrl: null, summary: `Tóm tắt ${title}`, articleBody, sortOrder: 1, visible: true, updatedAt: 1 });
+  const parent = mk('g', 'cam-nang-xay-nha', 'Cẩm nang xây nhà', null);
+  const child = mk('c', 'chong-tham', 'Chống thấm', 'g', '## Kiểm tra\nNội dung bài.');
+  const menuService = {
+    async listTree() { return [{ ...parent, children: [child] }]; },
+    async getBySlug(slug: string) {
+      if (slug === parent.slug) return { item: parent, parent: null, siblings: [child] };
+      return slug === child.slug ? { item: child, parent, siblings: [child] } : null;
+    }
+  };
+  const guide = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers(service as never, menuService as never),
+    menuArticleHandler: createMenuArticleHandler(menuService as never)
+  });
+  const home = await (await guide.request('/')).text();
+  for (const label of ['Giới thiệu', 'Dịch vụ', 'Chống thấm', 'Liên hệ']) assert.ok(home.includes(`>${label}<`), label);
+  const index = await guide.request('/chuyen-muc/cam-nang-xay-nha');
+  assert.equal(index.status, 200);
+  assert.ok((await index.text()).includes('Tóm tắt Chống thấm'));
+  const article = await guide.request('/chuyen-muc/chong-tham');
+  assert.equal(article.status, 200);
+  const html = await article.text();
+  assert.ok(html.includes('Nội dung bài.') && html.includes('href="/chuyen-muc/cam-nang-xay-nha"'));
 });

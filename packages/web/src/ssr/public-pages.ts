@@ -210,6 +210,13 @@ img { display: block; max-width: 100%; height: auto; }
 .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(-135deg) translateY(-1px); }
 .nav-dropdown { position: absolute; top: calc(100% + 1px); left: 0; min-width: 264px; background: var(--kgx-vellum); border: 1px solid var(--kgx-line-strong); padding: 6px 0; z-index: 60; display: grid; }
 .nav-dropdown[hidden] { display: none; }
+.nav-dropdown a { max-width: 380px; line-height: 1.5; }
+.guide-list { list-style: none; margin: 0; padding: 0; }
+.guide-list li { padding: 24px 0; border-bottom: 1px solid var(--kgx-line); }
+.guide-list li:first-child { padding-top: 0; }
+.guide-list h2 { margin: 0 0 8px; }
+.guide-list a { color: inherit; text-decoration: none; }
+.guide-list a:hover { color: var(--kgx-green); }
 .nav-group:hover > .nav-dropdown, .nav-group:focus-within > .nav-dropdown { display: grid; }
 .nav-dropdown a { display: block; padding: 11px 18px; font-size: 13px; font-weight: 500; color: var(--kgx-ink); border-bottom: 1px solid var(--kgx-line-subtle); transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
 .nav-dropdown a:last-child { border-bottom: none; }
@@ -739,14 +746,18 @@ function renderShell(params: {
   menus?: SiteMenuGroupDto[];
   image?: PublicMediaDto | undefined;
 }): string {
-  const groups = params.menus && params.menus.length > 0
-    ? params.menus.map(g => ({
-        title: g.title,
-        slug: g.slug,
-        targetUrl: g.targetUrl,
-        children: g.children.map(ch => ({ title: ch.title, slug: ch.slug, targetUrl: ch.targetUrl }))
-      }))
-    : DEFAULT_MENU_GROUPS;
+  // Chuyên mục do quản trị viên đăng được thêm vào menu chính, ngay trước Liên hệ; trùng slug thì thay mục mặc định.
+  const custom = (params.menus ?? []).map(g => ({
+    title: g.title,
+    slug: g.slug,
+    targetUrl: g.targetUrl,
+    children: g.children.map(ch => ({ title: ch.title, slug: ch.slug, targetUrl: ch.targetUrl }))
+  }));
+  const extra = custom.filter(g => !DEFAULT_MENU_GROUPS.some(d => d.slug === g.slug));
+  const groups = DEFAULT_MENU_GROUPS.flatMap(d => {
+    const item = custom.find(g => g.slug === d.slug) ?? d;
+    return d.slug === 'lien-he' ? [...extra, item] : [item];
+  });
 
   const navHtml = groups
     .map((group, idx) => {
@@ -1553,8 +1564,11 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
     if (!detail) throw new AppError('NOT_FOUND');
 
     const { item, parent, siblings } = detail;
-    const articleHtml = renderMarkdownArticle(item.articleBody) || `<p class="essay-p">${esc(item.summary || 'Nội dung chuyên mục đang được cập nhật.')}</p>`;
-    const siblingListHtml = siblings.length > 0
+    const isIndex = !parent && !item.articleBody.trim() && siblings.length > 0;
+    const articleHtml = isIndex
+      ? `<ul class="guide-list">${siblings.map(s => `<li><h2 class="essay-h3"><a href="${esc(menuHref(s))}">${esc(s.title)}</a></h2><p class="essay-p">${esc(s.summary)}</p></li>`).join('')}</ul>`
+      : renderMarkdownArticle(item.articleBody) || `<p class="essay-p">${esc(item.summary || 'Nội dung chuyên mục đang được cập nhật.')}</p>`;
+    const siblingListHtml = siblings.length > 0 && !isIndex
       ? `<ul class="sibling-nav-list">${siblings.map(s => {
           const href = menuHref(s);
           const current = s.slug === item.slug ? ' aria-current="page"' : '';
@@ -1565,8 +1579,8 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
     const body = `
       <div class="subpage-folio-bar">
         <div class="container subpage-folio-inner">
-          <a class="subpage-back-btn" href="/">&larr; Quay lại Trang chủ</a>
-          <span class="subpage-breadcrumb">${parent ? `${esc(parent.title)} · ` : ''}${esc(item.title)}</span>
+          ${parent ? `<a class="subpage-back-btn" href="${esc(menuHref(parent))}">&larr; ${esc(parent.title)}</a>` : '<a class="subpage-back-btn" href="/">&larr; Quay lại Trang chủ</a>'}
+          <span class="subpage-breadcrumb">${esc(parent?.title ?? item.title)}</span>
         </div>
       </div>
       <section class="subpage-body">
@@ -1583,7 +1597,7 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
             <aside class="monograph-aside-card">
               <span class="section-eyebrow" style="margin-bottom:0;">${esc(parent?.title ?? 'Danh mục liên quan')}</span>
               ${siblingListHtml}
-              <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn cùng Kiến trúc sư</a>
+              <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
             </aside>
           </div>
         </div>
