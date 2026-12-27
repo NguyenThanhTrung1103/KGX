@@ -185,12 +185,15 @@ function runtimeMenuHandlers() {
 function runtimeMenuArticleHandler(): OperationHandler {
   return async (c, next) => {
     if (!c.env?.DB) throw new AppError('DEPENDENCY_TIMEOUT');
-    const service = createMenuService({
+    const menuService = createMenuService({
       db: c.env.DB,
       clock: { now: () => Date.now() },
       ids: { uuid: () => crypto.randomUUID() }
     });
-    return createMenuArticleHandler(service)(c, next);
+    const publicService = c.env.CURSOR_SECRET
+      ? createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET })
+      : undefined;
+    return createMenuArticleHandler(menuService, publicService)(c, next);
   };
 }
 
@@ -271,7 +274,12 @@ function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHan
   const wrap = (op: 'robots' | 'sitemap'): OperationHandler => async (c, next) => {
     if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
     const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
-    return createSeoHandlers(service)[op](c, next);
+    const menuService = createMenuService({
+      db: c.env.DB,
+      clock: { now: () => Date.now() },
+      ids: { uuid: () => crypto.randomUUID() }
+    });
+    return createSeoHandlers(service, menuService)[op](c, next);
   };
   return { robots: wrap('robots'), sitemap: wrap('sitemap') };
 }

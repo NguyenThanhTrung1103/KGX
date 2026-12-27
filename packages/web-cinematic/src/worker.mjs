@@ -7,8 +7,10 @@ const publicPath = /^\/(?:gioi-thieu|dich-vu|lien-he|(?:du-an|chuyen-muc)\/[a-z0
 const robots = { 'X-Robots-Tag': 'noindex, nofollow' };
 
 let cachedProcessPhoto = null;
+let processPhotoChecked = false;
 export function resetProcessPhotoCache() {
   cachedProcessPhoto = null;
+  processPhotoChecked = false;
 }
 
 function upgradeFirstImgSizes(fragment, sizes) {
@@ -72,8 +74,15 @@ function upgradeV2AImageSizes(page) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const isRead = request.method === 'GET' || request.method === 'HEAD';
     const lead = request.method === 'POST' && url.pathname === '/api/v1/public/leads';
-    if (!lead && (request.method !== 'GET' || !publicPath.test(url.pathname))) {
+    if (isRead && url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      const trimmed = url.pathname.replace(/\/+$/, '') || '/';
+      if (publicPath.test(trimmed)) {
+        return new Response(null, { status: 301, headers: { Location: trimmed + url.search, ...robots } });
+      }
+    }
+    if (!lead && (!isRead || !publicPath.test(url.pathname))) {
       return new Response(null, {status: 404, headers: robots});
     }
     if (lead && request.headers.get('Origin') !== url.origin) {
@@ -106,19 +115,23 @@ export default {
       out.set('cache-control', 'private, no-store');
     }
     // Only B is a homepage-only preview. A follows every public SSR navigation.
-    if (publicHtml && (theme === 'a' || (home && response.ok))) {
+    if (publicHtml && request.method === 'GET' && response.status !== 204 && response.status !== 304 && (theme === 'a' || (home && response.ok))) {
       const html = await response.text();
       if (theme === 'a' && home && response.ok) {
-        cachedProcessPhoto = extractProcessPhoto(html) || cachedProcessPhoto;
+        const extracted = extractProcessPhoto(html);
+        if (extracted) cachedProcessPhoto = extracted;
+        processPhotoChecked = true;
       }
-      if (theme === 'a' && !home && response.ok && html.includes('factory-header-grid') && !cachedProcessPhoto) {
+      if (theme === 'a' && !home && response.ok && html.includes('factory-header-grid') && !cachedProcessPhoto && !processPhotoChecked) {
         try {
           const homeHeaders = new Headers({ accept: 'text/html' });
           const clientIp = request.headers.get('cf-connecting-ip');
           if (clientIp) homeHeaders.set('cf-connecting-ip', clientIp);
           const homeRes = await env.STAGING.fetch(new Request(upstream + '/', { headers: homeHeaders }));
           if (homeRes.ok) {
-            cachedProcessPhoto = extractProcessPhoto(await homeRes.text()) || cachedProcessPhoto;
+            const extracted = extractProcessPhoto(await homeRes.text());
+            if (extracted) cachedProcessPhoto = extracted;
+            processPhotoChecked = true;
           }
         } catch {
           // Keep rendering the page if the decorative background lookup fails.

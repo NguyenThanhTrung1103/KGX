@@ -79,13 +79,14 @@ function preferredVariant(media: PublicMediaDto | undefined) {
   return media.variants.find(v => v.profile === 'w1600') ?? media.variants.find(v => v.profile === 'w960') ?? media.variants[0]!;
 }
 
-function mediaImg(media: PublicMediaDto | undefined, eager = false, cls = ''): string {
+function mediaImg(media: PublicMediaDto | undefined, eager = false, cls = '', sizes = '(max-width: 768px) 100vw, 50vw', fetchPriority?: 'high' | 'low'): string {
   const preferred = preferredVariant(media);
   if (!media || !preferred) return '';
   const srcset = media.variants
     .map(v => `${esc(v.url)} ${v.width}w`)
     .join(', ');
-  return `<img src="${esc(preferred.url)}" srcset="${srcset}" sizes="(max-width: 768px) 100vw, 50vw" width="${preferred.width}" height="${preferred.height}" alt="${esc(media.alt)}"${eager ? ' decoding="async"' : ' loading="lazy" decoding="async"'}${cls ? ` class="${cls}"` : ''} />`;
+  const fp = fetchPriority ? ` fetchpriority="${fetchPriority}"` : '';
+  return `<img src="${esc(preferred.url)}" srcset="${srcset}" sizes="${esc(sizes)}" width="${preferred.width}" height="${preferred.height}" alt="${esc(media.alt)}"${eager ? ' decoding="async"' : ' loading="lazy" decoding="async"'}${fp}${cls ? ` class="${cls}"` : ''} />`;
 }
 
 // Khung ảnh nhỏ cắt theo tỷ lệ 4/3; liên kết này mở ảnh nguyên khung.
@@ -214,7 +215,7 @@ img { display: block; max-width: 100%; height: auto; }
 .nav-chevron { display: inline-block; width: 6px; height: 6px; border-right: 1.4px solid currentColor; border-bottom: 1.4px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-fast) ease; }
 .nav-link[aria-expanded="true"] .nav-chevron { transform: rotate(-135deg) translateY(-1px); }
 .nav-dropdown { position: absolute; top: calc(100% + 1px); left: 0; min-width: 264px; background: var(--kgx-vellum); border: 1px solid var(--kgx-line-strong); padding: 6px 0; z-index: 60; display: grid; }
-.nav-dropdown[hidden] { display: none; }
+.nav-dropdown[hidden] { display: none !important; }
 .nav-dropdown a { max-width: 380px; line-height: 1.5; }
 .guide-list { list-style: none; margin: 0; padding: 0; }
 .guide-list li { padding: 24px 0; border-bottom: 1px solid var(--kgx-line); }
@@ -222,7 +223,7 @@ img { display: block; max-width: 100%; height: auto; }
 .guide-list h2 { margin: 0 0 8px; }
 .guide-list a { color: inherit; text-decoration: none; }
 .guide-list a:hover { color: var(--kgx-green); }
-.nav-group:hover > .nav-dropdown, .nav-group:focus-within > .nav-dropdown { display: grid; }
+.nav-group:hover > .nav-dropdown { display: grid; }
 .nav-dropdown a { display: block; padding: 11px 18px; font-size: 13px; font-weight: 500; color: var(--kgx-ink); border-bottom: 1px solid var(--kgx-line-subtle); transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
 .nav-dropdown a:last-child { border-bottom: none; }
 .nav-dropdown a:hover, .nav-dropdown a[aria-current="page"] { background: var(--kgx-green-tint); color: var(--kgx-green); }
@@ -245,6 +246,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Buttons */
 .btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 24px; background: var(--kgx-green); color: var(--kgx-white); border: 1px solid var(--kgx-green); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; cursor: pointer; transition: background var(--dur-fast) ease, border-color var(--dur-fast) ease; }
 .btn-primary:hover { background: var(--kgx-green-deep); border-color: var(--kgx-green-deep); }
+.btn-primary:disabled { opacity: 0.65; cursor: progress; }
 .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 12px 22px; background: transparent; color: var(--kgx-ink); border: 1px solid var(--kgx-line-strong); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; cursor: pointer; transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
 .btn-secondary:hover { background: var(--kgx-ink); color: var(--kgx-paper); }
 .btn-editorial-link { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 10px 4px; background: none; border: none; border-bottom: 1px solid var(--kgx-line-strong); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.11em; cursor: pointer; transition: color var(--dur-fast) ease, border-color var(--dur-fast) ease; }
@@ -327,6 +329,7 @@ img { display: block; max-width: 100%; height: auto; }
 .services-preview-caption p { margin: 6px 0 0; font-size: 13.5px; color: var(--kgx-muted); line-height: 1.62; }
 .services-list { border-top: 1px solid var(--kgx-line-strong); }
 .service-item { border-bottom: 1px solid var(--kgx-line); }
+.service-heading { margin: 0; }
 .service-trigger { width: 100%; background: none; border: none; padding: 24px 0; text-align: left; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; cursor: pointer; color: var(--kgx-ink); font-family: var(--font-sans); }
 .service-name { font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 500; margin: 0; transition: color var(--dur-fast) ease; }
 .service-trigger:hover .service-name { color: var(--kgx-green); }
@@ -344,7 +347,7 @@ img { display: block; max-width: 100%; height: auto; }
 .philosophy-cell:first-child { padding-left: 0; }
 .philosophy-cell:last-child { border-right: none; padding-right: 0; }
 .pillar-box-code { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-green); margin-bottom: 10px; }
-.philosophy-cell h3 { font-size: 23px; font-weight: 500; margin: 0 0 10px; color: var(--kgx-ink); line-height: 1.25; }
+.philosophy-cell h2, .philosophy-cell h3 { font-size: 23px; font-weight: 500; margin: 0 0 10px; color: var(--kgx-ink); line-height: 1.25; }
 .philosophy-cell p { margin: 0; font-size: 14.5px; color: var(--kgx-muted); line-height: 1.72; }
 .voices-section { margin-top: 52px; }
 .voices-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--kgx-muted); padding-bottom: 14px; border-bottom: 1px solid var(--kgx-line); }
@@ -432,6 +435,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 .detail-gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--kgx-line); background: var(--kgx-limestone); }
 .detail-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 .monograph-essay-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--kgx-line); }
+.monograph-header + .monograph-essay-grid { border-top: none; margin-top: 0; padding-top: 32px; }
 .essay-h2 { font-size: 24px; font-weight: 500; margin: 24px 0 12px; }
 .essay-h3 { font-size: 19px; font-weight: 600; margin: 20px 0 10px; }
 .essay-p { margin: 0 0 16px; color: var(--kgx-ink); line-height: 1.78; }
@@ -496,7 +500,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
   .header-inner { gap: 8px; }
   .brand-logo { width: 132px; flex-shrink: 1; min-width: 0; }
-  .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 40px; }
+  .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 44px; white-space: nowrap; }
   .hero-manifesto { padding: 32px 18px; }
   .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
   .hero-pillar-item { border-left: none; padding: 0 0 12px; border-bottom: 1px solid var(--kgx-line-subtle); }
@@ -525,6 +529,11 @@ const CLIENT_ENHANCEMENT_JS = `
     });
     mDrawer.addEventListener('click', function(event){
       if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('click', function(event){
+      if (mDrawer.classList.contains('open') && event.target && event.target.closest && !event.target.closest('.site-header')) {
+        setMenuOpen(false);
+      }
     });
     document.addEventListener('keydown', function(event){
       if (event.key === 'Escape' && mDrawer.classList.contains('open')) {
@@ -636,12 +645,19 @@ const CLIENT_ENHANCEMENT_JS = `
       var r = stage.getBoundingClientRect();
       if (r.width > 0) apply(((x - r.left) / r.width) * 100);
     }
-    stage.addEventListener('pointerdown', function(e){ dragging = true; fromClientX(e.clientX); });
+    stage.addEventListener('pointerdown', function(e){
+      dragging = true;
+      if (stage.setPointerCapture) { try { stage.setPointerCapture(e.pointerId); } catch (_err) {} }
+      fromClientX(e.clientX);
+    });
     window.addEventListener('pointermove', function(e){ if (dragging) fromClientX(e.clientX); });
     window.addEventListener('pointerup', function(){ dragging = false; });
+    window.addEventListener('pointercancel', function(){ dragging = false; });
     handle.addEventListener('keydown', function(e){
-      if (e.key === 'ArrowLeft') { e.preventDefault(); apply(pct - 5); }
-      if (e.key === 'ArrowRight') { e.preventDefault(); apply(pct + 5); }
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { e.preventDefault(); apply(pct - 5); }
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { e.preventDefault(); apply(pct + 5); }
+      if (e.key === 'Home') { e.preventDefault(); apply(5); }
+      if (e.key === 'End') { e.preventDefault(); apply(95); }
     });
   });
 
@@ -651,7 +667,9 @@ const CLIENT_ENHANCEMENT_JS = `
       e.preventDefault();
       var banner = document.getElementById('kgxLeadBanner');
       var btn = form.querySelector('button[type="submit"]');
-      if (banner) { banner.className = 'status-banner'; banner.textContent = ''; }
+      var hotline = form.getAttribute('data-hotline') || '0937 177 792';
+      if (banner) { banner.className = 'status-banner'; banner.textContent = ''; banner.setAttribute('role', 'status'); }
+      form.querySelectorAll('[aria-invalid="true"]').forEach(function(el){ el.removeAttribute('aria-invalid'); });
       var fd = new FormData(form);
       var name = String(fd.get('name') || '').trim();
       var phone = String(fd.get('phone') || '').trim();
@@ -662,9 +680,22 @@ const CLIENT_ENHANCEMENT_JS = `
       var website = String(fd.get('website') || '');
       var digits = phone.replace(/[^0-9]/g, '');
       if (!name || digits.length < 9 || digits.length > 15 || /[^0-9+().\\s-]/.test(phone)) {
+        var badEl = !name ? document.getElementById('kgxName') : document.getElementById('kgxPhone');
+        if (badEl) { badEl.setAttribute('aria-invalid', 'true'); badEl.focus(); }
         if (banner) {
+          banner.setAttribute('role', 'alert');
           banner.className = 'status-banner visible error';
           banner.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ, ví dụ 0901 234 567.';
+        }
+        return;
+      }
+      if (email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {
+        var emailEl = document.getElementById('kgxEmail');
+        if (emailEl) { emailEl.setAttribute('aria-invalid', 'true'); emailEl.focus(); }
+        if (banner) {
+          banner.setAttribute('role', 'alert');
+          banner.className = 'status-banner visible error';
+          banner.textContent = 'Địa chỉ email chưa đúng định dạng. Bạn có thể để trống nếu không muốn nhập.';
         }
         return;
       }
@@ -677,7 +708,8 @@ const CLIENT_ENHANCEMENT_JS = `
         message: message || null,
         website: website
       };
-      if (btn) btn.setAttribute('disabled', 'disabled');
+      var originalBtnText = btn ? btn.textContent : '';
+      if (btn) { btn.setAttribute('disabled', 'disabled'); btn.textContent = 'Đang gửi...'; }
       try {
         var idemKey = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('lead-' + Date.now() + '-' + Math.random().toString(16).slice(2));
         var res = await fetch('/api/v1/public/leads', {
@@ -688,23 +720,26 @@ const CLIENT_ENHANCEMENT_JS = `
         if (res.ok) {
           form.reset();
           if (banner) {
+            banner.setAttribute('role', 'status');
             banner.className = 'status-banner visible success';
             banner.textContent = 'Đã tiếp nhận yêu cầu tư vấn. Không Gian Xanh sẽ liên hệ lại với bạn qua số điện thoại đã để lại.';
           }
         } else {
           var errData = await res.json().catch(function(){ return null; });
           if (banner) {
+            banner.setAttribute('role', 'alert');
             banner.className = 'status-banner visible error';
-            banner.textContent = (errData && errData.error && errData.error.message) ? String(errData.error.message) + ' Bạn cũng có thể gọi 0937 177 792.' : 'Không thể gửi yêu cầu lúc này. Vui lòng gọi 0937 177 792.';
+            banner.textContent = (errData && errData.error && errData.error.message) ? String(errData.error.message) + ' Bạn cũng có thể gọi ' + hotline + '.' : 'Không thể gửi yêu cầu lúc này. Vui lòng gọi ' + hotline + '.';
           }
         }
       } catch (_err) {
         if (banner) {
+          banner.setAttribute('role', 'alert');
           banner.className = 'status-banner visible error';
-          banner.textContent = 'Lỗi kết nối mạng. Vui lòng thử lại hoặc gọi 0937 177 792.';
+          banner.textContent = 'Lỗi kết nối mạng. Vui lòng thử lại hoặc gọi ' + hotline + '.';
         }
       } finally {
-        if (btn) btn.removeAttribute('disabled');
+        if (btn) { btn.removeAttribute('disabled'); btn.textContent = originalBtnText; }
       }
     });
   }
@@ -787,6 +822,9 @@ function renderShell(params: {
   nonce: string;
   menus?: SiteMenuGroupDto[];
   image?: PublicMediaDto | undefined;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>[];
 }): string {
   // Chuyên mục do quản trị viên đăng được thêm vào menu chính, ngay trước Liên hệ; trùng slug thì thay mục mặc định.
   const custom = (params.menus ?? []).map(g => ({
@@ -826,10 +864,16 @@ function renderShell(params: {
   const mobileNavHtml = groups
     .map(group => {
       if (group.children.length === 0) {
-        return `<a href="${esc(menuHref(group))}">${esc(group.title)}</a>`;
+        const href = menuHref(group);
+        const active = href === params.activePath ? ' aria-current="page"' : '';
+        return `<a href="${esc(href)}"${active}>${esc(group.title)}</a>`;
       }
       const subLinks = group.children
-        .map(ch => `<a href="${esc(menuHref(ch))}">${esc(ch.title)}</a>`)
+        .map(ch => {
+          const href = menuHref(ch);
+          const active = href === params.activePath ? ' aria-current="page"' : '';
+          return `<a href="${esc(href)}"${active}>${esc(ch.title)}</a>`;
+        })
         .join('');
       return `<div class="mobile-group"><span class="mobile-group-title">${esc(group.title)}</span><div class="mobile-sub-links">${subLinks}</div></div>`;
     })
@@ -837,24 +881,56 @@ function renderShell(params: {
 
   const canonicalUrl = `${params.origin}${params.canonicalPath}`;
   const shareImage = preferredVariant(params.image);
+  const siteLd: Record<string, unknown>[] = params.noindex ? [] : [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'HomeAndConstructionBusiness',
+      name: 'Không Gian Xanh',
+      legalName: COMPANY.legalName,
+      taxID: COMPANY.taxCode,
+      url: params.origin,
+      telephone: COMPANY.phone.replace(/\s+/g, ''),
+      email: COMPANY.email,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: COMPANY.officeAddress,
+        addressLocality: 'Nha Trang',
+        addressRegion: 'Khánh Hòa',
+        addressCountry: 'VN'
+      },
+      sameAs: [COMPANY.zaloUrl]
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: 'Không Gian Xanh',
+      url: params.origin
+    },
+    ...(params.jsonLd ?? [])
+  ];
+  const jsonLdHtml = siteLd.map(item =>
+    `\n  <script type="application/ld+json">${JSON.stringify(item).replace(/</g, '\\u003c')}</script>`
+  ).join('');
   return `<!doctype html>
 <html lang="vi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(params.title)}</title>
-  <meta name="description" content="${esc(params.description)}" />
+  <meta name="description" content="${esc(params.description)}" />${params.noindex ? `
+  <meta name="robots" content="noindex, nofollow" />` : `
   <link rel="canonical" href="${esc(canonicalUrl)}" />
-  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${esc(canonicalUrl)}" />`}
+  <meta property="og:type" content="${params.ogType ?? 'website'}" />
   <meta property="og:title" content="${esc(params.title)}" />
   <meta property="og:description" content="${esc(params.description)}" />
-  <meta property="og:url" content="${esc(canonicalUrl)}" />
   <meta property="og:site_name" content="Không Gian Xanh" />
   <meta property="og:locale" content="vi_VN" />${shareImage ? `
   <meta property="og:image" content="${esc(new URL(shareImage.url, params.origin).href)}" />
   <meta property="og:image:width" content="${shareImage.width}" />
   <meta property="og:image:height" content="${shareImage.height}" />
-  <meta name="twitter:card" content="summary_large_image" />` : ''}
+  <meta property="og:image:alt" content="${esc(params.image?.alt || params.title)}" />
+  <meta name="twitter:card" content="summary_large_image" />` : ''}${jsonLdHtml}
   <link rel="icon" href="${FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1019,11 +1095,11 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
           <div class="form-sheet-header">
             <div>
               <span class="form-sheet-code">Phiếu đăng ký tư vấn chuyên sâu</span>
-              <h3 class="form-box-title">Gửi thông tin nhu cầu công trình</h3>
+              <${isSubpage ? 'h2' : 'h3'} class="form-box-title">Gửi thông tin nhu cầu công trình</${isSubpage ? 'h2' : 'h3'}>
             </div>
             <span class="form-sla-tag">Tư vấn miễn phí</span>
           </div>
-          <form id="kgxLeadForm" novalidate>
+          <form id="kgxLeadForm" data-hotline="${esc(hotline)}" novalidate>
             <div class="form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="kgxName">Họ và tên Gia chủ *</label>
@@ -1066,7 +1142,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
               <button type="submit" class="btn-primary">Gửi yêu cầu tư vấn</button>
             </div>
           </form>
-          <div id="kgxLeadBanner" class="status-banner" role="alert" aria-live="polite"></div>
+          <div id="kgxLeadBanner" class="status-banner" role="status" aria-live="polite"></div>
         </div>
       </div>
     </div>
@@ -1108,16 +1184,17 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
     ? `<h1 class="monograph-title">${esc(services.title ?? 'Một đầu mối, từ bản vẽ đến ngày nhận nhà')}</h1>`
     : `<h2 class="section-heading">${esc(services.title ?? 'Một đầu mối, từ bản vẽ đến ngày nhận nhà')}</h2>`;
 
+  const svcHeadingTag = isSubpage ? 'h2' : 'h3';
   const listHtml = items
     .map((it, idx) => {
       const expanded = idx === 0;
       const t = String(it.title ?? 'Dịch vụ');
       const d = String(it.description ?? '');
       return `<article class="service-item${expanded ? ' expanded' : ''}" data-svc-title="${esc(t)}" data-svc-desc="${esc(d)}">
-        <button type="button" class="service-trigger" aria-expanded="${expanded ? 'true' : 'false'}">
-          <h3 class="service-name">${esc(t)}</h3>
+        <${svcHeadingTag} class="service-heading"><button type="button" class="service-trigger" aria-expanded="${expanded ? 'true' : 'false'}">
+          <span class="service-name">${esc(t)}</span>
           <span class="service-icon" aria-hidden="true">${expanded ? '−' : '+'}</span>
-        </button>
+        </button></${svcHeadingTag}>
         <div class="service-panel">
           <p>${esc(d)}</p>
           <a class="btn-editorial-link" href="/lien-he">Trao đổi nhu cầu dịch vụ này &rarr;</a>
@@ -1206,7 +1283,7 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
       <div class="philosophy-ledger">
         ${phils.map(p => `<article class="philosophy-cell">
           <span class="pillar-box-code">${esc(p.code ?? 'Nguyên tắc thực hành')}</span>
-          <h3>${esc(p.title ?? '')}</h3>
+          <${isSubpage ? 'h2' : 'h3'}>${esc(p.title ?? '')}</${isSubpage ? 'h2' : 'h3'}>
           <p>${esc(p.description ?? '')}</p>
         </article>`).join('')}
       </div>
@@ -1300,7 +1377,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
 
       const heroMediaHtml = heroProjects.length > 0
         ? heroProjects.map((p, idx) =>
-            `<div class="hero-slide-panel" data-hero-slide-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(p.cover, idx === 0) || placeholderPlate(p.title)}</div>`
+            `<div class="hero-slide-panel" data-hero-slide-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(p.cover, idx === 0, '', '(max-width: 768px) 100vw, 50vw', idx === 0 ? 'high' : undefined) || placeholderPlate(p.title)}</div>`
           ).join('')
         : placeholderPlate('Không Gian Xanh — Hồ sơ công trình tiêu biểu');
 
@@ -1418,7 +1495,11 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
     '/gioi-thieu': async c => {
       const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
+      const [hp, menus, list] = await Promise.all([
+        service.getHomepage(),
+        loadMenus(),
+        service.listPublicProjects({ limit: 1 }).catch(() => ({ items: [] as ProjectCardDto[], nextCursor: null }))
+      ]);
       const secs = sectionMap(hp.sections);
       const about = secs.about ?? {};
       const factory = secs.factory ?? {};
@@ -1429,6 +1510,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         title: 'Giới thiệu — Không Gian Xanh',
         description: aboutDesc,
         canonicalPath: '/gioi-thieu',
+        image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/gioi-thieu',
         body,
@@ -1462,7 +1544,11 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
     '/lien-he': async c => {
       const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const [hp, menus] = await Promise.all([service.getHomepage(), loadMenus()]);
+      const [hp, menus, list] = await Promise.all([
+        service.getHomepage(),
+        loadMenus(),
+        service.listPublicProjects({ limit: 1 }).catch(() => ({ items: [] as ProjectCardDto[], nextCursor: null }))
+      ]);
       const secs = sectionMap(hp.sections);
       const contact = secs.contact ?? {};
       const contactDesc = String(contact.description ?? 'Liên hệ đặt lịch tư vấn kiến trúc cùng Không Gian Xanh.');
@@ -1472,6 +1558,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         title: 'Liên hệ — Không Gian Xanh',
         description: contactDesc,
         canonicalPath: '/lien-he',
+        image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/lien-he',
         body,
@@ -1491,7 +1578,12 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const bodyHtml = renderBlocks(blocks);
       const cover = project.media.find(m => m.usage === 'COVER') ?? project.media[0];
       // Dự án chỉ có một ảnh dùng lại ảnh bìa làm GALLERY (điều kiện xuất bản): không hiển thị trùng.
-      const gallery = project.media.filter(m => m.usage === 'GALLERY' && m.asset.variants.length > 0 && m.asset.alt !== cover?.asset.alt);
+      const gallery = project.media.filter(m =>
+        m.usage === 'GALLERY' &&
+        m.asset.variants.length > 0 &&
+        m.asset.id !== cover?.asset.id &&
+        !(cover?.asset.alt && m.asset.alt === cover.asset.alt)
+      );
       const before = project.media.find(m => m.usage === 'BEFORE');
       const after = project.media.find(m => m.usage === 'AFTER');
       const servicesText = project.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
@@ -1515,9 +1607,9 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
                   <span>Kéo thanh trượt hoặc dùng phím mũi tên</span>
                 </div>
                 <div class="comparator-stage">
-                  ${mediaImg(after.asset, false, 'comparator-after-img')}
+                  ${mediaImg(after.asset, false, 'comparator-after-img', '100vw')}
                   <span class="comparator-badge after">Sau: Hoàn thiện</span>
-                  <div class="comparator-before-clip">${mediaImg(before.asset, false)}</div>
+                  <div class="comparator-before-clip">${mediaImg(before.asset, false, '', '100vw')}</div>
                   <span class="comparator-badge before">Trước: Hiện trạng</span>
                   <div class="comparator-divider" aria-hidden="true"></div>
                   <button type="button" class="comparator-handle" role="slider" aria-label="Thanh trượt đối chiếu Trước và Sau" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
@@ -1560,7 +1652,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
               ${specCells.map(([label, value]) => `<div class="monograph-spec-cell"><span class="monograph-spec-label">${esc(label)}</span><span class="monograph-spec-val tabular-nums">${esc(value)}</span></div>`).join('')}
             </div>
             <div class="monograph-hero-plate">
-              ${cover ? mediaImg(cover.asset, true) : placeholderPlate(project.title)}
+              ${cover ? mediaImg(cover.asset, true, '', '100vw', 'high') : placeholderPlate(project.title)}
             </div>
             ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<figure class="detail-gallery-figure"><a class="detail-gallery-item" href="${esc(largestVariantUrl(g.asset))}" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ: ${esc(g.asset.alt)}">${mediaImg(g.asset, false)}</a>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
             <div class="monograph-essay-grid">
@@ -1580,13 +1672,34 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         ${project.related.length > 0 ? `<section class="subpage-body section-limestone"><div class="container"><span class="section-eyebrow">Hồ sơ khác</span><h2 class="section-heading">Công trình liên quan</h2><div class="projects-grid">${project.related.map((r, idx) => renderProjectCard(r, idx, false, 'h3')).join('')}</div></div></section>` : ''}`;
 
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
+      const projectPath = `/du-an/${encodeURIComponent(project.slug)}`;
+      const coverVariant = preferredVariant(cover?.asset);
       return c.html(renderShell({
         title: project.seoTitle ?? `${project.title} — Không Gian Xanh`,
         description: project.seoDescription ?? project.summary,
-        canonicalPath: `/du-an/${encodeURIComponent(project.slug)}`,
+        canonicalPath: projectPath,
         image: cover?.asset,
         origin: url.origin,
         activePath: '/#cong-trinh',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${url.origin}/` },
+              { '@type': 'ListItem', position: 2, name: project.title, item: `${url.origin}${projectPath}` }
+            ]
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'CreativeWork',
+            name: project.title,
+            description: project.summary,
+            url: `${url.origin}${projectPath}`,
+            ...(coverVariant ? { image: new URL(coverVariant.url, url.origin).href } : {}),
+            ...(project.location ? { locationCreated: { '@type': 'Place', name: project.location } } : {})
+          }
+        ],
         body,
         nonce,
         menus
@@ -1595,14 +1708,15 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
   };
 }
 
-export function createMenuArticleHandler(menuService: MenuService): OperationHandler {
+export function createMenuArticleHandler(menuService: MenuService, publicService?: PublicReadService): OperationHandler {
   return async c => {
     const nonce = generateCspNonce();
     const url = new URL(c.req.url);
     const slug = c.req.param('slug') ?? '';
-    const [detail, menus] = await Promise.all([
+    const [detail, menus, fallbackList] = await Promise.all([
       menuService.getBySlug(slug),
-      menuService.listTree(false).catch(() => [])
+      menuService.listTree(false).catch(() => []),
+      publicService ? publicService.listPublicProjects({ limit: 1 }).catch(() => ({ items: [] as ProjectCardDto[], nextCursor: null })) : Promise.resolve({ items: [] as ProjectCardDto[], nextCursor: null })
     ]);
     if (!detail) throw new AppError('NOT_FOUND');
 
@@ -1638,7 +1752,7 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
           <div class="monograph-essay-grid">
             <article>${articleHtml}</article>
             <aside class="monograph-aside-card">
-              <span class="section-eyebrow" style="margin-bottom:0;">${esc(parent?.title ?? 'Danh mục liên quan')}</span>
+              <span class="section-eyebrow" style="margin-bottom:0;">${esc(siblingListHtml ? (parent?.title ?? 'Danh mục liên quan') : 'Tư vấn xây nhà')}</span>
               ${siblingListHtml}
               <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
             </aside>
@@ -1647,12 +1761,38 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
       </section>`;
 
     c.header('Content-Security-Policy', buildSsrCsp(nonce));
+    const articlePath = `/chuyen-muc/${encodeURIComponent(item.slug)}`;
+    const breadcrumbs: Record<string, unknown>[] = [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${url.origin}/` },
+          ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent.title, item: `${url.origin}${menuHref(parent)}` }] : []),
+          { '@type': 'ListItem', position: parent ? 3 : 2, name: item.title, item: `${url.origin}${articlePath}` }
+        ]
+      }
+    ];
+    if (!isIndex) {
+      breadcrumbs.push({
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: item.title,
+        description: item.summary || item.title,
+        url: `${url.origin}${articlePath}`,
+        author: { '@type': 'Organization', name: 'Không Gian Xanh' },
+        publisher: { '@type': 'Organization', name: 'Không Gian Xanh' }
+      });
+    }
     return c.html(renderShell({
       title: `${item.title} — Không Gian Xanh`,
       description: item.summary || item.title,
-      canonicalPath: `/chuyen-muc/${encodeURIComponent(item.slug)}`,
+      canonicalPath: articlePath,
+      image: fallbackList.items[0]?.cover ?? undefined,
       origin: url.origin,
-      activePath: `/chuyen-muc/${encodeURIComponent(item.slug)}`,
+      activePath: articlePath,
+      ogType: isIndex ? 'website' : 'article',
+      jsonLd: breadcrumbs,
       body,
       nonce,
       menus
@@ -1660,7 +1800,7 @@ export function createMenuArticleHandler(menuService: MenuService): OperationHan
   };
 }
 
-export function createSeoHandlers(service: PublicReadService): { robots: OperationHandler; sitemap: OperationHandler } {
+export function createSeoHandlers(service: PublicReadService, menuService?: MenuService): { robots: OperationHandler; sitemap: OperationHandler } {
   return {
     robots: async c => {
       const origin = new URL(c.req.url).origin;
@@ -1678,7 +1818,20 @@ export function createSeoHandlers(service: PublicReadService): { robots: Operati
         if (!page.nextCursor) break;
         cursor = page.nextCursor;
       }
-      const urls = [...staticPaths, ...projectSlugs]
+      const guidePaths: string[] = [];
+      if (menuService) {
+        const tree = await menuService.listTree(false).catch(() => []);
+        for (const g of tree) {
+          const gHref = menuHref(g);
+          if (gHref.startsWith('/chuyen-muc/')) guidePaths.push(gHref);
+          for (const ch of g.children) {
+            const cHref = menuHref(ch);
+            if (cHref.startsWith('/chuyen-muc/')) guidePaths.push(cHref);
+          }
+        }
+      }
+      const uniquePaths = [...new Set([...staticPaths, ...projectSlugs, ...guidePaths])];
+      const urls = uniquePaths
         .map(p => `<url><loc>${esc(`${origin}${p}`)}</loc></url>`)
         .join('');
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
@@ -1702,6 +1855,7 @@ export function renderErrorPage(status: number, origin: string, requestId: strin
     canonicalPath: '/',
     origin,
     activePath: '',
+    noindex: true,
     nonce,
     body: `<section class="subpage-body"><div class="container">
       <h1 class="monograph-title">${esc(copy.title)}</h1>

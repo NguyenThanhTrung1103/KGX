@@ -139,4 +139,69 @@ test('desktop dropdown script closes open submenu on Escape and restores focus',
   const html = await get('/');
   assert.match(html, /document\.addEventListener\('keydown',\s*function\(event\)\{\s*if \(event\.key !== 'Escape'\) return;\s*var openToggle = document\.querySelector\('\.nav-toggle\[aria-expanded="true"\]'\);/);
   assert.match(html, /panel\.setAttribute\('hidden', ''\);\s*openToggle\.setAttribute\('aria-expanded', 'false'\);\s*openToggle\.focus\(\);/);
+  assert.doesNotMatch(html, /\.nav-group:focus-within > \.nav-dropdown/);
+  assert.match(html, /\.nav-dropdown\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+});
+
+test('SEO/AX metadata, JSON-LD, 404 noindex, sitemap guides, accordion semantics and gallery dedup work', async () => {
+  const home = await get('/');
+  assert.match(home, /<script type="application\/ld\+json">[^<]*HomeAndConstructionBusiness/);
+  assert.match(home, /<script type="application\/ld\+json">[^<]*WebSite/);
+  assert.match(home, /property="og:image:alt"/);
+  assert.match(home, /fetchpriority="high"/);
+  assert.doesNotMatch(home, /<button[^>]*>\s*<h3/);
+
+  for (const route of ['/gioi-thieu', '/lien-he']) {
+    const html = await get(route);
+    assert.match(html, /property="og:image"/, route);
+    assert.match(html, /name="twitter:card"/, route);
+  }
+
+  const notFound = await (await app.request('/khong-co', { headers: { Accept: 'text/html' } })).text();
+  assert.match(notFound, /<meta name="robots" content="noindex, nofollow" \/>/);
+  assert.doesNotMatch(notFound, /<link rel="canonical"/);
+
+  const { createSeoHandlers } = await import('../src/ssr/public-pages.ts');
+  const menuService = {
+    async listTree() {
+      return [{
+        id: 'g', slug: 'cam-nang-xay-nha', title: 'Cẩm nang xây nhà', parentId: null,
+        targetUrl: null, summary: '', articleBody: '', sortOrder: 1, visible: true, updatedAt: 1,
+        children: [{
+          id: 'c', slug: 'chong-tham', title: 'Chống thấm', parentId: 'g',
+          targetUrl: null, summary: '', articleBody: 'Nội dung', sortOrder: 1, visible: true, updatedAt: 1
+        }]
+      }];
+    }
+  };
+  const seoApp = createApp({
+    logSink: { write: () => {} },
+    seoHandlers: createSeoHandlers(service as never, menuService as never)
+  });
+  const xml = await (await seoApp.request('https://example.vn/sitemap.xml')).text();
+  assert.ok(xml.includes('https://example.vn/chuyen-muc/cam-nang-xay-nha'));
+  assert.ok(xml.includes('https://example.vn/chuyen-muc/chong-tham'));
+
+  // Distinct gallery image with empty alt must NOT be dropped even if cover also has empty alt.
+  const emptyAltApp = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers({
+      ...service,
+      async getPublicProjectBySlug() {
+        return {
+          ...card, location: null, areaM2: null, completionYear: null, conditionLabel: null,
+          body: { schemaVersion: 1, blocks: [] },
+          climateConcept: null, materials: null, seoTitle: null, seoDescription: null, related: [],
+          media: [
+            { usage: 'COVER', sortOrder: 0, asset: img('cover-id', '') },
+            { usage: 'GALLERY', sortOrder: 0, asset: img('cover-id', '') },
+            { usage: 'GALLERY', sortOrder: 1, asset: img('gal-id', '') }
+          ]
+        };
+      }
+    } as never)
+  });
+  const projHtml = await (await emptyAltApp.request('/du-an/nha-pho')).text();
+  assert.ok(projHtml.includes('href="/media/gal-id"'));
+  assert.ok(!projHtml.includes('class="detail-gallery-item" href="/media/cover-id"'));
 });

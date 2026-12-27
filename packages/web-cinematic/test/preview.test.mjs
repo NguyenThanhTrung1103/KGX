@@ -208,3 +208,57 @@ test('Subpages with construction timeline share the second homepage slide as --p
   assert.match(servicesBody, /--process-photo:\s*url\("\/media\/bbbb2222\/w1600"\)/);
   assert.equal(homeFetches, 1, 'should reuse cached process photo without refetching homepage');
 });
+
+test('Theme A enforces high-contrast focus, secondary hover, banners, dropdown hidden and aligned gutter', async () => {
+  const { immersive } = await import('../src/immersive.mjs');
+  const css = immersive(html);
+  assert.match(css, /:is\(a,button,input,select,textarea,\[tabindex\]\):focus-visible\s*\{[^}]*--kgx-dark-accent/);
+  assert.match(css, /\.btn-secondary:hover\s*\{\s*color:\s*var\(--kgx-dark-deep\)/);
+  assert.match(css, /\.aside-phone\s*\{\s*color:\s*var\(--kgx-dark-accent\)/);
+  assert.match(css, /\.status-banner\.visible\.error\s*\{[^}]*#E07A74/);
+  assert.match(css, /\.nav-dropdown\[hidden\]\s*\{\s*display:\s*none\s*!important;\s*\}/);
+  assert.match(css, /--gutter:\s*max\(44px,\s*\(100vw - var\(--container-max\)\) \/ 2 \+ 44px\)/);
+  assert.match(css, /@media \(max-height: 760px\)/);
+  assert.match(css, /\.hero-grid:has\(\[data-hero-slide-panel="2"\]\)::after/);
+  assert.match(css, /\.about-grid::before\s*\{\s*display:\s*none;\s*\}/);
+});
+
+test('Theme B removes dead Theme A selectors and keeps mobile pillar lines visible', async () => {
+  const { styles } = await import('../src/styles.mjs');
+  assert.doesNotMatch(styles, /\[data-cinematic=a\]/);
+  assert.match(styles, /\[data-cinematic=b\] \.hero-pillars\s*\{[^}]*--kgx-line-subtle:\s*var\(--kgx-dark-line\)/);
+});
+
+test('Worker supports HEAD, trailing-slash 301, 304 passthrough and single check when home lacks 2 slides', async () => {
+  const { resetProcessPhotoCache } = await import('../src/worker.mjs');
+  resetProcessPhotoCache();
+
+  const headRes = await worker.fetch(new Request(host + '/?theme=a', { method: 'HEAD' }), env);
+  assert.equal(headRes.status, 200);
+
+  const slashRes = await worker.fetch(new Request(host + '/gioi-thieu/?theme=a'), env);
+  assert.equal(slashRes.status, 301);
+  assert.equal(slashRes.headers.get('location'), '/gioi-thieu?theme=a');
+
+  const notMod = await worker.fetch(new Request(host + '/?theme=a'), {
+    STAGING: { fetch: async () => new Response(null, { status: 304, headers: { 'content-type': 'text/html' } }) }
+  });
+  assert.equal(notMod.status, 304);
+
+  let homeCalls = 0;
+  const oneSlideEnv = {
+    STAGING: {
+      fetch: async req => {
+        const p = new URL(req.url).pathname;
+        if (p === '/') {
+          homeCalls += 1;
+          return new Response('<html><head></head><body><div data-hero-slide-panel="0"><img src="/media/aaaa1111/w1600"></div></body></html>', { headers: { 'content-type': 'text/html' } });
+        }
+        return new Response('<html><head></head><body><div class="factory-header-grid"></div></body></html>', { headers: { 'content-type': 'text/html' } });
+      }
+    }
+  };
+  await worker.fetch(new Request(host + '/gioi-thieu?theme=a'), oneSlideEnv);
+  await worker.fetch(new Request(host + '/dich-vu?theme=a'), oneSlideEnv);
+  assert.equal(homeCalls, 1, 'must stop retrying homepage when fewer than 2 slides exist');
+});
