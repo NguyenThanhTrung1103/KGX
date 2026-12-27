@@ -1111,7 +1111,7 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
         {
           code: 'Đồng hành',
           title: 'Gia chủ nắm được tiến độ',
-          description: 'Hình ảnh và video công trình được cập nhật qua nhóm Zalo riêng, thuận tiện cho gia chủ bận rộn hoặc ở xa.'
+          description: 'Hình ảnh và tiến độ công trình được cập nhật qua Zalo hoặc kênh liên lạc thuận tiện cho gia chủ, kể cả khi ở xa.'
         }
       ];
 
