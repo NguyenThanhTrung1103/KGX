@@ -7,6 +7,7 @@ import {
 import { OPERATIONS } from './generated/contract.ts';
 import { contractGuard } from './middleware/contract-guard.ts';
 import type { AppEnv } from './env.ts';
+import { renderErrorPage } from './ssr/public-pages.ts';
 
 // 5 public SSR routes (CR-BW). /dich-vu/:slug is forbidden. Rendering lands in WP-04.
 export const SSR_ROUTES = ['/', '/gioi-thieu', '/dich-vu', '/lien-he', '/du-an/:slug'] as const;
@@ -50,8 +51,15 @@ function errorResponse(c: Context<AppEnv>, err: unknown): Response {
   const body = toErrorBody(err, c.get('requestId'));
   // Logs get the safe diagnostic code for infrastructure failures; the client only ever sees the P10 envelope.
   c.set('errorCode', err instanceof InfrastructureError ? err.diagnosticCode : body.error.code);
+  const status = SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode;
+  const url = new URL(c.req.url);
+  if (c.req.method === 'GET' && !/^\/(api|admin|media)(\/|$)/.test(url.pathname) && (c.req.header('Accept') ?? '').includes('text/html')) {
+    const page = renderErrorPage(status, url.origin, body.error.requestId);
+    c.header('Content-Security-Policy', page.csp);
+    return c.html(page.html, status);
+  }
   c.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
-  return c.json(body, SAFE_ERROR_STATUS[body.error.code] as ContentfulStatusCode);
+  return c.json(body, status);
 }
 
 export function createApp(deps: AppDeps): Hono<AppEnv> {
@@ -87,7 +95,9 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
     if (!c.res.headers.has('Content-Security-Policy')) {
       c.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
     }
-    const reqPath = new URL(c.req.url).pathname;
+    const { pathname: reqPath, hostname } = new URL(c.req.url);
+    // Bản staging không được xuất hiện trên công cụ tìm kiếm.
+    if (hostname.startsWith('staging.')) c.header('X-Robots-Tag', 'noindex, nofollow');
     c.header('Referrer-Policy', reqPath.startsWith('/admin') ? 'no-referrer' : 'strict-origin-when-cross-origin');
     c.header('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
     const status = c.res.status;
