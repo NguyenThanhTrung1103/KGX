@@ -406,7 +406,7 @@ img { display: block; max-width: 100%; height: auto; }
 .subpage-breadcrumb { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--kgx-green); }
 .monograph-header { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--kgx-line-strong); }
 .monograph-summary-lead { margin: 0; font-size: 15.5px; line-height: 1.76; color: var(--kgx-muted); }
-.monograph-spec-strip { display: grid; grid-template-columns: repeat(5, 1fr); border-bottom: 1px solid var(--kgx-line); margin-bottom: 36px; }
+.monograph-spec-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); border-bottom: 1px solid var(--kgx-line); margin-bottom: 36px; }
 .monograph-spec-cell { padding: 16px 18px; border-right: 1px solid var(--kgx-line); }
 .monograph-spec-cell:first-child { padding-left: 0; }
 .monograph-spec-cell:last-child { border-right: none; padding-right: 0; }
@@ -415,6 +415,8 @@ img { display: block; max-width: 100%; height: auto; }
 .monograph-hero-plate { aspect-ratio: 16 / 9.2; background: var(--kgx-limestone); border: 1px solid var(--kgx-line); overflow: hidden; }
 .monograph-hero-plate img { width: 100%; height: 100%; object-fit: cover; }
 .detail-gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; margin-top: 24px; }
+.detail-gallery-figure { margin: 0; }
+.detail-gallery-figure figcaption { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--kgx-muted); }
 .detail-gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--kgx-line); background: var(--kgx-limestone); }
 .detail-gallery-item img { width: 100%; height: 100%; object-fit: cover; }
 .monograph-essay-grid { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; margin-top: 44px; padding-top: 36px; border-top: 1px solid var(--kgx-line); }
@@ -650,6 +652,18 @@ const CLIENT_ENHANCEMENT_JS = `
 })();
 `;
 
+// Thông tin công ty: theo giấy chứng nhận đăng ký doanh nghiệp và kênh liên hệ công khai trên fanpage.
+// Không đưa số giấy tờ, ngày sinh, địa chỉ thường trú của chủ sở hữu lên website.
+const COMPANY = {
+  legalName: 'Công ty TNHH Tư vấn Thiết kế Giám sát & Xây dựng Không Gian Xanh',
+  taxCode: '4201976007',
+  registeredOn: '31/03/2023',
+  registeredAddress: '147 Hương Lộ Ngọc Hiệp, phường Ngọc Hiệp, thành phố Nha Trang, tỉnh Khánh Hòa',
+  officeAddress: 'Lô 26, ô 9b, KTĐC Đất Lành, phường Nam Nha Trang, Khánh Hòa',
+  phone: '0937 177 792',
+  email: 'khonggianxanh7879@gmail.com'
+} as const;
+
 const DEFAULT_MENU_GROUPS: { title: string; slug: string; children: { title: string; slug: string; href?: string }[] }[] = [
   {
     title: 'Dịch Vụ',
@@ -814,24 +828,23 @@ function renderShell(params: {
       <div class="footer-grid">
         <div>
           <div class="footer-logo">${brandLogoSvg('dark')}</div>
-          <p class="footer-desc">Công ty Cổ phần Kiến trúc Không Gian Xanh — Tư vấn thiết kế kiến trúc, thi công xây dựng và chế tác nội thất đồng bộ với nhà xưởng 2.500m².</p>
+          <p class="footer-desc">${esc(COMPANY.legalName)}. Thiết kế, giám sát và thi công nhà ở tại Nha Trang, Khánh Hòa.</p>
         </div>
         <div>
           <span class="footer-col-title">Danh mục Chuyên môn</span>
           <ul class="footer-links">
             <li><a href="/#cong-trinh">Hồ sơ công trình tiêu biểu</a></li>
             <li><a href="/dich-vu">Thiết kế Kiến trúc &amp; Nội thất</a></li>
-            <li><a href="/gioi-thieu">Triết lý &amp; Xưởng sản xuất</a></li>
+            <li><a href="/gioi-thieu">Giới thiệu công ty</a></li>
             <li><a href="/lien-he">Liên hệ đặt lịch tư vấn</a></li>
           </ul>
         </div>
         <div>
-          <span class="footer-col-title">Tiêu chuẩn Bàn giao</span>
+          <span class="footer-col-title">Thông tin Liên hệ</span>
           <ul class="footer-links">
-            <li>Cốt ván chống ẩm chuẩn E0</li>
-            <li>Nghiệm thu mộc thô tại xưởng</li>
-            <li>Bảo hành kết cấu dài hạn</li>
-            <li>Bảo trì kỹ thuật định kỳ</li>
+            <li><a class="tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a></li>
+            <li><a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
+            <li>${esc(COMPANY.officeAddress)}</li>
           </ul>
         </div>
         <div>
@@ -842,8 +855,8 @@ function renderShell(params: {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2011–2026 CÔNG TY CỔ PHẦN KIẾN TRÚC KHÔNG GIAN XANH (KGX). BẢO LƯU MỌI QUYỀN.</span>
-        <span>TP. HỒ CHÍ MINH • BÀ RỊA – VŨNG TÀU • ĐÀ NẴNG</span>
+        <span>© 2026 KHÔNG GIAN XANH (KGX). MÃ SỐ DOANH NGHIỆP ${COMPANY.taxCode}.</span>
+        <span>NHA TRANG • KHÁNH HÒA</span>
       </div>
     </div>
   </footer>
@@ -892,11 +905,13 @@ function renderProjectCard(
 }
 
 function renderContactSection(contact: Record<string, unknown>, isSubpage: boolean): string {
-  const title = String(contact.title ?? 'Trò chuyện trực tiếp cùng Kiến trúc sư chủ trì');
+  const title = String(contact.title ?? 'Trao đổi về ngôi nhà bạn sắp xây');
   const desc = String(
     contact.description ??
-      'Mời bạn ghé thăm văn phòng hoặc trực tiếp tham quan nhà xưởng sản xuất nội thất 2.500m² của Không Gian Xanh trước khi quyết định phương án đầu tư.'
+      'Gọi điện, gửi email hoặc để lại thông tin về khu đất và nhu cầu của gia đình. Không Gian Xanh sẽ liên hệ để trao đổi về thiết kế, thi công và ngân sách dự kiến.'
   );
+  const hotline = String(contact.hotline || COMPANY.phone);
+  const email = String(contact.email || COMPANY.email);
   const zaloSafe = safeHref(contact.zaloUrl, true);
   const rawOffices = Array.isArray(contact.offices)
     ? (contact.offices as { name?: string; address?: string; phone?: string; mapUrl?: string | null }[])
@@ -904,9 +919,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
   const offices = rawOffices.length > 0
     ? rawOffices
     : [
-        { name: 'Văn phòng TP. Hồ Chí Minh', address: 'TP. Hồ Chí Minh', phone: '', mapUrl: null },
-        { name: 'Văn phòng Bà Rịa — Vũng Tàu', address: 'TP. Vũng Tàu', phone: '', mapUrl: null },
-        { name: 'Văn phòng Đà Nẵng & Xưởng 2.500m²', address: 'TP. Đà Nẵng & Nhà xưởng chế tác nội thất', phone: '', mapUrl: null }
+        { name: 'Văn phòng Nha Trang', address: COMPANY.officeAddress, phone: '', mapUrl: null }
       ];
 
   const officesHtml = offices
@@ -937,8 +950,8 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
           <p class="section-lead">${esc(desc)}</p>
           <div class="offices-ledger">${officesHtml}</div>
           <div class="direct-channels-ledger">
-            ${contact.hotline ? `<div class="channel-row"><span>Hotline Kiến trúc sư</span><a class="channel-hotline tabular-nums" href="tel:${esc(String(contact.hotline).replace(/\s+/g, ''))}">${esc(contact.hotline)}</a></div>` : ''}
-            ${contact.email ? `<div class="channel-row"><span>Email Studio</span><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></div>` : ''}
+            <div class="channel-row"><span>Điện thoại</span><a class="channel-hotline tabular-nums" href="tel:${esc(hotline.replace(/\s+/g, ''))}">${esc(hotline)}</a></div>
+            <div class="channel-row"><span>Email</span><a href="mailto:${esc(email)}">${esc(email)}</a></div>
             ${zaloSafe ? `<div class="channel-row"><span>Trao đổi nhanh</span><a class="channel-hotline" href="${esc(zaloSafe)}" rel="noopener noreferrer">Nhắn qua Zalo &rarr;</a></div>` : ''}
           </div>
         </div>
@@ -948,7 +961,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
               <span class="form-sheet-code">Phiếu đăng ký tư vấn chuyên sâu</span>
               <h3 class="form-box-title">Gửi thông tin nhu cầu công trình</h3>
             </div>
-            <span class="form-sla-tag">Phản hồi trong 24h</span>
+            <span class="form-sla-tag">Tư vấn miễn phí</span>
           </div>
           <form id="kgxLeadForm" novalidate>
             <div class="form-grid-2">
@@ -968,7 +981,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxRegion">Khu vực công trình</label>
-                <input class="field-input" id="kgxRegion" name="region" maxlength="200" placeholder="TP. Hồ Chí Minh, Vũng Tàu, Đà Nẵng..." />
+                <input class="field-input" id="kgxRegion" name="region" maxlength="200" placeholder="Nha Trang, Cam Lâm, Diên Khánh..." />
               </div>
             </div>
             <div class="field-group">
@@ -1009,15 +1022,15 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
     : [
         {
           title: 'Thiết kế Kiến trúc',
-          description: 'Phân tích vi khí hậu nhiệt đới, tổ chức thông gió tự nhiên, ánh sáng và mặt bằng công năng đa thế hệ.'
+          description: 'Sắp xếp mặt bằng theo nhu cầu của gia đình, tận dụng gió và ánh sáng tự nhiên, xử lý nắng nóng và hơi ẩm vùng biển.'
         },
         {
           title: 'Thiết kế Nội thất',
-          description: 'Đồng bộ ngôn ngữ kiến trúc, vật liệu gỗ tự nhiên, đá và ánh sáng — tối ưu công năng sử dụng lâu dài.'
+          description: 'Phát triển nội thất cùng phương án kiến trúc để màu sắc, vật liệu, ánh sáng và công năng ăn khớp với nhau.'
         },
         {
-          title: 'Thi công Xây dựng & Nội thất Trọn gói',
-          description: 'Một đầu mối chịu trách nhiệm từ khung kết cấu đến sản xuất lắp đặt tại nhà xưởng 2.500m², bảo toàn 100% tỷ lệ bản vẽ.'
+          title: 'Thi công Xây dựng Trọn gói',
+          description: 'Thi công từ phần móng, khung nhà đến hoàn thiện và bàn giao. Kỹ sư giám sát tại công trình và cập nhật tiến độ cho gia chủ.'
         }
       ];
 
@@ -1050,7 +1063,7 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
         <div>
           <span class="section-eyebrow">Năng lực Thực hành Chuyên sâu</span>
           ${headingHtml}
-          <p class="section-lead">${esc(services.description ?? 'Kiến trúc sư chủ trì phối hợp trực tiếp cùng Kỹ sư kết cấu và Quản đốc nhà xưởng ngay từ bản phác thảo đầu tiên.')}</p>
+          <p class="section-lead">${esc(services.description ?? 'Người thiết kế và đội thi công làm việc cùng nhau từ đầu, giúp gia chủ chỉ cần trao đổi với một đơn vị trong suốt quá trình xây nhà.')}</p>
           <div class="services-sticky-card">
             <div class="services-preview-frame">${placeholderPlate(String(first.title ?? 'Chuyên môn Không Gian Xanh'))}</div>
             <div class="services-preview-caption">
@@ -1065,6 +1078,19 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
   </section>`;
 }
 
+function renderLegalStrip(): string {
+  const cells = [
+    ['Tên đăng ký', COMPANY.legalName],
+    ['Mã số doanh nghiệp', COMPANY.taxCode],
+    ['Đăng ký lần đầu', COMPANY.registeredOn],
+    ['Trụ sở đăng ký', COMPANY.registeredAddress],
+    ['Văn phòng giao dịch', COMPANY.officeAddress]
+  ];
+  return `<div class="monograph-spec-strip" style="margin-top:44px;border-top:1px solid var(--kgx-line);">${cells.map(([label, value]) =>
+    `<div class="monograph-spec-cell"><span class="monograph-spec-label">${esc(label)}</span><span class="monograph-spec-val tabular-nums">${esc(value)}</span></div>`
+  ).join('')}</div>`;
+}
+
 function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean): string {
   const rawPhils = Array.isArray(about.philosophies)
     ? (about.philosophies as { title?: string; description?: string; code?: string }[])
@@ -1073,43 +1099,31 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
     ? rawPhils
     : [
         {
-          code: 'Triết lý kiến trúc',
-          title: 'Tổ chức Vi khí hậu Tự nhiên',
-          description: 'Phân tích hướng nắng và luồng gió để bố trí giếng trời đối lưu, khoảng đệm xanh và hệ lam chắn bức xạ nhiệt hiệu quả.'
+          code: 'Thiết kế',
+          title: 'Phù hợp khí hậu ven biển',
+          description: 'Nhà ở Nha Trang cần đón gió, lấy sáng nhưng vẫn hạn chế nắng gắt, hơi ẩm và muối biển. Các yếu tố này được tính đến ngay từ phương án mặt bằng.'
         },
         {
-          code: 'Năng lực chế tác',
-          title: 'Xưởng Mộc Nội bộ 2.500m²',
-          description: 'Chủ động dây chuyền CNC, dán cạnh không đường line PUR và buồng sơn 5 lớp tiêu chuẩn cao — không qua trung gian thương mại.'
+          code: 'Giám sát',
+          title: 'Nghiệm thu qua ba lớp',
+          description: 'Thợ, kỹ sư và giám sát trưởng lần lượt kiểm tra hạng mục trước khi chuyển bước, nhất là những phần sẽ bị che khuất như móng, thép và chống thấm.'
         },
         {
-          code: 'Cam kết minh bạch',
-          title: 'Dự toán & Nghiệm thu Mộc',
-          description: 'Bóc tách rõ ràng từng mã cốt ván E0, đá tự nhiên, phụ kiện; mời Gia chủ nghiệm thu mộc thô tại xưởng trước khi lắp đặt.'
+          code: 'Đồng hành',
+          title: 'Gia chủ nắm được tiến độ',
+          description: 'Hình ảnh và video công trình được cập nhật qua nhóm Zalo riêng, thuận tiện cho gia chủ bận rộn hoặc ở xa.'
         }
       ];
 
   const rawVoices = Array.isArray(about.testimonials)
     ? (about.testimonials as { name?: string; quote?: string; context?: string }[])
     : [];
-  const voices = rawVoices.length > 0
-    ? rawVoices
-    : [
-        {
-          name: 'Gia đình Anh Minh & Chị Thảo',
-          context: 'Biệt thự Lavida Residences, Vũng Tàu',
-          quote: 'Điều gia đình tôi trân trọng nhất ở Không Gian Xanh là sự đồng bộ giữa bản vẽ của Kiến trúc sư và chất lượng nội thất lắp đặt thực tế.'
-        },
-        {
-          name: 'Anh Hoàng Quốc Bảo',
-          context: 'Penthouse Thủ Thiêm, TP.HCM',
-          quote: 'Tôi trực tiếp xuống xưởng 2.500m² nghiệm thu phần mộc thô và kiểm tra từng tấm cốt ván chống ẩm trước khi sơn hoàn thiện.'
-        }
-      ];
+  // Chỉ hiển thị khi có nhận xét thật do quản trị viên nhập.
+  const voices = rawVoices;
 
   const headingHtml = isSubpage
-    ? `<h1 class="monograph-title">${esc(about.title ?? 'Mười lăm năm kiên định với giá trị thật của không gian ở.')}</h1>`
-    : `<h2 class="section-heading">${esc(about.title ?? 'Mười lăm năm kiên định với giá trị thật của không gian ở.')}</h2>`;
+    ? `<h1 class="monograph-title">${esc(about.title ?? 'Thiết kế và xây dựng nhà ở tại Nha Trang')}</h1>`
+    : `<h2 class="section-heading">${esc(about.title ?? 'Thiết kế và xây dựng nhà ở tại Nha Trang')}</h2>`;
 
   return `<section class="${isSubpage ? 'subpage-body' : 'section-block'}">
     <div class="container">
@@ -1118,7 +1132,7 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
           <span class="section-eyebrow">Bản sắc Không Gian Xanh</span>
           ${headingHtml}
         </div>
-        <p class="about-essay">${esc(about.description ?? 'Ra đời năm 2011, Không Gian Xanh phát triển mô hình khép kín Thiết kế – Xây dựng – Xưởng chế tác nội thất, lấy giải pháp vi khí hậu nhiệt đới và độ bền vật liệu làm thước đo chất lượng.')}</p>
+        <p class="about-essay">${esc(about.description ?? 'Không Gian Xanh (KGX) là công ty tư vấn thiết kế, giám sát và xây dựng tại Nha Trang, Khánh Hòa, đăng ký hoạt động từ năm 2023. Công ty tập trung vào nhà phố và nhà ở gia đình, đồng hành cùng gia chủ từ bản vẽ, thi công đến khi bàn giao.')}</p>
       </div>
       <div class="philosophy-ledger">
         ${phils.map(p => `<article class="philosophy-cell">
@@ -1127,7 +1141,8 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
           <p>${esc(p.description ?? '')}</p>
         </article>`).join('')}
       </div>
-      <div class="voices-section">
+      ${isSubpage ? renderLegalStrip() : ''}
+      ${voices.length > 0 ? `<div class="voices-section">
         <div class="voices-header">
           <span>Ghi nhận từ gia chủ đã bàn giao</span>
           <span>Nghiệm thu thực tế</span>
@@ -1141,7 +1156,7 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
             </footer>
           </blockquote>`).join('')}
         </div>
-      </div>
+      </div>` : ''}
     </div>
   </section>`;
 }
@@ -1153,20 +1168,20 @@ function renderFactorySection(factory: Record<string, unknown>, isSubpage: boole
   const specs = rawSpecs.length > 0
     ? rawSpecs
     : [
-        { label: 'Tiêu chuẩn cốt ván', value: 'An Cường E0 / Gỗ Óc Chó', description: 'Độ ẩm sấy tiêu chuẩn kháng cong vênh trong khí hậu nhiệt đới ẩm.' },
-        { label: 'Công nghệ gia công', value: 'CNC Nesting & Dán cạnh PUR', description: 'Đường keo chống ẩm bền bỉ, độ chính xác lắp dựng cao.' },
-        { label: 'Hoàn thiện bề mặt', value: 'Buồng sơn Tĩnh điện 5 Lớp', description: 'Giữ nguyên tom gỗ tự nhiên và tăng độ bền chống trầy xước.' },
-        { label: 'Quy trình nghiệm thu', value: 'Kiểm định đa cấp độ', description: 'Nghiệm thu mộc thô tại xưởng, lắp đặt chuẩn xác và bàn giao bảo hành.' }
+        { label: 'Chuẩn bị', value: 'Khảo sát & Thiết kế', description: 'Xem khu đất, trao đổi nhu cầu, thống nhất mặt bằng và phối cảnh.' },
+        { label: 'Phần thô', value: 'Móng & Khung nhà', description: 'Thi công móng, cốt thép, bê tông và tường theo bản vẽ kết cấu.' },
+        { label: 'Hoàn thiện', value: 'Chống thấm & Bề mặt', description: 'Xử lý chống thấm, điện nước, ốp lát, sơn và lắp đặt thiết bị.' },
+        { label: 'Bàn giao', value: 'Nghiệm thu cùng gia chủ', description: 'Kiểm tra từng hạng mục với gia chủ trước khi đưa vào sử dụng.' }
       ];
 
   return `<section class="${isSubpage ? 'subpage-body' : 'section-block'} section-dark">
     <div class="container">
       <div class="factory-header-grid">
         <div>
-          <span class="section-eyebrow">Xưởng Chế tác 2.500m² &amp; Năng lực Thi công</span>
-          <h2 class="section-heading">${esc(factory.title ?? 'Kiểm chứng sự chuyển hóa từ khung bê tông thô đến không gian hoàn thiện.')}</h2>
+          <span class="section-eyebrow">Quá trình Thi công</span>
+          <h2 class="section-heading">${esc(factory.title ?? 'Từ khu đất trống đến ngôi nhà hoàn thiện')}</h2>
         </div>
-        <p class="factory-lead">${esc(factory.description ?? 'Mỗi chi tiết mộc đều trải qua kiểm định độ ẩm và tiêu chuẩn cốt gỗ an toàn sức khỏe trước khi xuất xưởng lắp đặt tại công trình.')}</p>
+        <p class="factory-lead">${esc(factory.description ?? 'Mỗi giai đoạn được kiểm tra trước khi chuyển sang bước tiếp theo, để sai sót được xử lý sớm thay vì phải sửa khi nhà đã hoàn thiện.')}</p>
       </div>
       <div class="materials-strip">
         ${specs.map(sp => `<div class="material-cell">
@@ -1207,9 +1222,9 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const pillars = rawPillars.length > 0
         ? rawPillars.slice(0, 3)
         : [
-            { label: 'Hành trình', value: 'Từ 2011', sub: 'TP.HCM • Vũng Tàu • Đà Nẵng' },
-            { label: 'Chế tác nội bộ', value: '2.500 m²', sub: 'Xưởng mộc CNC & Sơn 5 lớp' },
-            { label: 'Cam kết kỹ thuật', value: '5 – 10 Năm', sub: 'Bảo hành kết cấu & Nội thất' }
+            { label: 'Khu vực', value: 'Nha Trang', sub: 'Khánh Hòa' },
+            { label: 'Phạm vi', value: 'Trọn gói', sub: 'Thiết kế, giám sát, thi công' },
+            { label: 'Nghiệm thu', value: '3 lớp', sub: 'Thợ, kỹ sư, giám sát trưởng' }
           ];
 
       const heroMediaHtml = heroProjects.length > 0
@@ -1254,8 +1269,8 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         ? `<div class="projects-grid">${list.items.map((p, idx) => renderProjectCard(p, idx, false, 'h3')).join('')}</div>`
         : `<div class="empty-state"><p>Chưa có công trình phù hợp bộ lọc hiện tại.</p><a class="btn-secondary" href="/#cong-trinh">Xem tất cả công trình</a></div>`;
 
-      const heroTitle = String(hero.title ?? 'Kiến tạo không gian sống bền vững từ giải pháp vi khí hậu & xưởng chế tác riêng.');
-      const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) là đơn vị tư vấn thiết kế kiến trúc, thi công xây dựng và sản xuất nội thất trọn gói một đầu mối.');
+      const heroTitle = String(hero.title ?? 'Thiết kế và xây nhà phù hợp với khí hậu Nha Trang');
+      const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) đồng hành cùng gia chủ từ bản vẽ đầu tiên, qua từng giai đoạn thi công, đến ngày nhận nhà.');
 
       const body = `
         <section class="hero-section">
@@ -1263,14 +1278,14 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             <div class="hero-manifesto">
               <div>
                 <div class="eyebrow-row">
-                  <span>Thực hành kiến trúc từ 2011</span>
-                  <span>TP.HCM • Vũng Tàu • Đà Nẵng</span>
+                  <span>Thiết kế &amp; Xây dựng nhà ở</span>
+                  <span>Nha Trang • Khánh Hòa</span>
                 </div>
                 <h1 class="hero-title">${esc(heroTitle)}</h1>
                 <p class="hero-lead">${esc(heroDesc)}</p>
                 <div class="hero-cta-group">
                   <a class="btn-primary" href="/#cong-trinh">Khám phá công trình &rarr;</a>
-                  <a class="btn-editorial-link" href="/lien-he">Nhận tư vấn cùng Kiến trúc sư chủ trì &nearr;</a>
+                  <a class="btn-editorial-link" href="/lien-he">Nhận tư vấn &nearr;</a>
                 </div>
               </div>
               <div class="hero-pillars" aria-label="Năng lực cốt lõi Không Gian Xanh">
@@ -1327,7 +1342,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const secs = sectionMap(hp.sections);
       const about = secs.about ?? {};
       const factory = secs.factory ?? {};
-      const aboutDesc = String(about.description ?? 'Giới thiệu về studio kiến trúc Không Gian Xanh.');
+      const aboutDesc = String(about.description ?? 'Không Gian Xanh (KGX): công ty tư vấn thiết kế, giám sát và xây dựng nhà ở tại Nha Trang, Khánh Hòa.');
       const body = `${renderAboutSection(about, true)}${renderFactorySection(factory, true)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
       return c.html(renderShell({
@@ -1394,10 +1409,19 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const blocks = (project.body as { blocks?: { type?: string; text?: string }[] } | undefined)?.blocks ?? [];
       const bodyHtml = renderBlocks(blocks);
       const cover = project.media.find(m => m.usage === 'COVER') ?? project.media[0];
-      const gallery = project.media.filter(m => m.usage === 'GALLERY');
+      // Dự án chỉ có một ảnh dùng lại ảnh bìa làm GALLERY (điều kiện xuất bản): không hiển thị trùng.
+      const gallery = project.media.filter(m => m.usage === 'GALLERY' && m.asset.alt !== cover?.asset.alt);
       const before = project.media.find(m => m.usage === 'BEFORE');
       const after = project.media.find(m => m.usage === 'AFTER');
       const servicesText = project.services.map(s => SERVICE_LABELS[s] ?? s).join(' · ');
+      const specCells = ([
+        ['Loại hình', project.category.label],
+        ['Địa điểm', project.location],
+        ['Diện tích', project.areaM2 ? `${project.areaM2} m²` : null],
+        ['Phạm vi', servicesText],
+        ['Tình trạng', project.conditionLabel],
+        ['Năm hoàn thành', project.completionYear]
+      ] as [string, unknown][]).filter(([, value]) => Boolean(value));
 
       const comparatorHtml = before && after
         ? `<section class="subpage-body section-dark" data-comparator="true">
@@ -1452,21 +1476,17 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
               <p class="monograph-summary-lead">${esc(project.summary)}</p>
             </div>
             <div class="monograph-spec-strip">
-              <div class="monograph-spec-cell"><span class="monograph-spec-label">Mã hồ sơ</span><span class="monograph-spec-val tabular-nums">${esc(project.projectCode)}</span></div>
-              <div class="monograph-spec-cell"><span class="monograph-spec-label">Loại hình</span><span class="monograph-spec-val">${esc(project.category.label)}</span></div>
-              <div class="monograph-spec-cell"><span class="monograph-spec-label">Địa điểm</span><span class="monograph-spec-val">${esc(project.location ?? 'Đang cập nhật')}</span></div>
-              <div class="monograph-spec-cell"><span class="monograph-spec-label">Diện tích</span><span class="monograph-spec-val tabular-nums">${project.areaM2 ? `${esc(project.areaM2)} m²` : 'Đang cập nhật'}</span></div>
-              <div class="monograph-spec-cell"><span class="monograph-spec-label">Năm hoàn thành</span><span class="monograph-spec-val tabular-nums">${esc(project.completionYear ?? 'Đang cập nhật')}</span></div>
+              ${specCells.map(([label, value]) => `<div class="monograph-spec-cell"><span class="monograph-spec-label">${esc(label)}</span><span class="monograph-spec-val tabular-nums">${esc(value)}</span></div>`).join('')}
             </div>
             <div class="monograph-hero-plate">
               ${cover ? mediaImg(cover.asset, true) : placeholderPlate(project.title)}
             </div>
-            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<div class="detail-gallery-item">${mediaImg(g.asset, false)}</div>`).join('')}</div>` : ''}
+            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<figure class="detail-gallery-figure"><div class="detail-gallery-item">${mediaImg(g.asset, false)}</div>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
             <div class="monograph-essay-grid">
               <article>${bodyHtml || `<p class="essay-p">${esc(project.summary)}</p>`}</article>
               <aside class="monograph-aside-card">
-                <span class="section-eyebrow" style="margin-bottom:0;">Thông số chuyên môn</span>
-                ${project.conditionLabel ? `<div><strong>Hiện trạng &amp; Bàn giao:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.conditionLabel)}</p></div>` : ''}
+                <span class="section-eyebrow" style="margin-bottom:0;">Tư vấn công trình</span>
+                <p class="essay-p" style="margin:0;">Chia sẻ diện tích đất, số tầng và nhu cầu của gia đình để được tư vấn phương án phù hợp.</p>
                 ${project.climateConcept ? `<div><strong>Giải pháp khí hậu:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.climateConcept)}</p></div>` : ''}
                 ${materialsArr.length > 0 ? `<div><strong>Vật liệu chủ đạo:</strong><ul class="essay-list" style="margin-top:6px;">${materialsArr.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
                 <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn công trình tương tự</a>
