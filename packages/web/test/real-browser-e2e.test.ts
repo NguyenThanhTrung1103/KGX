@@ -37,6 +37,7 @@ const CANON_SQL = fs.readFileSync(new URL('../../../docs/contracts/schema.sqlite
 function findChromium(): string | null {
   const localAppData = process.env.LOCALAPPDATA ?? '';
   const candidates = [
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
     path.join(localAppData, 'ms-playwright', 'chromium-1254', 'chrome-win64', 'chrome.exe'),
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'
@@ -326,7 +327,20 @@ test('Real Chromium Browser E2E: Public SSR (Desktop+Mobile), Admin Login, XSS N
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 2, mobile: true });
     await cdp.send('Page.navigate', { url: `${baseUrl}/` });
     await cdp.waitFor('document.readyState', s => s === 'complete', 'mobile home');
-    assert.equal(await cdp.eval<boolean>('document.documentElement.scrollWidth > window.innerWidth'), false, 'mobile home overflow');
+    for (const width of [390, 375, 360, 320]) {
+      await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 640, deviceScaleFactor: 2, mobile: true });
+      assert.equal(await cdp.eval<number>('document.documentElement.scrollWidth'), width, 'mobile home overflow');
+    }
+    // A long menu must scroll inside the sticky header, even with a short fixture menu.
+    assert.equal(await cdp.eval<boolean>(`(() => {
+      const drawer = document.getElementById('kgxMobileDrawer');
+      const links = drawer.querySelector('.mobile-drawer-links');
+      while (links.childElementCount < 18) links.append(links.firstElementChild.cloneNode(true));
+      document.getElementById('kgxMobileBtn').click();
+      drawer.scrollTop = drawer.scrollHeight;
+      return drawer.scrollTop > 0 && links.lastElementChild.getBoundingClientRect().bottom <= innerHeight;
+    })()`), true, 'last mobile link reachable');
+    await cdp.eval("document.getElementById('kgxMobileBtn').click()");
 
     // 2. Admin Login via real button click on /admin/login
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1280, height: 900, deviceScaleFactor: 1, mobile: false });

@@ -203,8 +203,8 @@ img { display: block; max-width: 100%; height: auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--kgx-line); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
+.site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); }
+.header-inner { border-bottom: 1px solid var(--kgx-line); display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
 .brand-logo { display: block; width: 176px; flex-shrink: 0; }
 .brand-logo svg { width: 100%; height: auto; display: block; }
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
@@ -238,7 +238,6 @@ img { display: block; max-width: 100%; height: auto; }
 .header-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 .mobile-menu-btn { display: none; min-height: 44px; padding: 0 12px; background: transparent; border: 1px solid var(--kgx-line-strong); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; cursor: pointer; }
 .mobile-drawer { display: none; border-top: 1px solid var(--kgx-line); background: var(--kgx-paper); padding: 14px 20px 24px; }
-.mobile-drawer.open { display: block; }
 .mobile-drawer-links { display: grid; }
 .mobile-drawer-links a { display: flex; align-items: center; justify-content: space-between; padding: 13px 2px; border-bottom: 1px solid var(--kgx-line); font-size: 18px; font-weight: 500; color: var(--kgx-ink); }
 .mobile-drawer-links a:hover, .mobile-drawer-links a[aria-current="page"] { color: var(--kgx-green); }
@@ -456,6 +455,15 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 /* Responsive */
 @media (max-width: 1120px) {
   .desktop-nav { display: none; }
+  .mobile-drawer.open {
+    display: block;
+    position: absolute;
+    inset: 100% 0 auto;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
   .mobile-menu-btn { display: inline-flex; align-items: center; gap: 8px; }
   .hero-grid, .services-layout, .about-grid, .factory-header-grid, .contact-split, .monograph-header, .monograph-essay-grid { grid-template-columns: 1fr; }
   .hero-manifesto { border-right: none; border-bottom: 1px solid var(--kgx-line); padding: 40px 28px; }
@@ -486,7 +494,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .channel-row { align-items: center; padding-bottom: 0; }
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
-  .brand-logo { width: 132px; }
+  .header-inner { gap: 8px; }
+  .brand-logo { width: 132px; flex-shrink: 1; min-width: 0; }
   .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 40px; }
   .hero-manifesto { padding: 32px 18px; }
   .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
@@ -506,9 +515,22 @@ const CLIENT_ENHANCEMENT_JS = `
   var mBtn = document.getElementById('kgxMobileBtn');
   var mDrawer = document.getElementById('kgxMobileDrawer');
   if (mBtn && mDrawer) {
+    function setMenuOpen(open) {
+      mDrawer.classList.toggle('open', open);
+      mBtn.setAttribute('aria-expanded', String(open));
+      mBtn.setAttribute('aria-label', open ? 'Đóng menu điều hướng' : 'Mở menu điều hướng');
+    }
     mBtn.addEventListener('click', function(){
-      var open = mDrawer.classList.toggle('open');
-      mBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      setMenuOpen(!mDrawer.classList.contains('open'));
+    });
+    mDrawer.addEventListener('click', function(event){
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', function(event){
+      if (event.key === 'Escape' && mDrawer.classList.contains('open')) {
+        setMenuOpen(false);
+        mBtn.focus();
+      }
     });
   }
 
