@@ -462,11 +462,38 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 .show-all-row { display: flex; justify-content: center; margin-top: 48px; }
 .services-preview-frame img { width: 100%; height: 100%; object-fit: cover; }
 
+/* Company Legal Dossier (/gioi-thieu) */
+.company-dossier { margin-top: 48px; padding: 36px 40px; background: var(--kgx-vellum); border: 1px solid var(--kgx-line); }
+.company-dossier-head { padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid var(--kgx-line); }
+.company-dossier-title { margin: 0; font-size: clamp(1.5rem, 2.2vw, 1.95rem); font-weight: 600; color: var(--kgx-ink); line-height: 1.25; }
+.company-dossier-lead { margin: 0 0 22px; font-size: 15px; line-height: 1.78; color: var(--kgx-muted); max-width: 74ch; }
+.company-dossier-lead strong { color: var(--kgx-ink); font-weight: 600; }
+.company-dossier-lead a { color: var(--kgx-green); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.company-dossier-legal-name { margin: 0 0 16px; font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--kgx-green); }
+.company-dossier-contacts { list-style: none; padding: 0; margin: 0 0 20px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 14.5px; }
+.company-dossier-contacts li { display: inline-flex; align-items: center; gap: 9px; }
+.company-dossier-contacts svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--kgx-green); }
+.company-dossier-contacts a { color: var(--kgx-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--kgx-line-strong); }
+.company-dossier-contacts a:hover { color: var(--kgx-green); text-decoration-color: var(--kgx-green); }
+.company-dossier-facts { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid var(--kgx-line); font-size: 14.5px; line-height: 1.65; color: var(--kgx-ink); }
+.company-dossier-facts p { margin: 0; }
+.company-dossier-facts strong { font-weight: 600; color: var(--kgx-ink); }
+
 /* Footer */
 .site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; border-bottom: 1px solid var(--kgx-dark-line); }
 .footer-logo { width: 236px; margin-bottom: 18px; }
-.footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.66; max-width: 42ch; }
+.footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.68; max-width: 48ch; }
+.footer-desc strong { color: #FFFFFF; font-weight: 600; }
+.footer-legal-name { margin: 16px 0 12px; font-size: 12.5px; font-weight: 700; line-height: 1.5; letter-spacing: 0.04em; text-transform: uppercase; color: #FFFFFF; }
+.footer-meta-links { list-style: none; padding: 0; margin: 0 0 14px; display: grid; gap: 8px; font-size: 13.5px; }
+.footer-meta-links li { display: flex; align-items: center; gap: 9px; }
+.footer-meta-links svg { width: 15px; height: 15px; flex-shrink: 0; color: var(--kgx-dark-accent); }
+.footer-meta-links a { color: var(--kgx-dark-muted-soft); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255, 255, 255, 0.35); transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease; }
+.footer-meta-links a:hover { color: #FFFFFF; text-decoration-color: #FFFFFF; }
+.footer-legal-lines { display: grid; gap: 6px; font-size: 13px; line-height: 1.55; color: var(--kgx-dark-muted); }
+.footer-legal-lines p { margin: 0; }
+.footer-legal-lines strong { color: #FFFFFF; font-weight: 600; }
 .footer-col-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-dark-accent); margin-bottom: 16px; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13.5px; }
 .footer-links a { color: var(--kgx-dark-muted-soft); transition: color var(--dur-fast) ease; }
@@ -513,6 +540,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 }
 @media (max-width: 768px) {
   .footer-links { gap: 0; }
+  .footer-meta-links a { display: inline-flex; align-items: center; min-height: 36px; }
+  .company-dossier { padding: 24px 18px; }
   .footer-links a, .channel-row a, .subpage-back-btn, .aside-phone, .office-map-link { display: inline-flex; align-items: center; min-height: 40px; }
   .channel-row { align-items: center; padding-bottom: 0; }
   .container { padding: 0 18px; }
@@ -855,12 +884,17 @@ const COMPANY = {
   legalName: 'Công ty TNHH Tư vấn Thiết kế Giám sát & Xây dựng Không Gian Xanh',
   taxCode: '4201976007',
   registeredOn: '31/03/2023',
+  issuingAuthority: 'Phòng Đăng ký kinh doanh — Sở Kế hoạch và Đầu tư tỉnh Khánh Hòa',
   registeredAddress: '147 Hương Lộ Ngọc Hiệp, phường Ngọc Hiệp, thành phố Nha Trang, tỉnh Khánh Hòa',
   officeAddress: 'Lô 26, ô 9b, KTĐC Đất Lành, phường Nam Nha Trang, Khánh Hòa',
   phone: '0937 177 792',
   zaloUrl: 'https://zalo.me/0937177792',
-  email: 'khonggianxanh7879@gmail.com'
+  email: 'khonggianxanh7879@gmail.com',
+  website: 'khonggianxanh79.io.vn'
 } as const;
+
+const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>';
+const ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 4 5.8 4 9s-1.5 6.3-4 9c-2.5-2.7-4-5.8-4-9s1.5-6.3 4-9z"/></svg>';
 
 const DEFAULT_MENU_GROUPS: { title: string; slug: string; href?: string; children: { title: string; slug: string; href?: string }[] }[] = [
   { title: 'Trang chủ', slug: 'trang-chu', href: '/', children: [] },
@@ -1107,7 +1141,16 @@ function renderShell(params: {
       <div class="footer-grid">
         <div>
           <div class="footer-logo">${brandLogoSvg('dark')}</div>
-          <p class="footer-desc">${esc(COMPANY.legalName)}. Thiết kế, giám sát và thi công nhà ở tại Nha Trang, Khánh Hòa.</p>
+          <p class="footer-desc">Đặt mục tiêu kiến tạo những không gian sống hài hòa với khí hậu ven biển, <strong>Không Gian Xanh</strong> đồng hành cùng gia chủ tại Nha Trang, Khánh Hòa từ bản vẽ thiết kế đến thi công hoàn thiện.</p>
+          <p class="footer-legal-name">${esc(COMPANY.legalName)}</p>
+          <ul class="footer-meta-links">
+            <li>${ICON_MAIL}<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
+            <li>${ICON_GLOBE}<a href="/">${esc(COMPANY.website)}</a></li>
+          </ul>
+          <div class="footer-legal-lines">
+            <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span></p>
+            <p><strong>Nơi cấp:</strong> ${esc(COMPANY.issuingAuthority)}</p>
+          </div>
         </div>
         <div>
           <span class="footer-col-title">Không Gian Xanh</span>
@@ -1377,16 +1420,23 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
 }
 
 function renderLegalStrip(): string {
-  const cells = [
-    ['Tên đăng ký', COMPANY.legalName],
-    ['Mã số doanh nghiệp', COMPANY.taxCode],
-    ['Đăng ký lần đầu', COMPANY.registeredOn],
-    ['Trụ sở đăng ký', COMPANY.registeredAddress],
-    ['Văn phòng giao dịch', COMPANY.officeAddress]
-  ];
-  return `<div class="monograph-spec-strip" style="margin-top:44px;border-top:1px solid var(--kgx-line);">${cells.map(([label, value]) =>
-    `<div class="monograph-spec-cell"><span class="monograph-spec-label">${esc(label)}</span><span class="monograph-spec-val tabular-nums">${esc(value)}</span></div>`
-  ).join('')}</div>`;
+  return `<section class="company-dossier" aria-labelledby="kgxCompanyDossierTitle">
+    <div class="company-dossier-head">
+      <h2 id="kgxCompanyDossierTitle" class="company-dossier-title">Về Không Gian Xanh</h2>
+    </div>
+    <p class="company-dossier-lead">Hoạt động từ năm 2023 tại Nha Trang, Khánh Hòa, <strong>Không Gian Xanh</strong> tập trung vào tư vấn thiết kế kiến trúc, nội thất, giám sát và thi công nhà ở gia đình phù hợp với khí hậu ven biển. Mỗi công trình được kiểm tra kỹ từng giai đoạn từ bản vẽ đến khi bàn giao; bạn có thể tham khảo thêm các <a href="/#cong-trinh">mẫu công trình thực tế</a> của chúng tôi trên website.</p>
+    <p class="company-dossier-legal-name">${esc(COMPANY.legalName)}</p>
+    <ul class="company-dossier-contacts">
+      <li>${ICON_MAIL}<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
+      <li>${ICON_GLOBE}<a href="/">${esc(COMPANY.website)}</a></li>
+    </ul>
+    <div class="company-dossier-facts">
+      <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span> (đăng ký lần đầu: <span class="tabular-nums">${esc(COMPANY.registeredOn)}</span>)</p>
+      <p><strong>Nơi cấp:</strong> ${esc(COMPANY.issuingAuthority)}</p>
+      <p><strong>Trụ sở chính:</strong> ${esc(COMPANY.registeredAddress)}</p>
+      <p><strong>Văn phòng giao dịch:</strong> ${esc(COMPANY.officeAddress)}</p>
+    </div>
+  </section>`;
 }
 
 function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean): string {
@@ -1511,12 +1561,14 @@ function markdownResponse(markdown: string, canonicalUrl: string, varyAccept = f
 function companyFactsMarkdown(): string {
   return [
     `- Tên pháp lý: ${COMPANY.legalName}`,
-    `- Mã số doanh nghiệp: ${COMPANY.taxCode} (đăng ký lần đầu: ${COMPANY.registeredOn})`,
-    `- Trụ sở đăng ký: ${COMPANY.registeredAddress}`,
+    `- Mã số thuế: ${COMPANY.taxCode} (đăng ký lần đầu: ${COMPANY.registeredOn})`,
+    `- Nơi cấp: ${COMPANY.issuingAuthority}`,
+    `- Trụ sở chính: ${COMPANY.registeredAddress}`,
     `- Văn phòng giao dịch: ${COMPANY.officeAddress}`,
     `- Điện thoại: ${COMPANY.phone}`,
     `- Zalo: ${COMPANY.zaloUrl}`,
-    `- Email: ${COMPANY.email}`
+    `- Email: ${COMPANY.email}`,
+    `- Website: https://${COMPANY.website}`
   ].join('\n');
 }
 

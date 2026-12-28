@@ -280,6 +280,13 @@ test('UX/A11y polish, AX llms/markdown twins, enriched JSON-LD, sitemap lastmod 
   assert.ok(home.includes('--kgx-dark-bg: #236130;'));
   assert.ok(home.includes('--kgx-charcoal: #1B4D26;'));
   assert.ok(home.includes('© 2023–2026 KHÔNG GIAN XANH (KGX).'));
+  assert.ok(home.includes('Mã số thuế:'));
+  assert.ok(home.includes('Phòng Đăng ký kinh doanh — Sở Kế hoạch và Đầu tư tỉnh Khánh Hòa'));
+  assert.doesNotMatch(home, /054092009874|19\/12\/1992|Thạch Tuân|vốn điều lệ|100\+/i);
+  const aboutHtml = await get('/gioi-thieu');
+  assert.ok(aboutHtml.includes('Về Không Gian Xanh'));
+  assert.ok(aboutHtml.includes('Phòng Đăng ký kinh doanh — Sở Kế hoạch và Đầu tư tỉnh Khánh Hòa'));
+  assert.doesNotMatch(aboutHtml, /054092009874|19\/12\/1992|Thạch Tuân|vốn điều lệ|100\+/i);
   assert.ok(home.includes('target="_blank" rel="noopener noreferrer" aria-label="Xem bản đồ'));
   assert.ok(home.includes('<link rel="alternate" type="text/markdown" href="http://localhost/index.md" />'));
   assert.ok(home.includes('<link rel="alternate" type="text/plain" title="LLMs Index" href="http://localhost/llms.txt" />'));
