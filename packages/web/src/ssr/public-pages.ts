@@ -119,33 +119,35 @@ function brandLogoSvg(variant: 'light' | 'dark', standalone = false): string {
   const main = variant === 'dark' ? '#F4F1EA' : '#236130';
   const sub = variant === 'dark' ? '#B6B1A5' : '#236130';
   const bar = variant === 'dark' ? '#8A8E91' : '#888B8D';
-  const sizeAttrs = standalone ? ' width="736" height="332"' : '';
+  const sizeAttrs = standalone ? ' width="736" height="320"' : '';
   const ariaAttrs = standalone ? 'role="img" aria-label="Logo Không Gian Xanh"' : 'role="img" aria-hidden="true"';
-  return `<svg viewBox="12 0 368 166"${sizeAttrs} fill="none" xmlns="http://www.w3.org/2000/svg" ${ariaAttrs}>
-    <polygon points="18,52 21,49.5 21,102 18,102" fill="${bar}"/>
-    <polygon points="23,48 26,45.5 26,102 23,102" fill="${bar}"/>
-    <polygon points="28,44 31,41.5 31,102 28,102" fill="${bar}"/>
-    <polygon points="33,40 44,48 44,102 33,102" fill="${main}"/>
-    <polygon points="47,22 75,2 75,102 47,102" fill="${main}"/>
-    <polygon points="78,5 83,10 83,102 78,102" fill="${bar}"/>
-    <polygon points="87,13 92,18 92,102 87,102" fill="${bar}"/>
-    <polygon points="96,21 100,25 100,102 96,102" fill="${bar}"/>
-    <polygon points="81,36 106,19 106,102 81,102" fill="${main}"/>
-    <polygon points="109,22 114,27 114,102 109,102" fill="${bar}"/>
-    <polygon points="118,30 123,35 123,102 118,102" fill="${bar}"/>
-    <polygon points="127,38 131,42 131,102 127,102" fill="${bar}"/>
-    <polygon points="116,52 134,38 134,102 116,102" fill="${main}"/>
-    <polygon points="137,41 140,44 140,102 137,102" fill="${bar}"/>
-    <polygon points="143,46 146,49 146,102 143,102" fill="${bar}"/>
-    <polygon points="149,51 152,54 152,102 149,102" fill="${bar}"/>
-    <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="${main}"/>
-    <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="${main}"/>
-    <polygon points="308,102 357,53 377,53 328,102" fill="${main}"/>
-    <polygon points="310,53 330,53 342,65 332,75" fill="${main}"/>
-    <polygon points="353,80 363,70 377,102 357,102" fill="${main}"/>
-    <rect x="14" y="106.5" width="363" height="3.2" fill="${bar}"/>
-    <text x="195.5" y="139" text-anchor="middle" fill="${main}" stroke="${main}" stroke-width="0.65" stroke-linejoin="round" paint-order="stroke" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="24.5" textLength="363" lengthAdjust="spacingAndGlyphs">KHÔNG GIAN XANH</text>
-    <text x="195.5" y="160.5" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="16" letter-spacing="0.45">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+  return `<svg viewBox="12 2 368 160"${sizeAttrs} fill="none" xmlns="http://www.w3.org/2000/svg" ${ariaAttrs}>
+    <g transform="translate(0, 2) scale(1, 0.92)">
+      <polygon points="18,52 21,49.5 21,102 18,102" fill="${bar}"/>
+      <polygon points="23,48 26,45.5 26,102 23,102" fill="${bar}"/>
+      <polygon points="28,44 31,41.5 31,102 28,102" fill="${bar}"/>
+      <polygon points="33,40 44,48 44,102 33,102" fill="${main}"/>
+      <polygon points="47,22 75,2 75,102 47,102" fill="${main}"/>
+      <polygon points="78,5 83,10 83,102 78,102" fill="${bar}"/>
+      <polygon points="87,13 92,18 92,102 87,102" fill="${bar}"/>
+      <polygon points="96,21 100,25 100,102 96,102" fill="${bar}"/>
+      <polygon points="81,36 106,19 106,102 81,102" fill="${main}"/>
+      <polygon points="109,22 114,27 114,102 109,102" fill="${bar}"/>
+      <polygon points="118,30 123,35 123,102 118,102" fill="${bar}"/>
+      <polygon points="127,38 131,42 131,102 127,102" fill="${bar}"/>
+      <polygon points="116,52 134,38 134,102 116,102" fill="${main}"/>
+      <polygon points="137,41 140,44 140,102 137,102" fill="${bar}"/>
+      <polygon points="143,46 146,49 146,102 143,102" fill="${bar}"/>
+      <polygon points="149,51 152,54 152,102 149,102" fill="${bar}"/>
+      <path d="M162 53H181V73L205 53H230L199 77L233 102H207L181 82V102H162V53Z" fill="${main}"/>
+      <path d="M267 52C285 52 298 57 303 65H281C278 62 273 61 266 61C252 61 245 68 245 78C245 88 252 94 267 94C276 94 282 92 284 87H265V77H304V102H288L286 97C280 101 272 103 262 103C239 103 225 92 225 78C225 62 240 52 267 52Z" fill="${main}"/>
+      <polygon points="308,102 357,53 377,53 328,102" fill="${main}"/>
+      <polygon points="310,53 330,53 342,65 332,75" fill="${main}"/>
+      <polygon points="353,80 363,70 377,102 357,102" fill="${main}"/>
+    </g>
+    <rect x="14" y="99" width="363" height="3.2" fill="${bar}"/>
+    <text x="195.5" y="130" text-anchor="middle" fill="${main}" stroke="${main}" stroke-width="0.6" stroke-linejoin="round" paint-order="stroke" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="26" textLength="363" lengthAdjust="spacingAndGlyphs">KHÔNG GIAN XANH</text>
+    <text x="195.5" y="155" text-anchor="middle" fill="${sub}" stroke="${sub}" stroke-width="0.22" stroke-linejoin="round" paint-order="stroke" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="20.5" textLength="340" lengthAdjust="spacingAndGlyphs">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
   </svg>`;
 }
 
@@ -214,7 +216,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); }
 .header-inner { border-bottom: 1px solid var(--kgx-line); display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
-.brand-logo { display: block; width: 168px; flex-shrink: 0; }
+.brand-logo { display: block; width: 180px; flex-shrink: 0; }
 .brand-logo svg { width: 100%; height: auto; display: block; }
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
 .nav-group { position: relative; display: inline-flex; align-items: center; }
@@ -463,7 +465,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 /* Footer */
 .site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; border-bottom: 1px solid var(--kgx-dark-line); }
-.footer-logo { width: 224px; margin-bottom: 18px; }
+.footer-logo { width: 236px; margin-bottom: 18px; }
 .footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.66; max-width: 42ch; }
 .footer-col-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-dark-accent); margin-bottom: 16px; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13.5px; }
@@ -516,8 +518,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
   .header-inner { gap: 8px; }
-  .brand-logo { width: 158px; flex-shrink: 1; min-width: 0; }
-  .footer-logo { width: 192px; }
+  .brand-logo { width: 166px; flex-shrink: 1; min-width: 0; }
+  .footer-logo { width: 204px; }
   .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 44px; white-space: nowrap; }
   .hero-manifesto { padding: 32px 18px; }
   .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
@@ -531,7 +533,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .comparator-stage { aspect-ratio: 16 / 11; }
 }
 @media (max-width: 600px) {
-  .brand-logo { width: 140px; flex-shrink: 0; }
+  .brand-logo { width: 144px; flex-shrink: 0; }
   .header-cta-btn { padding: 8px 10px; }
   .mobile-menu-btn { padding: 0 10px; }
 }
@@ -998,7 +1000,7 @@ function renderShell(params: {
     '@type': 'ImageObject',
     url: `${params.origin}/logo.svg`,
     width: 736,
-    height: 332
+    height: 320
   };
   const siteLd: Record<string, unknown>[] = params.noindex ? [] : [
     {
@@ -2248,7 +2250,7 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
             '@type': 'ImageObject',
             url: `${url.origin}/logo.svg`,
             width: 736,
-            height: 332
+            height: 320
           }
         }
       });
