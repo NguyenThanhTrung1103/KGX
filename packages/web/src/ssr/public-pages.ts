@@ -1260,7 +1260,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
             <div class="form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="kgxEmail">Địa chỉ Email</label>
-                <input class="field-input" id="kgxEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email nhận hồ sơ trao đổi (không bắt buộc)" />
+                <input class="field-input" id="kgxEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Không bắt buộc (để gửi bản vẽ)" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxRegion">Khu vực công trình</label>
