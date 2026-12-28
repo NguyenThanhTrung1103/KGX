@@ -115,11 +115,13 @@ function placeholderPlate(caption: string): string {
   </div>`;
 }
 
-function brandLogoSvg(variant: 'light' | 'dark'): string {
+function brandLogoSvg(variant: 'light' | 'dark', standalone = false): string {
   const main = variant === 'dark' ? '#F4F1EA' : '#236130';
   const sub = variant === 'dark' ? '#B6B1A5' : '#236130';
   const bar = variant === 'dark' ? '#8A8E91' : '#888B8D';
-  return `<svg viewBox="12 0 368 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  const sizeAttrs = standalone ? ' width="736" height="332"' : '';
+  const ariaAttrs = standalone ? 'role="img" aria-label="Logo Không Gian Xanh"' : 'role="img" aria-hidden="true"';
+  return `<svg viewBox="12 0 368 166"${sizeAttrs} fill="none" xmlns="http://www.w3.org/2000/svg" ${ariaAttrs}>
     <polygon points="18,52 21,49.5 21,102 18,102" fill="${bar}"/>
     <polygon points="23,48 26,45.5 26,102 23,102" fill="${bar}"/>
     <polygon points="28,44 31,41.5 31,102 28,102" fill="${bar}"/>
@@ -141,9 +143,9 @@ function brandLogoSvg(variant: 'light' | 'dark'): string {
     <polygon points="308,102 357,53 377,53 328,102" fill="${main}"/>
     <polygon points="310,53 330,53 342,65 332,75" fill="${main}"/>
     <polygon points="353,80 363,70 377,102 357,102" fill="${main}"/>
-    <rect x="14" y="106" width="363" height="3" fill="${bar}"/>
-    <text x="196" y="128.5" text-anchor="middle" fill="${main}" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="22.5" letter-spacing="2.2">KHÔNG GIAN XANH</text>
-    <text x="196" y="146.5" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="13.5" letter-spacing="1.05">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+    <rect x="14" y="106.5" width="363" height="3.2" fill="${bar}"/>
+    <text x="195.5" y="139" text-anchor="middle" fill="${main}" stroke="${main}" stroke-width="0.65" stroke-linejoin="round" paint-order="stroke" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="800" font-size="24.5" textLength="363" lengthAdjust="spacingAndGlyphs">KHÔNG GIAN XANH</text>
+    <text x="195.5" y="160.5" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', sans-serif" font-weight="700" font-size="16" letter-spacing="0.45">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
   </svg>`;
 }
 
@@ -206,7 +208,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); }
 .header-inner { border-bottom: 1px solid var(--kgx-line); display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
-.brand-logo { display: block; width: 188px; flex-shrink: 0; }
+.brand-logo { display: block; width: 168px; flex-shrink: 0; }
 .brand-logo svg { width: 100%; height: auto; display: block; }
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
 .nav-group { position: relative; display: inline-flex; align-items: center; }
@@ -448,7 +450,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 /* Footer */
 .site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; border-bottom: 1px solid var(--kgx-dark-line); }
-.footer-logo { width: 216px; margin-bottom: 18px; }
+.footer-logo { width: 224px; margin-bottom: 18px; }
 .footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.66; max-width: 42ch; }
 .footer-col-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-dark-accent); margin-bottom: 16px; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13.5px; }
@@ -501,8 +503,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
   .header-inner { gap: 8px; }
-  .brand-logo { width: 172px; flex-shrink: 1; min-width: 0; }
-  .footer-logo { width: 188px; }
+  .brand-logo { width: 158px; flex-shrink: 1; min-width: 0; }
+  .footer-logo { width: 192px; }
   .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 44px; white-space: nowrap; }
   .hero-manifesto { padding: 32px 18px; }
   .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
@@ -516,13 +518,13 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .comparator-stage { aspect-ratio: 16 / 11; }
 }
 @media (max-width: 600px) {
-  .brand-logo { width: 148px; flex-shrink: 0; }
+  .brand-logo { width: 140px; flex-shrink: 0; }
   .header-cta-btn { padding: 8px 10px; }
   .mobile-menu-btn { padding: 0 10px; }
 }
 @media (max-width: 375px) {
   .header-inner, .header-actions { gap: 6px; }
-  .brand-logo { width: 136px; flex-shrink: 1; min-width: 112px; }
+  .brand-logo { width: 126px; flex-shrink: 1; min-width: 108px; }
   .header-cta-btn { padding: 8px 8px; font-size: 10.5px; letter-spacing: 0.03em; }
   .mobile-menu-btn { padding: 0 8px; font-size: 10.5px; letter-spacing: 0.04em; }
 }
@@ -904,6 +906,12 @@ function renderShell(params: {
 
   const canonicalUrl = `${params.origin}${params.canonicalPath}`;
   const shareImage = preferredVariant(params.image);
+  const logoObject = {
+    '@type': 'ImageObject',
+    url: `${params.origin}/logo.svg`,
+    width: 736,
+    height: 332
+  };
   const siteLd: Record<string, unknown>[] = params.noindex ? [] : [
     {
       '@context': 'https://schema.org',
@@ -912,6 +920,7 @@ function renderShell(params: {
       legalName: COMPANY.legalName,
       taxID: COMPANY.taxCode,
       url: params.origin,
+      logo: logoObject,
       telephone: COMPANY.phone.replace(/\s+/g, ''),
       email: COMPANY.email,
       address: {
@@ -957,7 +966,7 @@ function renderShell(params: {
   <link rel="icon" href="${FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" />
   <style>${SHARED_CSS}</style>
 </head>
 <body>
@@ -1805,7 +1814,16 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
         description: item.summary || item.title,
         url: `${url.origin}${articlePath}`,
         author: { '@type': 'Organization', name: 'Không Gian Xanh' },
-        publisher: { '@type': 'Organization', name: 'Không Gian Xanh' }
+        publisher: {
+          '@type': 'Organization',
+          name: 'Không Gian Xanh',
+          logo: {
+            '@type': 'ImageObject',
+            url: `${url.origin}/logo.svg`,
+            width: 736,
+            height: 332
+          }
+        }
       });
     }
     return c.html(renderShell({
@@ -1824,8 +1842,14 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
   };
 }
 
-export function createSeoHandlers(service: PublicReadService, menuService?: MenuService): { robots: OperationHandler; sitemap: OperationHandler } {
+export function createBrandLogoHandler(): OperationHandler {
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n${brandLogoSvg('light', true)}`;
+  return async () => new Response(xml, { status: 200, headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
+}
+
+export function createSeoHandlers(service: PublicReadService, menuService?: MenuService): { robots: OperationHandler; sitemap: OperationHandler; logo: OperationHandler } {
   return {
+    logo: createBrandLogoHandler(),
     robots: async c => {
       const origin = new URL(c.req.url).origin;
       const text = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`;

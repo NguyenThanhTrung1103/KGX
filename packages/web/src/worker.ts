@@ -39,7 +39,7 @@ import { createLeadHandlers } from './handlers/leads.ts';
 import { createMediaHandlers } from './handlers/media.ts';
 import { createMenuHandlers } from './handlers/menus.ts';
 import { createPublicHandlers } from './handlers/public.ts';
-import { createMenuArticleHandler, createSeoHandlers, createSsrHandlers } from './ssr/public-pages.ts';
+import { createBrandLogoHandler, createMenuArticleHandler, createSeoHandlers, createSsrHandlers } from './ssr/public-pages.ts';
 
 function parseServiceTokens(raw: string | undefined): ServiceTokenCredential[] {
   if (!raw) return [];
@@ -270,7 +270,7 @@ function runtimeLeadHandlers(): Record<string, OperationHandler> {
   return Object.fromEntries(ops.map(op => [op, wrap(op)]));
 }
 
-function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHandler } {
+function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHandler; logo: OperationHandler } {
   const wrap = (op: 'robots' | 'sitemap'): OperationHandler => async (c, next) => {
     if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
     const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
@@ -281,7 +281,7 @@ function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHan
     });
     return createSeoHandlers(service, menuService)[op](c, next);
   };
-  return { robots: wrap('robots'), sitemap: wrap('sitemap') };
+  return { robots: wrap('robots'), sitemap: wrap('sitemap'), logo: createBrandLogoHandler() };
 }
 
 // Production composition descriptor (inspected by release-readiness gate).

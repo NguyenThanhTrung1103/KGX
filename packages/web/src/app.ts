@@ -24,7 +24,7 @@ export interface AppDeps {
   rateLimiter?: RateLimiter;
   handlers?: Partial<Record<string, OperationHandler>>;
   ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
-  seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler };
+  seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler; logo?: OperationHandler };
   adminUiHandlers?: { adminRoot?: OperationHandler; adminLogin?: OperationHandler };
   menuHandlers?: {
     publicList?: OperationHandler;
@@ -137,6 +137,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   for (const route of SSR_ROUTES) app.get(route, deps.ssrHandlers?.[route] ?? notImplemented);
   if (deps.seoHandlers?.robots) app.get('/robots.txt', deps.seoHandlers.robots);
   if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
+  if (deps.seoHandlers?.logo) app.get('/logo.svg', deps.seoHandlers.logo);
   if (deps.adminUiHandlers?.adminLogin) app.get('/admin/login', deps.adminUiHandlers.adminLogin);
   if (deps.adminUiHandlers?.adminRoot) app.get('/admin', deps.adminUiHandlers.adminRoot);
   if (deps.menuArticleHandler) app.get('/chuyen-muc/:slug', deps.menuArticleHandler);

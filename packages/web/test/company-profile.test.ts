@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createApp } from '../src/app.ts';
-import { createMenuArticleHandler, createSsrHandlers } from '../src/ssr/public-pages.ts';
+import { createMenuArticleHandler, createSeoHandlers, createSsrHandlers } from '../src/ssr/public-pages.ts';
 
 const img = (id: string, alt: string) => ({ id, alt, variants: [{ profile: 'w960', url: `/media/${id}`, width: 960, height: 640 }] });
 const card = {
@@ -208,13 +208,27 @@ test('SEO/AX metadata, JSON-LD, 404 noindex, sitemap guides, accordion semantics
 
 test('enlarged KGX logo, sharp V1 hero/span-7 sizes, eager /dich-vu image, tablet spec polish and safe markdown', async () => {
   const home = await get('/');
-  assert.ok(home.includes('viewBox="12 0 368 152"'));
-  assert.match(home, /\.brand-logo\s*\{\s*display:\s*block;\s*width:\s*188px;/);
-  assert.match(home, /\.footer-logo\s*\{\s*width:\s*216px;/);
+  assert.ok(home.includes('viewBox="12 0 368 166"'));
+  assert.ok(home.includes('textLength="363"'));
+  assert.match(home, /\.brand-logo\s*\{\s*display:\s*block;\s*width:\s*168px;/);
+  assert.match(home, /\.footer-logo\s*\{\s*width:\s*224px;/);
+  assert.ok(home.includes('"logo":{"@type":"ImageObject","url":"http://localhost/logo.svg","width":736,"height":332}'));
   assert.match(home, /\.monograph-spec-cell:last-child:nth-child\(odd\)\s*\{\s*grid-column:\s*1 \/ -1;/);
   assert.match(home, /\.material-cell:nth-child\(even\)\s*\{\s*border-right:\s*none;/);
   assert.match(home, /<div class="hero-slide-panel" data-hero-slide-panel="0"><img[^>]*sizes="100vw"[^>]*fetchpriority="high"/);
   assert.match(home, /<article class="project-card span-7">[\s\S]*?sizes="100vw"/);
+
+  const seoApp = createApp({
+    logSink: { write: () => {} },
+    seoHandlers: createSeoHandlers(service as never)
+  });
+  const logoRes = await seoApp.request('https://example.vn/logo.svg');
+  assert.equal(logoRes.status, 200);
+  assert.match(logoRes.headers.get('content-type') ?? '', /^image\/svg\+xml/);
+  const logoBody = await logoRes.text();
+  assert.ok(logoBody.includes('<?xml version="1.0"'));
+  assert.ok(logoBody.includes('viewBox="12 0 368 166"'));
+  assert.ok(logoBody.includes('KHÔNG GIAN XANH'));
 
   const svcApp = createApp({
     logSink: { write: () => {} },
