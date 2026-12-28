@@ -97,28 +97,28 @@ function largestVariantUrl(media: PublicMediaDto): string {
 function placeholderPlate(caption: string): string {
   return `<div class="arch-placeholder" role="img" aria-label="${esc(caption)}">
     <svg viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <rect width="640" height="420" fill="#EAE5DA"/>
-      <g stroke="#D4CEC2" stroke-width="1">
+      <rect width="640" height="420" fill="#EFF4F0"/>
+      <g stroke="#D6E0D8" stroke-width="1">
         <line x1="80" y1="0" x2="80" y2="420"/><line x1="200" y1="0" x2="200" y2="420"/>
         <line x1="320" y1="0" x2="320" y2="420"/><line x1="440" y1="0" x2="440" y2="420"/>
         <line x1="560" y1="0" x2="560" y2="420"/><line x1="0" y1="105" x2="640" y2="105"/>
         <line x1="0" y1="210" x2="640" y2="210"/><line x1="0" y1="315" x2="640" y2="315"/>
       </g>
-      <rect x="130" y="96" width="380" height="228" stroke="#236130" stroke-width="1.5" fill="#F4F1EA"/>
+      <rect x="130" y="96" width="380" height="228" stroke="#236130" stroke-width="1.5" fill="#FFFFFF"/>
       <line x1="130" y1="264" x2="510" y2="264" stroke="#888B8D" stroke-width="1"/>
       <polygon points="186,264 252,152 318,264" stroke="#236130" stroke-width="1.5" fill="rgba(35,97,48,0.08)"/>
-      <rect x="334" y="176" width="124" height="88" stroke="#171715" stroke-width="1.2" fill="#FAF8F3"/>
-      <line x1="334" y1="220" x2="458" y2="220" stroke="#D4CEC2" stroke-width="1"/>
-      <line x1="396" y1="176" x2="396" y2="264" stroke="#D4CEC2" stroke-width="1"/>
+      <rect x="334" y="176" width="124" height="88" stroke="#162019" stroke-width="1.2" fill="#F7FAF7"/>
+      <line x1="334" y1="220" x2="458" y2="220" stroke="#D6E0D8" stroke-width="1"/>
+      <line x1="396" y1="176" x2="396" y2="264" stroke="#D6E0D8" stroke-width="1"/>
     </svg>
     <span class="arch-placeholder-label">${esc(caption)}</span>
   </div>`;
 }
 
 function brandLogoSvg(variant: 'light' | 'dark', standalone = false): string {
-  const main = variant === 'dark' ? '#F4F1EA' : '#236130';
-  const sub = variant === 'dark' ? '#B6B1A5' : '#236130';
-  const bar = variant === 'dark' ? '#8A8E91' : '#888B8D';
+  const main = variant === 'dark' ? '#FFFFFF' : '#236130';
+  const sub = variant === 'dark' ? '#D7ECDC' : '#236130';
+  const bar = variant === 'dark' ? '#A8CBB0' : '#888B8D';
   const sizeAttrs = standalone ? ' width="736" height="320"' : '';
   const ariaAttrs = standalone ? 'role="img" aria-label="Logo Không Gian Xanh"' : 'role="img" aria-hidden="true"';
   return `<svg viewBox="12 2 368 160"${sizeAttrs} fill="none" xmlns="http://www.w3.org/2000/svg" ${ariaAttrs}>
@@ -154,30 +154,30 @@ function brandLogoSvg(variant: 'light' | 'dark', standalone = false): string {
 const SHARED_CSS = `
 :root {
   --kgx-green: #236130;
-  --kgx-green-deep: #15391D;
+  --kgx-green-deep: #184522;
   --kgx-green-tint: rgba(35, 97, 48, 0.08);
-  --kgx-paper: #F4F1EA;
-  --kgx-limestone: #EAE5DA;
-  --kgx-limestone-deep: #DFD9CC;
-  --kgx-vellum: #FAF8F3;
+  --kgx-paper: #FFFFFF;
+  --kgx-limestone: #EFF4F0;
+  --kgx-limestone-deep: #E2EBE4;
+  --kgx-vellum: #F7FAF7;
   --kgx-white: #FFFFFF;
-  --kgx-charcoal: #141815;
-  --kgx-dark-bg: #141815;
-  --kgx-dark-deep: #0F1210;
-  --kgx-ink: #171715;
-  --kgx-muted: #565249;
-  --kgx-line: #D4CEC2;
-  --kgx-line-subtle: rgba(23, 23, 21, 0.11);
-  --kgx-line-strong: #171715;
-  --kgx-dark-ink: #F4F1EA;
-  --kgx-dark-muted: #B6B1A5;
-  --kgx-dark-muted-soft: #D5D0C5;
-  --kgx-dark-muted-alt: #ADA79B;
-  --kgx-dark-accent: #9CC0A4;
-  --kgx-dark-accent-tint: rgba(156, 192, 164, 0.08);
-  --kgx-dark-line: rgba(244, 241, 234, 0.14);
-  --kgx-dark-scrim: rgba(20, 24, 21, 0.9);
-  --kgx-dark-border-soft: rgba(244, 241, 234, 0.35);
+  --kgx-charcoal: #1B4D26;
+  --kgx-dark-bg: #236130;
+  --kgx-dark-deep: #173F20;
+  --kgx-ink: #162019;
+  --kgx-muted: #4E5E53;
+  --kgx-line: #D6E0D8;
+  --kgx-line-subtle: rgba(22, 32, 25, 0.10);
+  --kgx-line-strong: #1E3A26;
+  --kgx-dark-ink: #FFFFFF;
+  --kgx-dark-muted: #E6F2E9;
+  --kgx-dark-muted-soft: #E4F1E7;
+  --kgx-dark-muted-alt: #C8DFCE;
+  --kgx-dark-accent: #CFEAD5;
+  --kgx-dark-accent-tint: rgba(207, 234, 213, 0.12);
+  --kgx-dark-line: rgba(255, 255, 255, 0.22);
+  --kgx-dark-scrim: rgba(27, 77, 38, 0.90);
+  --kgx-dark-border-soft: rgba(255, 255, 255, 0.42);
   --status-success-deep: #12351A;
   --status-success-bg: #E7F0E9;
   --status-danger: #8E251F;
@@ -199,7 +199,7 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
-.section-dark a:focus-visible, .section-dark button:focus-visible, .site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: var(--kgx-dark-accent); }
+.section-dark a:focus-visible, .section-dark button:focus-visible, .site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: #FFFFFF; }
 #main-content:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1058,7 +1058,7 @@ function renderShell(params: {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#F4F1EA" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>${esc(params.title)}</title>
   <meta name="description" content="${esc(params.description)}" />${params.noindex ? `
   <meta name="robots" content="noindex, nofollow" />` : `
@@ -1138,7 +1138,7 @@ function renderShell(params: {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2026 KHÔNG GIAN XANH (KGX). MÃ SỐ DOANH NGHIỆP ${COMPANY.taxCode}.</span>
+        <span>© 2023–2026 KHÔNG GIAN XANH (KGX). MÃ SỐ DOANH NGHIỆP ${COMPANY.taxCode}.</span>
         <span>NHA TRANG • KHÁNH HÒA</span>
       </div>
     </div>

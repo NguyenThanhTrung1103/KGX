@@ -275,7 +275,11 @@ test('UX/A11y polish, AX llms/markdown twins, enriched JSON-LD, sitemap lastmod 
   assert.ok(home.includes('aria-required="true"'));
   assert.ok(home.includes('aria-controls="svc-panel-0"'));
   assert.ok(home.includes('aria-haspopup="true"'));
-  assert.ok(home.includes('<meta name="theme-color" content="#F4F1EA" />'));
+  assert.ok(home.includes('<meta name="theme-color" content="#FFFFFF" />'));
+  assert.ok(home.includes('--kgx-paper: #FFFFFF;'));
+  assert.ok(home.includes('--kgx-dark-bg: #236130;'));
+  assert.ok(home.includes('--kgx-charcoal: #1B4D26;'));
+  assert.ok(home.includes('© 2023–2026 KHÔNG GIAN XANH (KGX).'));
   assert.ok(home.includes('target="_blank" rel="noopener noreferrer" aria-label="Xem bản đồ'));
   assert.ok(home.includes('<link rel="alternate" type="text/markdown" href="http://localhost/index.md" />'));
   assert.ok(home.includes('<link rel="alternate" type="text/plain" title="LLMs Index" href="http://localhost/llms.txt" />'));
