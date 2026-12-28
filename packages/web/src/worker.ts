@@ -270,8 +270,15 @@ function runtimeLeadHandlers(): Record<string, OperationHandler> {
   return Object.fromEntries(ops.map(op => [op, wrap(op)]));
 }
 
-function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHandler; logo: OperationHandler } {
-  const wrap = (op: 'robots' | 'sitemap'): OperationHandler => async (c, next) => {
+function runtimeSeoHandlers(): {
+  robots: OperationHandler;
+  sitemap: OperationHandler;
+  logo: OperationHandler;
+  llmsTxt: OperationHandler;
+  llmsFullTxt: OperationHandler;
+  markdownTwin: OperationHandler;
+} {
+  const wrap = (op: 'robots' | 'sitemap' | 'llmsTxt' | 'llmsFullTxt' | 'markdownTwin'): OperationHandler => async (c, next) => {
     if (!c.env?.DB || !c.env.CURSOR_SECRET) throw new AppError('DEPENDENCY_TIMEOUT');
     const service = createPublicReadService({ db: c.env.DB, cursorSecret: c.env.CURSOR_SECRET });
     const menuService = createMenuService({
@@ -281,7 +288,14 @@ function runtimeSeoHandlers(): { robots: OperationHandler; sitemap: OperationHan
     });
     return createSeoHandlers(service, menuService)[op](c, next);
   };
-  return { robots: wrap('robots'), sitemap: wrap('sitemap'), logo: createBrandLogoHandler() };
+  return {
+    robots: wrap('robots'),
+    sitemap: wrap('sitemap'),
+    logo: createBrandLogoHandler(),
+    llmsTxt: wrap('llmsTxt'),
+    llmsFullTxt: wrap('llmsFullTxt'),
+    markdownTwin: wrap('markdownTwin')
+  };
 }
 
 // Production composition descriptor (inspected by release-readiness gate).

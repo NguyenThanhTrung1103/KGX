@@ -24,7 +24,14 @@ export interface AppDeps {
   rateLimiter?: RateLimiter;
   handlers?: Partial<Record<string, OperationHandler>>;
   ssrHandlers?: Partial<Record<(typeof SSR_ROUTES)[number], OperationHandler>>;
-  seoHandlers?: { robots?: OperationHandler; sitemap?: OperationHandler; logo?: OperationHandler };
+  seoHandlers?: {
+    robots?: OperationHandler;
+    sitemap?: OperationHandler;
+    logo?: OperationHandler;
+    llmsTxt?: OperationHandler;
+    llmsFullTxt?: OperationHandler;
+    markdownTwin?: OperationHandler;
+  };
   adminUiHandlers?: { adminRoot?: OperationHandler; adminLogin?: OperationHandler };
   menuHandlers?: {
     publicList?: OperationHandler;
@@ -89,7 +96,7 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
       // here so they receive the same safe envelope, no-store header and access log.
       c.res = errorResponse(c, err);
     }
-    c.header('Cache-Control', 'no-store');
+    if (!c.res.headers.has('Cache-Control')) c.header('Cache-Control', 'no-store');
     c.header('X-Content-Type-Options', 'nosniff');
     c.header('X-Frame-Options', 'DENY');
     if (!c.res.headers.has('Content-Security-Policy')) {
@@ -138,6 +145,13 @@ export function createApp(deps: AppDeps): Hono<AppEnv> {
   if (deps.seoHandlers?.robots) app.get('/robots.txt', deps.seoHandlers.robots);
   if (deps.seoHandlers?.sitemap) app.get('/sitemap.xml', deps.seoHandlers.sitemap);
   if (deps.seoHandlers?.logo) app.get('/logo.svg', deps.seoHandlers.logo);
+  if (deps.seoHandlers?.llmsTxt) app.get('/llms.txt', deps.seoHandlers.llmsTxt);
+  if (deps.seoHandlers?.llmsFullTxt) app.get('/llms-full.txt', deps.seoHandlers.llmsFullTxt);
+  if (deps.seoHandlers?.markdownTwin) {
+    for (const mdPath of ['/index.md', '/index.html.md', '/gioi-thieu.md', '/dich-vu.md', '/lien-he.md']) {
+      app.get(mdPath, deps.seoHandlers.markdownTwin);
+    }
+  }
   if (deps.adminUiHandlers?.adminLogin) app.get('/admin/login', deps.adminUiHandlers.adminLogin);
   if (deps.adminUiHandlers?.adminRoot) app.get('/admin', deps.adminUiHandlers.adminRoot);
   if (deps.menuArticleHandler) app.get('/chuyen-muc/:slug', deps.menuArticleHandler);

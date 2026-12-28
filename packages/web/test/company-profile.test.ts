@@ -266,3 +266,124 @@ test('enlarged KGX logo, sharp V1 hero/span-7 sizes, eager /dich-vu image, table
   assert.ok(mdHtml.includes('<ol class="essay-list"><li>Bước <strong>một</strong></li><li>Bước hai</li></ol>'));
   assert.ok(!mdHtml.includes('<script>xss()</script>'));
 });
+
+test('UX/A11y polish, AX llms/markdown twins, enriched JSON-LD, sitemap lastmod and copywriting invariants', async () => {
+  const home = await get('/');
+  assert.ok(home.includes('@media (prefers-reduced-motion: reduce)'));
+  assert.ok(home.includes('.section-dark a:focus-visible'));
+  assert.ok(home.includes('.field-input[aria-invalid="true"]'));
+  assert.ok(home.includes('aria-required="true"'));
+  assert.ok(home.includes('aria-controls="svc-panel-0"'));
+  assert.ok(home.includes('aria-haspopup="true"'));
+  assert.ok(home.includes('<meta name="theme-color" content="#F4F1EA" />'));
+  assert.ok(home.includes('target="_blank" rel="noopener noreferrer" aria-label="Xem bản đồ'));
+  assert.ok(home.includes('<link rel="alternate" type="text/markdown" href="http://localhost/index.md" />'));
+  assert.ok(home.includes('<link rel="alternate" type="text/plain" title="LLMs Index" href="http://localhost/llms.txt" />'));
+  assert.ok(home.includes('"foundingDate":"2023-03-31"'));
+  assert.ok(home.includes('"areaServed"'));
+  assert.ok(home.includes('"hasOfferCatalog"'));
+  assert.ok(home.includes('form.addEventListener(\'input\''));
+  assert.doesNotMatch(home, /\.nav-group:hover > \.nav-dropdown/);
+
+  // ?service= pre-selection on /lien-he
+  const contactHtml = await get('/lien-he?service=thiet-ke-noi-that');
+  assert.match(contactHtml, /<option value="thiet-ke-noi-that" selected>/);
+  assert.ok(contactHtml.includes('"@type":"ContactPage"'));
+
+  // Enriched JSON-LD on /gioi-thieu and /dich-vu
+  assert.ok((await get('/gioi-thieu')).includes('"@type":"AboutPage"'));
+  assert.ok((await get('/dich-vu')).includes('"@type":"Service"'));
+
+  // /du-an/:slug active parent highlight, copy actions, contextual CTA and enriched CreativeWork
+  const projHtml = await get('/du-an/nha-pho');
+  assert.ok(projHtml.includes('data-copy-link'));
+  assert.ok(projHtml.includes('data-copy-md="/du-an/nha-pho.md"'));
+  assert.ok(projHtml.includes('Tư vấn phương án tương tự'));
+  assert.ok(projHtml.includes('href="/lien-he?service=thi-cong"'));
+  assert.ok(projHtml.includes('"creator":{"@id":"http://localhost/#organization"}'));
+  assert.match(projHtml, /class="nav-link nav-toggle"[^>]*aria-current="true"[^>]*>Công trình/);
+
+  // Homepage <title> appends brand name when CMS hero.title omits it
+  const customTitleApp = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers({
+      ...service,
+      async getHomepage() {
+        return {
+          sections: [{ key: 'hero', content: { title: 'Thiết kế nhà phố Nha Trang' } }],
+          featuredProjects: [],
+          estimatorEnabled: false
+        };
+      }
+    } as never)
+  });
+  const customHome = await (await customTitleApp.request('/')).text();
+  assert.ok(customHome.includes('<title>Thiết kế nhà phố Nha Trang — Không Gian Xanh</title>'));
+
+  // AX endpoints: /llms.txt, /llms-full.txt, *.md twins, Accept: text/markdown, sitemap <lastmod>
+  const realisticTs = Date.UTC(2026, 11, 20);
+  const menuService = {
+    async listTree() {
+      return [{
+        id: 'g', slug: 'cam-nang-xay-nha', title: 'Cẩm nang xây nhà', parentId: null,
+        targetUrl: null, summary: 'Kinh nghiệm xây nhà', articleBody: '', sortOrder: 1, visible: true, updatedAt: realisticTs,
+        children: [{
+          id: 'c', slug: 'chong-tham', title: 'Chống thấm', parentId: 'g',
+          targetUrl: null, summary: 'Lưu ý chống thấm', articleBody: '## Lưu ý\nKiểm tra cổ ống.', sortOrder: 1, visible: true, updatedAt: realisticTs
+        }]
+      }];
+    },
+    async getBySlug(slug: string) {
+      if (slug !== 'chong-tham') return null;
+      return {
+        item: {
+          id: 'c', slug: 'chong-tham', title: 'Chống thấm', parentId: 'g',
+          targetUrl: null, summary: 'Lưu ý chống thấm', articleBody: '## Lưu ý\nKiểm tra cổ ống.', sortOrder: 1, visible: true, updatedAt: realisticTs
+        },
+        parent: {
+          id: 'g', slug: 'cam-nang-xay-nha', title: 'Cẩm nang xây nhà', parentId: null,
+          targetUrl: null, summary: 'Kinh nghiệm xây nhà', articleBody: '', sortOrder: 1, visible: true, updatedAt: realisticTs
+        },
+        siblings: []
+      };
+    }
+  };
+  const axApp = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers(service as never, menuService as never),
+    menuArticleHandler: createMenuArticleHandler(menuService as never),
+    seoHandlers: createSeoHandlers(service as never, menuService as never)
+  });
+
+  const llms = await axApp.request('https://example.vn/llms.txt');
+  assert.equal(llms.status, 200);
+  assert.equal(llms.headers.get('x-robots-tag'), 'noindex');
+  const llmsText = await llms.text();
+  assert.ok(llmsText.includes('# Không Gian Xanh (KGX)'));
+  assert.ok(llmsText.includes('https://example.vn/index.md'));
+  assert.ok(llmsText.includes('https://example.vn/du-an/nha-pho.md'));
+  assert.ok(llmsText.includes('https://example.vn/chuyen-muc/chong-tham.md'));
+
+  const llmsFull = await axApp.request('https://example.vn/llms-full.txt');
+  assert.equal(llmsFull.status, 200);
+  assert.equal(llmsFull.headers.get('x-robots-tag'), 'noindex');
+  assert.match(llmsFull.headers.get('content-type') ?? '', /^text\/markdown/);
+  const fullText = await llmsFull.text();
+  assert.ok(fullText.includes('4201976007') && fullText.includes('Kiểm tra cổ ống.'));
+
+  for (const mdPath of ['/index.md', '/gioi-thieu.md', '/dich-vu.md', '/lien-he.md', '/du-an/nha-pho.md', '/chuyen-muc/chong-tham.md']) {
+    const r = await axApp.request(`https://example.vn${mdPath}`);
+    assert.equal(r.status, 200, mdPath);
+    assert.match(r.headers.get('content-type') ?? '', /^text\/markdown/, mdPath);
+    assert.equal(r.headers.get('x-robots-tag'), 'noindex', mdPath);
+    assert.ok(r.headers.get('link')?.includes('rel="canonical"'), mdPath);
+  }
+
+  const neg = await axApp.request('https://example.vn/', { headers: { Accept: 'text/markdown' } });
+  assert.equal(neg.status, 200);
+  assert.match(neg.headers.get('content-type') ?? '', /^text\/markdown/);
+  assert.equal(neg.headers.get('vary'), 'Accept');
+
+  const sm = await (await axApp.request('https://example.vn/sitemap.xml')).text();
+  assert.ok(sm.includes('<lastmod>2026-12-20</lastmod>'));
+});

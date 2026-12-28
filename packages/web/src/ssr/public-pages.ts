@@ -197,6 +197,12 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--kgx-paper); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 15.5px; line-height: 1.72; -webkit-font-smoothing: antialiased; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--kgx-green); outline-offset: 2px; }
+.section-dark a:focus-visible, .section-dark button:focus-visible, .site-footer a:focus-visible, .site-footer button:focus-visible { outline-color: var(--kgx-dark-accent); }
+#main-content:focus { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-link, .nav-chevron, .nav-dropdown a, .btn-primary, .btn-secondary, .btn-editorial-link, .slide-idx-btn, .filter-chip, .project-card-media img, .service-name, .footer-links a { transition: none !important; }
+}
 img { display: block; max-width: 100%; height: auto; }
 .tabular-nums { font-variant-numeric: tabular-nums; }
 .italic-accent { font-style: italic; color: var(--kgx-green); }
@@ -225,7 +231,6 @@ img { display: block; max-width: 100%; height: auto; }
 .guide-list h2 { margin: 0 0 8px; }
 .guide-list a { color: inherit; text-decoration: none; }
 .guide-list a:hover { color: var(--kgx-green); }
-.nav-group:hover > .nav-dropdown { display: grid; }
 .nav-dropdown a { display: block; padding: 11px 18px; font-size: 13px; font-weight: 500; color: var(--kgx-ink); border-bottom: 1px solid var(--kgx-line-subtle); transition: background var(--dur-fast) ease, color var(--dur-fast) ease; }
 .nav-dropdown a:last-child { border-bottom: none; }
 .nav-dropdown a:hover, .nav-dropdown a[aria-current="page"] { background: var(--kgx-green-tint); color: var(--kgx-green); }
@@ -275,6 +280,7 @@ img { display: block; max-width: 100%; height: auto; }
 .hero-slide-panel { width: 100%; height: 100%; }
 .hero-slide-panel[hidden] { display: none; }
 .hero-caption-bar { background: var(--kgx-paper); border-top: 1px solid var(--kgx-line); padding: 20px 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.hero-caption-live { min-width: 0; }
 .hero-caption-text { min-width: 0; }
 .hero-caption-meta { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--kgx-muted); display: flex; flex-wrap: wrap; gap: 8px; }
 .hero-caption-code { color: var(--kgx-green); font-weight: 600; }
@@ -326,6 +332,9 @@ img { display: block; max-width: 100%; height: auto; }
 /* Services Sticky Layout */
 .services-layout { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
 .services-sticky-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 18px; }
+@media (min-width: 1121px) {
+  .services-layout > div:first-child { position: sticky; top: calc(var(--header-height) + 24px); }
+}
 .services-preview-frame { aspect-ratio: 4 / 3; overflow: hidden; background: var(--kgx-limestone); margin-bottom: 14px; }
 .services-preview-code { display: block; font-size: 11.5px; font-weight: 600; color: var(--kgx-green); text-transform: uppercase; letter-spacing: 0.08em; }
 .services-preview-caption p { margin: 6px 0 0; font-size: 13.5px; color: var(--kgx-muted); line-height: 1.62; }
@@ -407,6 +416,8 @@ img { display: block; max-width: 100%; height: auto; }
 .field-label { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.07em; color: var(--kgx-ink); margin-bottom: 8px; }
 .field-input, .field-select, .field-textarea { width: 100%; min-height: 46px; padding: 11px 13px; background: var(--kgx-paper); border: 1px solid var(--kgx-line); color: var(--kgx-ink); font-family: var(--font-sans); font-size: 14.5px; }
 .field-input:focus, .field-select:focus, .field-textarea:focus { border-color: var(--kgx-green); background: var(--kgx-white); }
+.field-input[aria-invalid="true"], .field-select[aria-invalid="true"], .field-textarea[aria-invalid="true"] { border-color: var(--status-danger); background: var(--status-danger-bg); }
+.form-helper-note { margin: 0 0 20px; font-size: 13.5px; line-height: 1.6; color: var(--kgx-muted); }
 .form-submit-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding-top: 12px; border-top: 1px solid var(--kgx-line); }
 .form-privacy-note { font-size: 12px; color: var(--kgx-muted); margin: 0; }
 .status-banner { display: none; padding: 14px 16px; margin-top: 18px; border: 1px solid; font-size: 14px; }
@@ -443,6 +454,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 .essay-p { margin: 0 0 16px; color: var(--kgx-ink); line-height: 1.78; }
 .essay-list { margin: 0 0 18px; padding-left: 20px; color: var(--kgx-ink); }
 .monograph-aside-card { border: 1px solid var(--kgx-line); background: var(--kgx-vellum); padding: 28px; display: flex; flex-direction: column; gap: 18px; align-self: start; }
+.aside-utility-row { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 14px; border-top: 1px solid var(--kgx-line); }
+.aside-utility-btn { font-size: 11.5px; min-height: 36px; padding: 6px 0; }
 .aside-phone { font-weight: 600; color: var(--kgx-green); }
 .show-all-row { display: flex; justify-content: center; margin-top: 48px; }
 .services-preview-frame img { width: 100%; height: 100%; object-fit: cover; }
@@ -523,8 +536,9 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .mobile-menu-btn { padding: 0 10px; }
 }
 @media (max-width: 375px) {
-  .header-inner, .header-actions { gap: 6px; }
-  .brand-logo { width: 126px; flex-shrink: 1; min-width: 108px; }
+  .header-inner { padding: 0 12px; gap: 6px; }
+  .header-actions { gap: 6px; }
+  .brand-logo { width: 116px; flex-shrink: 1; min-width: 84px; }
   .header-cta-btn { padding: 8px 8px; font-size: 10.5px; letter-spacing: 0.03em; }
   .mobile-menu-btn { padding: 0 8px; font-size: 10.5px; letter-spacing: 0.04em; }
 }
@@ -600,18 +614,30 @@ const CLIENT_ENHANCEMENT_JS = `
 
   var slideBtns = document.querySelectorAll('[data-hero-slide-btn]');
   if (slideBtns.length > 0) {
-    slideBtns.forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var idx = btn.getAttribute('data-hero-slide-btn');
-        slideBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-        document.querySelectorAll('[data-hero-slide-panel]').forEach(function(p){
-          if (p.getAttribute('data-hero-slide-panel') === idx) p.removeAttribute('hidden');
-          else p.setAttribute('hidden', '');
-        });
-        document.querySelectorAll('[data-hero-caption-panel]').forEach(function(c){
-          if (c.getAttribute('data-hero-caption-panel') === idx) c.removeAttribute('hidden');
-          else c.setAttribute('hidden', '');
-        });
+    function activateSlide(btn) {
+      var idx = btn.getAttribute('data-hero-slide-btn');
+      slideBtns.forEach(function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      document.querySelectorAll('[data-hero-slide-panel]').forEach(function(p){
+        if (p.getAttribute('data-hero-slide-panel') === idx) p.removeAttribute('hidden');
+        else p.setAttribute('hidden', '');
+      });
+      document.querySelectorAll('[data-hero-caption-panel]').forEach(function(c){
+        if (c.getAttribute('data-hero-caption-panel') === idx) c.removeAttribute('hidden');
+        else c.setAttribute('hidden', '');
+      });
+    }
+    slideBtns.forEach(function(btn, i){
+      btn.addEventListener('click', function(){ activateSlide(btn); });
+      btn.addEventListener('keydown', function(event){
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          var next = slideBtns[(i + 1) % slideBtns.length];
+          if (next) { activateSlide(next); next.focus(); }
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          var prev = slideBtns[(i - 1 + slideBtns.length) % slideBtns.length];
+          if (prev) { activateSlide(prev); prev.focus(); }
+        }
       });
     });
   }
@@ -679,6 +705,11 @@ const CLIENT_ENHANCEMENT_JS = `
 
   var form = document.getElementById('kgxLeadForm');
   if (form) {
+    form.addEventListener('input', function(ev){
+      if (ev.target && ev.target.getAttribute && ev.target.getAttribute('aria-invalid') === 'true') {
+        ev.target.removeAttribute('aria-invalid');
+      }
+    });
     form.addEventListener('submit', async function(e){
       e.preventDefault();
       var banner = document.getElementById('kgxLeadBanner');
@@ -695,13 +726,23 @@ const CLIENT_ENHANCEMENT_JS = `
       var message = String(fd.get('message') || '').trim();
       var website = String(fd.get('website') || '');
       var digits = phone.replace(/[^0-9]/g, '');
-      if (!name || digits.length < 9 || digits.length > 15 || /[^0-9+().\\s-]/.test(phone)) {
-        var badEl = !name ? document.getElementById('kgxName') : document.getElementById('kgxPhone');
-        if (badEl) { badEl.setAttribute('aria-invalid', 'true'); badEl.focus(); }
+      if (!name) {
+        var nameEl = document.getElementById('kgxName');
+        if (nameEl) { nameEl.setAttribute('aria-invalid', 'true'); nameEl.focus(); }
         if (banner) {
           banner.setAttribute('role', 'alert');
           banner.className = 'status-banner visible error';
-          banner.textContent = 'Vui lòng nhập họ tên và số điện thoại hợp lệ, ví dụ 0901 234 567.';
+          banner.textContent = 'Vui lòng nhập họ và tên của bạn.';
+        }
+        return;
+      }
+      if (digits.length < 9 || digits.length > 15 || /[^0-9+().\\s-]/.test(phone)) {
+        var phoneEl = document.getElementById('kgxPhone');
+        if (phoneEl) { phoneEl.setAttribute('aria-invalid', 'true'); phoneEl.focus(); }
+        if (banner) {
+          banner.setAttribute('role', 'alert');
+          banner.className = 'status-banner visible error';
+          banner.textContent = 'Số điện thoại chưa hợp lệ (cần 9–15 chữ số), ví dụ 0937 177 792.';
         }
         return;
       }
@@ -738,7 +779,7 @@ const CLIENT_ENHANCEMENT_JS = `
           if (banner) {
             banner.setAttribute('role', 'status');
             banner.className = 'status-banner visible success';
-            banner.textContent = 'Đã tiếp nhận yêu cầu tư vấn. Không Gian Xanh sẽ liên hệ lại với bạn qua số điện thoại đã để lại.';
+            banner.textContent = 'Đã tiếp nhận thông tin. Không Gian Xanh sẽ liên hệ lại qua số điện thoại bạn vừa gửi; nếu cần trao đổi ngay, bạn có thể gọi ' + hotline + ' hoặc nhắn Zalo.';
           }
         } else {
           var errData = await res.json().catch(function(){ return null; });
@@ -759,6 +800,50 @@ const CLIENT_ENHANCEMENT_JS = `
       }
     });
   }
+
+  function announceCopy(btn, label, statusText) {
+    var status = btn.parentElement ? btn.parentElement.querySelector('[data-copy-status]') : null;
+    var orig = btn.getAttribute('data-orig-label') || btn.textContent;
+    btn.setAttribute('data-orig-label', orig);
+    btn.textContent = label;
+    if (status) status.textContent = statusText;
+    window.setTimeout(function(){ btn.textContent = orig; }, 2500);
+  }
+  document.querySelectorAll('[data-copy-link]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var href = window.location.href;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(href).then(
+          function(){ announceCopy(btn, 'Đã sao chép', 'Đã sao chép liên kết trang'); },
+          function(){ announceCopy(btn, 'Không sao chép được', 'Không thể sao chép liên kết'); }
+        );
+      } else {
+        announceCopy(btn, 'Không sao chép được', 'Trình duyệt không hỗ trợ sao chép tự động');
+      }
+    });
+  });
+  document.querySelectorAll('[data-copy-md]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var mdUrl = btn.getAttribute('data-copy-md');
+      if (!mdUrl) return;
+      if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
+        var item = new ClipboardItem({
+          'text/plain': fetch(mdUrl).then(function(r){ return r.text(); }).then(function(t){ return new Blob([t], { type: 'text/plain' }); })
+        });
+        navigator.clipboard.write([item]).then(
+          function(){ announceCopy(btn, 'Đã sao chép Markdown', 'Đã sao chép nội dung Markdown'); },
+          function(){ window.open(mdUrl, '_blank', 'noopener,noreferrer'); }
+        );
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        fetch(mdUrl).then(function(r){ return r.text(); }).then(function(t){ return navigator.clipboard.writeText(t); }).then(
+          function(){ announceCopy(btn, 'Đã sao chép Markdown', 'Đã sao chép nội dung Markdown'); },
+          function(){ window.open(mdUrl, '_blank', 'noopener,noreferrer'); }
+        );
+      } else {
+        window.open(mdUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
+  });
 })();
 `;
 
@@ -872,6 +957,8 @@ function renderShell(params: {
         return `<a class="nav-link" href="${esc(href)}"${active}>${esc(group.title)}</a>`;
       }
       const subId = `desktop-submenu-${idx}`;
+      const childActive = group.children.some(ch => menuHref(ch) === params.activePath)
+        || (group.slug === 'cong-trinh' && params.activePath.startsWith('/du-an/'));
       const subLinks = group.children
         .map(ch => {
           const href = menuHref(ch);
@@ -880,7 +967,7 @@ function renderShell(params: {
         })
         .join('');
       return `<div class="nav-group">
-        <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-controls="${subId}">${esc(group.title)}<span class="nav-chevron" aria-hidden="true"></span></button>
+        <button type="button" class="nav-link nav-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="${subId}"${childActive ? ' aria-current="true"' : ''}>${esc(group.title)}<span class="nav-chevron" aria-hidden="true"></span></button>
         <div id="${subId}" class="nav-dropdown" hidden>${subLinks}</div>
       </div>`;
     })
@@ -905,6 +992,7 @@ function renderShell(params: {
     .join('');
 
   const canonicalUrl = `${params.origin}${params.canonicalPath}`;
+  const mdUrl = params.canonicalPath === '/' ? `${params.origin}/index.md` : `${params.origin}${params.canonicalPath}.md`;
   const shareImage = preferredVariant(params.image);
   const logoObject = {
     '@type': 'ImageObject',
@@ -916,13 +1004,33 @@ function renderShell(params: {
     {
       '@context': 'https://schema.org',
       '@type': 'HomeAndConstructionBusiness',
+      '@id': `${params.origin}/#organization`,
       name: 'Không Gian Xanh',
       legalName: COMPANY.legalName,
       taxID: COMPANY.taxCode,
+      foundingDate: '2023-03-31',
       url: params.origin,
       logo: logoObject,
-      telephone: COMPANY.phone.replace(/\s+/g, ''),
+      telephone: '+84937177792',
       email: COMPANY.email,
+      areaServed: [
+        { '@type': 'City', name: 'Nha Trang' },
+        { '@type': 'AdministrativeArea', name: 'Khánh Hòa' }
+      ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: '+84937177792',
+        contactType: 'customer service',
+        availableLanguage: ['vi']
+      },
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Dịch vụ thiết kế và thi công nhà ở',
+        itemListElement: Object.values(SERVICE_LABELS).map(name => ({
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name }
+        }))
+      },
       address: {
         '@type': 'PostalAddress',
         streetAddress: COMPANY.officeAddress,
@@ -948,10 +1056,13 @@ function renderShell(params: {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F4F1EA" />
   <title>${esc(params.title)}</title>
   <meta name="description" content="${esc(params.description)}" />${params.noindex ? `
   <meta name="robots" content="noindex, nofollow" />` : `
   <link rel="canonical" href="${esc(canonicalUrl)}" />
+  <link rel="alternate" type="text/markdown" href="${esc(mdUrl)}" />
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="${esc(params.origin)}/llms.txt" />
   <meta property="og:url" content="${esc(canonicalUrl)}" />`}
   <meta property="og:type" content="${params.ogType ?? 'website'}" />
   <meta property="og:title" content="${esc(params.title)}" />
@@ -961,8 +1072,10 @@ function renderShell(params: {
   <meta property="og:image" content="${esc(new URL(shareImage.url, params.origin).href)}" />
   <meta property="og:image:width" content="${shareImage.width}" />
   <meta property="og:image:height" content="${shareImage.height}" />
-  <meta property="og:image:alt" content="${esc(params.image?.alt || params.title)}" />
-  <meta name="twitter:card" content="summary_large_image" />` : ''}${jsonLdHtml}
+  <meta property="og:image:alt" content="${esc(params.image?.alt || params.title)}" />` : ''}
+  <meta name="twitter:card" content="${shareImage ? 'summary_large_image' : 'summary'}" />
+  <meta name="twitter:title" content="${esc(params.title)}" />
+  <meta name="twitter:description" content="${esc(params.description)}" />${jsonLdHtml}
   <link rel="icon" href="${FAVICON}" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -986,7 +1099,7 @@ function renderShell(params: {
       <div class="mobile-drawer-links">${mobileNavHtml}</div>
     </nav>
   </header>
-  <main id="main-content">${params.body}</main>
+  <main id="main-content" tabindex="-1">${params.body}</main>
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -1004,7 +1117,7 @@ function renderShell(params: {
           </ul>
         </div>
         <div>
-          <span class="footer-col-title">Thông tin Liên hệ</span>
+          <span class="footer-col-title">Thông tin liên hệ</span>
           <ul class="footer-links">
             <li><a class="tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a></li>
             <li><a href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn qua Zalo</a></li>
@@ -1068,12 +1181,12 @@ function renderProjectCard(
       </div>
       <${headingTag} class="project-card-title"><a href="${href}">${esc(p.title)}</a></${headingTag}>
       <p class="project-card-summary">${esc(p.summary)}</p>
-      <a class="project-detail-trigger" href="${href}">Xem công trình &rarr;</a>
+      <a class="project-detail-trigger" href="${href}" aria-label="Xem công trình ${esc(p.title)}">Xem công trình &rarr;</a>
     </div>
   </article>`;
 }
 
-function renderContactSection(contact: Record<string, unknown>, isSubpage: boolean): string {
+function renderContactSection(contact: Record<string, unknown>, isSubpage: boolean, selectedService?: string): string {
   const title = String(contact.title ?? 'Trao đổi về ngôi nhà bạn sắp xây');
   const desc = String(
     contact.description ??
@@ -1100,7 +1213,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
         <p class="office-addr">${esc(o.address ?? '')}</p>
         ${(o.phone || mapSafe) ? `<div class="office-actions">
           ${o.phone ? `<span class="tabular-nums">${esc(o.phone)}</span>` : ''}
-          ${mapSafe ? `<a class="office-map-link" href="${esc(mapSafe)}" rel="noopener noreferrer" aria-label="Xem bản đồ ${esc(officeName)}">Xem bản đồ &rarr;</a>` : ''}
+          ${mapSafe ? `<a class="office-map-link" href="${esc(mapSafe)}" target="_blank" rel="noopener noreferrer" aria-label="Xem bản đồ ${esc(officeName)}">Xem bản đồ &rarr;</a>` : ''}
         </div>` : ''}
       </div>`;
     })
@@ -1114,7 +1227,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
     <div class="container">
       <div class="contact-split">
         <div>
-          <span class="section-eyebrow">Liên hệ &amp; Đặt lịch Tư vấn</span>
+          <span class="section-eyebrow">Liên hệ &amp; đặt lịch tư vấn</span>
           ${headingHtml}
           <p class="section-lead">${esc(desc)}</p>
           <div class="offices-ledger">${officesHtml}</div>
@@ -1127,26 +1240,27 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
         <div class="form-box">
           <div class="form-sheet-header">
             <div>
-              <span class="form-sheet-code">Phiếu đăng ký tư vấn chuyên sâu</span>
-              <${isSubpage ? 'h2' : 'h3'} class="form-box-title">Gửi thông tin nhu cầu công trình</${isSubpage ? 'h2' : 'h3'}>
+              <span class="form-sheet-code">Trao đổi phương án xây nhà</span>
+              <${isSubpage ? 'h2' : 'h3'} class="form-box-title">Để lại thông tin khu đất &amp; nhu cầu</${isSubpage ? 'h2' : 'h3'}>
             </div>
             <span class="form-sla-tag">Tư vấn miễn phí</span>
           </div>
+          <p class="form-helper-note">Đội ngũ Không Gian Xanh sẽ gọi hoặc nhắn Zalo trao đổi phương án phù hợp — hoàn toàn miễn phí, không ràng buộc.</p>
           <form id="kgxLeadForm" data-hotline="${esc(hotline)}" novalidate>
             <div class="form-grid-2">
               <div class="field-group">
-                <label class="field-label" for="kgxName">Họ và tên Gia chủ *</label>
-                <input class="field-input" id="kgxName" name="name" required autocomplete="name" maxlength="120" placeholder="Ví dụ: Nguyễn Văn An" />
+                <label class="field-label" for="kgxName">Họ và tên *</label>
+                <input class="field-input" id="kgxName" name="name" required aria-required="true" autocomplete="name" maxlength="120" placeholder="Ví dụ: Nguyễn Văn An" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxPhone">Số điện thoại liên hệ *</label>
-                <input class="field-input tabular-nums" id="kgxPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="32" placeholder="Ví dụ: 0901 234 567" />
+                <input class="field-input tabular-nums" id="kgxPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required aria-required="true" maxlength="32" placeholder="Ví dụ: 0901 234 567" />
               </div>
             </div>
             <div class="form-grid-2">
               <div class="field-group">
                 <label class="field-label" for="kgxEmail">Địa chỉ Email</label>
-                <input class="field-input" id="kgxEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Không bắt buộc" />
+                <input class="field-input" id="kgxEmail" name="email" type="email" autocomplete="email" maxlength="254" placeholder="Email nhận hồ sơ trao đổi (không bắt buộc)" />
               </div>
               <div class="field-group">
                 <label class="field-label" for="kgxRegion">Khu vực công trình</label>
@@ -1157,13 +1271,13 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
               <label class="field-label" for="kgxService">Dịch vụ quan tâm</label>
               <select class="field-select" id="kgxService" name="interestedService">
                 <option value="">Chọn phạm vi tư vấn</option>
-                <option value="thiet-ke-kien-truc">Thiết kế kiến trúc</option>
-                <option value="thiet-ke-noi-that">Thiết kế nội thất</option>
-                <option value="thi-cong">Thi công trọn gói</option>
+                <option value="thiet-ke-kien-truc"${selectedService === 'thiet-ke-kien-truc' ? ' selected' : ''}>Thiết kế kiến trúc</option>
+                <option value="thiet-ke-noi-that"${selectedService === 'thiet-ke-noi-that' ? ' selected' : ''}>Thiết kế nội thất</option>
+                <option value="thi-cong"${selectedService === 'thi-cong' ? ' selected' : ''}>Thi công trọn gói</option>
               </select>
             </div>
             <div class="field-group">
-              <label class="field-label" for="kgxMessage">Ghi chú hiện trạng &amp; Mong muốn không gian</label>
+              <label class="field-label" for="kgxMessage">Mô tả khu đất &amp; nhu cầu không gian</label>
               <textarea class="field-textarea" id="kgxMessage" name="message" rows="3" maxlength="4000" placeholder="Chia sẻ sơ bộ diện tích, số tầng, phong cách hoặc thời điểm dự kiến triển khai..."></textarea>
             </div>
             <div class="sr-only" aria-hidden="true">
@@ -1171,7 +1285,7 @@ function renderContactSection(contact: Record<string, unknown>, isSubpage: boole
               <input id="kgxWebsite" name="website" tabindex="-1" autocomplete="off" />
             </div>
             <div class="form-submit-row">
-              <p class="form-privacy-note">${esc(contact.privacyNotice ?? 'Thông tin được bảo mật và chỉ sử dụng để tư vấn thiết kế.')}</p>
+              <p class="form-privacy-note">${esc(contact.privacyNotice ?? 'Thông tin của bạn chỉ dùng để Không Gian Xanh liên hệ tư vấn thiết kế và thi công, không chia sẻ cho bên thứ ba.')}</p>
               <button type="submit" class="btn-primary">Gửi yêu cầu tư vấn</button>
             </div>
           </form>
@@ -1191,15 +1305,15 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
     : [
         {
           title: 'Thiết kế Kiến trúc',
-          description: 'Sắp xếp mặt bằng theo nhu cầu của gia đình, tận dụng gió và ánh sáng tự nhiên, xử lý nắng nóng và hơi ẩm vùng biển.'
+          description: 'Lên mặt bằng công năng, phối cảnh 3D và hồ sơ kỹ thuật thi công phù hợp nhu cầu gia đình; tính toán đón gió, lấy sáng và giảm nắng nóng, hơi ẩm vùng biển Nha Trang.'
         },
         {
           title: 'Thiết kế Nội thất',
-          description: 'Phát triển nội thất cùng phương án kiến trúc để màu sắc, vật liệu, ánh sáng và công năng ăn khớp với nhau.'
+          description: 'Triển khai phối cảnh 3D, bảng vật liệu và kích thước đồ nội thất đồng bộ với kiến trúc, giúp không gian dễ sử dụng và thi công sát bản vẽ.'
         },
         {
           title: 'Thi công Xây dựng Trọn gói',
-          description: 'Thi công từ phần móng, khung nhà đến hoàn thiện và bàn giao. Kỹ sư giám sát tại công trình và cập nhật tiến độ cho gia chủ.'
+          description: 'Thi công từ phần móng, kết cấu khung nhà đến hoàn thiện và bàn giao. Hạng mục được nghiệm thu 3 lớp và cập nhật hình ảnh tiến độ cho gia chủ qua Zalo.'
         }
       ];
 
@@ -1218,19 +1332,22 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
     : `<h2 class="section-heading">${esc(services.title ?? 'Một đầu mối, từ bản vẽ đến ngày nhận nhà')}</h2>`;
 
   const svcHeadingTag = isSubpage ? 'h2' : 'h3';
+  const serviceCodes = ['thiet-ke-kien-truc', 'thiet-ke-noi-that', 'thi-cong'] as const;
   const listHtml = items
     .map((it, idx) => {
       const expanded = idx === 0;
       const t = String(it.title ?? 'Dịch vụ');
       const d = String(it.description ?? '');
+      const svcCode = serviceCodes[idx];
+      const ctaHref = svcCode ? `/lien-he?service=${encodeURIComponent(svcCode)}` : '/lien-he';
       return `<article class="service-item${expanded ? ' expanded' : ''}" data-svc-title="${esc(t)}" data-svc-desc="${esc(d)}">
-        <${svcHeadingTag} class="service-heading"><button type="button" class="service-trigger" aria-expanded="${expanded ? 'true' : 'false'}">
+        <${svcHeadingTag} class="service-heading"><button type="button" class="service-trigger" aria-expanded="${expanded ? 'true' : 'false'}" aria-controls="svc-panel-${idx}">
           <span class="service-name">${esc(t)}</span>
           <span class="service-icon" aria-hidden="true">${expanded ? '−' : '+'}</span>
         </button></${svcHeadingTag}>
-        <div class="service-panel">
+        <div id="svc-panel-${idx}" class="service-panel">
           <p>${esc(d)}</p>
-          <a class="btn-editorial-link" href="/lien-he">Trao đổi nhu cầu dịch vụ này &rarr;</a>
+          <a class="btn-editorial-link" href="${ctaHref}">Nhận tư vấn ${esc(t).toLowerCase()} &rarr;</a>
         </div>
       </article>`;
     })
@@ -1357,7 +1474,7 @@ function renderFactorySection(factory: Record<string, unknown>, isSubpage: boole
     <div class="container">
       <div class="factory-header-grid">
         <div>
-          <span class="section-eyebrow">Quá trình Thi công</span>
+          <span class="section-eyebrow">Quá trình thi công</span>
           <h2 class="section-heading">${esc(factory.title ?? 'Từ khu đất trống đến ngôi nhà hoàn thiện')}</h2>
         </div>
         <p class="factory-lead">${esc(factory.description ?? 'Mỗi giai đoạn được kiểm tra trước khi chuyển sang bước tiếp theo, để sai sót được xử lý sớm thay vì phải sửa khi nhà đã hoàn thiện.')}</p>
@@ -1371,6 +1488,215 @@ function renderFactorySection(factory: Record<string, unknown>, isSubpage: boole
       </div>
     </div>
   </section>`;
+}
+
+function wantsMarkdown(req: Request): boolean {
+  const accept = (req.headers.get('Accept') ?? '').toLowerCase();
+  return accept.includes('text/markdown') && !accept.includes('text/html');
+}
+
+function markdownResponse(markdown: string, canonicalUrl: string, varyAccept = false): Response {
+  const headers: Record<string, string> = {
+    'Content-Type': 'text/markdown; charset=utf-8',
+    'X-Robots-Tag': 'noindex',
+    Link: `<${canonicalUrl}>; rel="canonical"`,
+    'Cache-Control': 'public, max-age=300'
+  };
+  if (varyAccept) headers.Vary = 'Accept';
+  return new Response(markdown, { status: 200, headers });
+}
+
+function companyFactsMarkdown(): string {
+  return [
+    `- Tên pháp lý: ${COMPANY.legalName}`,
+    `- Mã số doanh nghiệp: ${COMPANY.taxCode} (đăng ký lần đầu: ${COMPANY.registeredOn})`,
+    `- Trụ sở đăng ký: ${COMPANY.registeredAddress}`,
+    `- Văn phòng giao dịch: ${COMPANY.officeAddress}`,
+    `- Điện thoại: ${COMPANY.phone}`,
+    `- Zalo: ${COMPANY.zaloUrl}`,
+    `- Email: ${COMPANY.email}`
+  ].join('\n');
+}
+
+function renderHomeMarkdown(
+  origin: string,
+  secs: Record<string, Record<string, unknown>>,
+  projects: ProjectCardDto[],
+  menus: SiteMenuGroupDto[]
+): string {
+  const hero = secs.hero ?? {};
+  const heroTitle = String(hero.title ?? 'Thiết kế và xây nhà phù hợp với khí hậu Nha Trang');
+  const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) trực tiếp thiết kế kiến trúc, nội thất và thi công nhà ở tại Nha Trang — một đầu mối rõ ràng từ bản vẽ đầu tiên đến ngày bàn giao.');
+  const lines = [
+    `# ${heroTitle} — Không Gian Xanh`,
+    '',
+    `Canonical: ${origin}/`,
+    '',
+    heroDesc,
+    '',
+    '## Thông tin doanh nghiệp',
+    companyFactsMarkdown(),
+    '',
+    '## Dịch vụ chính',
+    '- Thiết kế kiến trúc: Lên mặt bằng công năng, phối cảnh 3D và hồ sơ kỹ thuật thi công.',
+    '- Thiết kế nội thất: Phối cảnh 3D, bảng vật liệu và kích thước đồ nội thất đồng bộ kiến trúc.',
+    '- Thi công xây dựng trọn gói: Từ phần móng, khung nhà đến hoàn thiện, nghiệm thu 3 lớp và cập nhật tiến độ qua Zalo.',
+    ''
+  ];
+  if (projects.length > 0) {
+    lines.push('## Công trình tiêu biểu');
+    for (const p of projects.slice(0, 12)) {
+      lines.push(`- [${p.title}](${origin}/du-an/${encodeURIComponent(p.slug)}): ${p.summary}`);
+    }
+    lines.push('');
+  }
+  const guides = menus.flatMap(g => [g, ...g.children]).filter(i => menuHref(i).startsWith('/chuyen-muc/'));
+  if (guides.length > 0) {
+    lines.push('## Cẩm nang xây nhà');
+    for (const g of guides) {
+      lines.push(`- [${g.title}](${origin}${menuHref(g)})${g.summary ? `: ${g.summary}` : ''}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
+function renderAboutMarkdown(origin: string, secs: Record<string, Record<string, unknown>>): string {
+  const about = secs.about ?? {};
+  const title = String(about.title ?? 'Thiết kế và xây dựng nhà ở tại Nha Trang');
+  const desc = String(about.description ?? 'Không Gian Xanh (KGX) là công ty tư vấn thiết kế, giám sát và xây dựng tại Nha Trang, Khánh Hòa, đăng ký hoạt động từ năm 2023. Công ty tập trung vào nhà phố và nhà ở gia đình, đồng hành cùng gia chủ từ bản vẽ, thi công đến khi bàn giao.');
+  return [
+    `# Giới thiệu — Không Gian Xanh`,
+    '',
+    `Canonical: ${origin}/gioi-thieu`,
+    '',
+    `## ${title}`,
+    desc,
+    '',
+    '## Thông tin pháp lý & liên hệ',
+    companyFactsMarkdown(),
+    ''
+  ].join('\n');
+}
+
+function renderServicesMarkdown(origin: string, secs: Record<string, Record<string, unknown>>): string {
+  const services = secs.services ?? {};
+  const rawItems = Array.isArray(services.items) ? (services.items as { title?: string; description?: string }[]) : [];
+  const items = rawItems.length > 0 ? rawItems : [
+    { title: 'Thiết kế Kiến trúc', description: 'Lên mặt bằng công năng, phối cảnh 3D và hồ sơ kỹ thuật thi công phù hợp nhu cầu gia đình; tính toán đón gió, lấy sáng và giảm nắng nóng, hơi ẩm vùng biển Nha Trang.' },
+    { title: 'Thiết kế Nội thất', description: 'Triển khai phối cảnh 3D, bảng vật liệu và kích thước đồ nội thất đồng bộ với kiến trúc, giúp không gian dễ sử dụng và thi công sát bản vẽ.' },
+    { title: 'Thi công Xây dựng Trọn gói', description: 'Thi công từ phần móng, kết cấu khung nhà đến hoàn thiện và bàn giao. Hạng mục được nghiệm thu 3 lớp và cập nhật hình ảnh tiến độ cho gia chủ qua Zalo.' }
+  ];
+  return [
+    '# Dịch vụ — Không Gian Xanh',
+    '',
+    `Canonical: ${origin}/dich-vu`,
+    '',
+    String(services.description ?? 'Dịch vụ thiết kế kiến trúc, thiết kế nội thất, giám sát và thi công xây dựng trọn gói nhà ở tại Nha Trang, Khánh Hòa của Không Gian Xanh (KGX).'),
+    '',
+    ...items.flatMap(it => [`## ${String(it.title ?? 'Dịch vụ')}`, String(it.description ?? ''), '']),
+    '## Liên hệ tư vấn',
+    companyFactsMarkdown(),
+    ''
+  ].join('\n');
+}
+
+function renderContactMarkdown(origin: string, secs: Record<string, Record<string, unknown>>): string {
+  const contact = secs.contact ?? {};
+  return [
+    '# Liên hệ — Không Gian Xanh',
+    '',
+    `Canonical: ${origin}/lien-he`,
+    '',
+    String(contact.description ?? 'Gọi điện, gửi email hoặc để lại thông tin về khu đất và nhu cầu của gia đình. Không Gian Xanh sẽ liên hệ để trao đổi về thiết kế, thi công và ngân sách dự kiến.'),
+    '',
+    '## Kênh liên hệ trực tiếp',
+    companyFactsMarkdown(),
+    ''
+  ].join('\n');
+}
+
+function renderProjectMarkdown(origin: string, project: NonNullable<Awaited<ReturnType<PublicReadService['getPublicProjectBySlug']>>>): string {
+  const projectPath = `/du-an/${encodeURIComponent(project.slug)}`;
+  const blocks = (project.body as { blocks?: { type?: string; text?: string }[] } | undefined)?.blocks ?? [];
+  const bodyLines = blocks
+    .map(b => {
+      const t = String(b.text ?? '').trim();
+      if (!t) return '';
+      if (b.type === 'heading2') return `## ${t}`;
+      if (b.type === 'heading3') return `### ${t}`;
+      if (b.type === 'bullet') return `- ${t}`;
+      return t;
+    })
+    .filter(Boolean);
+  const servicesText = project.services.map(s => SERVICE_LABELS[s] ?? s).join(', ');
+  const specs = [
+    ['Loại hình', project.category.label],
+    ['Địa điểm', project.location],
+    ['Diện tích', project.areaM2 ? `${project.areaM2} m²` : null],
+    ['Phạm vi', servicesText],
+    ['Tình trạng', project.conditionLabel],
+    ['Năm hoàn thành', project.completionYear]
+  ].filter(([, v]) => Boolean(v));
+  return [
+    `# ${project.title}`,
+    '',
+    `Canonical: ${origin}${projectPath}`,
+    '',
+    project.summary,
+    '',
+    ...(specs.length > 0 ? ['## Thông số công trình', ...specs.map(([k, v]) => `- ${k}: ${String(v)}`), ''] : []),
+    ...(project.climateConcept ? ['## Giải pháp khí hậu', project.climateConcept, ''] : []),
+    ...(bodyLines.length > 0 ? ['## Chi tiết hồ sơ', ...bodyLines, ''] : []),
+    '## Tư vấn phương án tương tự',
+    `- Điện thoại: ${COMPANY.phone} | Zalo: ${COMPANY.zaloUrl}`,
+    ''
+  ].join('\n');
+}
+
+function renderMenuArticleMarkdown(origin: string, detail: NonNullable<Awaited<ReturnType<MenuService['getBySlug']>>>): string {
+  const { item, parent, siblings } = detail;
+  const articlePath = `/chuyen-muc/${encodeURIComponent(item.slug)}`;
+  const isIndex = !parent && !item.articleBody.trim() && siblings.length > 0;
+  const lines = [
+    `# ${item.title}`,
+    '',
+    `Canonical: ${origin}${articlePath}`,
+    ...(item.updatedAt > 946684800000 ? [`Last-Modified: ${new Date(item.updatedAt).toISOString().slice(0, 10)}`] : []),
+    '',
+    ...(item.summary ? [item.summary, ''] : [])
+  ];
+  if (isIndex) {
+    lines.push('## Bài viết trong chuyên mục');
+    for (const s of siblings) {
+      lines.push(`- [${s.title}](${origin}${menuHref(s)})${s.summary ? `: ${s.summary}` : ''}`);
+    }
+    lines.push('');
+  } else if (item.articleBody.trim()) {
+    lines.push(item.articleBody.trim(), '');
+  }
+  return lines.join('\n');
+}
+
+function serviceCatalogJsonLd(origin: string): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Dịch vụ thiết kế và thi công Không Gian Xanh',
+    itemListElement: Object.values(SERVICE_LABELS).map((name, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Service',
+        name,
+        provider: { '@id': `${origin}/#organization` },
+        areaServed: [
+          { '@type': 'City', name: 'Nha Trang' },
+          { '@type': 'AdministrativeArea', name: 'Khánh Hòa' }
+        ]
+      }
+    }))
+  };
 }
 
 export function createSsrHandlers(service: PublicReadService, menuService?: MenuService): Record<SsrRoute, OperationHandler> {
@@ -1427,14 +1753,14 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             </div>`;
           }).join('')
         : `<div class="hero-caption-text">
-            <div class="hero-caption-meta"><span class="hero-caption-code">STUDIO KIẾN TRÚC KGX</span><span aria-hidden="true">—</span><span>HỒ SƠ CÔNG TRÌNH</span></div>
+            <div class="hero-caption-meta"><span class="hero-caption-code">KHÔNG GIAN XANH</span><span aria-hidden="true">—</span><span>HỒ SƠ CÔNG TRÌNH</span></div>
             <a class="hero-caption-title" href="/#cong-trinh">Khám phá tuyển tập công trình thiết kế &amp; thi công</a>
           </div>`;
 
       const switcherHtml = heroProjects.length > 1
-        ? `<div class="slide-switcher" aria-label="Chuyển ảnh công trình tiêu biểu">
-            ${heroProjects.map((_p, idx) =>
-              `<button type="button" class="slide-idx-btn tabular-nums" data-hero-slide-btn="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="Xem công trình ${idx + 1}">${idx + 1}</button>`
+        ? `<div class="slide-switcher" role="group" aria-label="Chuyển ảnh công trình tiêu biểu">
+            ${heroProjects.map((p, idx) =>
+              `<button type="button" class="slide-idx-btn tabular-nums" data-hero-slide-btn="${idx}" aria-pressed="${idx === 0 ? 'true' : 'false'}" aria-label="Xem công trình ${idx + 1}: ${esc(p.title)}">${idx + 1}</button>`
             ).join('')}
           </div>`
         : '';
@@ -1448,7 +1774,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
 
       const cardsHtml = list.items.length > 0
         ? `<div class="projects-grid">${list.items.map((p, idx) => renderProjectCard(p, idx, false, 'h3')).join('')}</div>`
-        : `<div class="empty-state"><p>Chưa có công trình phù hợp bộ lọc hiện tại.</p><a class="btn-secondary" href="/#cong-trinh">Xem tất cả công trình</a></div>`;
+        : `<div class="empty-state"><p>Chưa có hồ sơ công trình nào đăng trong mục này. Bạn có thể xem toàn bộ công trình hoặc nhắn Zalo để nhận thêm mẫu phù hợp khu đất.</p><div style="display:flex;flex-wrap:wrap;gap:12px;"><a class="btn-secondary" href="/#cong-trinh">Xem tất cả công trình</a><a class="btn-editorial-link" href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn qua Zalo &rarr;</a></div></div>`;
 
       const allParams = new URLSearchParams({ ...(category ? { category } : {}), ...(serviceFilter ? { service: serviceFilter } : {}), xem: 'tat-ca' });
       const showAllHtml = list.nextCursor && !showAll
@@ -1458,7 +1784,11 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const listHeading = serviceLabel ? `Công trình: ${serviceLabel}` : 'Công trình thiết kế & thi công';
 
       const heroTitle = String(hero.title ?? 'Thiết kế và xây nhà phù hợp với khí hậu Nha Trang');
-      const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) đồng hành cùng gia chủ từ bản vẽ đầu tiên, qua từng giai đoạn thi công, đến ngày nhận nhà.');
+      const heroDesc = String(hero.description ?? 'Không Gian Xanh (KGX) trực tiếp thiết kế kiến trúc, nội thất và thi công nhà ở tại Nha Trang — một đầu mối rõ ràng từ bản vẽ đầu tiên đến ngày bàn giao.');
+
+      if (wantsMarkdown(c.req.raw)) {
+        return markdownResponse(renderHomeMarkdown(url.origin, secs, all.items, menus), `${url.origin}/`, true);
+      }
 
       const body = `
         <section class="hero-section">
@@ -1473,7 +1803,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
                 <p class="hero-lead">${esc(heroDesc)}</p>
                 <div class="hero-cta-group">
                   <a class="btn-primary" href="/#cong-trinh">Khám phá công trình &rarr;</a>
-                  <a class="btn-editorial-link" href="/lien-he">Nhận tư vấn &nearr;</a>
+                  <a class="btn-editorial-link" href="/lien-he">Đặt lịch trao đổi miễn phí &rarr;</a>
                 </div>
               </div>
               <div class="hero-pillars" aria-label="Năng lực cốt lõi Không Gian Xanh">
@@ -1487,7 +1817,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             <div class="hero-plate-col">
               <div class="hero-img-frame">${heroMediaHtml}</div>
               <div class="hero-caption-bar">
-                ${heroCaptionHtml}
+                <div class="hero-caption-live" aria-live="polite" aria-atomic="true">${heroCaptionHtml}</div>
                 ${switcherHtml}
               </div>
             </div>
@@ -1509,11 +1839,14 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         ${renderServicesSection(services, false, all.items)}
         ${renderAboutSection(about, false)}
         ${renderFactorySection(factory, false)}
-        ${renderContactSection(contact, false)}`;
+        ${renderContactSection(contact, false, url.searchParams.get('service') ?? undefined)}`;
 
+      const rawHomeTitle = String(hero.title ?? 'Không Gian Xanh — Kiến trúc, Xây dựng & Nội thất');
+      const homeTitle = /không gian xanh/i.test(rawHomeTitle) ? rawHomeTitle : `${rawHomeTitle} — Không Gian Xanh`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
+      c.header('Vary', 'Accept');
       return c.html(renderShell({
-        title: `${String(hero.title ?? 'Không Gian Xanh — Kiến trúc, Xây dựng & Nội thất')}`,
+        title: homeTitle,
         description: heroDesc,
         canonicalPath: '/',
         image: heroProjects[0]?.cover ?? undefined,
@@ -1537,8 +1870,12 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const about = secs.about ?? {};
       const factory = secs.factory ?? {};
       const aboutDesc = String(about.description ?? 'Không Gian Xanh (KGX): công ty tư vấn thiết kế, giám sát và xây dựng nhà ở tại Nha Trang, Khánh Hòa.');
+      if (wantsMarkdown(c.req.raw)) {
+        return markdownResponse(renderAboutMarkdown(url.origin, secs), `${url.origin}/gioi-thieu`, true);
+      }
       const body = `${renderAboutSection(about, true)}${renderFactorySection(factory, true)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
+      c.header('Vary', 'Accept');
       return c.html(renderShell({
         title: 'Giới thiệu — Không Gian Xanh',
         description: aboutDesc,
@@ -1546,6 +1883,24 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/gioi-thieu',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${url.origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Giới thiệu', item: `${url.origin}/gioi-thieu` }
+            ]
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: 'Giới thiệu — Không Gian Xanh',
+            description: aboutDesc,
+            url: `${url.origin}/gioi-thieu`,
+            about: { '@id': `${url.origin}/#organization` }
+          }
+        ],
         body,
         nonce,
         menus
@@ -1558,9 +1913,13 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const [hp, menus, list] = await Promise.all([service.getHomepage(), loadMenus(), service.listPublicProjects({ limit: 100 })]);
       const secs = sectionMap(hp.sections);
       const services = secs.services ?? {};
-      const svcDesc = String(services.description ?? 'Dịch vụ thiết kế kiến trúc, nội thất và thi công.');
+      const svcDesc = String(services.description ?? 'Dịch vụ thiết kế kiến trúc, thiết kế nội thất, giám sát và thi công xây dựng trọn gói nhà ở tại Nha Trang, Khánh Hòa của Không Gian Xanh (KGX).');
+      if (wantsMarkdown(c.req.raw)) {
+        return markdownResponse(renderServicesMarkdown(url.origin, secs), `${url.origin}/dich-vu`, true);
+      }
       const body = `${renderServicesSection(services, true, list.items)}${renderFactorySection(secs.factory ?? {}, false)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
+      c.header('Vary', 'Accept');
       return c.html(renderShell({
         title: 'Dịch vụ — Không Gian Xanh',
         description: svcDesc,
@@ -1568,6 +1927,17 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/dich-vu',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${url.origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Dịch vụ', item: `${url.origin}/dich-vu` }
+            ]
+          },
+          serviceCatalogJsonLd(url.origin)
+        ],
         body,
         nonce,
         menus
@@ -1585,8 +1955,12 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       const secs = sectionMap(hp.sections);
       const contact = secs.contact ?? {};
       const contactDesc = String(contact.description ?? 'Liên hệ đặt lịch tư vấn kiến trúc cùng Không Gian Xanh.');
-      const body = renderContactSection(contact, true);
+      if (wantsMarkdown(c.req.raw)) {
+        return markdownResponse(renderContactMarkdown(url.origin, secs), `${url.origin}/lien-he`, true);
+      }
+      const body = renderContactSection(contact, true, url.searchParams.get('service') ?? undefined);
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
+      c.header('Vary', 'Accept');
       return c.html(renderShell({
         title: 'Liên hệ — Không Gian Xanh',
         description: contactDesc,
@@ -1594,6 +1968,24 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         image: list.items[0]?.cover ?? undefined,
         origin: url.origin,
         activePath: '/lien-he',
+        jsonLd: [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Trang chủ', item: `${url.origin}/` },
+              { '@type': 'ListItem', position: 2, name: 'Liên hệ', item: `${url.origin}/lien-he` }
+            ]
+          },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'ContactPage',
+            name: 'Liên hệ — Không Gian Xanh',
+            description: contactDesc,
+            url: `${url.origin}/lien-he`,
+            mainEntity: { '@id': `${url.origin}/#organization` }
+          }
+        ],
         body,
         nonce,
         menus
@@ -1603,9 +1995,16 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
     '/du-an/:slug': async c => {
       const nonce = generateCspNonce();
       const url = new URL(c.req.url);
-      const slug = c.req.param('slug') ?? '';
+      const rawSlug = c.req.param('slug') ?? '';
+      const isMdRoute = rawSlug.endsWith('.md');
+      const slug = isMdRoute ? rawSlug.slice(0, -3) : rawSlug;
       const [project, menus] = await Promise.all([service.getPublicProjectBySlug(slug), loadMenus()]);
       if (!project) throw new AppError('NOT_FOUND');
+      const projectPath = `/du-an/${encodeURIComponent(project.slug)}`;
+      const projectMdPath = `${projectPath}.md`;
+      if (isMdRoute || wantsMarkdown(c.req.raw)) {
+        return markdownResponse(renderProjectMarkdown(url.origin, project), `${url.origin}${projectPath}`, !isMdRoute);
+      }
 
       const blocks = (project.body as { blocks?: { type?: string; text?: string }[] } | undefined)?.blocks ?? [];
       const bodyHtml = renderBlocks(blocks);
@@ -1687,16 +2086,22 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             <div class="monograph-hero-plate">
               ${cover ? mediaImg(cover.asset, true, '', '100vw', 'high') : placeholderPlate(project.title)}
             </div>
-            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map(g => `<figure class="detail-gallery-figure"><a class="detail-gallery-item" href="${esc(largestVariantUrl(g.asset))}" target="_blank" rel="noopener" aria-label="Xem ảnh đầy đủ: ${esc(g.asset.alt)}">${mediaImg(g.asset, false)}</a>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
+            ${gallery.length > 0 ? `<div class="detail-gallery-grid">${gallery.map((g, idx) => `<figure class="detail-gallery-figure"><a class="detail-gallery-item" href="${esc(largestVariantUrl(g.asset))}" target="_blank" rel="noopener" aria-label="${g.asset.alt ? `Xem ảnh đầy đủ: ${esc(g.asset.alt)}` : `Xem ảnh đầy đủ ${esc(project.title)} (${idx + 1})`}">${mediaImg(g.asset, false)}</a>${g.asset.alt ? `<figcaption>${esc(g.asset.alt)}</figcaption>` : ''}</figure>`).join('')}</div>` : ''}
             <div class="monograph-essay-grid">
               <article>${bodyHtml || `<p class="essay-p">${esc(project.summary)}</p>`}</article>
               <aside class="monograph-aside-card">
                 <span class="section-eyebrow" style="margin-bottom:0;">Tư vấn công trình</span>
-                <p class="essay-p" style="margin:0;">Chia sẻ diện tích đất, số tầng và nhu cầu của gia đình để được tư vấn phương án phù hợp.</p>
+                <p class="essay-p" style="margin:0;">Thích bố cục hoặc phong cách của ${esc(project.title)}? Chia sẻ diện tích khu đất, số tầng dự kiến và nhu cầu của gia đình để Không Gian Xanh gợi ý phương án phù hợp.</p>
                 ${project.climateConcept ? `<div><strong>Giải pháp khí hậu:</strong><p class="essay-p" style="margin:4px 0 0;">${esc(project.climateConcept)}</p></div>` : ''}
                 ${materialsArr.length > 0 ? `<div><strong>Vật liệu chủ đạo:</strong><ul class="essay-list" style="margin-top:6px;">${materialsArr.map(m => `<li>${esc(m)}</li>`).join('')}</ul></div>` : ''}
-                <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
+                <a class="btn-primary" href="${project.services[0] ? `/lien-he?service=${encodeURIComponent(project.services[0])}` : '/lien-he'}">Tư vấn phương án tương tự</a>
                 <p class="essay-p" style="margin:0;">Hoặc gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a> · <a class="aside-phone" href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></p>
+                <div class="aside-utility-row">
+                  <button type="button" class="btn-editorial-link aside-utility-btn" data-copy-link>Sao chép liên kết</button>
+                  <button type="button" class="btn-editorial-link aside-utility-btn" data-copy-md="${esc(projectMdPath)}">Sao chép Markdown</button>
+                  <a class="btn-editorial-link aside-utility-btn" href="${esc(projectMdPath)}">Xem bản Markdown</a>
+                  <span class="sr-only" aria-live="polite" data-copy-status></span>
+                </div>
               </aside>
             </div>
           </div>
@@ -1705,7 +2110,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         ${project.related.length > 0 ? `<section class="subpage-body section-limestone"><div class="container"><span class="section-eyebrow">Hồ sơ khác</span><h2 class="section-heading">Công trình liên quan</h2><div class="projects-grid">${project.related.map((r, idx) => renderProjectCard(r, idx, false, 'h3')).join('')}</div></div></section>` : ''}`;
 
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
-      const projectPath = `/du-an/${encodeURIComponent(project.slug)}`;
+      c.header('Vary', 'Accept');
       const coverVariant = preferredVariant(cover?.asset);
       return c.html(renderShell({
         title: project.seoTitle ?? `${project.title} — Không Gian Xanh`,
@@ -1713,7 +2118,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
         canonicalPath: projectPath,
         image: cover?.asset,
         origin: url.origin,
-        activePath: '/#cong-trinh',
+        activePath: projectPath,
         jsonLd: [
           {
             '@context': 'https://schema.org',
@@ -1729,6 +2134,9 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
             name: project.title,
             description: project.summary,
             url: `${url.origin}${projectPath}`,
+            inLanguage: 'vi',
+            creator: { '@id': `${url.origin}/#organization` },
+            keywords: [project.category.label, ...project.services.map(s => SERVICE_LABELS[s] ?? s)].join(', '),
             ...(coverVariant ? { image: new URL(coverVariant.url, url.origin).href } : {}),
             ...(project.location ? { locationCreated: { '@type': 'Place', name: project.location } } : {})
           }
@@ -1745,7 +2153,9 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
   return async c => {
     const nonce = generateCspNonce();
     const url = new URL(c.req.url);
-    const slug = c.req.param('slug') ?? '';
+    const rawSlug = c.req.param('slug') ?? '';
+    const isMdRoute = rawSlug.endsWith('.md');
+    const slug = isMdRoute ? rawSlug.slice(0, -3) : rawSlug;
     const [detail, menus, fallbackList] = await Promise.all([
       menuService.getBySlug(slug),
       menuService.listTree(false).catch(() => []),
@@ -1754,6 +2164,11 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
     if (!detail) throw new AppError('NOT_FOUND');
 
     const { item, parent, siblings } = detail;
+    const articlePath = `/chuyen-muc/${encodeURIComponent(item.slug)}`;
+    const articleMdPath = `${articlePath}.md`;
+    if (isMdRoute || wantsMarkdown(c.req.raw)) {
+      return markdownResponse(renderMenuArticleMarkdown(url.origin, detail), `${url.origin}${articlePath}`, !isMdRoute);
+    }
     const isIndex = !parent && !item.articleBody.trim() && siblings.length > 0;
     const articleHtml = isIndex
       ? `<ul class="guide-list">${siblings.map(s => `<li><h2 class="essay-h3"><a href="${esc(menuHref(s))}">${esc(s.title)}</a></h2><p class="essay-p">${esc(s.summary)}</p></li>`).join('')}</ul>`
@@ -1786,15 +2201,23 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
             <article>${articleHtml}</article>
             <aside class="monograph-aside-card">
               <span class="section-eyebrow" style="margin-bottom:0;">${esc(siblingListHtml ? (parent?.title ?? 'Danh mục liên quan') : 'Tư vấn xây nhà')}</span>
-              ${siblingListHtml}
+              ${siblingListHtml || '<p class="essay-p" style="margin:0;">Cần trao đổi cụ thể cho khu đất hoặc kế hoạch xây nhà của gia đình?</p>'}
               <a class="btn-primary" href="/lien-he">Đặt lịch tư vấn</a>
+              <p class="essay-p" style="margin:0;">Hoặc gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a> · <a class="aside-phone" href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">Nhắn Zalo</a></p>
+              <div class="aside-utility-row">
+                <button type="button" class="btn-editorial-link aside-utility-btn" data-copy-link>Sao chép liên kết</button>
+                <button type="button" class="btn-editorial-link aside-utility-btn" data-copy-md="${esc(articleMdPath)}">Sao chép Markdown</button>
+                <a class="btn-editorial-link aside-utility-btn" href="${esc(articleMdPath)}">Xem bản Markdown</a>
+                <span class="sr-only" aria-live="polite" data-copy-status></span>
+              </div>
             </aside>
           </div>
         </div>
       </section>`;
 
     c.header('Content-Security-Policy', buildSsrCsp(nonce));
-    const articlePath = `/chuyen-muc/${encodeURIComponent(item.slug)}`;
+    c.header('Vary', 'Accept');
+    const fallbackCover = preferredVariant(fallbackList.items[0]?.cover);
     const breadcrumbs: Record<string, unknown>[] = [
       {
         '@context': 'https://schema.org',
@@ -1813,6 +2236,10 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
         headline: item.title,
         description: item.summary || item.title,
         url: `${url.origin}${articlePath}`,
+        mainEntityOfPage: `${url.origin}${articlePath}`,
+        inLanguage: 'vi',
+        ...(item.updatedAt > 946684800000 ? { dateModified: new Date(item.updatedAt).toISOString().slice(0, 10) } : {}),
+        ...(fallbackCover ? { image: new URL(fallbackCover.url, url.origin).href } : {}),
         author: { '@type': 'Organization', name: 'Không Gian Xanh' },
         publisher: {
           '@type': 'Organization',
@@ -1844,53 +2271,180 @@ export function createMenuArticleHandler(menuService: MenuService, publicService
 
 export function createBrandLogoHandler(): OperationHandler {
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n${brandLogoSvg('light', true)}`;
-  return async () => new Response(xml, { status: 200, headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' } });
+  return async () => new Response(xml, {
+    status: 200,
+    headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': 'public, max-age=3600' }
+  });
 }
 
-export function createSeoHandlers(service: PublicReadService, menuService?: MenuService): { robots: OperationHandler; sitemap: OperationHandler; logo: OperationHandler } {
+export function createSeoHandlers(service: PublicReadService, menuService?: MenuService): {
+  robots: OperationHandler;
+  sitemap: OperationHandler;
+  logo: OperationHandler;
+  llmsTxt: OperationHandler;
+  llmsFullTxt: OperationHandler;
+  markdownTwin: OperationHandler;
+} {
+  async function loadAllPublishedProjects(): Promise<ProjectCardDto[]> {
+    const items: ProjectCardDto[] = [];
+    let cursor: string | undefined;
+    for (let i = 0; i < 20; i++) {
+      const page = await service.listPublicProjects({ limit: 100, ...(cursor ? { cursor } : {}) });
+      items.push(...page.items);
+      if (!page.nextCursor) break;
+      cursor = page.nextCursor;
+    }
+    return items;
+  }
+
   return {
     logo: createBrandLogoHandler(),
     robots: async c => {
       const origin = new URL(c.req.url).origin;
-      const text = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`;
-      return new Response(text, { status: 200, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+      const text = `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n# LLMs index: ${origin}/llms.txt\n`;
+      return new Response(text, {
+        status: 200,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
+      });
     },
     sitemap: async c => {
       const origin = new URL(c.req.url).origin;
-      const staticPaths = ['/', '/gioi-thieu', '/dich-vu', '/lien-he'];
-      const projectSlugs: string[] = [];
-      let cursor: string | undefined;
-      for (let i = 0; i < 20; i++) {
-        const page = await service.listPublicProjects({ limit: 100, ...(cursor ? { cursor } : {}) });
-        for (const p of page.items) projectSlugs.push(`/du-an/${encodeURIComponent(p.slug)}`);
-        if (!page.nextCursor) break;
-        cursor = page.nextCursor;
+      const entries = new Map<string, string | undefined>([
+        ['/', undefined],
+        ['/gioi-thieu', undefined],
+        ['/dich-vu', undefined],
+        ['/lien-he', undefined]
+      ]);
+      const projects = await loadAllPublishedProjects();
+      for (const p of projects) {
+        entries.set(`/du-an/${encodeURIComponent(p.slug)}`, undefined);
       }
-      const guidePaths: string[] = [];
       if (menuService) {
         const tree = await menuService.listTree(false).catch(() => []);
         for (const g of tree) {
           const gHref = menuHref(g);
-          if (gHref.startsWith('/chuyen-muc/')) guidePaths.push(gHref);
+          const gMod = g.updatedAt > 946684800000 ? new Date(g.updatedAt).toISOString().slice(0, 10) : undefined;
+          if (gHref.startsWith('/chuyen-muc/')) entries.set(gHref, gMod);
           for (const ch of g.children) {
             const cHref = menuHref(ch);
-            if (cHref.startsWith('/chuyen-muc/')) guidePaths.push(cHref);
+            const cMod = ch.updatedAt > 946684800000 ? new Date(ch.updatedAt).toISOString().slice(0, 10) : undefined;
+            if (cHref.startsWith('/chuyen-muc/')) entries.set(cHref, cMod);
           }
         }
       }
-      const uniquePaths = [...new Set([...staticPaths, ...projectSlugs, ...guidePaths])];
-      const urls = uniquePaths
-        .map(p => `<url><loc>${esc(`${origin}${p}`)}</loc></url>`)
+      const urls = [...entries.entries()]
+        .map(([p, mod]) => `<url><loc>${esc(`${origin}${p}`)}</loc>${mod ? `<lastmod>${mod}</lastmod>` : ''}</url>`)
         .join('');
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls}</urlset>`;
-      return new Response(xml, { status: 200, headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
+      return new Response(xml, {
+        status: 200,
+        headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=300' }
+      });
+    },
+    llmsTxt: async c => {
+      const origin = new URL(c.req.url).origin;
+      const [projects, tree] = await Promise.all([
+        loadAllPublishedProjects(),
+        menuService ? menuService.listTree(false).catch(() => []) : Promise.resolve([])
+      ]);
+      const lines = [
+        '# Không Gian Xanh (KGX)',
+        '',
+        '> Công ty TNHH Tư vấn Thiết kế Giám sát & Xây dựng Không Gian Xanh — thiết kế kiến trúc, nội thất, giám sát và thi công nhà ở trọn gói tại Nha Trang, Khánh Hòa.',
+        '',
+        `Mã số doanh nghiệp: ${COMPANY.taxCode}. Văn phòng giao dịch: ${COMPANY.officeAddress}. Điện thoại / Zalo: ${COMPANY.phone}. Email: ${COMPANY.email}.`,
+        '',
+        '## Trang chính',
+        `- [Trang chủ](${origin}/index.md): Tổng quan dịch vụ, công trình tiêu biểu và quy trình thi công.`,
+        `- [Giới thiệu](${origin}/gioi-thieu.md): Thông tin pháp lý, nguyên tắc thiết kế và giám sát 3 lớp.`,
+        `- [Dịch vụ](${origin}/dich-vu.md): Thiết kế kiến trúc, thiết kế nội thất và thi công xây dựng trọn gói.`,
+        `- [Liên hệ](${origin}/lien-he.md): Địa chỉ văn phòng, số điện thoại, Zalo và phiếu đặt lịch tư vấn.`,
+        ''
+      ];
+      if (projects.length > 0) {
+        lines.push('## Công trình tiêu biểu');
+        for (const p of projects) {
+          lines.push(`- [${p.title}](${origin}/du-an/${encodeURIComponent(p.slug)}.md): ${p.summary}`);
+        }
+        lines.push('');
+      }
+      const guideItems = tree.flatMap(g => [g, ...g.children]).filter(i => menuHref(i).startsWith('/chuyen-muc/'));
+      if (guideItems.length > 0) {
+        lines.push('## Cẩm nang xây nhà');
+        for (const g of guideItems) {
+          lines.push(`- [${g.title}](${origin}${menuHref(g)}.md)${g.summary ? `: ${g.summary}` : ''}`);
+        }
+        lines.push('');
+      }
+      lines.push('## Toàn văn', `- [llms-full.txt](${origin}/llms-full.txt): Bản tổng hợp đầy đủ nội dung công khai theo định dạng Markdown.`, '');
+      return new Response(lines.join('\n'), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'X-Robots-Tag': 'noindex',
+          'Cache-Control': 'public, max-age=300'
+        }
+      });
+    },
+    llmsFullTxt: async c => {
+      const origin = new URL(c.req.url).origin;
+      const [hp, projects, tree] = await Promise.all([
+        service.getHomepage(),
+        loadAllPublishedProjects(),
+        menuService ? menuService.listTree(false).catch(() => []) : Promise.resolve([])
+      ]);
+      const secs = sectionMap(hp.sections);
+      const chunks = [
+        renderHomeMarkdown(origin, secs, projects, tree),
+        '---',
+        renderAboutMarkdown(origin, secs),
+        '---',
+        renderServicesMarkdown(origin, secs),
+        '---',
+        renderContactMarkdown(origin, secs)
+      ];
+      const guideItems = tree.flatMap(g => [g, ...g.children]).filter(i => menuHref(i).startsWith('/chuyen-muc/'));
+      for (const g of guideItems) {
+        if (!g.articleBody.trim()) continue;
+        chunks.push('---', `# ${g.title}`, '', `Canonical: ${origin}${menuHref(g)}`, '', ...(g.summary ? [g.summary, ''] : []), g.articleBody.trim(), '');
+      }
+      return new Response(chunks.join('\n'), {
+        status: 200,
+        headers: {
+          'Content-Type': 'text/markdown; charset=utf-8',
+          'X-Robots-Tag': 'noindex',
+          'Cache-Control': 'public, max-age=300'
+        }
+      });
+    },
+    markdownTwin: async c => {
+      const url = new URL(c.req.url);
+      const [hp, projects, tree] = await Promise.all([
+        service.getHomepage(),
+        loadAllPublishedProjects(),
+        menuService ? menuService.listTree(false).catch(() => []) : Promise.resolve([])
+      ]);
+      const secs = sectionMap(hp.sections);
+      if (url.pathname === '/index.md' || url.pathname === '/index.html.md') {
+        return markdownResponse(renderHomeMarkdown(url.origin, secs, projects, tree), `${url.origin}/`);
+      }
+      if (url.pathname === '/gioi-thieu.md') {
+        return markdownResponse(renderAboutMarkdown(url.origin, secs), `${url.origin}/gioi-thieu`);
+      }
+      if (url.pathname === '/dich-vu.md') {
+        return markdownResponse(renderServicesMarkdown(url.origin, secs), `${url.origin}/dich-vu`);
+      }
+      if (url.pathname === '/lien-he.md') {
+        return markdownResponse(renderContactMarkdown(url.origin, secs), `${url.origin}/lien-he`);
+      }
+      throw new AppError('NOT_FOUND');
     }
   };
 }
 
 const ERROR_COPY: Record<number, { title: string; text: string }> = {
   404: { title: 'Không tìm thấy trang này', text: 'Đường dẫn có thể đã thay đổi hoặc nội dung không còn được đăng.' },
-  429: { title: 'Bạn thao tác hơi nhanh', text: 'Vui lòng đợi vài giây rồi tải lại trang.' }
+  429: { title: 'Hệ thống đang nhận nhiều yêu cầu', text: 'Vui lòng đợi vài giây rồi tải lại trang.' }
 };
 
 // Trang lỗi cho người xem bằng trình duyệt; API vẫn trả về JSON theo hợp đồng.
@@ -1907,8 +2461,8 @@ export function renderErrorPage(status: number, origin: string, requestId: strin
     nonce,
     body: `<section class="subpage-body"><div class="container">
       <h1 class="monograph-title">${esc(copy.title)}</h1>
-      <p class="section-lead">${esc(copy.text)} Nếu cần hỗ trợ, bạn gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a>.</p>
-      <div class="hero-cta-group"><a class="btn-primary" href="/">Về trang chủ</a><a class="btn-secondary" href="/?xem=tat-ca#cong-trinh">Xem công trình</a></div>
+      <p class="section-lead">${esc(copy.text)} Nếu cần hỗ trợ, bạn gọi <a class="aside-phone tabular-nums" href="tel:${COMPANY.phone.replace(/\s+/g, '')}">${esc(COMPANY.phone)}</a> hoặc <a class="aside-phone" href="${COMPANY.zaloUrl}" target="_blank" rel="noopener noreferrer">nhắn Zalo</a>.</p>
+      <div class="hero-cta-group"><a class="btn-primary" href="/">Về trang chủ</a><a class="btn-secondary" href="/?xem=tat-ca#cong-trinh">Xem công trình</a><a class="btn-editorial-link" href="/lien-he">Liên hệ tư vấn &rarr;</a></div>
       <p class="form-privacy-note" style="margin-top:28px;">Mã hỗ trợ: ${esc(requestId)}</p>
     </div></section>`
   });
