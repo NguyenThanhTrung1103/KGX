@@ -393,6 +393,12 @@ img { display: block; max-width: 100%; height: auto; }
 .material-cell-label { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--kgx-dark-accent); margin-bottom: 6px; }
 .material-cell strong { display: block; font-size: 17px; font-weight: 600; color: var(--kgx-dark-ink); margin-bottom: 6px; }
 .material-cell p { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.64; }
+.section-process-light { background: var(--kgx-paper); color: var(--kgx-ink); }
+.section-process-light .section-eyebrow, .section-process-light .material-cell-label { color: var(--kgx-green); }
+.section-process-light .factory-lead, .section-process-light .material-cell p { color: var(--kgx-muted); }
+.section-process-light .material-cell strong { color: var(--kgx-ink); }
+.section-process-light .materials-strip { border-top-color: var(--kgx-line-strong); border-bottom-color: var(--kgx-line); }
+.section-process-light .material-cell { border-right-color: var(--kgx-line); }
 
 /* Contact Split & Lead Form */
 .contact-split { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
@@ -530,6 +536,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .voice-entry, .voice-entry:nth-child(even) { padding: 24px 0; border-right: none; }
   .materials-strip { grid-template-columns: repeat(2, 1fr); }
   .material-cell { padding: 20px 16px; border-bottom: 1px solid var(--kgx-dark-line); }
+  .section-process-light .material-cell { border-bottom-color: var(--kgx-line); }
   .material-cell:nth-child(even) { border-right: none; }
   .monograph-spec-strip { grid-template-columns: repeat(2, 1fr); }
   .monograph-spec-cell, .monograph-spec-cell:last-child { padding: 14px 12px; border-bottom: 1px solid var(--kgx-line); }
@@ -1427,7 +1434,7 @@ function renderLegalStrip(): string {
       <li>${ICON_MAIL}<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
     </ul>
     <div class="company-dossier-facts">
-      <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span> (đăng ký lần đầu: <span class="tabular-nums">${esc(COMPANY.registeredOn)}</span>)</p>
+      <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span></p>
       <p><strong>Nơi cấp:</strong> ${esc(COMPANY.issuingAuthority)}</p>
       <p><strong>Trụ sở chính:</strong> ${esc(COMPANY.registeredAddress)}</p>
       <p><strong>Văn phòng giao dịch:</strong> ${esc(COMPANY.officeAddress)}</p>
@@ -1505,7 +1512,7 @@ function renderAboutSection(about: Record<string, unknown>, isSubpage: boolean):
   </section>`;
 }
 
-function renderFactorySection(factory: Record<string, unknown>, isSubpage: boolean): string {
+function renderFactorySection(factory: Record<string, unknown>, isSubpage: boolean, lightSurface = false): string {
   const rawSpecs = Array.isArray(factory.specifications)
     ? (factory.specifications as { label?: string; value?: string; description?: string }[])
     : [];
@@ -1518,7 +1525,8 @@ function renderFactorySection(factory: Record<string, unknown>, isSubpage: boole
         { label: 'Bàn giao', value: 'Nghiệm thu cùng gia chủ', description: 'Kiểm tra từng hạng mục với gia chủ trước khi đưa vào sử dụng.' }
       ];
 
-  return `<section class="${isSubpage ? 'subpage-body' : 'section-block'} section-dark">
+  const surfaceCls = lightSurface ? 'section-process-light' : 'section-dark';
+  return `<section class="${isSubpage ? 'subpage-body' : 'section-block'} ${surfaceCls}">
     <div class="container">
       <div class="factory-header-grid">
         <div>
@@ -1922,7 +1930,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       if (wantsMarkdown(c.req.raw)) {
         return markdownResponse(renderAboutMarkdown(url.origin, secs), `${url.origin}/gioi-thieu`, true);
       }
-      const body = `${renderAboutSection(about, true)}${renderFactorySection(factory, true)}`;
+      const body = `${renderAboutSection(about, true)}${renderFactorySection(factory, true, true)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
       c.header('Vary', 'Accept');
       return c.html(renderShell({
@@ -1966,7 +1974,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
       if (wantsMarkdown(c.req.raw)) {
         return markdownResponse(renderServicesMarkdown(url.origin, secs), `${url.origin}/dich-vu`, true);
       }
-      const body = `${renderServicesSection(services, true, list.items)}${renderFactorySection(secs.factory ?? {}, false)}`;
+      const body = `${renderServicesSection(services, true, list.items)}${renderFactorySection(secs.factory ?? {}, true, true)}`;
       c.header('Content-Security-Policy', buildSsrCsp(nonce));
       c.header('Vary', 'Accept');
       return c.html(renderShell({

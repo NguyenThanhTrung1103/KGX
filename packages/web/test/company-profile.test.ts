@@ -42,7 +42,11 @@ test('public pages show registered company facts and no unsupported claims or ow
     assert.doesNotMatch(html, /căn cước|vốn điều lệ|chủ sở hữu/i, path);
   }
   const about = await get('/gioi-thieu');
-  assert.ok(about.includes('31/03/2023') && about.includes('147 Hương Lộ Ngọc Hiệp') && about.includes('KTĐC Đất Lành'));
+  assert.ok(about.includes('4201976007') && about.includes('147 Hương Lộ Ngọc Hiệp') && about.includes('KTĐC Đất Lành'));
+  assert.ok(!about.includes('đăng ký lần đầu'));
+  assert.ok(about.includes('section-process-light'));
+  assert.ok((await get('/dich-vu')).includes('section-process-light'));
+  assert.ok((await get('/')).includes('section-block section-dark'));
   assert.ok((await get('/lien-he')).includes('tel:0937177792'));
 });
 
