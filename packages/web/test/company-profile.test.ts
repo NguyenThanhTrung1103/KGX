@@ -205,3 +205,50 @@ test('SEO/AX metadata, JSON-LD, 404 noindex, sitemap guides, accordion semantics
   assert.ok(projHtml.includes('href="/media/gal-id"'));
   assert.ok(!projHtml.includes('class="detail-gallery-item" href="/media/cover-id"'));
 });
+
+test('enlarged KGX logo, sharp V1 hero/span-7 sizes, eager /dich-vu image, tablet spec polish and safe markdown', async () => {
+  const home = await get('/');
+  assert.ok(home.includes('viewBox="12 0 368 152"'));
+  assert.match(home, /\.brand-logo\s*\{\s*display:\s*block;\s*width:\s*188px;/);
+  assert.match(home, /\.footer-logo\s*\{\s*width:\s*216px;/);
+  assert.match(home, /\.monograph-spec-cell:last-child:nth-child\(odd\)\s*\{\s*grid-column:\s*1 \/ -1;/);
+  assert.match(home, /\.material-cell:nth-child\(even\)\s*\{\s*border-right:\s*none;/);
+  assert.match(home, /<div class="hero-slide-panel" data-hero-slide-panel="0"><img[^>]*sizes="100vw"[^>]*fetchpriority="high"/);
+  assert.match(home, /<article class="project-card span-7">[\s\S]*?sizes="100vw"/);
+
+  const svcApp = createApp({
+    logSink: { write: () => {} },
+    ssrHandlers: createSsrHandlers({
+      ...service,
+      async listPublicProjects() { return { items: [{ ...card, services: ['thiet-ke-kien-truc'] }], nextCursor: null }; }
+    } as never)
+  });
+  const servicesHtml = await (await svcApp.request('/dich-vu')).text();
+  assert.match(servicesHtml, /data-svc-photo="0"><img[^>]*fetchpriority="high"/);
+  assert.doesNotMatch(servicesHtml, /data-svc-photo="0"><img[^>]*loading="lazy"/);
+
+  const menuService = {
+    async listTree() { return []; },
+    async getBySlug(slug: string) {
+      if (slug !== 'md-test') return null;
+      return {
+        item: {
+          id: 'm1', slug: 'md-test', title: 'Test Markdown', parentId: null,
+          targetUrl: null, summary: 'Tóm tắt',
+          articleBody: 'Đoạn có **in đậm** và <script>xss()</script>\n\n1. Bước **một**\n2. Bước hai',
+          sortOrder: 1, visible: true, updatedAt: 1
+        },
+        parent: null,
+        siblings: []
+      };
+    }
+  };
+  const mdApp = createApp({
+    logSink: { write: () => {} },
+    menuArticleHandler: createMenuArticleHandler(menuService as never)
+  });
+  const mdHtml = await (await mdApp.request('/chuyen-muc/md-test')).text();
+  assert.ok(mdHtml.includes('<strong>in đậm</strong>'));
+  assert.ok(mdHtml.includes('<ol class="essay-list"><li>Bước <strong>một</strong></li><li>Bước hai</li></ol>'));
+  assert.ok(!mdHtml.includes('<script>xss()</script>'));
+});

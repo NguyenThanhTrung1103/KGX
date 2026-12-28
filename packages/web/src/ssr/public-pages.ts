@@ -119,7 +119,7 @@ function brandLogoSvg(variant: 'light' | 'dark'): string {
   const main = variant === 'dark' ? '#F4F1EA' : '#236130';
   const sub = variant === 'dark' ? '#B6B1A5' : '#236130';
   const bar = variant === 'dark' ? '#8A8E91' : '#888B8D';
-  return `<svg viewBox="0 0 380 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+  return `<svg viewBox="12 0 368 152" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
     <polygon points="18,52 21,49.5 21,102 18,102" fill="${bar}"/>
     <polygon points="23,48 26,45.5 26,102 23,102" fill="${bar}"/>
     <polygon points="28,44 31,41.5 31,102 28,102" fill="${bar}"/>
@@ -142,8 +142,8 @@ function brandLogoSvg(variant: 'light' | 'dark'): string {
     <polygon points="310,53 330,53 342,65 332,75" fill="${main}"/>
     <polygon points="353,80 363,70 377,102 357,102" fill="${main}"/>
     <rect x="14" y="106" width="363" height="3" fill="${bar}"/>
-    <text x="195" y="129" text-anchor="middle" fill="${main}" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="21.5" letter-spacing="2.4">KHÔNG GIAN XANH</text>
-    <text x="195" y="147" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="12.5" letter-spacing="1.1">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
+    <text x="196" y="128.5" text-anchor="middle" fill="${main}" font-family="'Be Vietnam Pro', sans-serif" font-weight="700" font-size="22.5" letter-spacing="2.2">KHÔNG GIAN XANH</text>
+    <text x="196" y="146.5" text-anchor="middle" fill="${sub}" font-family="'Be Vietnam Pro', sans-serif" font-weight="600" font-size="13.5" letter-spacing="1.05">KIẾN TRÚC - XÂY DỰNG - NỘI THẤT</text>
   </svg>`;
 }
 
@@ -206,7 +206,7 @@ img { display: block; max-width: 100%; height: auto; }
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--kgx-paper) 96%, transparent); backdrop-filter: blur(10px); }
 .header-inner { border-bottom: 1px solid var(--kgx-line); display: flex; align-items: center; justify-content: space-between; height: var(--header-height); gap: 20px; }
-.brand-logo { display: block; width: 176px; flex-shrink: 0; }
+.brand-logo { display: block; width: 188px; flex-shrink: 0; }
 .brand-logo svg { width: 100%; height: auto; display: block; }
 .desktop-nav { display: flex; align-items: center; gap: 24px; }
 .nav-group { position: relative; display: inline-flex; align-items: center; }
@@ -448,7 +448,7 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
 /* Footer */
 .site-footer { background: var(--kgx-charcoal); color: var(--kgx-dark-muted-soft); padding: 68px 0 42px; border-top: 1px solid var(--kgx-dark-line); }
 .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; padding-bottom: 42px; border-bottom: 1px solid var(--kgx-dark-line); }
-.footer-logo { width: 168px; margin-bottom: 16px; }
+.footer-logo { width: 216px; margin-bottom: 18px; }
 .footer-desc { margin: 0; font-size: 13.5px; color: var(--kgx-dark-muted); line-height: 1.66; max-width: 42ch; }
 .footer-col-title { display: block; font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--kgx-dark-accent); margin-bottom: 16px; }
 .footer-links { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; font-size: 13.5px; }
@@ -486,10 +486,12 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .voice-entry, .voice-entry:nth-child(even) { padding: 24px 0; border-right: none; }
   .materials-strip { grid-template-columns: repeat(2, 1fr); }
   .material-cell { padding: 20px 16px; border-bottom: 1px solid var(--kgx-dark-line); }
+  .material-cell:nth-child(even) { border-right: none; }
   .monograph-spec-strip { grid-template-columns: repeat(2, 1fr); }
   .monograph-spec-cell, .monograph-spec-cell:last-child { padding: 14px 12px; border-bottom: 1px solid var(--kgx-line); }
   .monograph-spec-cell:nth-child(odd) { padding-left: 0; }
   .monograph-spec-cell:nth-child(even) { border-right: none; padding-right: 0; }
+  .monograph-spec-cell:last-child:nth-child(odd) { grid-column: 1 / -1; border-right: none; padding-right: 0; }
   .monograph-spec-strip { border-bottom: none; }
 }
 @media (max-width: 768px) {
@@ -499,7 +501,8 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .container { padding: 0 18px; }
   .section-block, .subpage-body { padding: var(--section-padding-y-mobile) 0; }
   .header-inner { gap: 8px; }
-  .brand-logo { width: 132px; flex-shrink: 1; min-width: 0; }
+  .brand-logo { width: 172px; flex-shrink: 1; min-width: 0; }
+  .footer-logo { width: 188px; }
   .header-cta-btn { padding: 8px 12px; font-size: 11px; letter-spacing: 0.06em; min-height: 44px; white-space: nowrap; }
   .hero-manifesto { padding: 32px 18px; }
   .hero-pillars { grid-template-columns: 1fr; gap: 14px; }
@@ -511,6 +514,17 @@ a.detail-gallery-item { display: block; cursor: zoom-in; }
   .materials-strip, .footer-grid { grid-template-columns: 1fr; }
   .material-cell { padding: 18px 0; border-right: none; }
   .comparator-stage { aspect-ratio: 16 / 11; }
+}
+@media (max-width: 600px) {
+  .brand-logo { width: 148px; flex-shrink: 0; }
+  .header-cta-btn { padding: 8px 10px; }
+  .mobile-menu-btn { padding: 0 10px; }
+}
+@media (max-width: 375px) {
+  .header-inner, .header-actions { gap: 6px; }
+  .brand-logo { width: 136px; flex-shrink: 1; min-width: 112px; }
+  .header-cta-btn { padding: 8px 8px; font-size: 10.5px; letter-spacing: 0.03em; }
+  .mobile-menu-btn { padding: 0 8px; font-size: 10.5px; letter-spacing: 0.04em; }
 }
 `;
 
@@ -787,26 +801,35 @@ function menuHref(item: { slug: string; targetUrl?: string | null; href?: string
 }
 
 function renderMarkdownArticle(raw: string): string {
+  const inline = (s: string) => esc(s).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   const lines = String(raw ?? '').split(/\r?\n/);
   const parts: string[] = [];
-  let inList = false;
+  let listTag: 'ul' | 'ol' | null = null;
+  const closeList = () => {
+    if (listTag) { parts.push(`</${listTag}>`); listTag = null; }
+  };
   for (const line of lines) {
     const t = line.trim();
     if (!t) {
-      if (inList) { parts.push('</ul>'); inList = false; }
+      closeList();
       continue;
     }
     if (t.startsWith('- ') || t.startsWith('• ')) {
-      if (!inList) { parts.push('<ul class="essay-list">'); inList = true; }
-      parts.push(`<li>${esc(t.slice(2).trim())}</li>`);
+      if (listTag !== 'ul') { closeList(); parts.push('<ul class="essay-list">'); listTag = 'ul'; }
+      parts.push(`<li>${inline(t.slice(2).trim())}</li>`);
       continue;
     }
-    if (inList) { parts.push('</ul>'); inList = false; }
-    if (t.startsWith('### ')) parts.push(`<h3 class="essay-h3">${esc(t.slice(4).trim())}</h3>`);
-    else if (t.startsWith('## ')) parts.push(`<h2 class="essay-h2">${esc(t.slice(3).trim())}</h2>`);
-    else parts.push(`<p class="essay-p">${esc(t)}</p>`);
+    if (/^\d+\.\s+/.test(t)) {
+      if (listTag !== 'ol') { closeList(); parts.push('<ol class="essay-list">'); listTag = 'ol'; }
+      parts.push(`<li>${inline(t.replace(/^\d+\.\s+/, '').trim())}</li>`);
+      continue;
+    }
+    closeList();
+    if (t.startsWith('### ')) parts.push(`<h3 class="essay-h3">${inline(t.slice(4).trim())}</h3>`);
+    else if (t.startsWith('## ')) parts.push(`<h2 class="essay-h2">${inline(t.slice(3).trim())}</h2>`);
+    else parts.push(`<p class="essay-p">${inline(t)}</p>`);
   }
-  if (inList) parts.push('</ul>');
+  closeList();
   return parts.join('');
 }
 
@@ -1021,7 +1044,8 @@ function renderProjectCard(
   const href = `/du-an/${esc(p.slug)}`;
   const pattern = ['span-7', 'span-5', 'span-5', 'span-7'];
   const spanCls = pattern[index % pattern.length]!;
-  const imgHtml = mediaImg(p.cover, eager) || placeholderPlate(p.title);
+  const sizes = spanCls === 'span-7' ? '100vw' : '(max-width: 960px) 100vw, 50vw';
+  const imgHtml = mediaImg(p.cover, eager, '', sizes) || placeholderPlate(p.title);
   return `<article class="project-card ${spanCls}">
     <a href="${href}" tabindex="-1" aria-hidden="true">
       <div class="project-card-media">
@@ -1211,7 +1235,7 @@ function renderServicesSection(services: Record<string, unknown>, isSubpage: boo
           ${headingHtml}
           <p class="section-lead">${esc(services.description ?? 'Người thiết kế và đội thi công làm việc cùng nhau từ đầu, giúp gia chủ chỉ cần trao đổi với một đơn vị trong suốt quá trình xây nhà.')}</p>
           <div class="services-sticky-card">
-            ${items.map((it, idx) => `<div class="services-preview-frame" data-svc-photo="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(photos[idx]) || placeholderPlate(String(it.title ?? 'Dịch vụ'))}</div>`).join('')}
+            ${items.map((it, idx) => `<div class="services-preview-frame" data-svc-photo="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(photos[idx], isSubpage && idx === 0, '', '(max-width: 1120px) 100vw, 50vw', isSubpage && idx === 0 ? 'high' : undefined) || placeholderPlate(String(it.title ?? 'Dịch vụ'))}</div>`).join('')}
             <div class="services-preview-caption">
               <span id="kgxSvcCaption" class="services-preview-code">${esc(first.title ?? 'Thiết kế Kiến trúc')}</span>
               <p id="kgxSvcSubText">${esc(first.description ?? '')}</p>
@@ -1377,7 +1401,7 @@ export function createSsrHandlers(service: PublicReadService, menuService?: Menu
 
       const heroMediaHtml = heroProjects.length > 0
         ? heroProjects.map((p, idx) =>
-            `<div class="hero-slide-panel" data-hero-slide-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(p.cover, idx === 0, '', '(max-width: 768px) 100vw, 50vw', idx === 0 ? 'high' : undefined) || placeholderPlate(p.title)}</div>`
+            `<div class="hero-slide-panel" data-hero-slide-panel="${idx}"${idx === 0 ? '' : ' hidden'}>${mediaImg(p.cover, idx === 0, '', '100vw', idx === 0 ? 'high' : undefined) || placeholderPlate(p.title)}</div>`
           ).join('')
         : placeholderPlate('Không Gian Xanh — Hồ sơ công trình tiêu biểu');
 
