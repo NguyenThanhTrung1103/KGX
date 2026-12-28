@@ -280,6 +280,8 @@ test('UX/A11y polish, AX llms/markdown twins, enriched JSON-LD, sitemap lastmod 
   assert.ok(home.includes('--kgx-dark-bg: #236130;'));
   assert.ok(home.includes('--kgx-charcoal: #1B4D26;'));
   assert.ok(home.includes('© 2023–2026 KHÔNG GIAN XANH (KGX).'));
+  assert.ok(!home.includes('khonggianxanh79.io.vn'));
+  assert.ok(!home.includes('MÃ SỐ DOANH NGHIỆP'));
   assert.ok(home.includes('Mã số thuế:'));
   assert.ok(home.includes('Phòng Đăng ký kinh doanh — Sở Kế hoạch và Đầu tư tỉnh Khánh Hòa'));
   assert.doesNotMatch(home, /054092009874|19\/12\/1992|Thạch Tuân|vốn điều lệ|100\+/i);

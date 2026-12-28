@@ -889,12 +889,10 @@ const COMPANY = {
   officeAddress: 'Lô 26, ô 9b, KTĐC Đất Lành, phường Nam Nha Trang, Khánh Hòa',
   phone: '0937 177 792',
   zaloUrl: 'https://zalo.me/0937177792',
-  email: 'khonggianxanh7879@gmail.com',
-  website: 'khonggianxanh79.io.vn'
+  email: 'khonggianxanh7879@gmail.com'
 } as const;
 
 const ICON_MAIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></svg>';
-const ICON_GLOBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 4 5.8 4 9s-1.5 6.3-4 9c-2.5-2.7-4-5.8-4-9s1.5-6.3 4-9z"/></svg>';
 
 const DEFAULT_MENU_GROUPS: { title: string; slug: string; href?: string; children: { title: string; slug: string; href?: string }[] }[] = [
   { title: 'Trang chủ', slug: 'trang-chu', href: '/', children: [] },
@@ -1145,7 +1143,6 @@ function renderShell(params: {
           <p class="footer-legal-name">${esc(COMPANY.legalName)}</p>
           <ul class="footer-meta-links">
             <li>${ICON_MAIL}<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
-            <li>${ICON_GLOBE}<a href="/">${esc(COMPANY.website)}</a></li>
           </ul>
           <div class="footer-legal-lines">
             <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span></p>
@@ -1181,7 +1178,7 @@ function renderShell(params: {
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© 2023–2026 KHÔNG GIAN XANH (KGX). MÃ SỐ DOANH NGHIỆP ${COMPANY.taxCode}.</span>
+        <span>© 2023–2026 KHÔNG GIAN XANH (KGX).</span>
         <span>NHA TRANG • KHÁNH HÒA</span>
       </div>
     </div>
@@ -1428,7 +1425,6 @@ function renderLegalStrip(): string {
     <p class="company-dossier-legal-name">${esc(COMPANY.legalName)}</p>
     <ul class="company-dossier-contacts">
       <li>${ICON_MAIL}<a href="mailto:${esc(COMPANY.email)}">${esc(COMPANY.email)}</a></li>
-      <li>${ICON_GLOBE}<a href="/">${esc(COMPANY.website)}</a></li>
     </ul>
     <div class="company-dossier-facts">
       <p><strong>Mã số thuế:</strong> <span class="tabular-nums">${esc(COMPANY.taxCode)}</span> (đăng ký lần đầu: <span class="tabular-nums">${esc(COMPANY.registeredOn)}</span>)</p>
@@ -1567,8 +1563,7 @@ function companyFactsMarkdown(): string {
     `- Văn phòng giao dịch: ${COMPANY.officeAddress}`,
     `- Điện thoại: ${COMPANY.phone}`,
     `- Zalo: ${COMPANY.zaloUrl}`,
-    `- Email: ${COMPANY.email}`,
-    `- Website: https://${COMPANY.website}`
+    `- Email: ${COMPANY.email}`
   ].join('\n');
 }
 
